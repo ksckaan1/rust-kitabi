@@ -1,29 +1,31 @@
-# Patterns and Matching
+# Pattern'ler ve Eşleştirme {#patterns-and-matching}
 
-Patterns are a special syntax in Rust for matching against the structure of
-types, both complex and simple. Using patterns in conjunction with `match`
-expressions and other constructs gives you more control over a program’s
-control flow. A pattern consists of some combination of the following:
+Pattern'ler, Rust'ta hem karmaşık hem de basit türlerin yapısıyla eşleştirme
+yapmak için kullanılan özel bir sözdizimidir. Pattern'leri `match`
+ifadeleri ve diğer yapılarla birlikte kullanmak, bir programın kontrol akışı
+üzerinde size daha fazla denetim sağlar. Bir pattern, aşağıdakilerin bir
+kombinasyonundan oluşur:
 
-- Literals
-- Destructured arrays, enums, structs, or tuples
-- Variables
-- Wildcards
-- Placeholders
+- Literal'ler
+- Yapısı çözülmüş diziler, enum'lar, struct'lar veya tuple'lar
+- Değişkenler
+- Wildcard'lar
+- Yer tutucular
 
-Some example patterns include `x`, `(a, 3)`, and `Some(Color::Red)`. In the
-contexts in which patterns are valid, these components describe the shape of
-data. Our program then matches values against the patterns to determine whether
-it has the correct shape of data to continue running a particular piece of code.
+Örnek pattern'ler arasında `x`, `(a, 3)` ve `Some(Color::Red)` bulunur.
+Pattern'lerin geçerli olduğu bağlamlarda bu bileşenler verinin şeklini tarif
+eder. Programımız daha sonra, belirli bir kod parçasını çalıştırmaya devam
+etmek için doğru veri şekline sahip olup olmadığını belirlemek amacıyla
+değerleri pattern'lerle eşleştirir.
 
-To use a pattern, we compare it to some value. If the pattern matches the
-value, we use the value parts in our code. Recall the `match` expressions in
-Chapter 6 that used patterns, such as the coin-sorting machine example. If the
-value fits the shape of the pattern, we can use the named pieces. If it
-doesn’t, the code associated with the pattern won’t run.
+Bir pattern'i kullanmak için onu bir değerle karşılaştırırız. Pattern değerle
+eşleşirse değerin parçalarını kodumuzda kullanırız. 6. Bölüm'deki, madeni para
+sıralama makinesi örneği gibi pattern'leri kullanan `match` ifadelerini
+hatırlayın. Değer pattern'in şekline uyuyorsa adlandırılmış parçaları
+kullanabiliriz. Uymuyorsa pattern'le ilişkili kod çalışmaz.
 
-This chapter is a reference on all things related to patterns. We’ll cover the
-valid places to use patterns, the difference between refutable and irrefutable
-patterns, and the different kinds of pattern syntax that you might see. By the
-end of the chapter, you’ll know how to use patterns to express many concepts in
-a clear way.
+Bu bölüm, pattern'lerle ilgili her şeye dair bir referanstır. Pattern'lerin
+kullanılabileceği geçerli yerleri, reddedilebilir ve reddedilemez pattern'ler
+arasındaki farkı ve karşılaşabileceğiniz farklı pattern sözdizimi türlerini ele
+alacağız. Bölümün sonunda, birçok kavramı net bir şekilde ifade etmek için
+pattern'leri nasıl kullanacağınızı öğrenmiş olacaksınız.

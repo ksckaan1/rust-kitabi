@@ -1,25 +1,25 @@
-# Common Collections
+# Yaygın Koleksiyonlar {#common-collections}
 
-Rust’s standard library includes a number of very useful data structures called
-_collections_. Most other data types represent one specific value, but
-collections can contain multiple values. Unlike the built-in array and tuple
-types, the data that these collections point to is stored on the heap, which
-means the amount of data does not need to be known at compile time and can grow
-or shrink as the program runs. Each kind of collection has different
-capabilities and costs, and choosing an appropriate one for your current
-situation is a skill you’ll develop over time. In this chapter, we’ll discuss
-three collections that are used very often in Rust programs:
+Rust’ın standart kütüphanesi, _koleksiyonlar_ olarak adlandırılan bir dizi çok kullanışlı veri
+yapısı içerir. Diğer veri türlerinin çoğu tek bir belirli değeri temsil ederken
+koleksiyonlar birden fazla değer içerebilir. Yerleşik array ve tuple
+türlerinden farklı olarak, bu koleksiyonların işaret ettiği veriler heap üzerinde depolanır;
+bu da veri miktarının derleme zamanında bilinmesi gerekmediği ve program çalışırken
+büyüyüp küçülebileceği anlamına gelir. Her koleksiyon türünün
+farklı yetenekleri ve maliyetleri vardır; mevcut durumunuza uygun olanı
+seçmek, zamanla geliştireceğiniz bir beceridir. Bu bölümde,
+Rust programlarında çok sık kullanılan üç koleksiyonu ele alacağız:
 
-- A _vector_ allows you to store a variable number of values next to each other.
-- A _string_ is a collection of characters. We’ve mentioned the `String` type
-  previously, but in this chapter, we’ll talk about it in depth.
-- A _hash map_ allows you to associate a value with a specific key. It’s a
-  particular implementation of the more general data structure called a _map_.
+- Bir _vector_, değişken sayıda değeri yan yana depolamanıza olanak tanır.
+- Bir _string_, karakterlerden oluşan bir koleksiyondur. `String` türünden
+  daha önce bahsetmiştik, ancak bu bölümde onu derinlemesine ele alacağız.
+- Bir _hash map_, bir değeri belirli bir anahtarla ilişkilendirmenize olanak tanır.
+  Daha genel olan _map_ adlı veri yapısının özel bir uygulamasıdır.
 
-To learn about the other kinds of collections provided by the standard library,
-see [the documentation][collections].
+Standart kütüphanenin sağladığı diğer koleksiyon türleri hakkında bilgi edinmek için
+[dokümantasyona][collections] bakın.
 
-We’ll discuss how to create and update vectors, strings, and hash maps, as well
-as what makes each special.
+Vector'ları, string'leri ve hash map'leri nasıl oluşturacağınızı ve güncelleyeceğinizi,
+ayrıca her birini özel kılan şeyin ne olduğunu ele alacağız.
 
 [collections]: ../std/collections/index.html

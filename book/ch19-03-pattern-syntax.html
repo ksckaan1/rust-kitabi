@@ -1,0 +1,717 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Pattern Sözdizimi - The Rust Programming Language</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-b73713ca.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-4daf6f15.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Rust Programming Language</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="pattern-syntax"><a class="header" href="#pattern-syntax">Pattern Sözdizimi</a></h2>
+<p>Bu bölümde, pattern’lerde geçerli olan tüm sözdizimini bir araya getiriyor ve her birini neden ve ne zaman kullanmak isteyebileceğinizi ele alıyoruz.</p>
+<h3 id="matching-literals"><a class="header" href="#matching-literals">Sabit Değerlerle Eşleştirme</a></h3>
+<p>Bölüm 6’da gördüğünüz gibi, pattern’leri doğrudan sabit değerlerle eşleştirebilirsiniz. Aşağıdaki kod bazı örnekler verir:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let x = 1;
+
+    match x {
+        1 =&gt; println!("one"),
+        2 =&gt; println!("two"),
+        3 =&gt; println!("three"),
+        _ =&gt; println!("anything"),
+    }
+<span class="boring">}</span></code></pre>
+<p>Bu kod <code>one</code> yazdırır çünkü <code>x</code> içindeki değer <code>1</code>’dir. Bu sözdizimi, kodunuzun belirli bir somut değer aldığında bir eylem gerçekleştirmesini istediğinizde kullanışlıdır.</p>
+<h3 id="matching-named-variables"><a class="header" href="#matching-named-variables">Adlandırılmış Değişkenlerle Eşleştirme</a></h3>
+<p>Adlandırılmış değişkenler, herhangi bir değerle eşleşen irrefutable pattern’lerdir ve bunları bu kitapta birçok kez kullandık. Ancak, adlandırılmış değişkenleri <code>match</code>, <code>if let</code> veya <code>while let</code> ifadelerinde kullandığınızda bir karmaşıklık ortaya çıkar. Bu tür ifadelerin her biri yeni bir kapsam başlattığı için, bu ifadelerin içindeki bir pattern’ün parçası olarak tanımlanan değişkenler, tüm değişkenlerde olduğu gibi, yapıların dışındaki aynı ada sahip değişkenleri gölgeler. Listing 19-11’de, değeri <code>Some(5)</code> olan <code>x</code> adlı bir değişken ve değeri <code>10</code> olan <code>y</code> adlı bir değişken tanımlıyoruz. Ardından <code>x</code> değeri üzerinde bir <code>match</code> ifadesi oluşturuyoruz. Match arm’larındaki pattern’lere ve sondaki <code>println!</code> ifadesine bakın; kodu çalıştırmadan veya daha ilerisini okumadan önce kodun ne yazdıracağını anlamaya çalışın.</p>
+<figure class="listing" id="listing-19-11">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let x = Some(5);
+    let y = 10;
+
+    match x {
+        Some(50) =&gt; println!("Got 50"),
+        Some(y) =&gt; println!("Matched, y = {y}"),
+        _ =&gt; println!("Default case, x = {x:?}"),
+    }
+
+    println!("at the end: x = {x:?}, y = {y}");
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-19-11">Listing 19-11</a>: Var olan bir <code>y</code> değişkenini gölgeleyen yeni bir değişken sunan bir arm’a sahip <code>match</code> ifadesi</figcaption>
+</figure>
+<p><code>match</code> ifadesi çalıştığında neler olduğunu adım adım inceleyelim. İlk match arm’ındaki pattern, <code>x</code>’in tanımlı değeriyle eşleşmez, bu nedenle kod devam eder.</p>
+<p>İkinci match arm’ındaki pattern, bir <code>Some</code> değerinin içindeki herhangi bir değerle eşleşecek <code>y</code> adlı yeni bir değişken sunar. <code>match</code> ifadesinin içinde yeni bir kapsamda olduğumuz için bu, başlangıçta değeri <code>10</code> olarak tanımladığımız <code>y</code> değil, yeni bir <code>y</code> değişkenidir. Bu yeni <code>y</code> bağlaması bir <code>Some</code> içindeki herhangi bir değerle eşleşir ki <code>x</code> içinde de böyle bir değer vardır. Dolayısıyla bu yeni <code>y</code>, <code>x</code> içindeki <code>Some</code>’un iç değerine bağlanır. Bu değer <code>5</code>’tir, bu nedenle o arm’ın ifadesi çalışır ve <code>Matched, y = 5</code> yazdırır.</p>
+<p>Eğer <code>x</code>, <code>Some(5)</code> yerine bir <code>None</code> değeri olsaydı, ilk iki arm’daki pattern’ler eşleşmeyecekti, bu yüzden değer alt çizgiyle eşleşecekti. Alt çizgi arm’ının pattern’ünde <code>x</code> değişkenini sunmadığımız için ifadedeki <code>x</code> hâlâ gölgelenmemiş olan dıştaki <code>x</code>’tir. Bu varsayımsal durumda <code>match</code>, <code>Default case, x = None</code> yazdırırdı.</p>
+<p><code>match</code> ifadesi tamamlandığında kapsamı sona erer ve içteki <code>y</code>’nin kapsamı da sona erer. Son <code>println!</code>, <code>at the end: x = Some(5), y = 10</code> üretir.</p>
+<p>Dıştaki <code>x</code> ve <code>y</code> değerlerini karşılaştıran, yani var olan <code>y</code> değişkenini gölgeleyen yeni bir değişken sunmayan bir <code>match</code> ifadesi oluşturmak için bunun yerine bir match guard koşulu kullanmamız gerekirdi. Match guard’larını ileride <a href="#adding-conditionals-with-match-guards">“Match Guard’larla Koşullar Ekleme”</a><!-- ignore --> bölümünde ele alacağız.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="multiple-patterns"></a></p>
+<h3 id="matching-multiple-patterns"><a class="header" href="#matching-multiple-patterns">Birden Fazla Pattern’i Eşleştirme</a></h3>
+<p><code>match</code> ifadelerinde, pattern <em>veya</em> operatörü olan <code>|</code> sözdizimini kullanarak birden fazla pattern’i eşleştirebilirsiniz. Örneğin aşağıdaki kodda <code>x</code>’in değerini match arm’larına karşı eşleştiriyoruz; bunlardan ilki bir <em>veya</em> seçeneğine sahiptir, yani <code>x</code>’in değeri o arm’daki değerlerden herhangi biriyle eşleşirse o arm’ın kodu çalışacaktır:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let x = 1;
+
+    match x {
+        1 | 2 =&gt; println!("one or two"),
+        3 =&gt; println!("three"),
+        _ =&gt; println!("anything"),
+    }
+<span class="boring">}</span></code></pre>
+<p>Bu kod <code>one or two</code> yazdırır.</p>
+<h3 id="matching-ranges-of-values-with-"><a class="header" href="#matching-ranges-of-values-with-"><code>..=</code> ile Değer Aralıklarını Eşleştirme</a></h3>
+<p><code>..=</code> sözdizimi, kapsayıcı bir değer aralığıyla eşleştirme yapmamıza olanak tanır. Aşağıdaki kodda, bir pattern verilen aralıktaki değerlerden herhangi biriyle eşleştiğinde o arm çalışacaktır:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let x = 5;
+
+    match x {
+        1..=5 =&gt; println!("one through five"),
+        _ =&gt; println!("something else"),
+    }
+<span class="boring">}</span></code></pre>
+<p><code>x</code> <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code> veya <code>5</code> ise ilk arm eşleşecektir. Bu sözdizimi, birden fazla match değeri için aynı fikri ifade etmek üzere <code>|</code> operatörünü kullanmaktan çok daha kullanışlıdır; <code>|</code> kullansaydık <code>1 | 2 | 3 | 4 | 5</code> şeklinde belirtmemiz gerekirdi. Bir aralık belirtmek çok daha kısadır; özellikle diyelim ki 1 ile 1.000 arasındaki herhangi bir sayıyı eşleştirmek istediğimizi düşünün!</p>
+<p>Derleyici, aralığın boş olmadığını derleme zamanında kontrol eder ve Rust’ın bir aralığın boş olup olmadığını anlayabildiği tek türler <code>char</code> ve sayısal değerler olduğundan, aralıklara yalnızca sayısal veya <code>char</code> değerlerle izin verilir.</p>
+<p>İşte <code>char</code> değer aralıklarını kullanan bir örnek:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let x = 'c';
+
+    match x {
+        'a'..='j' =&gt; println!("early ASCII letter"),
+        'k'..='z' =&gt; println!("late ASCII letter"),
+        _ =&gt; println!("something else"),
+    }
+<span class="boring">}</span></code></pre>
+<p>Rust, <code>'c'</code>’nin ilk pattern’in aralığında olduğunu anlayabilir ve <code>early ASCII letter</code> yazdırır.</p>
+<h3 id="destructuring-to-break-apart-values"><a class="header" href="#destructuring-to-break-apart-values">Değerleri Parçalamak için Destructuring</a></h3>
+<p>Bu değerlerin farklı parçalarını kullanmak üzere struct’ları, enum’ları ve tuple’ları destructuring yapmak için pattern’leri de kullanabiliriz. Şimdi her bir değeri tek tek ele alalım.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="destructuring-structs"></a></p>
+<h4 id="structs"><a class="header" href="#structs">Struct’lar</a></h4>
+<p>Listing 19-12, bir <code>let</code> ifadesiyle birlikte kullanılan bir pattern aracılığıyla parçalayabileceğimiz, <code>x</code> ve <code>y</code> olmak üzere iki alana sahip bir <code>Point</code> struct’ını gösteriyor.</p>
+<figure class="listing" id="listing-19-12">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">struct Point {
+    x: i32,
+    y: i32,
+}
+
+fn main() {
+    let p = Point { x: 0, y: 7 };
+
+    let Point { x: a, y: b } = p;
+    assert_eq!(0, a);
+    assert_eq!(7, b);
+}</code></pre>
+<figcaption><a href="#listing-19-12">Listing 19-12</a>: Bir struct’ın alanlarını ayrı değişkenlere destructuring ile parçalama</figcaption>
+</figure>
+<p>Bu kod, <code>p</code> struct’ının <code>x</code> ve <code>y</code> alanlarının değerlerine karşılık gelen <code>a</code> ve <code>b</code> değişkenlerini oluşturur. Bu örnek, pattern’deki değişken adlarının struct’ın alan adlarıyla aynı olmak zorunda olmadığını gösterir. Ancak, hangi değişkenin hangi alandan geldiğini hatırlamayı kolaylaştırmak için değişken adlarını alan adlarıyla eşleştirmek yaygındır. Bu yaygın kullanım nedeniyle ve <code>let Point { x: x, y: y } = p;</code> yazmanın çok fazla tekrar içermesi nedeniyle Rust, struct alanlarıyla eşleşen pattern’ler için bir kısayol sunar: yalnızca struct alanının adını listelemeniz yeterlidir; pattern’den oluşturulan değişkenler de aynı adlara sahip olur. Listing 19-13, Listing 19-12’deki kodla aynı şekilde davranır, ancak <code>let</code> pattern’inde oluşturulan değişkenler <code>a</code> ve <code>b</code> yerine <code>x</code> ve <code>y</code>’dir.</p>
+<figure class="listing" id="listing-19-13">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">struct Point {
+    x: i32,
+    y: i32,
+}
+
+fn main() {
+    let p = Point { x: 0, y: 7 };
+
+    let Point { x, y } = p;
+    assert_eq!(0, x);
+    assert_eq!(7, y);
+}</code></pre>
+<figcaption><a href="#listing-19-13">Listing 19-13</a>: Struct alan kısayolunu kullanarak struct alanlarını destructuring ile parçalama</figcaption>
+</figure>
+<p>Bu kod, <code>p</code> değişkeninin <code>x</code> ve <code>y</code> alanlarına karşılık gelen <code>x</code> ve <code>y</code> değişkenlerini oluşturur. Sonuç olarak, <code>x</code> ve <code>y</code> değişkenleri <code>p</code> struct’ındaki değerleri içerir.</p>
+<p>Tüm alanlar için değişken oluşturmanın yerine, struct pattern’inin bir parçası olarak literal değerlerle de destructuring yapabiliriz. Böylece, diğer alanları parçalamak için değişkenler oluştururken bazı alanların belirli değerlere sahip olup olmadığını test edebiliriz.</p>
+<p>Listing 19-14’te, <code>Point</code> değerlerini üç duruma ayıran bir <code>match</code> ifadesine sahibiz: doğrudan <code>x</code> ekseni üzerinde bulunan noktalar (<code>y = 0</code> olduğunda bu doğrudur), <code>y</code> ekseni üzerinde bulunan noktalar (<code>x = 0</code>) veya herhangi bir eksende bulunmayan noktalar.</p>
+<figure class="listing" id="listing-19-14">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">struct Point {
+</span><span class="boring">    x: i32,
+</span><span class="boring">    y: i32,
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    let p = Point { x: 0, y: 7 };
+
+    match p {
+        Point { x, y: 0 } =&gt; println!("On the x axis at {x}"),
+        Point { x: 0, y } =&gt; println!("On the y axis at {y}"),
+        Point { x, y } =&gt; {
+            println!("On neither axis: ({x}, {y})");
+        }
+    }
+}</code></pre>
+<figcaption><a href="#listing-19-14">Listing 19-14</a>: Tek bir pattern’de literal değerleri destructuring ile parçalama ve eşleştirme</figcaption>
+</figure>
+<p>İlk arm, <code>y</code> alanının değeri <code>0</code> literal değeriyle eşleşiyorsa alanın eşleşeceğini belirterek <code>x</code> ekseni üzerinde bulunan herhangi bir noktayla eşleşir. Pattern yine de bu arm’ın kodunda kullanabileceğimiz bir <code>x</code> değişkeni oluşturur.</p>
+<p>Benzer şekilde, ikinci arm, değeri <code>0</code> olan <code>x</code> alanıyla eşleşeceğini belirterek <code>y</code> ekseni üzerindeki herhangi bir noktayla eşleşir ve <code>y</code> alanının değeri için bir <code>y</code> değişkeni oluşturur. Üçüncü arm hiçbir literal belirtmez; dolayısıyla diğer tüm <code>Point</code> değerleriyle eşleşir ve hem <code>x</code> hem de <code>y</code> alanları için değişkenler oluşturur.</p>
+<p>Bu örnekte, <code>p</code> değeri <code>x</code>’in <code>0</code> içermesi nedeniyle ikinci arm ile eşleşir, dolayısıyla bu kod <code>On the y axis at 7</code> yazdırır.</p>
+<p>Bir <code>match</code> ifadesinin ilk eşleşen pattern’i bulduğu anda arm’ları kontrol etmeyi durdurduğunu unutmayın; bu nedenle <code>Point { x: 0, y: 0 }</code> hem <code>x</code> ekseni hem de <code>y</code> ekseni üzerinde olmasına rağmen bu kod yalnızca <code>On the x axis at 0</code> yazdırır.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="destructuring-enums"></a></p>
+<h4 id="enums"><a class="header" href="#enums">Enum’lar</a></h4>
+<p>Bu kitapta enum’ların yapısını bozduk (örneğin, Bölüm 6’daki Listing 6-5), ancak bir enum’un yapısını bozmaya yönelik desenin, enum içinde saklanan verinin tanımlanma biçimine karşılık geldiğini henüz açıkça tartışmadık. Örnek olarak, Listing 19-15’te Listing 6-2’deki <code>Message</code> enum’unu kullanıyor ve her bir iç değerin yapısını bozacak desenlerle bir <code>match</code> yazıyoruz.</p>
+<figure class="listing" id="listing-19-15">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">enum Message {
+    Quit,
+    Move { x: i32, y: i32 },
+    Write(String),
+    ChangeColor(i32, i32, i32),
+}
+
+fn main() {
+    let msg = Message::ChangeColor(0, 160, 255);
+
+    match msg {
+        Message::Quit =&gt; {
+            println!("The Quit variant has no data to destructure.");
+        }
+        Message::Move { x, y } =&gt; {
+            println!("Move in the x direction {x} and in the y direction {y}");
+        }
+        Message::Write(text) =&gt; {
+            println!("Text message: {text}");
+        }
+        Message::ChangeColor(r, g, b) =&gt; {
+            println!("Change color to red {r}, green {g}, and blue {b}");
+        }
+    }
+}</code></pre>
+<figcaption><a href="#listing-19-15">Listing 19-15</a>: Farklı türde değerler tutan enum varyantlarının yapısını bozma</figcaption>
+</figure>
+<p>Bu kod <code>Change color to red 0, green 160, and blue 255</code> yazdıracak. <code>msg</code> değerini değiştirmeyi deneyerek diğer kollardaki kodun çalışmasını görebilirsiniz.</p>
+<p><code>Message::Quit</code> gibi herhangi bir verisi olmayan enum varyantları için değerin yapısını daha fazla bozamayız. Yalnızca birebir <code>Message::Quit</code> değeriyle eşleştirme yapabiliriz ve bu desende hiçbir değişken yoktur.</p>
+<p><code>Message::Move</code> gibi struct benzeri enum varyantları için struct’larla eşleştirme yapmak üzere belirttiğimiz desene benzer bir desen kullanabiliriz. Varyant adından sonra süslü parantezler koyar ve ardından alanları değişkenlerle listeleriz; böylece parçaları ayırıp bu koldaki kodda kullanırız. Burada Listing 19-13’te yaptığımız gibi kısa biçimi kullanıyoruz.</p>
+<p>Bir öğe içeren tuple tutan <code>Message::Write</code> ve üç öğe içeren tuple tutan <code>Message::ChangeColor</code> gibi tuple benzeri enum varyantları için desen, tuple’larla eşleştirme yapmak üzere belirttiğimiz desene benzer. Desendeki değişkenlerin sayısı, eşleştirdiğimiz varyanttaki öğelerin sayısıyla aynı olmalıdır.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="destructuring-nested-structs-and-enums"></a></p>
+<h4 id="nested-structs-and-enums"><a class="header" href="#nested-structs-and-enums">İç İçe Struct’lar ve Enum’lar</a></h4>
+<p>Şimdiye kadar örneklerimizde struct’ları veya enum’ları yalnızca tek seviye derinlikte eşleştirdik, ancak eşleştirme iç içe öğeler üzerinde de çalışabilir! Örneğin, Listing 19-15’teki kodu, Listing 19-16’da gösterildiği gibi <code>ChangeColor</code> mesajında RGB ve HSV renklerini destekleyecek şekilde yeniden düzenleyebiliriz.</p>
+<figure class="listing" id="listing-19-16">
+<pre class="playground"><code class="language-rust edition2024">enum Color {
+    Rgb(i32, i32, i32),
+    Hsv(i32, i32, i32),
+}
+
+enum Message {
+    Quit,
+    Move { x: i32, y: i32 },
+    Write(String),
+    ChangeColor(Color),
+}
+
+fn main() {
+    let msg = Message::ChangeColor(Color::Hsv(0, 160, 255));
+
+    match msg {
+        Message::ChangeColor(Color::Rgb(r, g, b)) =&gt; {
+            println!("Change color to red {r}, green {g}, and blue {b}");
+        }
+        Message::ChangeColor(Color::Hsv(h, s, v)) =&gt; {
+            println!("Change color to hue {h}, saturation {s}, value {v}");
+        }
+        _ =&gt; (),
+    }
+}</code></pre>
+<figcaption><a href="#listing-19-16">Listing 19-16</a>: İç içe enum’lar üzerinde eşleştirme</figcaption>
+</figure>
+<p><code>match</code> ifadesindeki ilk arm’ın pattern’i, <code>Color::Rgb</code> variant’ını içeren bir <code>Message::ChangeColor</code> enum variant’ıyla eşleşir; ardından pattern, içteki üç <code>i32</code> değerine bağlanır. İkinci arm’ın pattern’i de bir <code>Message::ChangeColor</code> enum variant’ıyla eşleşir, ancak iç enum bu kez <code>Color::Hsv</code> ile eşleşir. İki enum söz konusu olsa bile bu karmaşık koşulları tek bir <code>match</code> ifadesinde belirtebiliriz.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="destructuring-structs-and-tuples"></a></p>
+<h4 id="structs-and-tuples"><a class="header" href="#structs-and-tuples">Struct’lar ve Tuple’lar</a></h4>
+<p>Destructuring pattern’lerini daha da karmaşık yollarla karıştırabilir, eşleştirebilir ve iç içe yerleştirebiliriz. Aşağıdaki örnek, bir tuple içine struct’ları ve tuple’ları yerleştirdiğimiz ve tüm ilkel değerleri dışarıya destructure ettiğimiz karmaşık bir destructure’ı gösterir:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span><span class="boring">    struct Point {
+</span><span class="boring">        x: i32,
+</span><span class="boring">        y: i32,
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    let ((feet, inches), Point { x, y }) = ((3, 10), Point { x: 3, y: -10 });
+<span class="boring">}</span></code></pre>
+<p>Bu kod, karmaşık türleri bileşen parçalarına ayırmamıza olanak tanır; böylece ilgilendiğimiz değerleri ayrı ayrı kullanabiliriz.</p>
+<p>Pattern’lerle destructuring, bir struct’taki her alanın değeri gibi değer parçalarını birbirinden ayrı olarak kullanmanın kullanışlı bir yoludur.</p>
+<h3 id="ignoring-values-in-a-pattern"><a class="header" href="#ignoring-values-in-a-pattern">Bir Pattern’de Değerleri Yoksayma</a></h3>
+<p>Bir pattern’deki değerleri yoksaymanın bazen yararlı olduğunu gördünüz; örneğin, bir <code>match</code>in son kolunda, gerçekte hiçbir şey yapmayan ancak kalan tüm olası değerleri hesaba katan bir catch-all elde etmek için. Bir pattern’de tüm değerleri veya değerlerin parçalarını yoksaymanın birkaç yolu vardır: <code>_</code> pattern’ini kullanmak (gördüğünüz gibi), başka bir pattern içinde <code>_</code> pattern’ini kullanmak, alt çizgiyle başlayan bir ad kullanmak veya bir değerin kalan parçalarını yoksaymak için <code>..</code> kullanmak. Gelin bu pattern’lerin her birini nasıl ve neden kullanacağımızı inceleyelim.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="ignoring-an-entire-value-with-_"></a></p>
+<h4 id="an-entire-value-with-_"><a class="header" href="#an-entire-value-with-_"><code>_</code> ile Bir Değerin Tamamı</a></h4>
+<p>Alt çizgiyi, herhangi bir değerle eşleşen ancak değere bağlanmayan bir wildcard pattern olarak kullandık. Bu, özellikle bir <code>match</code> ifadesindeki son arm olarak kullanışlıdır; ancak Listing 19-17’de gösterildiği gibi, fonksiyon parametreleri de dahil olmak üzere herhangi bir pattern içinde de kullanabiliriz.</p>
+<figure class="listing" id="listing-19-17">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn foo(_: i32, y: i32) {
+    println!("This code only uses the y parameter: {y}");
+}
+
+fn main() {
+    foo(3, 4);
+}</code></pre>
+<figcaption><a href="#listing-19-17">Listing 19-17</a>: Bir fonksiyon imzasında <code>_</code> kullanmak</figcaption>
+</figure>
+<p>Bu kod, ilk argüman olarak geçirilen <code>3</code> değerini tamamen yok sayacak ve <code>This code only uses the y parameter: 4</code> yazdıracaktır.</p>
+<p>Çoğu durumda belirli bir fonksiyon parametresine artık ihtiyaç duymadığınızda, imzayı kullanılmayan parametreyi içermeyecek şekilde değiştirirsiniz. Bir fonksiyon parametresini yok saymak, örneğin belirli bir tür imzasına ihtiyaç duyduğunuz ancak implementation içindeki fonksiyon gövdesinin parametrelerden birine ihtiyaç duymadığı bir trait impl sırasında özellikle kullanışlı olabilir. Böylece, bunun yerine bir isim kullanmanız durumunda alacağınız kullanılmayan fonksiyon parametreleriyle ilgili derleyici uyarısından kaçınmış olursunuz.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="ignoring-parts-of-a-value-with-a-nested-_"></a></p>
+<h4 id="parts-of-a-value-with-a-nested-_"><a class="header" href="#parts-of-a-value-with-a-nested-_">İç İçe <code>_</code> Kullanılan Bir Değerin Parçaları</a></h4>
+<p>Bir değerin yalnızca bir kısmını yok saymak için başka bir pattern içinde de <code>_</code> kullanabiliriz; örneğin, bir değerin yalnızca bir kısmını test etmek isteyip çalıştırmak istediğimiz ilgili kodda diğer kısımlarına ihtiyacımız olmadığında. Listing 19-18, bir ayarın değerini yönetmekten sorumlu kodu gösterir. İş gereksinimleri, kullanıcının bir ayarın mevcut özelleştirmesinin üzerine yazmasına izin verilmemesi, ancak ayarı sıfırlayabilmesi ve şu anda sıfırlanmışsa ona bir değer verebilmesidir.</p>
+<figure class="listing" id="listing-19-18">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let mut setting_value = Some(5);
+    let new_setting_value = Some(10);
+
+    match (setting_value, new_setting_value) {
+        (Some(_), Some(_)) =&gt; {
+            println!("Can't overwrite an existing customized value");
+        }
+        _ =&gt; {
+            setting_value = new_setting_value;
+        }
+    }
+
+    println!("setting is {setting_value:?}");
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-19-18">Listing 19-18</a>: <code>Some</code> içindeki değere ihtiyacımız olmadığında <code>Some</code> varyantlarıyla eşleşen pattern’ler içinde alt çizgi kullanma</figcaption>
+</figure>
+<p>Bu kod <code>Can't overwrite an existing customized value</code> ve ardından <code>setting is Some(5)</code> yazdıracaktır. İlk match arm’ında, <code>Some</code> varyantlarının herhangi birinin içindeki değerlerle eşleşmemize ya da bu değerleri kullanmamıza gerek yoktur; ancak <code>setting_value</code> ve <code>new_setting_value</code>’nun <code>Some</code> varyantı olduğu durumu test etmemiz gerekir. Bu durumda, <code>setting_value</code>’nun neden değiştirilmediğini yazdırırız ve değer değişmez.</p>
+<p>İkinci arm’da <code>_</code> pattern’iyle ifade edilen diğer tüm durumlarda (yani <code>setting_value</code> veya <code>new_setting_value</code>’ndan biri <code>None</code> ise), <code>new_setting_value</code>’nun <code>setting_value</code> olmasına izin vermek isteriz.</p>
+<p>Belirli değerleri yok saymak için tek bir pattern içinde birden fazla yerde de alt çizgi kullanabiliriz. Listing 19-19, beş öğeli bir tuple’daki ikinci ve dördüncü değerleri yok sayma örneğini gösterir.</p>
+<figure class="listing" id="listing-19-19">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let numbers = (2, 4, 8, 16, 32);
+
+    match numbers {
+        (first, _, third, _, fifth) =&gt; {
+            println!("Some numbers: {first}, {third}, {fifth}");
+        }
+    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-19-19">Listing 19-19</a>: Bir tuple’ın birden fazla kısmını yok sayma</figcaption>
+</figure>
+<p>Bu kod <code>Some numbers: 2, 8, 32</code> yazdıracak ve <code>4</code> ile <code>16</code> değerleri yok sayılacaktır.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="ignoring-an-unused-variable-by-starting-its-name-with-_"></a></p>
+<h4 id="an-unused-variable-by-starting-its-name-with-_"><a class="header" href="#an-unused-variable-by-starting-its-name-with-_">Adını <code>_</code> ile Başlatarak Kullanılmayan Bir Değişken Oluşturmak</a></h4>
+<p>Bir değişken oluşturup onu hiçbir yerde kullanmazsanız, Rust genellikle kullanılmayan bir değişken bir hata olabileceği için bir uyarı verir. Ancak bazen, henüz kullanmayacağınız bir değişken oluşturabilmek yararlı olur; örneğin prototip hazırlarken ya da yeni bir projeye başlarken. Bu durumda, değişkenin adını bir alt çizgiyle başlatarak Rust’a kullanılmayan değişken hakkında sizi uyarmamasını söyleyebilirsiniz. Listing 19-20’de kullanılmayan iki değişken oluşturuyoruz, ancak bu kodu derlediğimizde yalnızca biri hakkında uyarı almalıyız.</p>
+<figure class="listing" id="listing-19-20">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let _x = 5;
+    let y = 10;
+}</code></pre>
+<figcaption><a href="#listing-19-20">Listing 19-20</a>: Kullanılmayan değişken uyarıları almamak için bir değişken adını alt çizgiyle başlatmak</figcaption>
+</figure>
+<p>Burada <code>y</code> değişkenini kullanmadığımız için bir uyarı alırız, ancak <code>_x</code> değişkenini kullanmadığımız için bir uyarı almıyoruz.</p>
+<p>Yalnızca <code>_</code> kullanmak ile bir alt çizgiyle başlayan bir ad kullanmak arasında ince bir fark olduğunu unutmayın. <code>_x</code> sözdizimi değeri hâlâ değişkene bağlar, oysa <code>_</code> hiç bağlamaz. Bu ayrımın önemli olduğu bir durumu göstermek için Listing 19-21 bize bir hata verecektir.</p>
+<figure class="listing" id="listing-19-21">
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span>    let s = Some(String::from("Hello!"));
+
+    if let Some(_s) = s {
+        println!("found a string");
+    }
+
+    println!("{s:?}");
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-19-21">Listing 19-21</a>: Alt çizgiyle başlayan kullanılmayan bir değişken değeri hâlâ bağlar; bu da değerin sahipliğini alabilir.</figcaption>
+</figure>
+<p>Bir hata alacağız çünkü <code>s</code> değeri hâlâ <code>_s</code> içine taşınacak ve bu da <code>s</code> değerini yeniden kullanmamızı engelleyecek. Ancak alt çizginin kendisini kullanmak değere hiçbir zaman bağlanmaz. Listing 19-22 herhangi bir hata olmadan derlenecektir çünkü <code>s</code>, <code>_</code> içine taşınmaz.</p>
+<figure class="listing" id="listing-19-22">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let s = Some(String::from("Hello!"));
+
+    if let Some(_) = s {
+        println!("found a string");
+    }
+
+    println!("{s:?}");
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-19-22">Listing 19-22</a>: Alt çizgi kullanmak değeri bağlamaz.</figcaption>
+</figure>
+<p>Bu kod sorunsuz çalışır çünkü <code>s</code> değerini hiçbir şeye bağlamıyoruz; değer taşınmıyor.</p>
+<p><a id="ignoring-remaining-parts-of-a-value-with-"></a></p>
+<h4 id="remaining-parts-of-a-value-with-"><a class="header" href="#remaining-parts-of-a-value-with-"><code>..</code> ile Bir Değerin Kalan Kısımları</a></h4>
+<p>Pek çok parçadan oluşan değerlerde, belirli parçaları kullanıp geri kalanını yok saymak için <code>..</code> sözdizimini kullanabiliriz; böylece yok sayılan her değer için alt çizgi listelemek zorunda kalmayız. <code>..</code> pattern’i, bir değerin pattern’in geri kalanında açıkça eşleştirmediğimiz tüm parçalarını yok sayar. Listeleme 19-23’te üç boyutlu uzayda bir koordinat tutan bir <code>Point</code> struct’ımız var. <code>match</code> ifadesinde yalnızca <code>x</code> koordinatı üzerinde işlem yapmak, <code>y</code> ve <code>z</code> alanlarındaki değerleri ise yok saymak istiyoruz.</p>
+<figure class="listing" id="listing-19-23">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    struct Point {
+        x: i32,
+        y: i32,
+        z: i32,
+    }
+
+    let origin = Point { x: 0, y: 0, z: 0 };
+
+    match origin {
+        Point { x, .. } =&gt; println!("x is {x}"),
+    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-19-23">Listing 19-23</a>: <code>..</code> kullanarak bir <code>Point</code>’in <code>x</code> dışındaki tüm alanlarını yok sayma</figcaption>
+</figure>
+<p><code>x</code> değerini listeleriz ve ardından yalnızca <code>..</code> pattern’ini dahil ederiz. Bu, <code>y: _</code> ve <code>z: _</code> yazmak zorunda kalmaktan daha hızlıdır; özellikle de yalnızca bir veya iki alanın ilgili olduğu durumlarda pek çok alana sahip struct’larla çalışırken.</p>
+<p><code>..</code> sözdizimi, ihtiyaç duyduğu kadar çok değere genişler. Listeleme 19-24, bir tuple ile <code>..</code>’in nasıl kullanılacağını gösterir.</p>
+<figure class="listing" id="listing-19-24">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let numbers = (2, 4, 8, 16, 32);
+
+    match numbers {
+        (first, .., last) =&gt; {
+            println!("Some numbers: {first}, {last}");
+        }
+    }
+}</code></pre>
+<figcaption><a href="#listing-19-24">Listing 19-24</a>: Bir tuple’daki yalnızca ilk ve son değerleri eşleştirip diğer tüm değerleri yok sayma</figcaption>
+</figure>
+<p>Bu kodda ilk ve son değerler <code>first</code> ve <code>last</code> ile eşleştirilir. <code>..</code> ortadaki her şeyi eşleştirip yok sayar.</p>
+<p>Ancak <code>..</code> kullanımı belirsizlik içermemelidir. Hangi değerlerin eşleştirme için amaçlandığı ve hangilerinin yok sayılması gerektiği belirsizse Rust bize bir hata verir. Listeleme 19-25, <code>..</code>’in belirsiz biçimde kullanıldığı bir örnek gösterir, bu yüzden derlenmeyecektir.</p>
+<figure class="listing" id="listing-19-25">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile">fn main() {
+    let numbers = (2, 4, 8, 16, 32);
+
+    match numbers {
+        (.., second, ..) =&gt; {
+            println!("Some numbers: {second}")
+        },
+    }
+}</code></pre>
+<figcaption><a href="#listing-19-25">Listing 19-25</a>: <code>..</code>’i belirsiz bir biçimde kullanma girişimi</figcaption>
+</figure>
+<p>Bu örneği derlediğimizde şu hatayı alırız:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling patterns v0.1.0 (file:///projects/patterns)
+error: `..` can only be used once per tuple pattern
+ --&gt; src/main.rs:5:22
+  |
+5 |         (.., second, ..) =&gt; {
+  |          --          ^^ can only be used once per tuple pattern
+  |          |
+  |          previously used here
+
+error: could not compile `patterns` (bin "patterns") due to 1 previous error
+</code></pre>
+<p>Rust’ın, <code>second</code> ile bir değeri eşleştirmeden önce tuple’daki kaç değeri yok sayacağını ve ardından sonrasında kaç değeri daha yok sayacağını belirlemesi imkânsızdır. Bu kod, <code>2</code>’yi yok sayıp <code>second</code>’ü <code>4</code>’e bağlamak ve ardından <code>8</code>, <code>16</code> ve <code>32</code>’yi yok saymak istediğimiz anlamına gelebilir; ya da <code>2</code> ve <code>4</code>’ü yok sayıp <code>second</code>’ü <code>8</code>’e bağlamak ve ardından <code>16</code> ile <code>32</code>’yi yok saymak istediğimiz anlamına gelebilir; ve böyle devam eder. <code>second</code> değişken adı Rust için özel bir anlam taşımaz; bu yüzden <code>..</code>’i bu şekilde iki yerde kullanmak belirsiz olduğundan bir derleyici hatası alırız.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="extra-conditionals-with-match-guards"></a></p>
+<h3 id="adding-conditionals-with-match-guards"><a class="header" href="#adding-conditionals-with-match-guards">Match Guard’larıyla Koşullar Ekleme</a></h3>
+<p>Bir <em>match guard</em>, bir <code>match</code> arm’ında pattern’den sonra belirtilen ve o arm’ın seçilebilmesi için ayrıca eşleşmesi gereken ek bir <code>if</code> koşuludur. Match guard’lar, tek başına bir pattern’ın izin verdiğinden daha karmaşık fikirleri ifade etmek için kullanışlıdır. Ancak unutmayın ki bunlar yalnızca <code>match</code> ifadelerinde mevcuttur; <code>if let</code> veya <code>while let</code> ifadelerinde değil.</p>
+<p>Koşul, pattern içinde oluşturulan değişkenleri kullanabilir. Listing 19-26, ilk arm’ının pattern’ı <code>Some(x)</code> olan ve ayrıca <code>if x % 2 == 0</code> match guard’ına sahip bir <code>match</code> gösterir (sayı çiftse bu <code>true</code> olur).</p>
+<figure class="listing" id="listing-19-26">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let num = Some(4);
+
+    match num {
+        Some(x) if x % 2 == 0 =&gt; println!("The number {x} is even"),
+        Some(x) =&gt; println!("The number {x} is odd"),
+        None =&gt; (),
+    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-19-26">Listing 19-26</a>: Bir pattern’a match guard ekleme</figcaption>
+</figure>
+<p>Bu örnek <code>The number 4 is even</code> yazdıracaktır. <code>num</code>, ilk arm’daki pattern ile karşılaştırıldığında eşleşir çünkü <code>Some(4)</code>, <code>Some(x)</code> ile eşleşir. Ardından match guard, <code>x</code>’in 2’ye bölümünden kalanın 0’a eşit olup olmadığını kontrol eder ve eşit olduğu için ilk arm seçilir.</p>
+<p>Eğer <code>num</code> bunun yerine <code>Some(5)</code> olsaydı, ilk arm’daki match guard <code>false</code> olurdu çünkü 5’in 2’ye bölümünden kalan 1’dir ve bu 0’a eşit değildir. Rust bu durumda ikinci arm’a geçerdi; ikinci arm’da match guard olmadığından ve dolayısıyla herhangi bir <code>Some</code> varyantıyla eşleştiğinden bu arm eşleşirdi.</p>
+<p><code>if x % 2 == 0</code> koşulunu bir pattern içinde ifade etmenin bir yolu yoktur; bu nedenle match guard bize bu mantığı ifade etme imkânı verir. Bu ek ifade gücünün dezavantajı, match guard ifadeleri işin içine girdiğinde derleyicinin exhaustiveness kontrolü yapmaya çalışmamasıdır.</p>
+<p>Listing 19-11’i tartışırken, pattern gölgeleme sorunumuzu çözmek için match guard’ları kullanabileceğimizden bahsetmiştik. Hatırlayın ki <code>match</code> ifadesindeki pattern içinde, <code>match</code> dışındaki değişkeni kullanmak yerine yeni bir değişken oluşturmuştuk. Bu yeni değişken, dıştaki değişkenin değerine karşı test yapamayacağımız anlamına geliyordu. Listing 19-27, bu sorunu düzeltmek için bir match guard’ı nasıl kullanabileceğimizi gösterir.</p>
+<figure class="listing" id="listing-19-27">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let x = Some(5);
+    let y = 10;
+
+    match x {
+        Some(50) =&gt; println!("Got 50"),
+        Some(n) if n == y =&gt; println!("Matched, n = {n}"),
+        _ =&gt; println!("Default case, x = {x:?}"),
+    }
+
+    println!("at the end: x = {x:?}, y = {y}");
+}</code></pre>
+<figcaption><a href="#listing-19-27">Listing 19-27</a>: Dış bir değişkenle eşitliği test etmek için match guard kullanma</figcaption>
+</figure>
+<p>Bu kod artık <code>Default case, x = Some(5)</code> yazdıracaktır. İkinci match arm’ındaki pattern, dıştaki <code>y</code>’yi gölgeleyecek yeni bir <code>y</code> değişkeni oluşturmaz; bu da match guard içinde dıştaki <code>y</code>’yi kullanabileceğimiz anlamına gelir. Dıştaki <code>y</code>’yi gölgeleyecek olan <code>Some(y)</code> şeklinde bir pattern belirtmek yerine <code>Some(n)</code> belirtiriz. Bu, <code>match</code> dışında <code>n</code> değişkeni olmadığı için hiçbir şeyi gölgelemeyen yeni bir <code>n</code> değişkeni oluşturur.</p>
+<p><code>if n == y</code> match guard’ı bir pattern değildir ve bu nedenle yeni değişkenler oluşturmaz. Buradaki <code>y</code> <em>gerçekten de</em> dıştaki <code>y</code>’dir; onu gölgeleyen yeni bir <code>y</code> değildir ve <code>n</code>’i <code>y</code> ile karşılaştırarak dıştaki <code>y</code> ile aynı değere sahip bir değer arayabiliriz.</p>
+<p>Birden fazla pattern belirtmek için match guard içinde <em>or</em> operatörü <code>|</code> operatörünü de kullanabilirsiniz; match guard koşulu tüm pattern’lara uygulanacaktır. Listing 19-28, <code>|</code> kullanan bir pattern’ı bir match guard ile birleştirirken öncelik sırasının nasıl işlediğini gösterir. Bu örnekte önemli olan nokta, <code>if y</code> match guard’ının <code>4</code>, <code>5</code>, <em>ve</em> <code>6</code> değerlerine uygulanmasıdır; oysa <code>if y</code> yalnızca <code>6</code>’ya uygulanıyormuş gibi görünebilir.</p>
+<figure class="listing" id="listing-19-28">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let x = 4;
+    let y = false;
+
+    match x {
+        4 | 5 | 6 if y =&gt; println!("yes"),
+        _ =&gt; println!("no"),
+    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-19-28">Listing 19-28</a>: Birden fazla pattern’ı bir match guard ile birleştirme</figcaption>
+</figure>
+<p>Match koşulu, arm’ın yalnızca <code>x</code>’in değeri <code>4</code>, <code>5</code> veya <code>6</code>’ya eşitse <em>ve</em> <code>y</code> <code>true</code> ise eşleştiğini belirtir. Bu kod çalıştığında ilk arm’ın pattern’ı eşleşir çünkü <code>x</code> <code>4</code>’tür, ancak <code>if y</code> match guard’ı <code>false</code> olduğundan ilk arm seçilmez. Kod ikinci arm’a geçer; bu arm eşleşir ve program <code>no</code> yazdırır. Bunun nedeni, <code>if</code> koşulunun yalnızca son değer <code>6</code>’ya değil, <code>4 | 5 | 6</code> pattern’ının tamamına uygulanmasıdır. Başka bir deyişle, bir match guard’ın bir pattern’a göre önceliği şöyle davranır:</p>
+<pre><code class="language-text">(4 | 5 | 6) if y =&gt; ...
+</code></pre>
+<p>şöyle değil:</p>
+<pre><code class="language-text">4 | 5 | (6 if y) =&gt; ...
+</code></pre>
+<p>Kodu çalıştırdıktan sonra öncelik davranışı açıkça görülür: Eğer match guard yalnızca <code>|</code> operatörüyle belirtilen değerler listesindeki son değere uygulanmış olsaydı, arm eşleşir ve program <code>yes</code> yazdırırdı.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="-bindings"></a></p>
+<h3 id="using--bindings"><a class="header" href="#using--bindings"><code>@</code> Bağlamalarını Kullanmak</a></h3>
+<p><em>At</em> operatörü <code>@</code>, bir değeri bir desen eşleşmesi için test ederken aynı zamanda o değeri tutan bir değişken oluşturmamızı sağlar. Listing 19-29’da bir <code>Message::Hello</code> <code>id</code> alanının <code>3..=7</code> aralığında olduğunu test etmek istiyoruz. Ayrıca değeri <code>id</code> değişkenine bağlamak istiyoruz; böylece bu değeri arm ile ilişkili kodda kullanabiliriz.</p>
+<figure class="listing" id="listing-19-29">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    enum Message {
+        Hello { id: i32 },
+    }
+
+    let msg = Message::Hello { id: 5 };
+
+    match msg {
+        Message::Hello { id: id @ 3..=7 } =&gt; {
+            println!("Found an id in range: {id}")
+        }
+        Message::Hello { id: 10..=12 } =&gt; {
+            println!("Found an id in another range")
+        }
+        Message::Hello { id } =&gt; println!("Found some other id: {id}"),
+    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-19-29">Listing 19-29</a>: Bir desendeki değere bağlanmak ve aynı zamanda onu test etmek için <code>@</code> kullanmak</figcaption>
+</figure>
+<p>Bu örnek <code>Found an id in range: 5</code> yazdıracaktır. <code>3..=7</code> aralığından önce <code>id @</code> belirterek, aralıkla eşleşen değeri <code>id</code> adlı bir değişkende yakalıyor ve aynı zamanda o değerin aralık deseniyle eşleştiğini test ediyoruz.</p>
+<p>Desende yalnızca bir aralığın belirtildiği ikinci arm’da, arm ile ilişkili kodda <code>id</code> alanının gerçek değerini içeren bir değişken yoktur. <code>id</code> alanının değeri 10, 11 ya da 12 olabilirdi, ancak bu desene karşılık gelen kod hangisi olduğunu bilemez. Desen kodu, <code>id</code> değerini bir değişkende saklamadığımız için <code>id</code> alanındaki değeri kullanamaz.</p>
+<p>Bir aralık olmadan bir değişken belirttiğimiz son arm’da ise, değeri arm’ın kodunda <code>id</code> adlı bir değişken olarak kullanıma hazır bir biçimde elde ederiz. Bunun nedeni, struct field kısayol sözdizimini kullanmış olmamızdır. Ancak ilk iki arm’da yaptığımız gibi bu arm’da da <code>id</code> alanındaki değere herhangi bir test uygulamadık: Bu desenle her değer eşleşir.</p>
+<p><code>@</code> kullanmak, tek bir desen içinde bir değeri test etmemize ve onu bir değişkende saklamamıza olanak tanır.</p>
+<h2 id="summary"><a class="header" href="#summary">Özet</a></h2>
+<p>Rust’ın pattern’ları, farklı veri türlerini ayırt etmede çok kullanışlıdır. <code>match</code> ifadelerinde kullanıldığında Rust, pattern’larınızın olası her değeri kapsamasını sağlar; aksi takdirde programınız derlenmez. <code>let</code> ifadelerindeki ve fonksiyon parametrelerindeki pattern’lar bu yapıları daha kullanışlı hale getirir; değerlerin destructuring ile daha küçük parçalara ayrılmasına ve bu parçaların değişkenlere atanmasına olanak tanır. İhtiyaçlarımıza uygun basit veya karmaşık pattern’lar oluşturabiliriz.</p>
+<p>Sırada, kitabın sondan bir önceki bölümünde, Rust’ın çeşitli özelliklerinin bazı ileri düzey yönlerini ele alacağız.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch19-02-refutability.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch20-00-advanced-features.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch19-02-refutability.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch20-00-advanced-features.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

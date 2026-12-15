@@ -1,30 +1,16 @@
-## Storing Keys with Associated Values in Hash Maps
+## Hash Map'lerde İlişkili Değerlerle Anahtarları Saklamak {#storing-keys-with-associated-values-in-hash-maps}
 
-The last of our common collections is the hash map. The type `HashMap<K, V>`
-stores a mapping of keys of type `K` to values of type `V` using a _hashing
-function_, which determines how it places these keys and values into memory.
-Many programming languages support this kind of data structure, but they often
-use a different name, such as _hash_, _map_, _object_, _hash table_,
-_dictionary_, or _associative array_, just to name a few.
+Yaygın koleksiyonlarımızın sonuncusu hash map'tir. `HashMap<K, V>` türü, `K` türünden anahtarların `V` türünden değerlere eşlenmesini bir _hashing function_ kullanarak saklar; bu fonksiyon, bu anahtarların ve değerlerin belleğe nasıl yerleştirileceğini belirler. Birçok programlama dili bu tür bir veri yapısını destekler, ancak çoğunlukla farklı bir ad kullanır; örneğin _hash_, _map_, _object_, _hash table_, _dictionary_ veya _associative array_ gibi birkaçını saymak gerekirse.
 
-Hash maps are useful when you want to look up data not by using an index, as
-you can with vectors, but by using a key that can be of any type. For example,
-in a game, you could keep track of each team’s score in a hash map in which
-each key is a team’s name and the values are each team’s score. Given a team
-name, you can retrieve its score.
+Hash map'ler, verileri vector'lerde yapabildiğiniz gibi bir index kullanarak değil, herhangi bir türde olabilen bir anahtar kullanarak aramak istediğinizde kullanışlıdır. Örneğin bir oyunda, her anahtarın bir takımın adı ve değerlerin her takımın puanı olduğu bir hash map'te her takımın puanını takip edebilirsiniz. Bir takım adı verildiğinde, puanını alabilirsiniz.
 
-We’ll go over the basic API of hash maps in this section, but many more goodies
-are hiding in the functions defined on `HashMap<K, V>` by the standard library.
-As always, check the standard library documentation for more information.
+Bu bölümde hash map'lerin temel API'sini ele alacağız, ancak standart kütüphanenin `HashMap<K, V>` üzerinde tanımladığı fonksiyonlarda çok daha fazlası saklı. Her zamanki gibi, daha fazla bilgi için standart kütüphane dokümantasyonuna göz atın.
 
-### Creating a New Hash Map
+### Yeni Bir Hash Map Oluşturma {#creating-a-new-hash-map}
 
-One way to create an empty hash map is to use `new` and to add elements with
-`insert`. In Listing 8-20, we’re keeping track of the scores of two teams whose
-names are _Blue_ and _Yellow_. The Blue team starts with 10 points, and the
-Yellow team starts with 50.
+Boş bir hash map oluşturmanın bir yolu `new` kullanmak ve `insert` ile öğe eklemektir. Listing 8-20'de, adları _Blue_ ve _Yellow_ olan iki takımın puanlarını takip ediyoruz. Blue takımı 10 puanla, Yellow takımı ise 50 puanla başlar.
 
-<Listing number="8-20" caption="Creating a new hash map and inserting some keys and values">
+<Listing number="8-20" caption="Yeni bir hash map oluşturma ve bazı anahtarlar ile değerler ekleme">
 
 ```rust
 {{#rustdoc_include ../listings/ch08-common-collections/listing-08-20/src/main.rs:here}}
@@ -32,23 +18,15 @@ Yellow team starts with 50.
 
 </Listing>
 
-Note that we need to first `use` the `HashMap` from the collections portion of
-the standard library. Of our three common collections, this one is the least
-often used, so it’s not included in the features brought into scope
-automatically in the prelude. Hash maps also have less support from the
-standard library; there’s no built-in macro to construct them, for example.
+Öncelikle standart kütüphanenin collections kısmından `HashMap`'i `use` etmemiz gerektiğini unutmayın. Üç yaygın koleksiyonumuz arasında en az kullanılanı budur, bu yüzden prelude içinde otomatik olarak kapsama getirilen özellikler arasında yer almaz. Hash map'ler ayrıca standart kütüphaneden daha az destek alır; örneğin, onları oluşturmak için yerleşik bir macro yoktur.
 
-Just like vectors, hash maps store their data on the heap. This `HashMap` has
-keys of type `String` and values of type `i32`. Like vectors, hash maps are
-homogeneous: All of the keys must have the same type, and all of the values
-must have the same type.
+Tıpkı vector'ler gibi, hash map'ler de verilerini heap'te saklar. Bu `HashMap`'in anahtarları `String` türünde, değerleri ise `i32` türündedir. Vector'ler gibi hash map'ler de homojendir: Tüm anahtarlar aynı türe sahip olmalıdır ve tüm değerler aynı türe sahip olmalıdır.
 
-### Accessing Values in a Hash Map
+### Hash Map'teki Değerlere Erişme {#accessing-values-in-a-hash-map}
 
-We can get a value out of the hash map by providing its key to the `get`
-method, as shown in Listing 8-21.
+Bir hash map'ten bir değeri, anahtarını `get` metoduna vererek alabiliriz; Listing 8-21'de gösterildiği gibi.
 
-<Listing number="8-21" caption="Accessing the score for the Blue team stored in the hash map">
+<Listing number="8-21" caption="Hash map'te saklanan Blue takımının skoruna erişme">
 
 ```rust
 {{#rustdoc_include ../listings/ch08-common-collections/listing-08-21/src/main.rs:here}}
@@ -56,21 +34,15 @@ method, as shown in Listing 8-21.
 
 </Listing>
 
-Here, `score` will have the value that’s associated with the Blue team, and the
-result will be `10`. The `get` method returns an `Option<&V>`; if there’s no
-value for that key in the hash map, `get` will return `None`. This program
-handles the `Option` by calling `copied` to get an `Option<i32>` rather than an
-`Option<&i32>`, then `unwrap_or` to set `score` to zero if `scores` doesn’t
-have an entry for the key.
+Burada `score`, Blue takımıyla ilişkili değere sahip olacak ve sonuç `10` olacaktır. `get` metodu bir `Option<&V>` döndürür; hash map'te o anahtar için bir değer yoksa `get` `None` döndürür. Bu program, `Option` ile `copied` çağırarak `Option<&i32>` yerine bir `Option<i32>` elde etme, ardından da `scores` içinde anahtar için bir girdi yoksa `score` değerini sıfıra ayarlamak üzere `unwrap_or` çağırma yoluyla ilgilenir.
 
-We can iterate over each key-value pair in a hash map in a similar manner as we
-do with vectors, using a `for` loop:
+Bir hash map'teki her anahtar-değer çifti üzerinde, vektörlerde yaptığımıza benzer bir şekilde, bir `for` döngüsü kullanarak iterasyon yapabiliriz:
 
 ```rust
 {{#rustdoc_include ../listings/ch08-common-collections/no-listing-03-iterate-over-hashmap/src/main.rs:here}}
 ```
 
-This code will print each pair in an arbitrary order:
+Bu kod her çifti rastgele bir sırayla yazdıracaktır:
 
 ```text
 Yellow: 50
@@ -81,13 +53,11 @@ Blue: 10
 
 <a id="hash-maps-and-ownership"></a>
 
-### Managing Ownership in Hash Maps
+### Hash Map'lerde Sahipliği Yönetmek {#managing-ownership-in-hash-maps}
 
-For types that implement the `Copy` trait, like `i32`, the values are copied
-into the hash map. For owned values like `String`, the values will be moved and
-the hash map will be the owner of those values, as demonstrated in Listing 8-22.
+`i32` gibi `Copy` trait'ini implement eden türler için değerler hash map'e kopyalanır. `String` gibi sahiplenilmiş değerler içinse değerler taşınır ve hash map bu değerlerin sahibi olur; Listing 8-22'de bu durum gösterilmektedir.
 
-<Listing number="8-22" caption="Showing that keys and values are owned by the hash map once they’re inserted">
+<Listing number="8-22" caption="Anahtar ve değerlerin, eklendikten sonra hash map'in sahipliğine geçtiğini gösteriyor">
 
 ```rust
 {{#rustdoc_include ../listings/ch08-common-collections/listing-08-22/src/main.rs:here}}
@@ -95,38 +65,21 @@ the hash map will be the owner of those values, as demonstrated in Listing 8-22.
 
 </Listing>
 
-We aren’t able to use the variables `field_name` and `field_value` after
-they’ve been moved into the hash map with the call to `insert`.
+`field_name` ve `field_value` değişkenlerini, `insert` çağrısıyla hash map'e taşındıktan sonra kullanamayız.
 
-If we insert references to values into the hash map, the values won’t be moved
-into the hash map. The values that the references point to must be valid for at
-least as long as the hash map is valid. We’ll talk more about these issues in
-[“Validating References with
-Lifetimes”][validating-references-with-lifetimes]<!-- ignore --> in Chapter 10.
+Değerlere reference'ları hash map'e eklersek, değerler hash map'e taşınmaz. Reference'ların işaret ettiği değerler, en az hash map geçerli olduğu sürece geçerli olmalıdır. Bu konuları Bölüm 10'da [“Reference'ları Lifetime'larla Doğrulama”][validating-references-with-lifetimes]<!-- ignore --> bölümünde daha ayrıntılı ele alacağız.
 
-### Updating a Hash Map
+### Bir Hash Map'i Güncelleme {#updating-a-hash-map}
 
-Although the number of key and value pairs is growable, each unique key can
-only have one value associated with it at a time (but not vice versa: For
-example, both the Blue team and the Yellow team could have the value `10`
-stored in the `scores` hash map).
+Anahtar-değer çiftlerinin sayısı büyüyebilir olsa da, her benzersiz anahtarın bir seferde yalnızca bir değeri olabilir (ancak bunun tersi geçerli değildir: Örneğin, hem Blue takımı hem de Yellow takımı `scores` hash map'inde `10` değerini saklıyor olabilir).
 
-When you want to change the data in a hash map, you have to decide how to
-handle the case when a key already has a value assigned. You could replace the
-old value with the new value, completely disregarding the old value. You could
-keep the old value and ignore the new value, only adding the new value if the
-key _doesn’t_ already have a value. Or you could combine the old value and the
-new value. Let’s look at how to do each of these!
+Bir hash map'teki veriyi değiştirmek istediğinizde, bir anahtarın zaten atanmış bir değeri olduğunda bu durumu nasıl ele alacağınıza karar vermeniz gerekir. Eski değeri tamamen göz ardı ederek eski değerin yerine yeni değeri koyabilirsiniz. Eski değeri koruyup yeni değeri yok sayabilir, yeni değeri yalnızca anahtarın zaten bir değeri _yoksa_ ekleyebilirsiniz. Ya da eski değerle yeni değeri birleştirebilirsiniz. Şimdi bunların her birinin nasıl yapılacağına bakalım!
 
-#### Overwriting a Value
+#### Bir Değerin Üzerine Yazma {#overwriting-a-value}
 
-If we insert a key and a value into a hash map and then insert that same key
-with a different value, the value associated with that key will be replaced.
-Even though the code in Listing 8-23 calls `insert` twice, the hash map will
-only contain one key-value pair because we’re inserting the value for the Blue
-team’s key both times.
+Bir hash map'e bir anahtar ve değer ekler ve ardından aynı anahtarı farklı bir değerle eklersek, o anahtarla ilişkili değerin yerine yenisi yazılır. Listing 8-23'teki kod `insert`'i iki kez çağırsa da, hash map yalnızca tek bir anahtar-değer çifti içerecektir çünkü her iki seferde de Blue takımının anahtarı için değer ekliyoruz.
 
-<Listing number="8-23" caption="Replacing a value stored with a particular key">
+<Listing number="8-23" caption="Belirli bir anahtarla saklanan bir değerin değiştirilmesi">
 
 ```rust
 {{#rustdoc_include ../listings/ch08-common-collections/listing-08-23/src/main.rs:here}}
@@ -134,28 +87,19 @@ team’s key both times.
 
 </Listing>
 
-This code will print `{"Blue": 25}`. The original value of `10` has been
-overwritten.
+Bu kod `{"Blue": 25}` yazdıracaktır. `10` olan özgün değerin üzerine yazılmıştır.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="only-inserting-a-value-if-the-key-has-no-value"></a>
 
-#### Adding a Key and Value Only If a Key Isn’t Present
+#### Yalnızca Anahtar Yoksa Anahtar ve Değer Ekleme {#adding-a-key-and-value-only-if-a-key-isnt-present}
 
-It’s common to check whether a particular key already exists in the hash map
-with a value and then to take the following actions: If the key does exist in
-the hash map, the existing value should remain the way it is; if the key
-doesn’t exist, insert it and a value for it.
+Bir anahtarın hash map içinde bir değerle birlikte zaten var olup olmadığını kontrol etmek ve ardından şu işlemleri yapmak yaygındır: Anahtar hash map içinde varsa, mevcut değer olduğu gibi kalmalıdır; anahtar yoksa, onu ve bu anahtara ait bir değeri ekleyin.
 
-Hash maps have a special API for this called `entry` that takes the key you
-want to check as a parameter. The return value of the `entry` method is an enum
-called `Entry` that represents a value that might or might not exist. Let’s say
-we want to check whether the key for the Yellow team has a value associated
-with it. If it doesn’t, we want to insert the value `50`, and the same for the
-Blue team. Using the `entry` API, the code looks like Listing 8-24.
+Hash map'lerin bunun için `entry` adında özel bir API'si vardır; bu API kontrol etmek istediğiniz anahtarı parametre olarak alır. `entry` metodunun dönüş değeri, var olabilecek ya da olmayabilecek bir değeri temsil eden `Entry` adlı bir enum'dur. Diyelim ki Yellow takımının anahtarının kendisiyle ilişkili bir değeri olup olmadığını kontrol etmek istiyoruz. Yoksa, `50` değerini eklemek istiyoruz; aynı şey Blue takımı için de geçerli. `entry` API'sini kullanarak kod, Listing 8-24'teki gibi görünür.
 
-<Listing number="8-24" caption="Using the `entry` method to only insert if the key does not already have a value">
+<Listing number="8-24" caption="Yalnızca anahtarın zaten bir değeri yoksa ekleme yapmak için `entry` metodunu kullanma">
 
 ```rust
 {{#rustdoc_include ../listings/ch08-common-collections/listing-08-24/src/main.rs:here}}
@@ -163,28 +107,15 @@ Blue team. Using the `entry` API, the code looks like Listing 8-24.
 
 </Listing>
 
-The `or_insert` method on `Entry` is defined to return a mutable reference to
-the value for the corresponding `Entry` key if that key exists, and if not, it
-inserts the parameter as the new value for this key and returns a mutable
-reference to the new value. This technique is much cleaner than writing the
-logic ourselves and, in addition, plays more nicely with the borrow checker.
+`Entry` üzerindeki `or_insert` metodu, ilgili `Entry` anahtarı varsa o anahtarın değerine mutable bir reference döndürecek şekilde tanımlanmıştır; yoksa, parametreyi bu anahtar için yeni değer olarak ekler ve yeni değere mutable bir reference döndürür. Bu teknik, mantığı kendimiz yazmaktan çok daha temizdir ve ayrıca borrow checker ile daha iyi çalışır.
 
-Running the code in Listing 8-24 will print `{"Yellow": 50, "Blue": 10}`. The
-first call to `entry` will insert the key for the Yellow team with the value
-`50` because the Yellow team doesn’t have a value already. The second call to
-`entry` will not change the hash map, because the Blue team already has the
-value `10`.
+Listing 8-24'teki kodu çalıştırmak `{"Yellow": 50, "Blue": 10}` yazdıracaktır. `entry` metoduna yapılan ilk çağrı, Yellow takımı için anahtarı `50` değeriyle ekleyecektir, çünkü Yellow takımının zaten bir değeri yoktur. `entry` metoduna yapılan ikinci çağrı hash map'i değiştirmez, çünkü Blue takımının zaten `10` değeri vardır.
 
-#### Updating a Value Based on the Old Value
+#### Eski Değere Göre Bir Değeri Güncelleme {#updating-a-value-based-on-the-old-value}
 
-Another common use case for hash maps is to look up a key’s value and then
-update it based on the old value. For instance, Listing 8-25 shows code that
-counts how many times each word appears in some text. We use a hash map with
-the words as keys and increment the value to keep track of how many times we’ve
-seen that word. If it’s the first time we’ve seen a word, we’ll first insert
-the value `0`.
+Hash map'lerin bir başka yaygın kullanım durumu da bir anahtarın değerini arayıp ardından bu değeri eski değere göre güncellemektir. Örneğin, Listing 8-25 bir metinde her kelimenin kaç kez geçtiğini sayan kodu gösterir. Kelimeleri anahtar olarak kullanan bir hash map kullanır ve o kelimeyi kaç kez gördüğümüzü takip etmek için değeri artırırız. Bir kelimeyi ilk kez görüyorsak, önce `0` değerini ekleriz.
 
-<Listing number="8-25" caption="Counting occurrences of words using a hash map that stores words and counts">
+<Listing number="8-25" caption="Kelimeleri ve sayıları saklayan bir hash map kullanarak kelime tekrarlarını sayma">
 
 ```rust
 {{#rustdoc_include ../listings/ch08-common-collections/listing-08-25/src/main.rs:here}}
@@ -192,60 +123,27 @@ the value `0`.
 
 </Listing>
 
-This code will print `{"world": 2, "hello": 1, "wonderful": 1}`. You might see
-the same key-value pairs printed in a different order: Recall from [“Accessing
-Values in a Hash Map”][access]<!-- ignore --> that iterating over a hash map
-happens in an arbitrary order.
+Bu kod `{"world": 2, "hello": 1, "wonderful": 1}` yazdırır. Aynı anahtar-değer çiftlerinin farklı bir sırada yazdırıldığını görebilirsiniz: Bir hash map üzerinde iterasyonun keyfi bir sırada gerçekleştiğini [“Bir Hash Map'teki Değerlere Erişme”][access]<!-- ignore --> bölümünden hatırlayın.
 
-The `split_whitespace` method returns an iterator over subslices, separated by
-whitespace, of the value in `text`. The `or_insert` method returns a mutable
-reference (`&mut V`) to the value for the specified key. Here, we store that
-mutable reference in the `count` variable, so in order to assign to that value,
-we must first dereference `count` using the asterisk (`*`). The mutable
-reference goes out of scope at the end of the `for` loop, so all of these
-changes are safe and allowed by the borrowing rules.
+`split_whitespace` metodu, `text` içindeki değerin boşluklarla ayrılmış alt slice'ları üzerinde bir iterator döndürür. `or_insert` metodu, belirtilen anahtarın değerine bir mutable reference (`&mut V`) döndürür. Burada bu mutable reference'ı `count` değişkeninde saklarız, dolayısıyla o değere atama yapabilmek için önce `count`'un referansını yıldız (`*`) kullanarak dereference etmemiz gerekir. Mutable reference, `for` döngüsünün sonunda kapsam dışına çıkar; bu nedenle tüm bu değişiklikler güvenlidir ve ödünç alma kuralları tarafından izin verilir.
 
-### Hashing Functions
+### Hash Fonksiyonları {#hashing-functions}
 
-By default, `HashMap` uses a hashing function called _SipHash_ that can provide
-resistance to denial-of-service (DoS) attacks involving hash
-tables[^siphash]<!-- ignore -->. This is not the fastest hashing algorithm
-available, but the trade-off for better security that comes with the drop in
-performance is worth it. If you profile your code and find that the default
-hash function is too slow for your purposes, you can switch to another function
-by specifying a different hasher. A _hasher_ is a type that implements the
-`BuildHasher` trait. We’ll talk about traits and how to implement them in
-[Chapter 10][traits]<!-- ignore -->. You don’t necessarily have to implement
-your own hasher from scratch; [crates.io](https://crates.io/)<!-- ignore -->
-has libraries shared by other Rust users that provide hashers implementing many
-common hashing algorithms.
+Varsayılan olarak `HashMap`, hash tablolarını ilgilendiren hizmet reddi (DoS) saldırılarına karşı direnç sağlayabilen _SipHash_ adlı bir hash fonksiyonu kullanır[^siphash]<!-- ignore -->. Bu, mevcut en hızlı hash algoritması değildir, ancak performanstaki düşüşle birlikte gelen daha iyi güvenlik için yapılan bu ödün buna değer. Kodunuzun profilini çıkarır ve varsayılan hash fonksiyonunun amaçlarınız için çok yavaş olduğunu görürseniz, farklı bir hasher belirterek başka bir fonksiyona geçebilirsiniz. Bir _hasher_, `BuildHasher` trait'ini implemente eden bir türdür. Trait'lerden ve bunları nasıl implemente edeceğinizden [Bölüm 10][traits]<!-- ignore -->'da bahsedeceğiz. Kendi hasher'ınızı sıfırdan implemente etmek zorunda değilsiniz; [crates.io](https://crates.io/)<!-- ignore -->, diğer Rust kullanıcıları tarafından paylaşılan ve birçok yaygın hash algoritmasını implemente eden hasher'lar sağlayan kütüphanelere sahiptir.
 
 [^siphash]: [https://en.wikipedia.org/wiki/SipHash](https://en.wikipedia.org/wiki/SipHash)
 
-## Summary
+## Özet {#summary}
 
-Vectors, strings, and hash maps will provide a large amount of functionality
-necessary in programs when you need to store, access, and modify data. Here are
-some exercises you should now be equipped to solve:
+Vector'ler, string'ler ve hash map'ler, verileri depolamanız, erişmeniz ve değiştirmeniz gerektiğinde programlarınızda ihtiyaç duyacağınız büyük miktarda işlevsellik sağlar. Artık çözebilecek donanıma sahip olmanız gereken birkaç alıştırma şunlardır:
 
-1. Given a list of integers, use a vector and return the median (when sorted,
-   the value in the middle position) and mode (the value that occurs most
-   often; a hash map will be helpful here) of the list.
-1. Convert strings to Pig Latin. The first consonant of each word is moved to
-   the end of the word and _ay_ is added, so _first_ becomes _irst-fay_. Words
-   that start with a vowel have _hay_ added to the end instead (_apple_ becomes
-   _apple-hay_). Keep in mind the details about UTF-8 encoding!
-1. Using a hash map and vectors, create a text interface to allow a user to add
-   employee names to a department in a company; for example, “Add Sally to
-   Engineering” or “Add Amir to Sales.” Then, let the user retrieve a list of
-   all people in a department or all people in the company by department, sorted
-   alphabetically.
+1. Bir tamsayı listesi verildiğinde, bir vector kullanarak listenin medyanını (sıralandığında ortadaki pozisyondaki değer) ve modunu (en sık tekrarlanan değer; burada bir hash map faydalı olacaktır) döndürün.
+1. String'leri Pig Latin'e dönüştürün. Her kelimenin ilk sessiz harfi kelimenin sonuna taşınır ve _ay_ eklenir; böylece _first_, _irst-fay_ olur. Sesli harfle başlayan kelimelere bunun yerine _hay_ eklenir (_apple_, _apple-hay_ olur). UTF-8 kodlamasıyla ilgili ayrıntıları unutmayın!
+1. Bir hash map ve vector'ler kullanarak, kullanıcının bir şirketteki bir departmana çalışan adları eklemesine olanak tanıyan bir metin arayüzü oluşturun; örneğin “Add Sally to Engineering” veya “Add Amir to Sales.” Ardından kullanıcının bir departmandaki tüm kişilerin ya da şirketteki tüm kişilerin departmana göre alfabetik olarak sıralanmış listesini almasına izin verin.
 
-The standard library API documentation describes methods that vectors, strings,
-and hash maps have that will be helpful for these exercises!
+Standart kütüphane API dokümantasyonu, vector'lerin, string'lerin ve hash map'lerin sahip olduğu ve bu alıştırmalar için faydalı olacak metotları açıklar!
 
-We’re getting into more complex programs in which operations can fail, so it’s
-a perfect time to discuss error handling. We’ll do that next!
+İşlemlerin başarısız olabildiği daha karmaşık programlara giriyoruz, bu yüzden hata yönetimini tartışmak için mükemmel bir zaman. Bunu bir sonraki adımda yapacağız!
 
 [validating-references-with-lifetimes]: ch10-03-lifetime-syntax.html#validating-references-with-lifetimes
 [access]: #accessing-values-in-a-hash-map

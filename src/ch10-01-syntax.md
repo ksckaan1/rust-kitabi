@@ -1,22 +1,14 @@
-## Generic Data Types
+## Generic Veri Türleri {#generic-data-types}
 
-We use generics to create definitions for items like function signatures or
-structs, which we can then use with many different concrete data types. Let’s
-first look at how to define functions, structs, enums, and methods using
-generics. Then, we’ll discuss how generics affect code performance.
+Generic'leri, fonksiyon imzaları veya struct'lar gibi öğeler için tanımlar oluşturmak üzere kullanırız; böylece bu tanımları birçok farklı somut veri türüyle kullanabiliriz. Önce generic'lerle fonksiyonların, struct'ların, enum'ların ve metotların nasıl tanımlanacağına bakalım. Ardından generic'lerin kod performansını nasıl etkilediğini ele alacağız.
 
-### In Function Definitions
+### Fonksiyon Tanımlarında {#in-function-definitions}
 
-When defining a function that uses generics, we place the generics in the
-signature of the function where we would usually specify the data types of the
-parameters and return value. Doing so makes our code more flexible and provides
-more functionality to callers of our function while preventing code duplication.
+Generic kullanan bir fonksiyon tanımlarken, generic'leri normalde parametrelerin ve dönüş değerinin veri türlerini belirteceğimiz yerde, fonksiyonun imzasına koyarız. Bunu yapmak kodumuzu daha esnek hale getirir ve kod tekrarını önlerken fonksiyonumuzu çağıranlara daha fazla işlevsellik sunar.
 
-Continuing with our `largest` function, Listing 10-4 shows two functions that
-both find the largest value in a slice. We’ll then combine these into a single
-function that uses generics.
+`largest` fonksiyonumuzla devam edelim: Listing 10-4, ikisi de bir slice içindeki en büyük değeri bulan iki fonksiyon gösterir. Ardından bunları generic kullanan tek bir fonksiyonda birleştireceğiz.
 
-<Listing number="10-4" file-name="src/main.rs" caption="Two functions that differ only in their names and in the types in their signatures">
+<Listing number="10-4" file-name="src/main.rs" caption="Yalnızca adları ve imzalarındaki türler bakımından farklılık gösteren iki fonksiyon">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-04/src/main.rs:here}}
@@ -24,40 +16,21 @@ function that uses generics.
 
 </Listing>
 
-The `largest_i32` function is the one we extracted in Listing 10-3 that finds
-the largest `i32` in a slice. The `largest_char` function finds the largest
-`char` in a slice. The function bodies have the same code, so let’s eliminate
-the duplication by introducing a generic type parameter in a single function.
+`largest_i32` fonksiyonu, Listing 10-3'te çıkardığımız ve bir slice içindeki en büyük `i32` değerini bulan fonksiyondur. `largest_char` fonksiyonu ise bir slice içindeki en büyük `char` değerini bulur. Fonksiyon gövdeleri aynı koda sahiptir; bu nedenle tek bir fonksiyona bir generic tür parametresi ekleyerek tekrarı ortadan kaldıralım.
 
-To parameterize the types in a new single function, we need to name the type
-parameter, just as we do for the value parameters to a function. You can use
-any identifier as a type parameter name. But we’ll use `T` because, by
-convention, type parameter names in Rust are short, often just one letter, and
-Rust’s type-naming convention is UpperCamelCase. Short for _type_, `T` is the
-default choice of most Rust programmers.
+Yeni ve tek bir fonksiyondaki türleri parametreleştirmek için, tıpkı bir fonksiyonun değer parametrelerinde yaptığımız gibi, tür parametresini adlandırmamız gerekir. Tür parametresi adı olarak herhangi bir tanımlayıcı kullanabilirsiniz. Ancak `T` kullanacağız; çünkü Rust'ta tür parametresi adları geleneksel olarak kısadır, çoğunlukla tek bir harftir ve Rust'ın tür adlandırma geleneği UpperCamelCase'tir. _type_ sözcüğünün kısaltması olan `T`, çoğu Rust programcısının varsayılan tercihidir.
 
-When we use a parameter in the body of the function, we have to declare the
-parameter name in the signature so that the compiler knows what that name
-means. Similarly, when we use a type parameter name in a function signature, we
-have to declare the type parameter name before we use it. To define the generic
-`largest` function, we place type name declarations inside angle brackets,
-`<>`, between the name of the function and the parameter list, like this:
+Bir parametreyi fonksiyonun gövdesinde kullandığımızda, derleyicinin bu adın ne anlama geldiğini bilmesi için parametre adını imzada bildirmemiz gerekir. Benzer şekilde, bir tür parametresi adını bir fonksiyon imzasında kullandığımızda, bu adı kullanmadan önce tür parametresi adını bildirmemiz gerekir. Generic `largest` fonksiyonunu tanımlamak için tür adı bildirimlerini fonksiyonun adı ile parametre listesi arasında, açılı ayraçların (`<>`) içine şöyle yerleştiririz:
 
 ```rust,ignore
 fn largest<T>(list: &[T]) -> &T {
 ```
 
-We read this definition as “The function `largest` is generic over some type
-`T`.” This function has one parameter named `list`, which is a slice of values
-of type `T`. The `largest` function will return a reference to a value of the
-same type `T`.
+Bu tanımı “`largest` fonksiyonu bir `T` türü üzerinden generiktir.” şeklinde okuruz. Bu fonksiyonun, `T` türündeki değerlerden oluşan bir slice olan `list` adında bir parametresi vardır. `largest` fonksiyonu, aynı `T` türünden bir değere reference döndürecektir.
 
-Listing 10-5 shows the combined `largest` function definition using the generic
-data type in its signature. The listing also shows how we can call the function
-with either a slice of `i32` values or `char` values. Note that this code won’t
-compile yet.
+Listing 10-5, imzasında generic veri türünü kullanan birleştirilmiş `largest` fonksiyon tanımını gösterir. Listing ayrıca fonksiyonu `i32` değerlerinden oluşan bir slice ile ya da `char` değerleriyle nasıl çağırabileceğimizi de gösterir. Bu kodun henüz derlenmeyeceğini unutmayın.
 
-<Listing number="10-5" file-name="src/main.rs" caption="The `largest` function using generic type parameters; this doesn’t compile yet">
+<Listing number="10-5" file-name="src/main.rs" caption="Generic tür parametrelerini kullanan `largest` fonksiyonu; bu henüz derlenmez">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-05/src/main.rs}}
@@ -65,30 +38,19 @@ compile yet.
 
 </Listing>
 
-If we compile this code right now, we’ll get this error:
+Bu kodu şu anda derlersek şu hatayı alırız:
 
 ```console
 {{#include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-05/output.txt}}
 ```
 
-The help text mentions `std::cmp::PartialOrd`, which is a trait, and we’re
-going to talk about traits in the next section. For now, know that this error
-states that the body of `largest` won’t work for all possible types that `T`
-could be. Because we want to compare values of type `T` in the body, we can
-only use types whose values can be ordered. To enable comparisons, the standard
-library has the `std::cmp::PartialOrd` trait that you can implement on types
-(see Appendix C for more on this trait). To fix Listing 10-5, we can follow the
-help text’s suggestion and restrict the types valid for `T` to only those that
-implement `PartialOrd`. The listing will then compile, because the standard
-library implements `PartialOrd` on both `i32` and `char`.
+Yardım metni, bir trait olan `std::cmp::PartialOrd` konusundan bahseder ve bir sonraki bölümde trait'lerden söz edeceğiz. Şimdilik şunu bilin: Bu hata, `largest` fonksiyonunun gövdesinin `T` olabilecek tüm olası türler için çalışmayacağını belirtir. Gövdede `T` türündeki değerleri karşılaştırmak istediğimizden, yalnızca değerleri sıralanabilen türleri kullanabiliriz. Karşılaştırmaları etkinleştirmek için standart kitaplıkta, türler üzerinde implement edebileceğiniz `std::cmp::PartialOrd` trait'i bulunur (bu trait hakkında daha fazlası için Ek C'ye bakın). Listing 10-5'i düzeltmek için yardım metninin önerisini izleyebilir ve `T` için geçerli türleri yalnızca `PartialOrd` implement edenlerle sınırlayabiliriz. O zaman listing derlenecektir; çünkü standart kitaplık hem `i32` hem de `char` üzerinde `PartialOrd` implement eder.
 
-### In Struct Definitions
+### Struct Tanımlarında {#in-struct-definitions}
 
-We can also define structs to use a generic type parameter in one or more
-fields using the `<>` syntax. Listing 10-6 defines a `Point<T>` struct to hold
-`x` and `y` coordinate values of any type.
+Ayrıca, `<>` sözdizimini kullanarak struct'ları bir veya daha fazla alanda genel bir tür parametresi kullanacak şekilde tanımlayabiliriz. Listing 10-6, herhangi bir türde `x` ve `y` koordinat değerlerini tutan bir `Point<T>` struct'ı tanımlar.
 
-<Listing number="10-6" file-name="src/main.rs" caption="A `Point<T>` struct that holds `x` and `y` values of type `T`">
+<Listing number="10-6" file-name="src/main.rs" caption="`T` türünde `x` ve `y` değerlerini tutan bir `Point<T>` struct'ı">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-06/src/main.rs}}
@@ -96,18 +58,11 @@ fields using the `<>` syntax. Listing 10-6 defines a `Point<T>` struct to hold
 
 </Listing>
 
-The syntax for using generics in struct definitions is similar to that used in
-function definitions. First, we declare the name of the type parameter inside
-angle brackets just after the name of the struct. Then, we use the generic type
-in the struct definition where we would otherwise specify concrete data types.
+Struct tanımlarında genel türleri kullanma sözdizimi, fonksiyon tanımlarında kullanılan sözdizimine benzer. İlk olarak, tür parametresinin adını struct'ın adından hemen sonra açılı parantez içinde bildiririz. Ardından, struct tanımında somut veri türleri belirteceğimiz yerde genel türü kullanırız.
 
-Note that because we’ve used only one generic type to define `Point<T>`, this
-definition says that the `Point<T>` struct is generic over some type `T`, and
-the fields `x` and `y` are _both_ that same type, whatever that type may be. If
-we create an instance of a `Point<T>` that has values of different types, as in
-Listing 10-7, our code won’t compile.
+`Point<T>`'yi tanımlamak için yalnızca tek bir genel tür kullandığımız için, bu tanımın `Point<T>` struct'ının bir `T` türü üzerinde genel olduğunu ve `x` ile `y` alanlarının _her ikisinin de_ aynı türde olduğunu, bu tür ne olursa olsun, söylediğini unutmayın. Listing 10-7'deki gibi farklı türlerde değerlere sahip bir `Point<T>` örneği oluşturursak kodumuz derlenmez.
 
-<Listing number="10-7" file-name="src/main.rs" caption="The fields `x` and `y` must be the same type because both have the same generic data type `T`.">
+<Listing number="10-7" file-name="src/main.rs" caption="`x` ve `y` alanları aynı türde olmalıdır çünkü ikisi de aynı genel veri türüne (`T`) sahiptir.">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-07/src/main.rs}}
@@ -115,21 +70,15 @@ Listing 10-7, our code won’t compile.
 
 </Listing>
 
-In this example, when we assign the integer value `5` to `x`, we let the
-compiler know that the generic type `T` will be an integer for this instance of
-`Point<T>`. Then, when we specify `4.0` for `y`, which we’ve defined to have
-the same type as `x`, we’ll get a type mismatch error like this:
+Bu örnekte, `5` tamsayı değerini `x`'e atadığımızda, derleyiciye bu `Point<T>` örneği için genel `T` türünün bir tamsayı olacağını bildiririz. Ardından, `x` ile aynı türe sahip olacak şekilde tanımladığımız `y` için `4.0` belirttiğimizde, bunun gibi bir tür uyuşmazlığı hatası alırız:
 
 ```console
 {{#include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-07/output.txt}}
 ```
 
-To define a `Point` struct where `x` and `y` are both generics but could have
-different types, we can use multiple generic type parameters. For example, in
-Listing 10-8, we change the definition of `Point` to be generic over types `T`
-and `U` where `x` is of type `T` and `y` is of type `U`.
+`x` ve `y`'nin her ikisinin de genel olduğu ancak farklı türlerde olabildiği bir `Point` struct'ı tanımlamak için birden fazla genel tür parametresi kullanabiliriz. Örneğin, Listing 10-8'de `Point` tanımını, `x`'in `T` türünde ve `y`'nin `U` türünde olduğu `T` ve `U` türleri üzerinde genel olacak şekilde değiştiririz.
 
-<Listing number="10-8" file-name="src/main.rs" caption="A `Point<T, U>` generic over two types so that `x` and `y` can be values of different types">
+<Listing number="10-8" file-name="src/main.rs" caption="`x` ve `y`'nin farklı türlerde değerler olabilmesi için iki tür üzerinde genel bir `Point<T, U>`">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-08/src/main.rs}}
@@ -137,17 +86,11 @@ and `U` where `x` is of type `T` and `y` is of type `U`.
 
 </Listing>
 
-Now all the instances of `Point` shown are allowed! You can use as many generic
-type parameters in a definition as you want, but using more than a few makes
-your code hard to read. If you’re finding you need lots of generic types in
-your code, it could indicate that your code needs restructuring into smaller
-pieces.
+Artık gösterilen tüm `Point` örneklerine izin verilir! Bir tanımda istediğiniz kadar genel tür parametresi kullanabilirsiniz, ancak birkaç taneden fazlasını kullanmak kodunuzu okunması zor hale getirir. Kodunuzda çok sayıda genel türe ihtiyaç duyduğunuzu fark ederseniz, bu kodunuzun daha küçük parçalara yeniden yapılandırılması gerektiğine işaret edebilir.
 
-### In Enum Definitions
+### Enum Tanımlarında {#in-enum-definitions}
 
-As we did with structs, we can define enums to hold generic data types in their
-variants. Let’s take another look at the `Option<T>` enum that the standard
-library provides, which we used in Chapter 6:
+struct'larda yaptığımız gibi, enum'ları da variant'larında generic veri türlerini tutacak şekilde tanımlayabiliriz. Standart kütüphanenin sağladığı ve 6. Bölüm'de kullandığımız `Option<T>` enum'una bir kez daha bakalım:
 
 ```rust
 enum Option<T> {
@@ -156,15 +99,9 @@ enum Option<T> {
 }
 ```
 
-This definition should now make more sense to you. As you can see, the
-`Option<T>` enum is generic over type `T` and has two variants: `Some`, which
-holds one value of type `T`, and a `None` variant that doesn’t hold any value.
-By using the `Option<T>` enum, we can express the abstract concept of an
-optional value, and because `Option<T>` is generic, we can use this abstraction
-no matter what the type of the optional value is.
+Bu tanım artık size daha anlamlı gelmelidir. Görebileceğiniz gibi, `Option<T>` enum'u `T` türü üzerine generic'tir ve iki variant'a sahiptir: `T` türünde bir değer tutan `Some` ve herhangi bir değer tutmayan `None` variant'ı. `Option<T>` enum'unu kullanarak isteğe bağlı bir değerin soyut kavramını ifade edebiliriz ve `Option<T>` generic olduğundan, bu soyutlamayı isteğe bağlı değerin türü ne olursa olsun kullanabiliriz.
 
-Enums can use multiple generic types as well. The definition of the `Result`
-enum that we used in Chapter 9 is one example:
+Enum'lar birden fazla generic tür de kullanabilir. 9. Bölüm'de kullandığımız `Result` enum'unun tanımı bir örnektir:
 
 ```rust
 enum Result<T, E> {
@@ -173,26 +110,15 @@ enum Result<T, E> {
 }
 ```
 
-The `Result` enum is generic over two types, `T` and `E`, and has two variants:
-`Ok`, which holds a value of type `T`, and `Err`, which holds a value of type
-`E`. This definition makes it convenient to use the `Result` enum anywhere we
-have an operation that might succeed (return a value of some type `T`) or fail
-(return an error of some type `E`). In fact, this is what we used to open a
-file in Listing 9-3, where `T` was filled in with the type `std::fs::File` when
-the file was opened successfully and `E` was filled in with the type
-`std::io::Error` when there were problems opening the file.
+`Result` enum'u `T` ve `E` olmak üzere iki tür üzerine generic'tir ve iki variant'a sahiptir: `T` türünde bir değer tutan `Ok` ve `E` türünde bir değer tutan `Err`. Bu tanım, başarılı olabilecek (bir tür `T` değeri döndüren) veya başarısız olabilecek (bir tür `E` hatası döndüren) bir işlemimiz olduğunda `Result` enum'unu kullanmayı kolaylaştırır. Aslında, Listing 9-3'te bir dosyayı açmak için kullandığımız şey budur; burada dosya başarıyla açıldığında `T`, `std::fs::File` türüyle dolduruldu ve dosyayı açarken sorunlar olduğunda `E`, `std::io::Error` türüyle dolduruldu.
 
-When you recognize situations in your code with multiple struct or enum
-definitions that differ only in the types of the values they hold, you can
-avoid duplication by using generic types instead.
+Kodunuzda yalnızca tuttukları değerlerin türlerinde farklılık gösteren birden fazla struct veya enum tanımı içeren durumları fark ettiğinizde, bunun yerine generic türler kullanarak tekrardan kaçınabilirsiniz.
 
-### In Method Definitions
+### Metot Tanımlarında {#in-method-definitions}
 
-We can implement methods on structs and enums (as we did in Chapter 5) and use
-generic types in their definitions too. Listing 10-9 shows the `Point<T>`
-struct we defined in Listing 10-6 with a method named `x` implemented on it.
+5. Bölüm'de yaptığımız gibi struct ve enum'lar üzerinde metotlar uygulayabilir ve tanımlarında generic türleri de kullanabiliriz. Listing 10-9, Listing 10-6'da tanımladığımız `Point<T>` struct'ını ve üzerinde uygulanmış `x` adlı bir metodu gösterir.
 
-<Listing number="10-9" file-name="src/main.rs" caption="Implementing a method named `x` on the `Point<T>` struct that will return a reference to the `x` field of type `T`">
+<Listing number="10-9" file-name="src/main.rs" caption="`Point<T>` struct'ı üzerinde, `T` türündeki `x` alanına bir reference döndüren `x` adlı bir metodu uygulama">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-09/src/main.rs}}
@@ -200,25 +126,13 @@ struct we defined in Listing 10-6 with a method named `x` implemented on it.
 
 </Listing>
 
-Here, we’ve defined a method named `x` on `Point<T>` that returns a reference
-to the data in the field `x`.
+Burada `Point<T>` üzerinde, `x` alanındaki veriye bir reference döndüren `x` adlı bir metot tanımladık.
 
-Note that we have to declare `T` just after `impl` so that we can use `T` to
-specify that we’re implementing methods on the type `Point<T>`. By declaring
-`T` as a generic type after `impl`, Rust can identify that the type in the
-angle brackets in `Point` is a generic type rather than a concrete type. We
-could have chosen a different name for this generic parameter than the generic
-parameter declared in the struct definition, but using the same name is
-conventional. If you write a method within an `impl` that declares a generic
-type, that method will be defined on any instance of the type, no matter what
-concrete type ends up substituting for the generic type.
+`T`'yi `impl`'den hemen sonra bildirmemiz gerektiğine dikkat edin; böylece `T`'yi `Point<T>` türü üzerinde metotlar uyguladığımızı belirtmek için kullanabiliriz. `T`'yi `impl`'den sonra generic bir tür olarak bildirerek Rust, `Point` içindeki açılı parantezlerde yer alan türün somut bir tür değil, generic bir tür olduğunu tanıyabilir. Bu generic parametre için struct tanımında bildirilen generic parametreden farklı bir ad seçebilirdik, ancak aynı adı kullanmak gelenekseldir. Generic bir tür bildiren bir `impl` içinde bir metot yazarsanız, bu metot, generic türün yerine hangi somut tür gelirse gelsin, türün her örneği üzerinde tanımlanmış olur.
 
-We can also specify constraints on generic types when defining methods on the
-type. We could, for example, implement methods only on `Point<f32>` instances
-rather than on `Point<T>` instances with any generic type. In Listing 10-10, we
-use the concrete type `f32`, meaning we don’t declare any types after `impl`.
+Metotları tür üzerinde tanımlarken generic türlere kısıtlamalar da belirtebiliriz. Örneğin, herhangi bir generic türe sahip `Point<T>` örnekleri yerine yalnızca `Point<f32>` örnekleri üzerinde metotlar uygulayabiliriz. Listing 10-10'da somut `f32` türünü kullanıyoruz; bu, `impl`'den sonra herhangi bir tür bildirmediğimiz anlamına gelir.
 
-<Listing number="10-10" file-name="src/main.rs" caption="An `impl` block that only applies to a struct with a particular concrete type for the generic type parameter `T`">
+<Listing number="10-10" file-name="src/main.rs" caption="Generic tür parametresi `T` için belirli bir somut türe sahip bir struct'a uygulanan bir `impl` bloğu">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-10/src/main.rs:here}}
@@ -226,20 +140,11 @@ use the concrete type `f32`, meaning we don’t declare any types after `impl`.
 
 </Listing>
 
-This code means the type `Point<f32>` will have a `distance_from_origin`
-method; other instances of `Point<T>` where `T` is not of type `f32` will not
-have this method defined. The method measures how far our point is from the
-point at coordinates (0.0, 0.0) and uses mathematical operations that are
-available only for floating-point types.
+Bu kod, `Point<f32>` türünün bir `distance_from_origin` metoduna sahip olacağı anlamına gelir; `T`'nin `f32` türünde olmadığı diğer `Point<T>` örneklerinde bu metot tanımlı olmayacaktır. Metot, noktamızın (0.0, 0.0) koordinatlarındaki noktadan ne kadar uzakta olduğunu ölçer ve yalnızca floating-point türlerinde bulunan matematiksel işlemleri kullanır.
 
-Generic type parameters in a struct definition aren’t always the same as those
-you use in that same struct’s method signatures. Listing 10-11 uses the generic
-types `X1` and `Y1` for the `Point` struct and `X2` and `Y2` for the `mixup`
-method signature to make the example clearer. The method creates a new `Point`
-instance with the `x` value from the `self` `Point` (of type `X1`) and the `y`
-value from the passed-in `Point` (of type `Y2`).
+Bir struct tanımındaki generic tür parametreleri, aynı struct'ın metot imzalarında kullandıklarınızla her zaman aynı değildir. Listing 10-11, örneği daha anlaşılır kılmak için `Point` struct'ı için `X1` ve `Y1`, `mixup` metot imzası için ise `X2` ve `Y2` generic türlerini kullanır. Metot, `x` değeri `self` `Point`'inden (türü `X1`) ve `y` değeri aktarılan `Point`'ten (türü `Y2`) alınan yeni bir `Point` örneği oluşturur.
 
-<Listing number="10-11" file-name="src/main.rs" caption="A method that uses generic types that are different from its struct’s definition">
+<Listing number="10-11" file-name="src/main.rs" caption="Struct tanımındakinden farklı generic türler kullanan bir metot">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-11/src/main.rs}}
@@ -247,52 +152,26 @@ value from the passed-in `Point` (of type `Y2`).
 
 </Listing>
 
-In `main`, we’ve defined a `Point` that has an `i32` for `x` (with value `5`)
-and an `f64` for `y` (with value `10.4`). The `p2` variable is a `Point` struct
-that has a string slice for `x` (with value `"Hello"`) and a `char` for `y`
-(with value `c`). Calling `mixup` on `p1` with the argument `p2` gives us `p3`,
-which will have an `i32` for `x` because `x` came from `p1`. The `p3` variable
-will have a `char` for `y` because `y` came from `p2`. The `println!` macro
-call will print `p3.x = 5, p3.y = c`.
+`main` içinde, `x` için `i32` (değeri `5`) ve `y` için `f64` (değeri `10.4`) olan bir `Point` tanımladık. `p2` değişkeni, `x` için bir string slice (değeri `"Hello"`) ve `y` için bir `char` (değeri `c`) olan bir `Point` struct'ıdır. `p1` üzerinde `p2` argümanıyla `mixup` çağırmak bize `p3` değerini verir; `x` değeri `p1`'den geldiği için bu değerin `x` alanı `i32` olacaktır. `p3` değişkeninin `y` alanı ise `y` değeri `p2`'den geldiği için `char` olacaktır. `println!` macro çağrısı `p3.x = 5, p3.y = c` yazdıracaktır.
 
-The purpose of this example is to demonstrate a situation in which some generic
-parameters are declared with `impl` and some are declared with the method
-definition. Here, the generic parameters `X1` and `Y1` are declared after
-`impl` because they go with the struct definition. The generic parameters `X2`
-and `Y2` are declared after `fn mixup` because they’re only relevant to the
-method.
+Bu örneğin amacı, bazı generic parametrelerin `impl` ile ve bazılarının metot tanımıyla bildirildiği bir durumu göstermektir. Burada `X1` ve `Y1` generic parametreleri struct tanımıyla birlikte gittikleri için `impl`'den sonra bildirilmiştir. `X2` ve `Y2` generic parametreleri ise yalnızca metotla ilgili oldukları için `fn mixup`'tan sonra bildirilmiştir.
 
-### Performance of Code Using Generics
+### Generic Kullanan Kodun Performansı {#performance-of-code-using-generics}
 
-You might be wondering whether there is a runtime cost when using generic type
-parameters. The good news is that using generic types won’t make your program
-run any slower than it would with concrete types.
+Generic tür parametreleri kullanıldığında bir çalışma zamanı maliyeti olup olmadığını merak ediyor olabilirsiniz. İyi haber şu ki generic türler kullanmak, programınızın somut türlerle olduğundan herhangi bir şekilde daha yavaş çalışmasına neden olmaz.
 
-Rust accomplishes this by performing monomorphization of the code using
-generics at compile time. _Monomorphization_ is the process of turning generic
-code into specific code by filling in the concrete types that are used when
-compiled. In this process, the compiler does the opposite of the steps we used
-to create the generic function in Listing 10-5: The compiler looks at all the
-places where generic code is called and generates code for the concrete types
-the generic code is called with.
+Rust bunu, generic kullanan kodun derleme zamanında monomorfizasyonunu gerçekleştirerek başarır. _Monomorfizasyon_, derlendiğinde kullanılan somut türleri doldurarak generic kodu belirli koda dönüştürme sürecidir. Bu süreçte derleyici, Listing 10-5'te generic fonksiyonu oluşturmak için kullandığımız adımların tam tersini yapar: Derleyici generic kodun çağrıldığı tüm yerlere bakar ve generic kodun çağrıldığı somut türler için kod üretir.
 
-Let’s look at how this works by using the standard library’s generic
-`Option<T>` enum:
+Bunun nasıl çalıştığına standart kütüphanenin generic `Option<T>` enum'unu kullanarak bakalım:
 
 ```rust
 let integer = Some(5);
 let float = Some(5.0);
 ```
 
-When Rust compiles this code, it performs monomorphization. During that
-process, the compiler reads the values that have been used in `Option<T>`
-instances and identifies two kinds of `Option<T>`: One is `i32` and the other
-is `f64`. As such, it expands the generic definition of `Option<T>` into two
-definitions specialized to `i32` and `f64`, thereby replacing the generic
-definition with the specific ones.
+Rust bu kodu derlediğinde monomorfizasyon gerçekleştirir. Bu süreçte derleyici `Option<T>` örneklerinde kullanılan değerleri okur ve iki tür `Option<T>` belirler: Biri `i32`, diğeri `f64`. Böylece `Option<T>`'nin generic tanımını `i32` ve `f64` için özelleşmiş iki tanıma genişletir ve böylece generic tanımı belirli olanlarla değiştirir.
 
-The monomorphized version of the code looks similar to the following (the
-compiler uses different names than what we’re using here for illustration):
+Kodun monomorfize edilmiş hali aşağıdakine benzer (derleyici, burada açıklama amacıyla kullandığımızdan farklı adlar kullanır):
 
 <Listing file-name="src/main.rs">
 
@@ -315,9 +194,4 @@ fn main() {
 
 </Listing>
 
-The generic `Option<T>` is replaced with the specific definitions created by
-the compiler. Because Rust compiles generic code into code that specifies the
-type in each instance, we pay no runtime cost for using generics. When the code
-runs, it performs just as it would if we had duplicated each definition by
-hand. The process of monomorphization makes Rust’s generics extremely efficient
-at runtime.
+Generic `Option<T>`, derleyici tarafından oluşturulan belirli tanımlarla değiştirilir. Rust generic kodu her örnekte türü belirten koda derlediği için generic kullanmanın çalışma zamanı maliyeti yoktur. Kod çalıştığında, her tanımı elle kopyalamış olsaydık nasıl davranacaksa tam olarak öyle davranır. Monomorfizasyon süreci, Rust'ın generic'lerini çalışma zamanında son derece verimli kılar.

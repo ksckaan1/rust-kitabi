@@ -1,0 +1,841 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Modülerliği ve Hata Yönetimini İyileştirmek için Refactoring - The Rust Programming Language</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-b73713ca.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-4daf6f15.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Rust Programming Language</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="refactoring-to-improve-modularity-and-error-handling"><a class="header" href="#refactoring-to-improve-modularity-and-error-handling">Modülerliği ve Hata Yönetimini İyileştirmek İçin Refactoring</a></h2>
+<p>Programımızı iyileştirmek için programın yapısıyla ve olası hataları ele alış biçimiyle ilgili dört sorunu düzelteceğiz. İlk olarak, <code>main</code> fonksiyonumuz artık iki görev yürütüyor: Argümanları ayrıştırıyor ve dosyaları okuyor. Programımız büyüdükçe <code>main</code> fonksiyonunun üstlendiği ayrı görevlerin sayısı da artacak. Bir fonksiyon daha fazla sorumluluk kazandıkça hakkında akıl yürütmek zorlaşır, test etmek güçleşir ve parçalarından birini bozmadan değiştirmek daha da zor hâle gelir. İşlevselliği, her fonksiyonun tek bir görevden sorumlu olacağı şekilde ayırmak en iyisidir.</p>
+<p>Bu sorun ikinci sorunla da bağlantılıdır: <code>query</code> ve <code>file_path</code> programımızın yapılandırma değişkenleri olsa da <code>contents</code> gibi değişkenler programın mantığını yürütmek için kullanılır. <code>main</code> uzadıkça kapsama getirmemiz gereken değişken sayısı artar; kapsamda ne kadar çok değişken varsa her birinin amacını takip etmek o kadar zorlaşır. Amaçlarını netleştirmek için yapılandırma değişkenlerini tek bir yapı içinde gruplamak en iyisidir.</p>
+<p>Üçüncü sorun, dosyayı okuma başarısız olduğunda bir hata mesajı yazdırmak için <code>expect</code> kullanmamız, ancak bu hata mesajının yalnızca <code>Should have been able to read the file</code> yazdırmasıdır. Bir dosyayı okumak çeşitli şekillerde başarısız olabilir: Örneğin dosya eksik olabilir ya da onu açma iznimiz olmayabilir. Şu anda durum ne olursa olsun her şey için aynı hata mesajını yazdırıyoruz; bu da kullanıcıya hiçbir bilgi vermez!</p>
+<p>Dördüncü olarak, bir hatayı ele almak için <code>expect</code> kullanıyoruz ve kullanıcı programımızı yeterli sayıda argüman belirtmeden çalıştırırsa Rust’tan sorunu net biçimde açıklamayan bir <code>index out of bounds</code> hatası alır. Tüm hata yönetimi kodunun tek bir yerde olması en iyisi olurdu; böylece gelecekteki bakımcılar, hata yönetimi mantığının değişmesi gerekirse yalnızca tek bir yere bakmak zorunda kalırdı. Tüm hata yönetimi kodunu tek bir yerde toplamak, son kullanıcılarımız için anlamlı olacak mesajlar yazdırdığımızdan da emin olmamızı sağlar.</p>
+<p>Bu dört sorunu projemizi refactor ederek ele alalım.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="separation-of-concerns-for-binary-projects"></a></p>
+<h3 id="separating-concerns-in-binary-projects"><a class="header" href="#separating-concerns-in-binary-projects">Binary Projelerde Sorumlulukları Ayırma</a></h3>
+<p>Birden çok görevin sorumluluğunu <code>main</code> fonksiyonuna dağıtma gibi organizasyonel sorun, birçok binary projede yaygındır. Bunun sonucu olarak birçok Rust programcısı, <code>main</code> fonksiyonu büyümeye başladığında bir binary programın ayrı sorumluluklarını bölmeyi faydalı bulur. Bu süreç şu adımlardan oluşur:</p>
+<ul>
+<li>Programınızı bir <em>main.rs</em> dosyası ve bir <em>lib.rs</em> dosyasına bölün ve programınızın mantığını <em>lib.rs</em> içine taşıyın.</li>
+<li>Komut satırı ayrıştırma mantığınız küçük olduğu sürece <code>main</code> fonksiyonunda kalabilir.</li>
+<li>Komut satırı ayrıştırma mantığı karmaşıklaşmaya başladığında, onu <code>main</code> fonksiyonundan çıkarıp başka fonksiyonlara veya türlere taşıyın.</li>
+</ul>
+<p>Bu süreçten sonra <code>main</code> fonksiyonunda kalan sorumluluklar aşağıdakilerle sınırlı olmalıdır:</p>
+<ul>
+<li>Komut satırı ayrıştırma mantığını argüman değerleriyle çağırmak</li>
+<li>Diğer tüm yapılandırmaları kurmak</li>
+<li><em>lib.rs</em> içindeki bir <code>run</code> fonksiyonunu çağırmak</li>
+<li><code>run</code> bir hata döndürürse hatayı ele almak</li>
+</ul>
+<p>Bu desen, sorumlulukları ayırmayla ilgilidir: <em>main.rs</em> programı çalıştırmayı, <em>lib.rs</em> ise eldeki görevin tüm mantığını ele alır. <code>main</code> fonksiyonunu doğrudan test edemediğiniz için bu yapı, programınızın tüm mantığını <code>main</code> fonksiyonundan dışarı taşıyarak test etmenizi sağlar. <code>main</code> fonksiyonunda kalan kod, doğruluğunu okuyarak doğrulayabileceğiniz kadar küçük olacaktır. Programımızı bu süreci izleyerek yeniden düzenleyelim.</p>
+<h4 id="extracting-the-argument-parser"><a class="header" href="#extracting-the-argument-parser">Argüman Ayrıştırıcıyı Çıkarma</a></h4>
+<p>Argüman ayrıştırma işlevselliğini, <code>main</code> fonksiyonunun çağıracağı bir fonksiyona ayıracağız. Listing 12-5, <em>src/main.rs</em> içinde tanımlayacağımız <code>parse_config</code> adlı yeni bir fonksiyonu çağıran <code>main</code> fonksiyonunun yeni başlangıcını gösterir.</p>
+<figure class="listing" id="listing-12-5">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use std::env;
+</span><span class="boring">use std::fs;
+</span><span class="boring">
+</span>fn main() {
+    let args: Vec&lt;String&gt; = env::args().collect();
+
+    let (query, file_path) = parse_config(&amp;args);
+
+    // --snip--
+<span class="boring">
+</span><span class="boring">    println!("Searching for {query}");
+</span><span class="boring">    println!("In file {file_path}");
+</span><span class="boring">
+</span><span class="boring">    let contents = fs::read_to_string(file_path)
+</span><span class="boring">        .expect("Should have been able to read the file");
+</span><span class="boring">
+</span><span class="boring">    println!("With text:\n{contents}");
+</span>}
+
+fn parse_config(args: &amp;[String]) -&gt; (&amp;str, &amp;str) {
+    let query = &amp;args[1];
+    let file_path = &amp;args[2];
+
+    (query, file_path)
+}</code></pre>
+<figcaption><a href="#listing-12-5">Listing 12-5</a>: <code>main</code> içinden bir <code>parse_config</code> fonksiyonu çıkarma</figcaption>
+</figure>
+<p>Komut satırı argümanlarını hâlâ bir vektöre topluyoruz, ancak <code>main</code> fonksiyonu içinde indeks 1’deki argüman değerini <code>query</code> değişkenine ve indeks 2’deki argüman değerini <code>file_path</code> değişkenine atamak yerine, vektörün tamamını <code>parse_config</code> fonksiyonuna geçiriyoruz. <code>parse_config</code> fonksiyonu daha sonra hangi argümanın hangi değişkene ait olduğunu belirleyen mantığı barındırır ve değerleri <code>main</code> fonksiyonuna geri döndürür. <code>query</code> ve <code>file_path</code> değişkenlerini hâlâ <code>main</code> içinde oluşturuyoruz, ancak <code>main</code> artık komut satırı argümanlarının ve değişkenlerin birbirine nasıl karşılık geldiğini belirleme sorumluluğunu taşımıyor.</p>
+<p>Bu yeniden düzenleme küçük programımız için aşırıya kaçmış gibi görünebilir, ancak küçük ve kademeli adımlarla refaktör yapıyoruz. Bu değişikliği yaptıktan sonra, argüman ayrıştırmanın hâlâ çalıştığını doğrulamak için programı yeniden çalıştırın. İlerlemenizi sık sık kontrol etmek, sorunlar ortaya çıktığında nedenini belirlemenize yardımcı olması açısından faydalıdır.</p>
+<h4 id="grouping-configuration-values"><a class="header" href="#grouping-configuration-values">Yapılandırma Değerlerini Gruplama</a></h4>
+<p><code>parse_config</code> fonksiyonunu daha da iyileştirmek için bir küçük adım daha atabiliriz. Şu anda bir tuple döndürüyoruz, ancak hemen ardından bu tuple’ı yeniden ayrı parçalara ayırıyoruz. Bu, henüz doğru soyutlamaya sahip olmadığımızın bir işaretidir.</p>
+<p>İyileştirme için alan olduğunu gösteren bir başka gösterge de <code>parse_config</code> içindeki <code>config</code> kısmıdır; bu, döndürdüğümüz iki değerin ilişkili olduğunu ve her ikisinin de tek bir yapılandırma değerinin parçası olduğunu ima eder. Şu anda bu anlamı, iki değeri bir tuple içinde gruplamak dışında veri yapısında iletmiyoruz; bunun yerine iki değeri tek bir struct içine koyup struct alanlarının her birine anlamlı bir ad vereceğiz. Böyle yapmak, bu kodu ileride bakımını yapacak kişilerin farklı değerlerin birbiriyle nasıl ilişkili olduğunu ve amaçlarının ne olduğunu anlamasını kolaylaştıracaktır.</p>
+<p>Listing 12-6, <code>parse_config</code> fonksiyonundaki iyileştirmeleri gösterir.</p>
+<figure class="listing" id="listing-12-6">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust should_panic noplayground"><span class="boring">use std::env;
+</span><span class="boring">use std::fs;
+</span><span class="boring">
+</span>fn main() {
+    let args: Vec&lt;String&gt; = env::args().collect();
+
+    let config = parse_config(&amp;args);
+
+    println!("Searching for {}", config.query);
+    println!("In file {}", config.file_path);
+
+    let contents = fs::read_to_string(config.file_path)
+        .expect("Should have been able to read the file");
+
+    // --snip--
+<span class="boring">
+</span><span class="boring">    println!("With text:\n{contents}");
+</span>}
+
+struct Config {
+    query: String,
+    file_path: String,
+}
+
+fn parse_config(args: &amp;[String]) -&gt; Config {
+    let query = args[1].clone();
+    let file_path = args[2].clone();
+
+    Config { query, file_path }
+}</code></pre>
+<figcaption><a href="#listing-12-6">Listing 12-6</a>: <code>parse_config</code> fonksiyonunu bir <code>Config</code> struct örneği döndürecek şekilde yeniden düzenleme</figcaption>
+</figure>
+<p><code>query</code> ve <code>file_path</code> adlı alanlara sahip olacak şekilde tanımlanmış <code>Config</code> adında bir struct ekledik. <code>parse_config</code> fonksiyonunun imzası artık bir <code>Config</code> değeri döndürdüğünü belirtiyor. <code>parse_config</code> gövdesinde, eskiden <code>args</code> içindeki <code>String</code> değerlerine referans veren string slice’ları döndürdüğümüz yerde, artık <code>Config</code>’in sahipli <code>String</code> değerleri içermesini tanımlıyoruz. <code>main</code> içindeki <code>args</code> değişkeni, argüman değerlerinin sahibidir ve <code>parse_config</code> fonksiyonunun yalnızca bunları ödünç almasına izin verir; bu da <code>Config</code> <code>args</code> içindeki değerlerin sahipliğini almaya çalışsaydı Rust’ın ödünç alma kurallarını ihlal edeceğimiz anlamına gelir.</p>
+<p><code>String</code> verisini yönetmenin birkaç yolu vardır; en kolayı, ancak bir bakıma verimsiz olan yol, değerler üzerinde <code>clone</code> metodunu çağırmaktır. Bu, <code>Config</code> örneğinin sahip olacağı verinin tam bir kopyasını oluşturur; bu da string verisine bir referans saklamaktan daha fazla zaman ve bellek harcar. Ancak veriyi klonlamak kodumuzu da çok basit hale getirir, çünkü referansların lifetime’larını yönetmek zorunda kalmayız; bu durumda, biraz performanstan vazgeçip basitlik kazanmak değerli bir ödünleşimdir.</p>
+<section class="note" aria-role="note">
+<h3 id="the-trade-offs-of-using-clone"><a class="header" href="#the-trade-offs-of-using-clone"><code>clone</code> Kullanmanın Ödünleşimleri</a></h3>
+<p>Pek çok Rustacean arasında, çalışma zamanı maliyeti nedeniyle sahiplik sorunlarını çözmek için <code>clone</code> kullanmaktan kaçınma eğilimi vardır.
+<a href="ch13-00-functional-features.html">13. Bölüm</a><!-- ignore --> bölümünde, bu tür bir durumda daha verimli yöntemleri nasıl kullanacağınızı öğreneceksiniz. Ancak şimdilik, ilerlemeye devam etmek için birkaç string’i kopyalamak sorun değil, çünkü bu kopyaları yalnızca bir kez oluşturacaksınız ve dosya yolunuz ile sorgu string’iniz çok küçük. İlk denemede kodu aşırı optimize etmeye çalışmaktan ziyade, biraz verimsiz de olsa çalışan bir programa sahip olmak daha iyidir. Rust’ta daha deneyimli hale geldikçe, en verimli çözümle başlamak daha kolay olacaktır, ancak şimdilik <code>clone</code> çağırmak tamamen kabul edilebilir.</p>
+</section>
+<p><code>main</code> fonksiyonunu, <code>parse_config</code> tarafından döndürülen <code>Config</code> örneğini <code>config</code> adlı bir değişkene yerleştirecek şekilde güncelledik ve önceden ayrı <code>query</code> ve <code>file_path</code> değişkenlerini kullanan kodu da artık bunun yerine <code>Config</code> struct’ındaki alanları kullanacak şekilde güncelledik.</p>
+<p>Artık kodumuz, <code>query</code> ve <code>file_path</code> değerlerinin ilişkili olduğunu ve amaçlarının programın nasıl çalışacağını yapılandırmak olduğunu daha açık bir şekilde ifade ediyor. Bu değerleri kullanan herhangi bir kod, onları <code>config</code> örneğinde, amaçlarına göre adlandırılmış alanlarda bulacağını bilir.</p>
+<h4 id="creating-a-constructor-for-config"><a class="header" href="#creating-a-constructor-for-config"><code>Config</code> için Bir Constructor Oluşturma</a></h4>
+<p>Şimdiye kadar, komut satırı argümanlarını ayrıştırmaktan sorumlu mantığı <code>main</code>’den çıkarıp <code>parse_config</code> fonksiyonuna yerleştirdik. Bunu yapmak, <code>query</code> ve <code>file_path</code> değerlerinin birbiriyle ilişkili olduğunu görmemize yardımcı oldu ve bu ilişki kodumuzda da aktarılmalıydı. Ardından <code>query</code> ile <code>file_path</code>’in ilişkili amacını adlandırmak ve bu değerlerin adlarını <code>parse_config</code> fonksiyonundan struct alan adları olarak döndürebilmek için bir <code>Config</code> struct’ı ekledik.</p>
+<p>Dolayısıyla, artık <code>parse_config</code> fonksiyonunun amacı bir <code>Config</code> örneği oluşturmak olduğuna göre, <code>parse_config</code>’i düz bir fonksiyondan <code>Config</code> struct’ıyla ilişkili <code>new</code> adlı bir fonksiyona dönüştürebiliriz. Bu değişikliği yapmak kodu daha idiomatik hale getirecektir. Standart kütüphanedeki türlerin, örneğin <code>String</code>’in örneklerini <code>String::new</code> çağırarak oluşturabiliriz. Benzer şekilde, <code>parse_config</code>’i <code>Config</code> ile ilişkili bir <code>new</code> fonksiyonuna dönüştürerek <code>Config</code> örneklerini <code>Config::new</code> çağırarak oluşturabileceğiz. Listing 12-7 yapmamız gereken değişiklikleri gösteriyor.</p>
+<figure class="listing" id="listing-12-7">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust should_panic noplayground"><span class="boring">use std::env;
+</span><span class="boring">use std::fs;
+</span><span class="boring">
+</span>fn main() {
+    let args: Vec&lt;String&gt; = env::args().collect();
+
+    let config = Config::new(&amp;args);
+<span class="boring">
+</span><span class="boring">    println!("Searching for {}", config.query);
+</span><span class="boring">    println!("In file {}", config.file_path);
+</span><span class="boring">
+</span><span class="boring">    let contents = fs::read_to_string(config.file_path)
+</span><span class="boring">        .expect("Should have been able to read the file");
+</span><span class="boring">
+</span><span class="boring">    println!("With text:\n{contents}");
+</span>
+    // --snip--
+}
+
+// --snip--
+
+<span class="boring">struct Config {
+</span><span class="boring">    query: String,
+</span><span class="boring">    file_path: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Config {
+    fn new(args: &amp;[String]) -&gt; Config {
+        let query = args[1].clone();
+        let file_path = args[2].clone();
+
+        Config { query, file_path }
+    }
+}</code></pre>
+<figcaption><a href="#listing-12-7">Listing 12-7</a>: <code>parse_config</code>’i <code>Config::new</code>’e dönüştürme</figcaption>
+</figure>
+<p><code>main</code> içinde <code>parse_config</code> çağırdığımız yeri <code>Config::new</code> çağıracak şekilde güncelledik. <code>parse_config</code>’in adını <code>new</code> olarak değiştirdik ve onu, <code>new</code> fonksiyonunu <code>Config</code> ile ilişkilendiren bir <code>impl</code> bloğunun içine taşıdık. Çalıştığından emin olmak için bu kodu yeniden derlemeyi deneyin.</p>
+<h3 id="fixing-the-error-handling"><a class="header" href="#fixing-the-error-handling">Hata Yönetimini Düzeltme</a></h3>
+<p>Şimdi hata yönetimimizi düzeltmeye çalışacağız. Hatırlayın ki <code>args</code> vector’ündeki değerlere 1 veya 2 indeksinden erişmeye çalışmak, vector üç öğeden az öğe içeriyorsa programın panic’e girmesine neden olur. Programı herhangi bir argüman olmadan çalıştırmayı deneyin; şu şekilde görünecektir:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling minigrep v0.1.0 (file:///projects/minigrep)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.0s
+     Running `target/debug/minigrep`
+
+thread 'main' (6023615) panicked at src/main.rs:27:21:
+index out of bounds: the len is 1 but the index is 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</code></pre>
+<p><code>index out of bounds: the len is 1 but the index is 1</code> satırı, programcılara yönelik bir hata mesajıdır. Son kullanıcılarımızın bunun yerine ne yapmaları gerektiğini anlamalarına yardımcı olmaz. Bunu şimdi düzeltelim.</p>
+<h4 id="improving-the-error-message"><a class="header" href="#improving-the-error-message">Hata Mesajını İyileştirme</a></h4>
+<p>Listing 12-8’de, <code>new</code> fonksiyonuna, 1 ve 2 indekslerine erişmeden önce slice’ın yeterince uzun olup olmadığını doğrulayan bir kontrol ekliyoruz. Slice yeterince uzun değilse, program panic’e girer ve daha iyi bir hata mesajı görüntüler.</p>
+<figure class="listing" id="listing-12-8">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use std::env;
+</span><span class="boring">use std::fs;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let args: Vec&lt;String&gt; = env::args().collect();
+</span><span class="boring">
+</span><span class="boring">    let config = Config::new(&amp;args);
+</span><span class="boring">
+</span><span class="boring">    println!("Searching for {}", config.query);
+</span><span class="boring">    println!("In file {}", config.file_path);
+</span><span class="boring">
+</span><span class="boring">    let contents = fs::read_to_string(config.file_path)
+</span><span class="boring">        .expect("Should have been able to read the file");
+</span><span class="boring">
+</span><span class="boring">    println!("With text:\n{contents}");
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Config {
+</span><span class="boring">    query: String,
+</span><span class="boring">    file_path: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Config {
+</span>    // --snip--
+    fn new(args: &amp;[String]) -&gt; Config {
+        if args.len() &lt; 3 {
+            panic!("not enough arguments");
+        }
+        // --snip--
+<span class="boring">
+</span><span class="boring">        let query = args[1].clone();
+</span><span class="boring">        let file_path = args[2].clone();
+</span><span class="boring">
+</span><span class="boring">        Config { query, file_path }
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-12-8">Listing 12-8</a>: Argüman sayısı için kontrol ekleme</figcaption>
+</figure>
+<p>Bu kod, <a href="ch09-03-to-panic-or-not-to-panic.html#creating-custom-types-for-validation">Listing 9-13’te yazdığımız <code>Guess::new</code> fonksiyonuna</a><!-- ignore --> benzer; orada <code>value</code> argümanı geçerli değerler aralığının dışında olduğunda <code>panic!</code> çağırmıştık. Burada bir değer aralığını kontrol etmek yerine, <code>args</code> uzunluğunun en az <code>3</code> olduğunu kontrol ediyoruz ve fonksiyonun geri kalanı bu koşulun sağlandığı varsayımıyla çalışabilir. <code>args</code> üç öğeden az öğeye sahipse, bu koşul <code>true</code> olur ve programı hemen sonlandırmak için <code>panic!</code> macro’sunu çağırırız.</p>
+<p><code>new</code> içindeki bu birkaç ek kod satırıyla, hatanın şimdi nasıl göründüğünü görmek için programı tekrar herhangi bir argüman olmadan çalıştıralım:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling minigrep v0.1.0 (file:///projects/minigrep)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.0s
+     Running `target/debug/minigrep`
+
+thread 'main' (6023776) panicked at src/main.rs:26:13:
+not enough arguments
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</code></pre>
+<p>Bu çıktı daha iyi: Artık makul bir hata mesajımız var. Ancak kullanıcılarımıza vermek istemediğimiz gereksiz bilgiler de var. Belki de Listing 9-13’te kullandığımız teknik burada kullanmak için en iyisi değildir: <code>panic!</code> çağrısı, <a href="ch09-03-to-panic-or-not-to-panic.html#guidelines-for-error-handling">9. Bölüm’de tartışıldığı gibi</a><!-- ignore --> bir kullanım sorunundan ziyade bir programlama sorunu için daha uygundur. Bunun yerine, 9. Bölüm’de öğrendiğiniz diğer tekniği kullanacağız—başarıyı ya da bir hatayı belirten <a href="ch09-02-recoverable-errors-with-result.html">bir <code>Result</code> döndürme</a><!-- ignore -->.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="returning-a-result-from-new-instead-of-calling-panic"></a></p>
+<h4 id="returning-a-result-instead-of-calling-panic"><a class="header" href="#returning-a-result-instead-of-calling-panic"><code>panic!</code> Çağırmak Yerine <code>Result</code> Döndürmek</a></h4>
+<p>Bunun yerine, başarılı durumda bir <code>Config</code> örneği içeren ve hata durumunda sorunu açıklayan bir <code>Result</code> değeri döndürebiliriz. Ayrıca fonksiyonun adını <code>new</code> yerine <code>build</code> olarak değiştireceğiz çünkü birçok programcı <code>new</code> fonksiyonlarının asla başarısız olmamasını bekler. <code>Config::build</code>, <code>main</code> ile iletişim kurarken bir sorun olduğunu belirtmek için <code>Result</code> türünü kullanabiliriz. Ardından, <code>main</code> fonksiyonunu, kullanıcılarımız için <code>Err</code> varyantını daha pratik bir hataya dönüştürecek şekilde değiştirebiliriz; bu sayede <code>panic!</code> çağrısının yol açtığı <code>thread 'main'</code> ve <code>RUST_BACKTRACE</code> hakkındaki çevreleyen metne ihtiyaç kalmaz.</p>
+<p>Listing 12-9, artık <code>Config::build</code> olarak adlandırdığımız fonksiyonun dönüş değerinde yapmamız gereken değişiklikleri ve fonksiyonun <code>Result</code> döndürmesi için gereken gövdesini gösterir. Bunun, <code>main</code> fonksiyonunu da güncelleyene kadar derlenmeyeceğini unutmayın; bunu bir sonraki listing’de yapacağız.</p>
+<figure class="listing" id="listing-12-9">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">use std::env;
+</span><span class="boring">use std::fs;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let args: Vec&lt;String&gt; = env::args().collect();
+</span><span class="boring">
+</span><span class="boring">    let config = Config::new(&amp;args);
+</span><span class="boring">
+</span><span class="boring">    println!("Searching for {}", config.query);
+</span><span class="boring">    println!("In file {}", config.file_path);
+</span><span class="boring">
+</span><span class="boring">    let contents = fs::read_to_string(config.file_path)
+</span><span class="boring">        .expect("Should have been able to read the file");
+</span><span class="boring">
+</span><span class="boring">    println!("With text:\n{contents}");
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Config {
+</span><span class="boring">    query: String,
+</span><span class="boring">    file_path: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Config {
+    fn build(args: &amp;[String]) -&gt; Result&lt;Config, &amp;'static str&gt; {
+        if args.len() &lt; 3 {
+            return Err("not enough arguments");
+        }
+
+        let query = args[1].clone();
+        let file_path = args[2].clone();
+
+        Ok(Config { query, file_path })
+    }
+}</code></pre>
+<figcaption><a href="#listing-12-9">Listing 12-9</a>: <code>Config::build</code> fonksiyonundan <code>Result</code> döndürme</figcaption>
+</figure>
+<p><code>build</code> fonksiyonumuz, başarılı durumda bir <code>Config</code> örneği ve hata durumunda bir string literal içeren bir <code>Result</code> döndürür. Hata değerlerimiz her zaman <code>'static</code> lifetime’a sahip string literal’ler olacaktır.</p>
+<p>Fonksiyonun gövdesinde iki değişiklik yaptık: Kullanıcı yeterli sayıda argüman geçmediğinde <code>panic!</code> çağırmak yerine artık bir <code>Err</code> değeri döndürüyoruz ve <code>Config</code> dönüş değerini bir <code>Ok</code> içine sardık. Bu değişiklikler, fonksiyonun yeni tür imzasına uygun hale gelmesini sağlar.</p>
+<p><code>Config::build</code> fonksiyonundan bir <code>Err</code> değeri döndürmek, <code>main</code> fonksiyonunun <code>build</code> fonksiyonundan döndürülen <code>Result</code> değerini ele almasına ve hata durumunda işlemi daha temiz bir şekilde sonlandırmasına olanak tanır.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="calling-confignew-and-handling-errors"></a></p>
+<h4 id="calling-configbuild-and-handling-errors"><a class="header" href="#calling-configbuild-and-handling-errors"><code>Config::build</code> Çağırma ve Hataları Ele Alma</a></h4>
+<p>Hata durumunu ele almak ve kullanıcı dostu bir mesaj yazdırmak için, Listing 12-10’da gösterildiği gibi <code>main</code> fonksiyonunu <code>Config::build</code> tarafından döndürülen <code>Result</code> değerini ele alacak şekilde güncellememiz gerekiyor. Ayrıca komut satırı aracını sıfır olmayan bir hata koduyla sonlandırma sorumluluğunu <code>panic!</code>’dan alıp bunu elle uygulayacağız. Sıfır olmayan bir çıkış durumu, programımızı çağıran sürece programın bir hata durumuyla sonlandığını bildirmek için kullanılan bir gelenektir.</p>
+<figure class="listing" id="listing-12-10">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use std::env;
+</span><span class="boring">use std::fs;
+</span>use std::process;
+
+fn main() {
+    let args: Vec&lt;String&gt; = env::args().collect();
+
+    let config = Config::build(&amp;args).unwrap_or_else(|err| {
+        println!("Problem parsing arguments: {err}");
+        process::exit(1);
+    });
+
+    // --snip--
+<span class="boring">
+</span><span class="boring">    println!("Searching for {}", config.query);
+</span><span class="boring">    println!("In file {}", config.file_path);
+</span><span class="boring">
+</span><span class="boring">    let contents = fs::read_to_string(config.file_path)
+</span><span class="boring">        .expect("Should have been able to read the file");
+</span><span class="boring">
+</span><span class="boring">    println!("With text:\n{contents}");
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Config {
+</span><span class="boring">    query: String,
+</span><span class="boring">    file_path: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Config {
+</span><span class="boring">    fn build(args: &amp;[String]) -&gt; Result&lt;Config, &amp;'static str&gt; {
+</span><span class="boring">        if args.len() &lt; 3 {
+</span><span class="boring">            return Err("not enough arguments");
+</span><span class="boring">        }
+</span><span class="boring">
+</span><span class="boring">        let query = args[1].clone();
+</span><span class="boring">        let file_path = args[2].clone();
+</span><span class="boring">
+</span><span class="boring">        Ok(Config { query, file_path })
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-12-10">Listing 12-10</a>: Bir <code>Config</code> oluşturma başarısız olursa hata koduyla çıkma</figcaption>
+</figure>
+<p>Bu listing’de henüz ayrıntılı olarak ele almadığımız bir metot kullandık: standart kütüphane tarafından <code>Result&lt;T, E&gt;</code> üzerinde tanımlanan <code>unwrap_or_else</code>. <code>unwrap_or_else</code> kullanmak, <code>panic!</code> olmayan özel bir hata ele alma tanımlamamıza olanak tanır. <code>Result</code> bir <code>Ok</code> değeriyse, bu metodun davranışı <code>unwrap</code>’a benzer: <code>Ok</code>’un sardığı iç değeri döndürür. Ancak değer bir <code>Err</code> değeriyse, bu metot closure içindeki kodu çağırır; bu closure, tanımlayıp <code>unwrap_or_else</code>’e argüman olarak ilettiğimiz anonim bir fonksiyondur. Closure’ları <a href="ch13-00-functional-features.html">Bölüm 13</a><!-- ignore -->’te daha ayrıntılı olarak ele alacağız. Şimdilik bilmeniz gereken tek şey, <code>unwrap_or_else</code>’in <code>Err</code>’ün iç değerini — ki bu durumda Listing 12-9’da eklediğimiz <code>"not enough arguments"</code> statik string’idir — dikey çubuklar arasında görünen <code>err</code> argümanındaki closure’ımıza ileteceğidir. Closure içindeki kod, çalıştığınde <code>err</code> değerini kullanabilir.</p>
+<p><code>process</code>’i standart kütüphaneden kapsama getirmek için yeni bir <code>use</code> satırı ekledik. Hata durumunda çalıştırılacak closure içindeki kod yalnızca iki satırdır: <code>err</code> değerini yazdırırız ve ardından <code>process::exit</code>’i çağırırız. <code>process::exit</code> fonksiyonu programı hemen durdurur ve çıkış durumu kodu olarak iletilen sayıyı döndürür. Bu, Listing 12-8’de kullandığımız <code>panic!</code> tabanlı ele almaya benzer, ancak artık tüm ekstra çıktıyı almıyoruz. Hadi deneyelim:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling minigrep v0.1.0 (file:///projects/minigrep)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s
+     Running `target/debug/minigrep`
+Problem parsing arguments: not enough arguments
+</code></pre>
+<p>Harika! Bu çıktı kullanıcılarımız için çok daha dostça.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="extracting-logic-from-the-main-function"></a></p>
+<h3 id="extracting-logic-from-main"><a class="header" href="#extracting-logic-from-main"><code>main</code> İşlevinden Mantığı Çıkarma</a></h3>
+<p>Yapılandırma ayrıştırmayı yeniden düzenlemeyi bitirdiğimize göre, şimdi
+programın mantığına dönelim. <a href="#separation-of-concerns-for-binary-projects">“İkili Projelerde Sorumlulukları
+Ayırma”</a><!-- ignore --> bölümünde
+belirttiğimiz gibi, yapılandırmayı ayarlamakla veya hatalarla ilgilenmekle
+ilgili olmayan, <code>main</code> işlevinde bulunan tüm mantığı barındıracak <code>run</code> adında
+bir işlev çıkaracağız. İşimiz bittiğinde, <code>main</code> işlevi kısa ve inceleme yoluyla
+doğrulanması kolay olacak ve diğer tüm mantık için testler yazabileceğiz.</p>
+<p>Listing 12-11, bir <code>run</code> işlevi çıkarmanın küçük, kademeli iyileştirmesini
+gösteriyor.</p>
+<figure class="listing" id="listing-12-11">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use std::env;
+</span><span class="boring">use std::fs;
+</span><span class="boring">use std::process;
+</span><span class="boring">
+</span>fn main() {
+    // --snip--
+
+<span class="boring">    let args: Vec&lt;String&gt; = env::args().collect();
+</span><span class="boring">
+</span><span class="boring">    let config = Config::build(&amp;args).unwrap_or_else(|err| {
+</span><span class="boring">        println!("Problem parsing arguments: {err}");
+</span><span class="boring">        process::exit(1);
+</span><span class="boring">    });
+</span><span class="boring">
+</span>    println!("Searching for {}", config.query);
+    println!("In file {}", config.file_path);
+
+    run(config);
+}
+
+fn run(config: Config) {
+    let contents = fs::read_to_string(config.file_path)
+        .expect("Should have been able to read the file");
+
+    println!("With text:\n{contents}");
+}
+
+// --snip--
+<span class="boring">
+</span><span class="boring">struct Config {
+</span><span class="boring">    query: String,
+</span><span class="boring">    file_path: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Config {
+</span><span class="boring">    fn build(args: &amp;[String]) -&gt; Result&lt;Config, &amp;'static str&gt; {
+</span><span class="boring">        if args.len() &lt; 3 {
+</span><span class="boring">            return Err("not enough arguments");
+</span><span class="boring">        }
+</span><span class="boring">
+</span><span class="boring">        let query = args[1].clone();
+</span><span class="boring">        let file_path = args[2].clone();
+</span><span class="boring">
+</span><span class="boring">        Ok(Config { query, file_path })
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-12-11">Listing 12-11</a>: Program mantığının geri kalanını içeren bir <code>run</code> işlevi çıkarma</figcaption>
+</figure>
+<p><code>run</code> işlevi artık, dosyayı okumaktan başlayarak <code>main</code> içindeki kalan tüm
+mantığı içeriyor. <code>run</code> işlevi, <code>Config</code> örneğini bir argüman olarak alır.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="returning-errors-from-the-run-function"></a></p>
+<h4 id="returning-errors-from-run"><a class="header" href="#returning-errors-from-run"><code>run</code> Fonksiyonundan Hata Döndürmek</a></h4>
+<p>Kalan program mantığını <code>run</code> fonksiyonuna ayırdığımıza göre, Listing 12-9’daki <code>Config::build</code> için yaptığımız gibi hata yönetimini iyileştirebiliriz. Programın <code>expect</code> çağırarak panic’e girmesine izin vermek yerine, bir şeyler ters gittiğinde <code>run</code> fonksiyonu bir <code>Result&lt;T, E&gt;</code> döndürecek. Bu sayede hata yönetimiyle ilgili mantığı <code>main</code> içinde kullanıcı dostu bir biçimde daha da toparlayabileceğiz. Listing 12-12, <code>run</code> fonksiyonunun imzasında ve gövdesinde yapmamız gereken değişiklikleri gösteriyor.</p>
+<figure class="listing" id="listing-12-12">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use std::env;
+</span><span class="boring">use std::fs;
+</span><span class="boring">use std::process;
+</span>use std::error::Error;
+
+// --snip--
+
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let args: Vec&lt;String&gt; = env::args().collect();
+</span><span class="boring">
+</span><span class="boring">    let config = Config::build(&amp;args).unwrap_or_else(|err| {
+</span><span class="boring">        println!("Problem parsing arguments: {err}");
+</span><span class="boring">        process::exit(1);
+</span><span class="boring">    });
+</span><span class="boring">
+</span><span class="boring">    println!("Searching for {}", config.query);
+</span><span class="boring">    println!("In file {}", config.file_path);
+</span><span class="boring">
+</span><span class="boring">    run(config);
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn run(config: Config) -&gt; Result&lt;(), Box&lt;dyn Error&gt;&gt; {
+    let contents = fs::read_to_string(config.file_path)?;
+
+    println!("With text:\n{contents}");
+
+    Ok(())
+}
+<span class="boring">
+</span><span class="boring">struct Config {
+</span><span class="boring">    query: String,
+</span><span class="boring">    file_path: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Config {
+</span><span class="boring">    fn build(args: &amp;[String]) -&gt; Result&lt;Config, &amp;'static str&gt; {
+</span><span class="boring">        if args.len() &lt; 3 {
+</span><span class="boring">            return Err("not enough arguments");
+</span><span class="boring">        }
+</span><span class="boring">
+</span><span class="boring">        let query = args[1].clone();
+</span><span class="boring">        let file_path = args[2].clone();
+</span><span class="boring">
+</span><span class="boring">        Ok(Config { query, file_path })
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-12-12">Listing 12-12</a>: <code>run</code> fonksiyonunu <code>Result</code> döndürecek şekilde değiştirme</figcaption>
+</figure>
+<p>Burada üç önemli değişiklik yaptık. İlk olarak, <code>run</code> fonksiyonunun dönüş türünü <code>Result&lt;(), Box&lt;dyn Error&gt;&gt;</code> olarak değiştirdik. Bu fonksiyon daha önce unit type olan <code>()</code> döndürüyordu ve <code>Ok</code> durumunda döndürülen değer olarak bunu koruyoruz.</p>
+<p>Hata türü için <code>Box&lt;dyn Error&gt;</code> trait nesnesini kullandık (ve <code>std::error::Error</code>’ı en üstteki bir <code>use</code> ifadesiyle kapsama getirdik). Trait nesnelerini <a href="ch18-00-oop.html">18. Bölüm</a><!-- ignore -->’de ele alacağız. Şimdilik yalnızca şunu bilmeniz yeterli: <code>Box&lt;dyn Error&gt;</code>, fonksiyonun <code>Error</code> trait’ini uygulayan bir tür döndüreceği anlamına gelir; ancak dönüş değerinin hangi özel tür olacağını belirtmemize gerek yoktur. Bu bize, farklı hata durumlarında farklı türlerde olabilecek hata değerlerini döndürme esnekliği sağlar. <code>dyn</code> anahtar kelimesi, <em>dynamic</em> sözcüğünün kısaltmasıdır.</p>
+<p>İkinci olarak, <a href="ch09-02-recoverable-errors-with-result.html#a-shortcut-for-propagating-errors-the--operator">9. Bölüm</a><!-- ignore -->’de konuştuğumuz gibi <code>expect</code> çağrısını kaldırıp yerine <code>?</code> operatorünü kullandık. Bir hata durumunda <code>panic!</code> yerine <code>?</code>, hata değerini çağıranın ele alması için mevcut fonksiyondan döndürür.</p>
+<p>Üçüncü olarak, <code>run</code> fonksiyonu artık başarı durumunda bir <code>Ok</code> değeri döndürüyor. İmzada <code>run</code> fonksiyonunun başarı türünü <code>()</code> olarak bildirmiştik; bu da unit type değerini <code>Ok</code> değerinin içine sarmamız gerektiği anlamına gelir. Bu <code>Ok(())</code> sözdizimi ilk bakışta biraz tuhaf görünebilir. Ancak <code>()</code>’ı bu şekilde kullanmak, <code>run</code> fonksiyonunu yalnızca yan etkileri için çağırdığımızı belirtmenin idiomatik yoludur; ihtiyaç duyduğumuz bir değeri döndürmez.</p>
+<p>Bu kodu çalıştırdığınızda derlenecek ancak bir uyarı gösterecektir:</p>
+<pre><code class="language-console">$ cargo run -- the poem.txt
+   Compiling minigrep v0.1.0 (file:///projects/minigrep)
+warning: unused `Result` that must be used
+  --&gt; src/main.rs:19:5
+   |
+19 |     run(config);
+   |     ^^^^^^^^^^^
+   |
+   = note: this `Result` may be an `Err` variant, which should be handled
+   = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+   |
+19 |     let _ = run(config);
+   |     +++++++
+
+warning: `minigrep` (bin "minigrep") generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.71s
+     Running `target/debug/minigrep the poem.txt`
+Searching for the
+In file poem.txt
+With text:
+I'm nobody! Who are you?
+Are you nobody, too?
+Then there's a pair of us - don't tell!
+They'd banish us, you know.
+
+How dreary to be somebody!
+How public, like a frog
+To tell your name the livelong day
+To an admiring bog!
+
+</code></pre>
+<p>Rust, kodumuzun <code>Result</code> değerini yok saydığını ve <code>Result</code> değerinin bir hatanın oluştuğuna işaret edebileceğini söylüyor. Ancak biz bir hata olup olmadığını kontrol etmiyoruz ve derleyici bize muhtemelen burada bir hata yönetimi kodu bulundurmayı amaçladığımızı hatırlatıyor! Şimdi bu sorunu düzeltelim.</p>
+<h4 id="handling-errors-returned-from-run-in-main"><a class="header" href="#handling-errors-returned-from-run-in-main"><code>main</code> İçindeki <code>run</code> Fonksiyonundan Dönen Hataları Ele Alma</a></h4>
+<p>Hataları kontrol edecek ve Listing 12-10’da <code>Config::build</code> ile kullandığımıza benzer bir teknikle, ancak küçük bir farkla ele alacağız:</p>
+<p><span class="filename">Dosya adı: src/main.rs</span></p>
+<pre><code class="language-rust ignore"><span class="boring">use std::env;
+</span><span class="boring">use std::error::Error;
+</span><span class="boring">use std::fs;
+</span><span class="boring">use std::process;
+</span><span class="boring">
+</span>fn main() {
+    // --snip--
+
+<span class="boring">    let args: Vec&lt;String&gt; = env::args().collect();
+</span><span class="boring">
+</span><span class="boring">    let config = Config::build(&amp;args).unwrap_or_else(|err| {
+</span><span class="boring">        println!("Problem parsing arguments: {err}");
+</span><span class="boring">        process::exit(1);
+</span><span class="boring">    });
+</span><span class="boring">
+</span>    println!("Searching for {}", config.query);
+    println!("In file {}", config.file_path);
+
+    if let Err(e) = run(config) {
+        println!("Application error: {e}");
+        process::exit(1);
+    }
+}
+<span class="boring">
+</span><span class="boring">fn run(config: Config) -&gt; Result&lt;(), Box&lt;dyn Error&gt;&gt; {
+</span><span class="boring">    let contents = fs::read_to_string(config.file_path)?;
+</span><span class="boring">
+</span><span class="boring">    println!("With text:\n{contents}");
+</span><span class="boring">
+</span><span class="boring">    Ok(())
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Config {
+</span><span class="boring">    query: String,
+</span><span class="boring">    file_path: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Config {
+</span><span class="boring">    fn build(args: &amp;[String]) -&gt; Result&lt;Config, &amp;'static str&gt; {
+</span><span class="boring">        if args.len() &lt; 3 {
+</span><span class="boring">            return Err("not enough arguments");
+</span><span class="boring">        }
+</span><span class="boring">
+</span><span class="boring">        let query = args[1].clone();
+</span><span class="boring">        let file_path = args[2].clone();
+</span><span class="boring">
+</span><span class="boring">        Ok(Config { query, file_path })
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<p><code>run</code> fonksiyonunun bir <code>Err</code> değeri döndürüp döndürmediğini kontrol etmek ve döndürüyorsa <code>process::exit(1)</code> çağırmak için <code>unwrap_or_else</code> yerine <code>if let</code> kullanıyoruz. <code>run</code> fonksiyonu, <code>Config::build</code> fonksiyonunun <code>Config</code> örneğini döndürmesi gibi <code>unwrap</code> etmek isteyeceğimiz bir değer döndürmez. Başarı durumunda <code>run</code> <code>()</code> döndürdüğü için yalnızca bir hatayı algılamakla ilgileniriz; bu nedenle <code>unwrap_or_else</code> fonksiyonunun, yalnızca <code>()</code> olacak unwrap edilmiş değeri döndürmesine ihtiyacımız yoktur.</p>
+<p>Her iki durumda da <code>if let</code> ve <code>unwrap_or_else</code> fonksiyonlarının gövdeleri aynıdır: Hatayı yazdırır ve çıkarız.</p>
+<h3 id="splitting-code-into-a-library-crate"><a class="header" href="#splitting-code-into-a-library-crate">Kodu Bir Library Crate’e Bölmek</a></h3>
+<p><code>minigrep</code> projemiz şimdiye kadar iyi görünüyor! Şimdi <em>src/main.rs</em> dosyasını bölüp bir miktar kodu <em>src/lib.rs</em> dosyasına taşıyacağız. Bu sayede kodu test edebilir ve daha az sorumluluğa sahip bir <em>src/main.rs</em> dosyasına sahip olabiliriz.</p>
+<p>Metin arama ile ilgili kodu <em>src/main.rs</em> yerine <em>src/lib.rs</em> içinde tanımlayalım; bu sayede biz (veya <code>minigrep</code> kütüphanemizi kullanan herhangi biri) arama işlevini <code>minigrep</code> binary’sinden daha fazla bağlamdan çağırabiliriz.</p>
+<p>Önce, Listing 12-13’te gösterildiği gibi <em>src/lib.rs</em> içinde <code>search</code> fonksiyon imzasını tanımlayalım; gövdesi <code>unimplemented!</code> macro’sunu çağırsın. Uygulamayı doldurduğumuzda imzayı daha ayrıntılı açıklayacağız.</p>
+<figure class="listing" id="listing-12-13">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust ignore does_not_compile">pub fn search&lt;'a&gt;(query: &amp;str, contents: &amp;'a str) -&gt; Vec&lt;&amp;'a str&gt; {
+    unimplemented!();
+}</code></pre>
+<figcaption><a href="#listing-12-13">Listing 12-13</a>: <code>search</code> fonksiyonunu <em>src/lib.rs</em> içinde tanımlamak</figcaption>
+</figure>
+<p>Fonksiyon tanımında <code>pub</code> anahtar kelimesini kullanarak <code>search</code>’ün library crate’imizin public API’sinin bir parçası olduğunu belirledik. Artık binary crate’imizden kullanabileceğimiz ve test edebileceğimiz bir library crate’e sahibiz!</p>
+<p>Şimdi <em>src/lib.rs</em> içinde tanımlanan kodu <em>src/main.rs</em> içindeki binary crate’in kapsamına getirip çağırmamız gerekiyor; Listing 12-14’te gösterildiği gibi.</p>
+<figure class="listing" id="listing-12-14">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use std::env;
+</span><span class="boring">use std::error::Error;
+</span><span class="boring">use std::fs;
+</span><span class="boring">use std::process;
+</span><span class="boring">
+</span>// --snip--
+use minigrep::search;
+
+fn main() {
+    // --snip--
+<span class="boring">    let args: Vec&lt;String&gt; = env::args().collect();
+</span><span class="boring">
+</span><span class="boring">    let config = Config::build(&amp;args).unwrap_or_else(|err| {
+</span><span class="boring">        println!("Problem parsing arguments: {err}");
+</span><span class="boring">        process::exit(1);
+</span><span class="boring">    });
+</span><span class="boring">
+</span><span class="boring">    if let Err(e) = run(config) {
+</span><span class="boring">        println!("Application error: {e}");
+</span><span class="boring">        process::exit(1);
+</span><span class="boring">    }
+</span>}
+
+// --snip--
+
+<span class="boring">
+</span><span class="boring">struct Config {
+</span><span class="boring">    query: String,
+</span><span class="boring">    file_path: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Config {
+</span><span class="boring">    fn build(args: &amp;[String]) -&gt; Result&lt;Config, &amp;'static str&gt; {
+</span><span class="boring">        if args.len() &lt; 3 {
+</span><span class="boring">            return Err("not enough arguments");
+</span><span class="boring">        }
+</span><span class="boring">
+</span><span class="boring">        let query = args[1].clone();
+</span><span class="boring">        let file_path = args[2].clone();
+</span><span class="boring">
+</span><span class="boring">        Ok(Config { query, file_path })
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn run(config: Config) -&gt; Result&lt;(), Box&lt;dyn Error&gt;&gt; {
+    let contents = fs::read_to_string(config.file_path)?;
+
+    for line in search(&amp;config.query, &amp;contents) {
+        println!("{line}");
+    }
+
+    Ok(())
+}</code></pre>
+<figcaption><a href="#listing-12-14">Listing 12-14</a>: <code>minigrep</code> library crate’inin <code>search</code> fonksiyonunu <em>src/main.rs</em> içinde kullanmak</figcaption>
+</figure>
+<p><code>search</code> fonksiyonunu library crate’ten binary crate’in kapsamına getirmek için bir <code>use minigrep::search</code> satırı ekliyoruz. Ardından <code>run</code> fonksiyonunda dosyanın içeriğini yazdırmak yerine <code>search</code> fonksiyonunu çağırıyor ve <code>config.query</code> değeri ile <code>contents</code>’i argüman olarak geçiyoruz. Sonra <code>run</code>, <code>search</code>’ten dönen ve sorguyla eşleşen her satırı yazdırmak için bir <code>for</code> loop’u kullanacak. Bu aynı zamanda <code>main</code> fonksiyonunda sorguyu ve dosya yolunu görüntüleyen <code>println!</code> çağrılarını kaldırmak için de iyi bir zaman; böylece programımız (hata oluşmazsa) yalnızca arama sonuçlarını yazdırır.</p>
+<p>Arama fonksiyonunun, herhangi bir yazdırma gerçekleşmeden önce tüm sonuçları döndürdüğü bir vector’de toplayacağını unutmayın. Bu uygulama, büyük dosyalarda arama yaparken sonuçları görüntülemekte yavaş kalabilir, çünkü sonuçlar bulundukça yazdırılmaz; 13. Bölüm’de bunu iterator’lar kullanarak düzeltmenin olası bir yolunu ele alacağız.</p>
+<p>Vay canına! Bu epey bir işti, ancak kendimizi gelecekteki başarı için hazırladık. Artık hataları ele almak çok daha kolay ve kodu daha modüler hale getirdik. Bundan sonra işimizin neredeyse tamamı <em>src/lib.rs</em> içinde yapılacak.</p>
+<p>Bu yeni kazanılan modülerlikten yararlanarak, eski kodla zor olacak ama yeni kodla kolay olan bir şey yapalım: Bazı testler yazacağız!</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch12-02-reading-a-file.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch12-04-testing-the-librarys-functionality.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch12-02-reading-a-file.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch12-04-testing-the-librarys-functionality.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

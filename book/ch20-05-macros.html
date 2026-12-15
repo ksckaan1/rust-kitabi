@@ -1,0 +1,485 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Macro&#x27;lar - The Rust Programming Language</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-b73713ca.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-4daf6f15.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Rust Programming Language</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="macros"><a class="header" href="#macros">Macro’lar</a></h2>
+<p>Bu kitap boyunca <code>println!</code> gibi macro’lar kullandık, ancak bir macro’nun ne olduğunu ve nasıl çalıştığını henüz tam olarak incelemedik. <em>Macro</em> terimi Rust’ta bir özellikler ailesine işaret eder—<code>macro_rules!</code> ile bildirimsel macro’lar ve üç tür procedural macro:</p>
+<ul>
+<li>Struct ve enum’lar üzerinde kullanılan <code>derive</code> attribute’u ile eklenen kodu belirten özel <code>#[derive]</code> macro’ları</li>
+<li>Herhangi bir öğe üzerinde kullanılabilen özel attribute’lar tanımlayan attribute benzeri macro’lar</li>
+<li>Fonksiyon çağrılarına benzeyen ancak argüman olarak belirtilen token’lar üzerinde çalışan function benzeri macro’lar</li>
+</ul>
+<p>Bunların her birini sırayla ele alacağız, ancak önce zaten fonksiyonlarımız varken neden macro’lara ihtiyaç duyduğumuza bakalım.</p>
+<h3 id="the-difference-between-macros-and-functions"><a class="header" href="#the-difference-between-macros-and-functions">Macro’lar ile Fonksiyonlar Arasındaki Fark</a></h3>
+<p>Temel olarak macro’lar, başka kodlar yazan kod yazmanın bir yoludur; buna <em>metaprogramming</em> denir. Ek C’de, sizin için çeşitli trait implementasyonları oluşturan <code>derive</code> attribute’unu ele alıyoruz. Ayrıca kitap boyunca <code>println!</code> ve <code>vec!</code> macro’larını kullandık. Bu macro’ların tümü, elle yazdığınız koddan daha fazla kod üretmek üzere <em>genişler</em>.</p>
+<p>Metaprogramming, yazmanız ve bakımını yapmanız gereken kod miktarını azaltmak için kullanışlıdır; bu aynı zamanda fonksiyonların rollerinden biridir. Ancak macro’ların fonksiyonlarda olmayan bazı ek güçleri vardır.</p>
+<p>Bir fonksiyon imzası, fonksiyonun sahip olduğu parametrelerin sayısını ve türünü belirtmelidir. Macro’lar ise değişken sayıda parametre alabilir: <code>println!("hello")</code> ifadesini tek argümanla veya <code>println!("hello {}", name)</code> ifadesini iki argümanla çağırabiliriz. Ayrıca macro’lar, derleyici kodun anlamını yorumlamadan önce genişletilir; dolayısıyla bir macro, örneğin belirli bir tür üzerinde bir trait implement edebilir. Bir fonksiyon bunu yapamaz, çünkü çalışma zamanında çağrılır ve bir trait’in derleme zamanında implement edilmesi gerekir.</p>
+<p>Bir fonksiyon yerine macro tanımlamanın dezavantajı, macro tanımlarının fonksiyon tanımlarından daha karmaşık olmasıdır; çünkü Rust kodu yazan Rust kodu yazıyorsunuz. Bu dolaylılık nedeniyle macro tanımları genellikle fonksiyon tanımlarından okunması, anlaşılması ve bakımı daha zor olur.</p>
+<p>Macro’lar ile fonksiyonlar arasındaki bir diğer önemli fark, bir dosyada çağırmadan <em>önce</em> macro’ları tanımlamanız veya kapsama almanız gerekmesidir; fonksiyonları ise herhangi bir yerde tanımlayıp herhangi bir yerde çağırabilirsiniz.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="declarative-macros-with-macro_rules-for-general-metaprogramming"></a></p>
+<h3 id="declarative-macros-for-general-metaprogramming"><a class="header" href="#declarative-macros-for-general-metaprogramming">Genel Metaprogramlama için Bildirimsel Macro’lar</a></h3>
+<p>Rust’ta en yaygın kullanılan macro biçimi <em>bildirimsel macro</em>’dur. Bunlara bazen “örneğe dayalı macro’lar,” “<code>macro_rules!</code> macro’ları” ya da kısaca “macro’lar” da denir. Temelde bildirimsel macro’lar, bir Rust <code>match</code> ifadesine benzer bir şey yazmanıza olanak tanır. Bölüm 6’da ele alındığı gibi, <code>match</code> ifadeleri bir ifade alan, ifadenin sonuç değerini desenlerle karşılaştıran ve ardından eşleşen desenle ilişkili kodu çalıştıran kontrol yapılarıdır. Macro’lar da bir değeri belirli kodlarla ilişkili desenlerle karşılaştırır: Bu durumda değer, macro’ya geçirilen birebir Rust kaynak kodudur; desenler bu kaynak kodun yapısıyla karşılaştırılır ve her desenle ilişkili kod, eşleştiğinde macro’ya geçirilen kodun yerini alır. Tüm bunlar derleme sırasında gerçekleşir.</p>
+<p>Bir macro tanımlamak için <code>macro_rules!</code> yapısını kullanırsınız. Gelin <code>vec!</code> macro’sunun nasıl tanımlandığına bakarak <code>macro_rules!</code> kullanımını inceleyelim. Bölüm 8, belirli değerlerle yeni bir vector oluşturmak için <code>vec!</code> macro’sunu nasıl kullanabileceğimizi ele almıştı. Örneğin, aşağıdaki macro üç tamsayı içeren yeni bir vector oluşturur:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let v: Vec&lt;u32&gt; = vec![1, 2, 3];
+<span class="boring">}</span></code></pre>
+<p><code>vec!</code> macro’sunu iki tamsayıdan oluşan bir vector ya da beş string slice’tan oluşan bir vector yapmak için de kullanabilirdik. Aynı şeyi bir fonksiyonla yapamazdık çünkü değerlerin sayısını veya türünü baştan bilemezdik.</p>
+<p>Liste 20-35, <code>vec!</code> macro’sunun biraz basitleştirilmiş bir tanımını gösterir.</p>
+<figure class="listing" id="listing-20-35">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">#[macro_export]
+macro_rules! vec {
+    ( $( $x:expr ),* ) =&gt; {
+        {
+            let mut temp_vec = Vec::new();
+            $(
+                temp_vec.push($x);
+            )*
+            temp_vec
+        }
+    };
+}</code></pre>
+<figcaption><a href="#listing-20-35">Listing 20-35</a>: <code>vec!</code> macro tanımının basitleştirilmiş bir sürümü</figcaption>
+</figure>
+<blockquote>
+<p>Not: Standart kütüphanedeki <code>vec!</code> macro’sunun gerçek tanımı, doğru miktarda belleği önceden ayırmak için kod içerir. Bu kod, örneği daha basit hale getirmek için burada dahil etmediğimiz bir optimizasyondur.</p>
+</blockquote>
+<p><code>#[macro_export]</code> annotation’ı, bu macro’nun tanımlandığı crate kapsama getirildiğinde kullanılabilir hale getirilmesi gerektiğini belirtir. Bu annotation olmadan macro kapsama getirilemez.</p>
+<p>Ardından macro tanımına <code>macro_rules!</code> ve tanımladığımız macro’nun <em>ünlem işareti olmadan</em> adıyla başlarız. Bu durumda <code>vec</code> olan adın ardından, macro tanımının gövdesini belirten süslü parantezler gelir.</p>
+<p><code>vec!</code> gövdesindeki yapı, bir <code>match</code> ifadesinin yapısına benzer. Burada <code>( $( $x:expr ),* )</code> desenine sahip tek bir kolumuz vardır; bunu <code>=&gt;</code> ve bu desenle ilişkili kod bloğu izler. Desen eşleşirse ilişkili kod bloğu üretilir. Bu macro’daki tek desen bu olduğundan, eşleşmenin yalnızca bir geçerli yolu vardır; başka herhangi bir desen bir hatayla sonuçlanır. Daha karmaşık macro’lar birden fazla kola sahip olacaktır.</p>
+<p>Macro tanımlarındaki geçerli desen sözdizimi, Bölüm 19’da ele alınan desen sözdiziminden farklıdır; çünkü macro desenleri değerlerle değil, Rust kod yapısıyla karşılaştırılır. Gelin Liste 20-29’daki desen parçalarının ne anlama geldiğini adım adım inceleyelim; macro desen sözdiziminin tamamı için <a href="../reference/macros-by-example.html">Rust Reference</a> kaynağına bakın.</p>
+<p>İlk olarak, tüm deseni kapsamak için bir çift parantez kullanırız. Macro sisteminde desenle eşleşen Rust kodunu içerecek bir değişken bildirmek için bir dolar işareti (<code>$</code>) kullanırız. Dolar işareti, bunun sıradan bir Rust değişkeni değil, bir macro değişkeni olduğunu açıkça gösterir. Ardından, değiştirme kodunda kullanılmak üzere parantezler içindeki desenle eşleşen değerleri yakalayan bir çift parantez gelir. <code>$()</code> içinde, herhangi bir Rust ifadesiyle eşleşen ve bu ifadeye <code>$x</code> adını veren <code>$x:expr</code> bulunur.</p>
+<p><code>$()</code> ifadesini izleyen virgül, <code>$()</code> içindeki kodla eşleşen kodun her bir örneği arasında birebir virgül ayırıcı karakterinin bulunması gerektiğini belirtir. <code>*</code>, desenin <code>*</code> işaretinden önce gelen şeyin sıfır veya daha fazla örneğiyle eşleştiğini belirtir.</p>
+<p>Bu macro’yu <code>vec![1, 2, 3];</code> ile çağırdığımızda, <code>$x</code> deseni <code>1</code>, <code>2</code> ve <code>3</code> olmak üzere üç ifadeyle üç kez eşleşir.</p>
+<p>Şimdi bu kolla ilişkili kodun gövdesindeki desene bakalım: <code>$()*</code> içindeki <code>temp_vec.push()</code>, desendeki <code>$()</code> ile eşleşen her parça için, desenin eşleştiği sayıya bağlı olarak sıfır veya daha fazla kez üretilir. <code>$x</code>, eşleşen her ifadeyle değiştirilir. Bu macro’yu <code>vec![1, 2, 3];</code> ile çağırdığımızda, bu macro çağrısının yerine üretilen kod aşağıdaki gibi olur:</p>
+<pre><code class="language-rust ignore">{
+    let mut temp_vec = Vec::new();
+    temp_vec.push(1);
+    temp_vec.push(2);
+    temp_vec.push(3);
+    temp_vec
+}</code></pre>
+<p>Herhangi bir türden herhangi bir sayıda argüman alabilen ve belirtilen öğeleri içeren bir vector oluşturmak için kod üretebilen bir macro tanımladık.</p>
+<p>Macro yazma hakkında daha fazla bilgi edinmek için çevrimiçi belgelere ya da Daniel Keep tarafından başlatılan ve Lukas Wirth tarafından sürdürülen <a href="https://veykril.github.io/tlborm/">“The Little Book of Rust Macros”</a> gibi diğer kaynaklara başvurun.</p>
+<h3 id="procedural-macros-for-generating-code-from-attributes"><a class="header" href="#procedural-macros-for-generating-code-from-attributes">Özniteliklerden Kod Üretmek için Prosedürel Macrolar</a></h3>
+<p>Macroların ikinci biçimi, daha çok bir fonksiyon gibi davranan (ve bir tür prosedür olan) prosedürel macrodur. <em>Prosedürel macrolar</em> girdi olarak bir miktar kod alır, bu kod üzerinde işlem yapar ve çıktı olarak bir miktar kod üretir; bildirimsel macroların yaptığı gibi desenlerle eşleştirip kodu başka kodlarla değiştirmez. Üç tür prosedürel macro vardır: özel <code>derive</code>, attribute benzeri ve fonksiyon benzeri; hepsi de benzer biçimde çalışır.</p>
+<p>Prosedürel macro oluştururken tanımların, özel bir crate türüne sahip kendi crate’lerinde bulunması gerekir. Bu, gelecekte ortadan kaldırmayı umduğumuz karmaşık teknik nedenlerden kaynaklanır. Listing 20-36’da, <code>some_attribute</code> değerinin belirli bir macro türünü kullanmak için bir yer tutucu olduğu bir prosedürel macro tanımlamayı gösteriyoruz.</p>
+<figure class="listing" id="listing-20-36">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust ignore">use proc_macro::TokenStream;
+
+#[some_attribute]
+pub fn some_name(input: TokenStream) -&gt; TokenStream {
+}</code></pre>
+<figcaption><a href="#listing-20-36">Listing 20-36</a>: Bir prosedürel macro tanımlama örneği</figcaption>
+</figure>
+<p>Bir prosedürel macroyu tanımlayan fonksiyon, girdi olarak bir <code>TokenStream</code> alır ve çıktı olarak bir <code>TokenStream</code> üretir. <code>TokenStream</code> türü, Rust ile birlikte gelen <code>proc_macro</code> crate’i tarafından tanımlanır ve bir token dizisini temsil eder. Bu, macronun özüdür: Macronun üzerinde işlem yaptığı kaynak kod girdi <code>TokenStream</code>’ini oluşturur, macronun ürettiği kod ise çıktı <code>TokenStream</code>’idir. Fonksiyona ayrıca, oluşturduğumuz prosedürel macro türünü belirten bir attribute eklenmiştir. Aynı crate içinde birden çok türde prosedürel macro bulundurabiliriz.</p>
+<p>Şimdi farklı prosedürel macro türlerine bakalım. Özel bir <code>derive</code> macro ile başlayıp, diğer biçimleri farklı kılan küçük farklılıkları açıklayacağız.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="how-to-write-a-custom-derive-macro"></a></p>
+<h3 id="custom-derive-macros"><a class="header" href="#custom-derive-macros">Özel <code>derive</code> Macro’ları</a></h3>
+<p><code>hello_macro</code> adında bir crate oluşturalım; bu crate, <code>hello_macro</code> adında tek bir ilişkili fonksiyona sahip <code>HelloMacro</code> adlı bir trait tanımlasın. Kullanıcılarımızın her türü için <code>HelloMacro</code> trait’ini implement etmesini sağlamak yerine, bir procedural macro sunacağız; böylece kullanıcılar türlerini <code>#[derive(HelloMacro)]</code> ile işaretleyerek <code>hello_macro</code> fonksiyonunun varsayılan bir implementasyonunu elde edebilecekler. Varsayılan implementasyon <code>Hello, Macro! My name is TypeName!</code> yazdıracak; burada <code>TypeName</code>, bu trait’in tanımlandığı türün adıdır. Bir başka deyişle, başka bir programcının bizim crate’imizi kullanarak Listing 20-37’deki gibi kod yazmasını mümkün kılan bir crate yazacağız.</p>
+<figure class="listing" id="listing-20-37">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile">use hello_macro::HelloMacro;
+use hello_macro_derive::HelloMacro;
+
+#[derive(HelloMacro)]
+struct Pancakes;
+
+fn main() {
+    Pancakes::hello_macro();
+}</code></pre>
+<figcaption><a href="#listing-20-37">Listing 20-37</a>: Crate’imizin bir kullanıcısının procedural macro’muzu kullanırken yazabileceği kod</figcaption>
+</figure>
+<p>İşi bitirdiğimizde bu kod <code>Hello, Macro! My name is Pancakes!</code> yazdıracak. İlk adım, aşağıdaki gibi yeni bir library crate oluşturmaktır:</p>
+<pre><code class="language-console">$ cargo new hello_macro --lib
+</code></pre>
+<p>Sonra, Listing 20-38’de <code>HelloMacro</code> trait’ini ve ilişkili fonksiyonunu tanımlayacağız.</p>
+<figure class="listing" id="listing-20-38">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">pub trait HelloMacro {
+    fn hello_macro();
+}</code></pre>
+<figcaption><a href="#listing-20-38">Listing 20-38</a>: <code>derive</code> macro’suyla kullanacağımız basit bir trait</figcaption>
+</figure>
+<p>Bir trait’imiz ve fonksiyonu var. Bu noktada crate kullanıcımız, Listing 20-39’da olduğu gibi trait’i implement ederek istediği işlevselliğe ulaşabilirdi.</p>
+<figure class="listing" id="listing-20-39">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore">use hello_macro::HelloMacro;
+
+struct Pancakes;
+
+impl HelloMacro for Pancakes {
+    fn hello_macro() {
+        println!("Hello, Macro! My name is Pancakes!");
+    }
+}
+
+fn main() {
+    Pancakes::hello_macro();
+}</code></pre>
+<figcaption><a href="#listing-20-39">Listing 20-39</a>: Kullanıcılar <code>HelloMacro</code> trait’ini elle implement etseydi nasıl görünürdü</figcaption>
+</figure>
+<p>Ancak <code>hello_macro</code> ile kullanmak istedikleri her tür için implementation bloğunu yazmaları gerekirdi; biz onları bu işi yapmaktan kurtarmak istiyoruz.</p>
+<p>Ek olarak, <code>hello_macro</code> fonksiyonuna trait’in implement edildiği türün adını yazdıracak varsayılan bir implementasyon henüz veremeyiz: Rust’ın reflection yetenekleri yoktur, dolayısıyla türün adını çalışma zamanında bulamaz. Derleme zamanında kod üretmek için bir macro’ya ihtiyacımız var.</p>
+<p>Sonraki adım procedural macro’yu tanımlamaktır. Bu metnin yazıldığı sırada procedural macro’ların kendi crate’lerinde bulunması gerekir. Zamanla bu kısıtlama kaldırılabilir. Crate’leri ve macro crate’lerini yapılandırma geleneği şöyledir: <code>foo</code> adlı bir crate için özel bir <code>derive</code> procedural macro crate’i <code>foo_derive</code> olarak adlandırılır. Şimdi <code>hello_macro</code> projemizin içinde <code>hello_macro_derive</code> adlı yeni bir crate başlatalım:</p>
+<pre><code class="language-console">$ cargo new hello_macro_derive --lib
+</code></pre>
+<p>İki crate’imiz sıkı biçimde ilişkilidir, bu yüzden procedural macro crate’ini <code>hello_macro</code> crate’imizin dizini içinde oluşturuyoruz. <code>hello_macro</code> içindeki trait tanımını değiştirirsek, <code>hello_macro_derive</code> içindeki procedural macro implementasyonunu da değiştirmemiz gerekecek. İki crate’in ayrı ayrı yayımlanması gerekecek ve bu crate’leri kullanan programcıların ikisini de bağımlılık olarak ekleyip ikisini de kapsama getirmesi gerekecek. Bunun yerine <code>hello_macro</code> crate’inin <code>hello_macro_derive</code>’ı bağımlılık olarak kullanmasını ve procedural macro kodunu yeniden ihraç etmesini sağlayabilirdik. Ancak projeyi yapılandırma biçimimiz, programcıların <code>derive</code> işlevselliğini istemeseler bile <code>hello_macro</code>’yu kullanabilmesini mümkün kılar.</p>
+<p><code>hello_macro_derive</code> crate’ini procedural macro crate’i olarak bildirmemiz gerekiyor. Birazdan göreceğiniz gibi <code>syn</code> ve <code>quote</code> crate’lerinin işlevselliğine de ihtiyacımız olacak, bu yüzden bunları bağımlılık olarak eklememiz gerekiyor. <code>hello_macro_derive</code> için <em>Cargo.toml</em> dosyasına aşağıdakileri ekleyin:</p>
+<figure class="listing">
+<span class="file-name">Filename: hello_macro_derive/Cargo.toml</span>
+<pre><code class="language-toml">[lib]
+proc-macro = true
+
+[dependencies]
+syn = "2.0"
+quote = "1.0"
+</code></pre>
+</figure>
+<p>Procedural macro’yu tanımlamaya başlamak için Listing 20-40’taki kodu <code>hello_macro_derive</code> crate’inizin <em>src/lib.rs</em> dosyasına yerleştirin. Bu kodun, <code>impl_hello_macro</code> fonksiyonu için bir tanım ekleyene kadar derlenmeyeceğini unutmayın.</p>
+<figure class="listing" id="listing-20-40">
+<span class="file-name">Filename: hello_macro_derive/src/lib.rs</span>
+<pre><code class="language-rust ignore does_not_compile">use proc_macro::TokenStream;
+use quote::quote;
+
+#[proc_macro_derive(HelloMacro)]
+pub fn hello_macro_derive(input: TokenStream) -&gt; TokenStream {
+    // Construct a representation of Rust code as a syntax tree
+    // that we can manipulate.
+    let ast = syn::parse(input).unwrap();
+
+    // Build the trait implementation.
+    impl_hello_macro(&amp;ast)
+}</code></pre>
+<figcaption><a href="#listing-20-40">Listing 20-40</a>: Çoğu procedural macro crate’inin Rust kodunu işlemek için gereksinim duyacağı kod</figcaption>
+</figure>
+<p>Kodu, <code>TokenStream</code>’i ayrıştırmaktan sorumlu <code>hello_macro_derive</code> fonksiyonu ile sözdizimi ağacını dönüştürmekten sorumlu <code>impl_hello_macro</code> fonksiyonuna böldüğümüze dikkat edin: Bu, procedural macro yazmayı daha kolay hale getirir. Dış fonksiyondaki kod (bu durumda <code>hello_macro_derive</code>) gördüğünüz ya da oluşturduğunuz neredeyse her procedural macro crate’inde aynı olacaktır. İç fonksiyonun gövdesinde belirttiğiniz kod (bu durumda <code>impl_hello_macro</code>) ise procedural macro’nuzun amacına göre farklılık gösterecektir.</p>
+<p>Üç yeni crate tanıttık: <code>proc_macro</code>, <a href="https://crates.io/crates/syn"><code>syn</code></a><!-- ignore --> ve <a href="https://crates.io/crates/quote"><code>quote</code></a><!-- ignore -->. <code>proc_macro</code> crate’i Rust ile birlikte gelir, bu yüzden onu <em>Cargo.toml</em> içindeki bağımlılıklara eklememiz gerekmedi. <code>proc_macro</code> crate’i, kendi kodumuzdan Rust kodunu okumamıza ve değiştirmemize olanak tanıyan derleyici API’sidir.</p>
+<p><code>syn</code> crate’i, Rust kodunu bir string’den alıp üzerinde işlem yapabileceğimiz bir veri yapısına ayrıştırır. <code>quote</code> crate’i ise <code>syn</code> veri yapılarını tekrar Rust koduna çevirir. Bu crate’ler, işlemek isteyebileceğimiz her tür Rust kodunu ayrıştırmayı çok daha basit hale getirir: Rust kodu için eksiksiz bir ayrıştırıcı yazmak kolay bir iş değildir.</p>
+<p><code>hello_macro_derive</code> fonksiyonu, kütüphanemizin bir kullanıcısı bir tür üzerinde <code>#[derive(HelloMacro)]</code> belirttiğinde çağrılacaktır. Bu mümkündür çünkü burada <code>hello_macro_derive</code> fonksiyonunu <code>proc_macro_derive</code> ile işaretledik ve trait adımızla eşleşen <code>HelloMacro</code> adını belirttik; bu, çoğu procedural macro’nun izlediği gelenektir.</p>
+<p><code>hello_macro_derive</code> fonksiyonu ilk olarak <code>input</code>’u bir <code>TokenStream</code>’den, yorumlayıp üzerinde işlem yapabileceğimiz bir veri yapısına dönüştürür. İşte burada <code>syn</code> devreye girer. <code>syn</code> içindeki <code>parse</code> fonksiyonu bir <code>TokenStream</code> alır ve ayrıştırılmış Rust kodunu temsil eden bir <code>DeriveInput</code> struct’ı döndürür. Listing 20-41, <code>struct Pancakes;</code> string’ini ayrıştırdığımızda elde ettiğimiz <code>DeriveInput</code> struct’ının ilgili kısımlarını gösterir.</p>
+<figure class="listing" id="listing-20-41">
+<pre><code class="language-rust ignore">DeriveInput {
+    // --kısaltıldı--
+
+    ident: Ident {
+        ident: "Pancakes",
+        span: #0 bytes(95..103)
+    },
+    data: Struct(
+        DataStruct {
+            struct_token: Struct,
+            fields: Unit,
+            semi_token: Some(
+                Semi
+            )
+        }
+    )
+}</code></pre>
+<figcaption><a href="#listing-20-41">Listing 20-41</a>: Listing 20-37’de macro’nun attribute’una sahip kodu ayrıştırdığımızda elde ettiğimiz <code>DeriveInput</code> örneği</figcaption>
+</figure>
+<p>Bu struct’ın alanları, ayrıştırdığımız Rust kodunun, <code>ident</code> değeri (<em>identifier</em>, yani ad) <code>Pancakes</code> olan bir unit struct olduğunu gösterir. Bu struct’ta her türlü Rust kodunu tanımlamak için daha fazla alan vardır; daha fazla bilgi için <a href="https://docs.rs/syn/2.0/syn/struct.DeriveInput.html"><code>syn</code> belgelerindeki <code>DeriveInput</code></a> bölümüne bakın.</p>
+<p>Yakında, eklemek istediğimiz yeni Rust kodunu oluşturacağımız <code>impl_hello_macro</code> fonksiyonunu tanımlayacağız. Ancak bunu yapmadan önce, <code>derive</code> macro’muzun çıktısının da bir <code>TokenStream</code> olduğunu unutmayın. Döndürülen <code>TokenStream</code>, crate kullanıcılarımızın yazdığı koda eklenir; böylece kendi crate’lerini derlediklerinde, değiştirilmiş <code>TokenStream</code> içinde sağladığımız ek işlevselliği elde ederler.</p>
+<p>Burada <code>syn::parse</code> fonksiyonuna yapılan çağrı başarısız olursa <code>hello_macro_derive</code> fonksiyonunun panic oluşturması için <code>unwrap</code> çağırdığımızı fark etmiş olabilirsiniz. Procedural macro’muzun hatalarda panic oluşturması gereklidir, çünkü <code>proc_macro_derive</code> fonksiyonları procedural macro API’sine uymak için <code>Result</code> yerine <code>TokenStream</code> döndürmelidir. Bu örneği <code>unwrap</code> kullanarak basitleştirdik; üretim kodunda nelerin yanlış gittiğine dair daha spesifik hata mesajları sağlamak için <code>panic!</code> veya <code>expect</code> kullanmalısınız.</p>
+<p>Artık açıklama eklenmiş Rust kodunu bir <code>TokenStream</code>’den <code>DeriveInput</code> örneğine dönüştüren koda sahip olduğumuza göre, Listing 20-42’de gösterildiği gibi açıklama eklenmiş tür üzerinde <code>HelloMacro</code> trait’ini uygulayan kodu oluşturalım.</p>
+<figure class="listing" id="listing-20-42">
+<span class="file-name">Filename: hello_macro_derive/src/lib.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use proc_macro::TokenStream;
+</span><span class="boring">use quote::quote;
+</span><span class="boring">
+</span><span class="boring">#[proc_macro_derive(HelloMacro)]
+</span><span class="boring">pub fn hello_macro_derive(input: TokenStream) -&gt; TokenStream {
+</span><span class="boring">    // Construct a representation of Rust code as a syntax tree
+</span><span class="boring">    // that we can manipulate
+</span><span class="boring">    let ast = syn::parse(input).unwrap();
+</span><span class="boring">
+</span><span class="boring">    // Build the trait implementation
+</span><span class="boring">    impl_hello_macro(&amp;ast)
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn impl_hello_macro(ast: &amp;syn::DeriveInput) -&gt; TokenStream {
+    let name = &amp;ast.ident;
+    let generated = quote! {
+        impl HelloMacro for #name {
+            fn hello_macro() {
+                println!("Hello, Macro! My name is {}!", stringify!(#name));
+            }
+        }
+    };
+    generated.into()
+}</code></pre>
+<figcaption><a href="#listing-20-42">Listing 20-42</a>: Ayrıştırılmış Rust kodunu kullanarak <code>HelloMacro</code> trait’ini uygulama</figcaption>
+</figure>
+<p><code>ast.ident</code> kullanarak açıklama eklenmiş türün adını (identifier) içeren bir <code>Ident</code> struct örneği elde ederiz. Listing 20-41’deki struct, Listing 20-37’deki kod üzerinde <code>impl_hello_macro</code> fonksiyonunu çalıştırdığımızda elde ettiğimiz <code>ident</code> değerinin, <code>ident</code> alanı <code>"Pancakes"</code> değerine sahip olacağını gösterir. Dolayısıyla Listing 20-42’deki <code>name</code> değişkeni, yazdırıldığında Listing 20-37’deki struct’ın adı olan <code>"Pancakes"</code> string’ini verecek bir <code>Ident</code> struct örneği içerecektir.</p>
+<p><code>quote!</code> macro’su, döndürmek istediğimiz Rust kodunu tanımlamamıza olanak tanır. Derleyici, <code>quote!</code> macro’sunun yürütülmesinin doğrudan sonucundan farklı bir şey bekler; bu nedenle onu bir <code>TokenStream</code>’e dönüştürmemiz gerekir. Bunu, bu ara gösterimi tüketen ve gereken <code>TokenStream</code> türünde bir değer döndüren <code>into</code> yöntemini çağırarak yaparız.</p>
+<p><code>quote!</code> macro’su ayrıca çok hoş şablonlama mekanizmaları sunar: <code>#name</code> yazabiliriz ve <code>quote!</code> bunu <code>name</code> değişkenindeki değerle değiştirir. Normal macroların çalışma biçimine benzer şekilde tekrarlama bile yapabilirsiniz. Ayrıntılı bir giriş için <a href="https://docs.rs/quote"><code>quote</code> crate’inin belgelerine</a> göz atın.</p>
+<p>Procedural macro’muzun, kullanıcının açıklama eklediği tür için <code>HelloMacro</code> trait’imizin bir uygulamasını oluşturmasını istiyoruz; bunu <code>#name</code> kullanarak elde edebiliriz. Trait uygulamasında, gövdesi sağlamak istediğimiz işlevselliği içeren tek bir <code>hello_macro</code> fonksiyonu vardır: <code>Hello, Macro! My name is</code> yazdırmak ve ardından açıklama eklenmiş türün adını yazdırmak.</p>
+<p>Burada kullanılan <code>stringify!</code> macro’su Rust’a yerleşiktir. <code>1 + 2</code> gibi bir Rust ifadesini alır ve derleme sırasında ifadeyi <code>"1 + 2"</code> gibi bir string literal’e dönüştürür. Bu, ifadeyi değerlendirip ardından sonucu bir <code>String</code>’e dönüştüren <code>format!</code> veya <code>println!</code> macrolarından farklıdır. <code>#name</code> girdisinin birebir yazdırılacak bir ifade olma olasılığı vardır, bu nedenle <code>stringify!</code> kullanırız. <code>stringify!</code> kullanmak ayrıca <code>#name</code> değerini derleme sırasında bir string literal’e dönüştürerek bir bellek tahsisinden tasarruf sağlar.</p>
+<p>Bu noktada <code>cargo build</code>, hem <code>hello_macro</code> hem de <code>hello_macro_derive</code> için başarıyla tamamlanmalıdır. Procedural macro’yu iş başında görmek için bu crate’leri Listing 20-37’deki koda bağlayalım! <code>cargo new pancakes</code> kullanarak <em>projects</em> dizininizde yeni bir binary proje oluşturun. <code>hello_macro</code> ve <code>hello_macro_derive</code> crate’lerini <code>pancakes</code> crate’inin <em>Cargo.toml</em> dosyasına bağımlılık olarak eklememiz gerekir. <code>hello_macro</code> ve <code>hello_macro_derive</code> sürümlerinizi <a href="https://crates.io/">crates.io</a><!-- ignore --> üzerinde yayımlıyorsanız, bunlar normal bağımlılıklar olur; yayımlamıyorsanız, bunları aşağıdaki gibi <code>path</code> bağımlılıkları olarak belirtebilirsiniz:</p>
+<pre><code class="language-toml">[dependencies]
+hello_macro = { path = "../hello_macro" }
+hello_macro_derive = { path = "../hello_macro/hello_macro_derive" }
+</code></pre>
+<p>Listing 20-37’deki kodu <em>src/main.rs</em> dosyasına koyun ve <code>cargo run</code> çalıştırın: <code>Hello, Macro! My name is Pancakes!</code> yazdırmalıdır. Procedural macro’dan gelen <code>HelloMacro</code> trait uygulaması, <code>pancakes</code> crate’inin bunu uygulamasına gerek kalmadan dahil edildi; <code>#[derive(HelloMacro)]</code> trait uygulamasını ekledi.</p>
+<p>Şimdi, diğer procedural macro türlerinin özel <code>derive</code> macrolarından nasıl farklı olduğunu inceleyelim.</p>
+<h3 id="attribute-like-macros"><a class="header" href="#attribute-like-macros">Attribute Benzeri Macro’lar</a></h3>
+<p>Attribute benzeri macro’lar, özel <code>derive</code> macro’larına benzer; ancak <code>derive</code> attribute’u için kod üretmek yerine yeni attribute’lar oluşturmanıza olanak tanır. Ayrıca daha esnektirler: <code>derive</code> yalnızca struct ve enum’lar için çalışırken, attribute’lar fonksiyonlar gibi diğer öğelere de uygulanabilir. İşte attribute benzeri bir macro kullanımına bir örnek. Bir web uygulaması framework’ü kullanırken fonksiyonları işaretleyen <code>route</code> adında bir attribute’unuz olduğunu varsayalım:</p>
+<pre><code class="language-rust ignore">#[route(GET, "/")]
+fn index() {</code></pre>
+<p>Bu <code>#[route]</code> attribute’u framework tarafından bir procedural macro olarak tanımlanır. Macro tanım fonksiyonunun imzası şöyle görünür:</p>
+<pre><code class="language-rust ignore">#[proc_macro_attribute]
+pub fn route(attr: TokenStream, item: TokenStream) -&gt; TokenStream {</code></pre>
+<p>Burada <code>TokenStream</code> türünde iki parametremiz var. Birincisi attribute’un içeriği için: <code>GET, "/"</code> kısmı. İkincisi ise attribute’un eklendiği öğenin gövdesi için: bu durumda <code>fn index() {}</code> ve fonksiyonun gövdesinin geri kalanı.</p>
+<p>Bunun dışında attribute benzeri macro’lar, özel <code>derive</code> macro’larıyla aynı şekilde çalışır: <code>proc-macro</code> crate türüne sahip bir crate oluşturur ve istediğiniz kodu üreten bir fonksiyonu impl edersiniz!</p>
+<h3 id="function-like-macros"><a class="header" href="#function-like-macros">İşlev Benzeri Macro’lar</a></h3>
+<p>İşlev benzeri macro’lar, işlev çağrılarına benzeyen macro’lar tanımlar. <code>macro_rules!</code> macro’larına benzer şekilde, işlevlerden daha esnektirler; örneğin bilinmeyen sayıda argüman alabilirler. Ancak <code>macro_rules!</code> macro’ları yalnızca daha önce <a href="#declarative-macros-with-macro_rules-for-general-metaprogramming">“Genel Metaprogramlama için Bildirimsel Macro’lar”</a><!-- ignore --> bölümünde ele aldığımız match benzeri sözdizimi kullanılarak tanımlanabilir. İşlev benzeri macro’lar bir <code>TokenStream</code> parametresi alır ve tanımları, diğer iki tür prosedürel macro’nun yaptığı gibi Rust kodu kullanarak bu <code>TokenStream</code>’i manipüle eder. İşlev benzeri bir macro’ya örnek olarak aşağıdaki gibi çağrılabilen bir <code>sql!</code> macro’su gösterilebilir:</p>
+<pre><code class="language-rust ignore">let sql = sql!(SELECT * FROM posts WHERE id=1);</code></pre>
+<p>Bu macro, içindeki SQL ifadesini ayrıştırıp sözdizimsel olarak doğru olduğunu kontrol ederdi; bu, bir <code>macro_rules!</code> macro’sunun yapabileceğinden çok daha karmaşık bir işlemedir. <code>sql!</code> macro’su şu şekilde tanımlanırdı:</p>
+<pre><code class="language-rust ignore">#[proc_macro]
+pub fn sql(input: TokenStream) -&gt; TokenStream {</code></pre>
+<p>Bu tanım, özel <code>derive</code> macro’sunun imzasına benzer: Parantezlerin içindeki token’ları alır ve üretmek istediğimiz kodu döndürürüz.</p>
+<h2 id="summary"><a class="header" href="#summary">Özet</a></h2>
+<p>Vay be! Artık araç kutunuzda, büyük olasılıkla sık kullanmayacağınız ancak çok özel durumlarda kullanılabilir olduklarını bileceğiniz bazı Rust özellikleri var. Birkaç karmaşık konuyu ele aldık; böylece hata mesajı önerilerinde ya da başkalarının kodunda bunlarla karşılaştığınızda bu kavramları ve sözdizimini tanıyabileceksiniz. Bu bölümü, çözümlere ulaşmanızda size yol gösterecek bir başvuru kaynağı olarak kullanın.</p>
+<p>Şimdi, kitap boyunca ele aldığımız her şeyi pratiğe dökecek ve bir proje daha yapacağız!</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch20-04-advanced-functions-and-closures.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch21-00-final-project-a-web-server.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch20-04-advanced-functions-and-closures.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch21-00-final-project-a-web-server.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

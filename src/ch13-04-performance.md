@@ -2,56 +2,27 @@
 
 <a id="comparing-performance-loops-vs-iterators"></a>
 
-## Performance in Loops vs. Iterators
+## Döngüler ve Iterator'lar Arasındaki Performans {#performance-in-loops-vs-iterators}
 
-To determine whether to use loops or iterators, you need to know which
-implementation is faster: the version of the `search` function with an explicit
-`for` loop or the version with iterators.
+Döngü mü yoksa iterator mu kullanacağınıza karar vermek için hangi uygulamanın daha hızlı olduğunu bilmeniz gerekir: `search` fonksiyonunun açık bir `for` döngüsü kullanan sürümü mü, yoksa iterator'ları kullanan sürümü mü.
 
-We ran a benchmark by loading the entire contents of _The Adventures of
-Sherlock Holmes_ by Sir Arthur Conan Doyle into a `String` and looking for the
-word _the_ in the contents. Here are the results of the benchmark on the
-version of `search` using the `for` loop and the version using iterators:
+Sir Arthur Conan Doyle'un *Sherlock Holmes'un Maceraları* kitabının tüm içeriğini bir `String` içine yükleyip içerikte _the_ kelimesini arayarak bir benchmark çalıştırdık. Aşağıda, `search` fonksiyonunun `for` döngüsü kullanan sürümü ile iterator'ları kullanan sürümü üzerinde yapılan benchmark'ın sonuçlarını bulabilirsiniz:
 
 ```text
 test bench_search_for  ... bench:  19,620,300 ns/iter (+/- 915,700)
 test bench_search_iter ... bench:  19,234,900 ns/iter (+/- 657,200)
 ```
 
-The two implementations have similar performance! We won’t explain the
-benchmark code here because the point is not to prove that the two versions
-are equivalent but to get a general sense of how these two implementations
-compare performance-wise.
+İki uygulamanın performansı birbirine benzer! Benchmark kodunu burada açıklamayacağız, çünkü buradaki amaç iki sürümün eşdeğer olduğunu kanıtlamak değil, bu iki uygulamanın performans açısından nasıl karşılaştığını genel hatlarıyla görmektir.
 
-For a more comprehensive benchmark, you should check using various texts of
-various sizes as the `contents`, different words and words of different lengths
-as the `query`, and all kinds of other variations. The point is this:
-Iterators, although a high-level abstraction, get compiled down to roughly the
-same code as if you’d written the lower-level code yourself. Iterators are one
-of Rust’s _zero-cost abstractions_, by which we mean that using the abstraction
-imposes no additional runtime overhead. This is analogous to how Bjarne
-Stroustrup, the original designer and implementor of C++, defines
-zero-overhead in his 2012 ETAPS keynote presentation “Foundations of C++”:
+Daha kapsamlı bir benchmark için `contents` olarak farklı boyutlardaki çeşitli metinleri, `query` olarak farklı kelimeleri ve farklı uzunluktaki kelimeleri ve bunun gibi her türlü varyasyonu denemelisiniz. Buradaki asıl nokta şudur: Iterator'lar üst düzey bir soyutlama olsalar da, alt düzey kodu kendiniz yazmış olsaydınız elde edeceğiniz koda yaklaşık olarak aynı şekilde derlenirler. Iterator'lar Rust'ın _sıfır maliyetli soyutlamalarından_ biridir; bu da soyutlamayı kullanmanın ek bir çalışma zamanı yükü getirmediği anlamına gelir. Bu, C++'ın ilk tasarımcısı ve uygulayıcısı Bjarne Stroustrup'un 2012 ETAPS açılış konuşması olan "Foundations of C++"da sıfır ek yükü tanımlamasına benzer:
 
-> In general, C++ implementations obey the zero-overhead principle: What you
-> don’t use, you don’t pay for. And further: What you do use, you couldn’t hand
-> code any better.
+> Genel olarak C++ uygulamaları sıfır ek yük ilkesine uyar: Kullanmadığınız şeyin bedelini ödemezsiniz. Dahası: Kullandığınız şeyi elle daha iyi kodlayamazdınız.
 
-In many cases, Rust code using iterators compiles to the same assembly you’d
-write by hand. Optimizations such as loop unrolling and eliminating bounds
-checking on array access apply and make the resultant code extremely efficient.
-Now that you know this, you can use iterators and closures without fear! They
-make code seem like it’s higher level but don’t impose a runtime performance
-penalty for doing so.
+Pek çok durumda iterator'ları kullanan Rust kodu, elle yazacağınız aynı assembly koduna derlenir. Döngü açma (loop unrolling) ve dizi erişimindeki sınır denetimini ortadan kaldırma gibi optimizasyonlar uygulanır ve ortaya çıkan kodu son derece verimli hale getirir. Bunu artık bildiğinize göre, iterator'ları ve closure'ları korkmadan kullanabilirsiniz! Kodun daha üst düzey görünmesini sağlarlar, ancak bunu yaparken çalışma zamanı performansına bir ceza uygulamazlar.
 
-## Summary
+## Özet {#summary}
 
-Closures and iterators are Rust features inspired by functional programming
-language ideas. They contribute to Rust’s capability to clearly express
-high-level ideas at low-level performance. The implementations of closures and
-iterators are such that runtime performance is not affected. This is part of
-Rust’s goal to strive to provide zero-cost abstractions.
+Closure'lar ve iterator'lar, fonksiyonel programlama dillerinin fikirlerinden esinlenilmiş Rust özellikleridir. Rust'ın üst düzey fikirleri düşük seviyeli performansla net biçimde ifade edebilme yeteneğine katkıda bulunurlar. Closure'ların ve iterator'ların implementasyonları öyle tasarlanmıştır ki çalışma zamanı performansı etkilenmez. Bu, Rust'ın zero-cost abstractions sunma çabasının bir parçasıdır.
 
-Now that we’ve improved the expressiveness of our I/O project, let’s look at
-some more features of `cargo` that will help us share the project with the
-world.
+I/O projemizin ifade gücünü artırdığımıza göre, şimdi projeyi dünyayla paylaşmamıza yardımcı olacak `cargo` özelliklerinden bazılarına bakalım.

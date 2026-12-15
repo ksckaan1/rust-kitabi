@@ -1,0 +1,878 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Nesne Yönelimli Bir Tasarım Deseni Uygulamak - The Rust Programming Language</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-b73713ca.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-4daf6f15.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Rust Programming Language</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="implementing-an-object-oriented-design-pattern"><a class="header" href="#implementing-an-object-oriented-design-pattern">Nesne Yönelimli Bir Tasarım Desenini Uygulamak</a></h2>
+<p><em>state pattern</em>, nesne yönelimli bir tasarım desenidir. Desenin özü, bir değerin
+içsel olarak sahip olabileceği bir dizi durumu tanımlamamızdır. Durumlar bir
+dizi <em>state object</em> ile temsil edilir ve değerin davranışı içinde bulunduğu
+duruma göre değişir. Burada, durumunu tutan bir alana sahip olan ve bu alanın
+“taslak,” “inceleme” ya da “yayımlandı” kümesinden bir state object olacağı bir
+blog yazısı struct’ı örneği üzerinden ilerleyeceğiz.</p>
+<p>State object’ler işlevselliği paylaşır: Rust’ta elbette nesneler ve kalıtım yerine
+struct’lar ve trait’ler kullanırız. Her state object kendi davranışından ve
+başka bir duruma ne zaman geçmesi gerektiğini yönetmekten sorumludur. Bir state
+object tutan değer, durumların farklı davranışlarından ya da durumlar arasında
+ne zaman geçiş yapılacağından hiçbir şey bilmez.</p>
+<p>State pattern’i kullanmanın avantajı, programın iş gereksinimleri değiştiğinde,
+durumu tutan değerin kodunu ya da bu değeri kullanan kodu değiştirmemize gerek
+kalmamasıdır. Yalnızca kurallarını değiştirmek için state object’lerden birinin
+içindeki kodu güncellememiz ya da belki daha fazla state object eklememiz
+yeterlidir.</p>
+<p>Önce state pattern’i daha geleneksel, nesne yönelimli bir biçimde
+uygulayacağız. Ardından Rust’ta biraz daha doğal olan bir yaklaşım kullanacağız.
+Gelin, state pattern’i kullanarak adım adım bir blog yazısı iş akışı
+uygulamaya başlayalım.</p>
+<p>Son işlevsellik şöyle görünecek:</p>
+<ol>
+<li>Bir blog yazısı boş bir taslak olarak başlar.</li>
+<li>Taslak tamamlandığında yazının incelenmesi istenir.</li>
+<li>Yazı onaylandığında yayımlanır.</li>
+<li>Yalnızca yayımlanmış blog yazıları içeriği yazdırılmak üzere döndürür; böylece
+onaylanmamış yazılar yanlışlıkla yayımlanamaz.</li>
+</ol>
+<p>Bir yazı üzerinde denenmesi muhtemel diğer tüm değişikliklerin hiçbir etkisi
+olmamalıdır. Örneğin, inceleme istemeden önce bir taslak blog yazısını onaylamaya
+çalışırsak, yazı yayımlanmamış bir taslak olarak kalmalıdır.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="a-traditional-object-oriented-attempt"></a></p>
+<h3 id="attempting-traditional-object-oriented-style"><a class="header" href="#attempting-traditional-object-oriented-style">Geleneksel Nesne Yönelimli Üslubu Denemek</a></h3>
+<p>Aynı problemi çözmek için kodu yapılandırmanın, her biri farklı ödünleşimlere sahip sonsuz yolu vardır. Bu bölümdeki uygulama, daha çok geleneksel nesne yönelimli bir üsluptur; bu üslubu Rust’ta yazmak mümkündür ancak Rust’ın bazı güçlü yanlarından yararlanmaz. Daha sonra, hâlâ nesne yönelimli tasarım desenini kullanan ama nesne yönelimli deneyimi olan programcılara daha az tanıdık gelebilecek şekilde yapılandırılmış farklı bir çözüm göstereceğiz. Rust kodunu diğer dillerdeki koddan farklı tasarlamanın ödünleşimlerini deneyimlemek için iki çözümü karşılaştıracağız.</p>
+<p>Listing 18-11 bu iş akışını kod biçiminde gösterir: Bu, <code>blog</code> adlı bir library crate’inde uygulayacağımız API’nin örnek bir kullanımıdır. <code>blog</code> crate’ini henüz uygulamadığımız için bu kod henüz derlenmeyecektir.</p>
+<figure class="listing" id="listing-18-11">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile">use blog::Post;
+
+fn main() {
+    let mut post = Post::new();
+
+    post.add_text("I ate a salad for lunch today");
+    assert_eq!("", post.content());
+
+    post.request_review();
+    assert_eq!("", post.content());
+
+    post.approve();
+    assert_eq!("I ate a salad for lunch today", post.content());
+}</code></pre>
+<figcaption><a href="#listing-18-11">Listing 18-11</a>: <code>blog</code> crate’imizin sahip olmasını istediğimiz davranışı gösteren kod</figcaption>
+</figure>
+<p>Kullanıcının <code>Post::new</code> ile yeni bir taslak blog yazısı oluşturmasına izin vermek istiyoruz. Blog yazısına metin eklenmesine izin vermek istiyoruz. Onaydan önce yazının içeriğini hemen almaya çalışırsak, yazı hâlâ taslak olduğu için herhangi bir metin almamalıyız. Gösterme amacıyla koda <code>assert_eq!</code> ekledik. Bunun için harika bir unit test, taslak bir blog yazısının <code>content</code> metodundan boş bir string döndürdüğünü doğrulamak olurdu, ancak bu örnek için test yazmayacağız.</p>
+<p>Ardından, yazı için bir inceleme talebini etkinleştirmek istiyoruz ve inceleme beklenirken <code>content</code> metodunun boş bir string döndürmesini istiyoruz. Yazı onay aldığında yayımlanmalıdır; yani <code>content</code> çağrıldığında yazının metni döndürülecektir.</p>
+<p>Crate’ten etkileşimde bulunduğumuz tek türün <code>Post</code> türü olduğuna dikkat edin. Bu tür, state pattern’i kullanacak ve bir yazının bulunabileceği çeşitli durumları—taslak, inceleme veya yayımlanmış—temsil eden üç state nesnesinden biri olacak bir değer tutacaktır. Bir durumdan diğerine geçiş, <code>Post</code> türü içinde dahili olarak yönetilecektir. Durumlar, kütüphanemizin kullanıcılarının <code>Post</code> örneği üzerinde çağırdığı metodlara yanıt olarak değişir, ancak kullanıcıların durum değişikliklerini doğrudan yönetmesi gerekmez. Ayrıca kullanıcılar, bir yazıyı incelenmeden önce yayımlamak gibi durumlarla ilgili hata yapamazlar.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="defining-post-and-creating-a-new-instance-in-the-draft-state"></a></p>
+<h4 id="defining-post-and-creating-a-new-instance"><a class="header" href="#defining-post-and-creating-a-new-instance"><code>Post</code> Tanımlama ve Yeni Bir Örnek Oluşturma</a></h4>
+<p>Kütüphanenin implementasyonuna başlayalım! Bir miktar içerik tutan bir public <code>Post</code> struct’ına ihtiyacımız olduğunu biliyoruz; bu yüzden Listing 18-12’de gösterildiği gibi struct’ın tanımıyla ve <code>Post</code> örneği oluşturan ilişkili bir public <code>new</code> fonksiyonuyla başlayacağız. Ayrıca bir <code>Post</code> için tüm durum (state) nesnelerinin sahip olması gereken davranışı tanımlayacak özel bir <code>State</code> trait’i de oluşturacağız.</p>
+<p>Ardından <code>Post</code>, durum nesnesini tutmak için <code>state</code> adlı özel bir alanda bir <code>Option&lt;T&gt;</code> içinde <code>Box&lt;dyn State&gt;</code> trait object’i barındıracak. <code>Option&lt;T&gt;</code>’nin neden gerekli olduğunu birazdan göreceksiniz.</p>
+<figure class="listing" id="listing-18-12">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">pub struct Post {
+    state: Option&lt;Box&lt;dyn State&gt;&gt;,
+    content: String,
+}
+
+impl Post {
+    pub fn new() -&gt; Post {
+        Post {
+            state: Some(Box::new(Draft {})),
+            content: String::new(),
+        }
+    }
+}
+
+trait State {}
+
+struct Draft {}
+
+impl State for Draft {}</code></pre>
+<figcaption><a href="#listing-18-12">Listing 18-12</a>: Yeni bir <code>Post</code> örneği oluşturan bir <code>new</code> fonksiyonu, bir <code>State</code> trait’i ve bir <code>Draft</code> struct’ıyla birlikte <code>Post</code> struct’ının tanımı</figcaption>
+</figure>
+<p><code>State</code> trait’i, farklı gönderi (post) durumlarının paylaştığı davranışı tanımlar. Durum nesneleri <code>Draft</code>, <code>PendingReview</code> ve <code>Published</code>’tir ve hepsi <code>State</code> trait’ini implemente edecektir. Şimdilik trait’in hiçbir metodu yok ve yalnızca <code>Draft</code> durumunu tanımlayarak başlayacağız, çünkü bir gönderinin başlangıçta bulunmasını istediğimiz durum budur.</p>
+<p>Yeni bir <code>Post</code> oluşturduğumuzda, <code>state</code> alanını bir <code>Box</code> barındıran bir <code>Some</code> değerine ayarlarız. Bu <code>Box</code>, <code>Draft</code> struct’ının yeni bir örneğini işaret eder. Bu, ne zaman yeni bir <code>Post</code> örneği oluştursak onun bir taslak (draft) olarak başlayacağını garanti eder. <code>Post</code>’un <code>state</code> alanı özel olduğundan, bir <code>Post</code>’u başka herhangi bir durumda oluşturmanın hiçbir yolu yoktur! <code>Post::new</code> fonksiyonunda <code>content</code> alanını yeni, boş bir <code>String</code> olarak ayarlarız.</p>
+<h4 id="storing-the-text-of-the-post-content"><a class="header" href="#storing-the-text-of-the-post-content">Gönderi İçeriğinin Metnini Saklama</a></h4>
+<p>Listing 18-11’de, <code>add_text</code> adlı bir metodu çağırabilmek ve ona blog gönderisinin metin içeriği olarak eklenecek bir <code>&amp;str</code> geçirebilmek istediğimizi görmüştük. Bunu, <code>content</code> alanını <code>pub</code> olarak açığa çıkarmak yerine bir metot olarak uyguluyoruz; böylece daha sonra <code>content</code> alanının verilerinin nasıl okunacağını kontrol edecek bir metot uygulayabiliriz. <code>add_text</code> metodu oldukça basittir, bu yüzden Listing 18-13’teki uygulamayı <code>impl Post</code> bloğuna ekleyelim.</p>
+<figure class="listing" id="listing-18-13">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub struct Post {
+</span><span class="boring">    state: Option&lt;Box&lt;dyn State&gt;&gt;,
+</span><span class="boring">    content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Post {
+    // --snip--
+<span class="boring">    pub fn new() -&gt; Post {
+</span><span class="boring">        Post {
+</span><span class="boring">            state: Some(Box::new(Draft {})),
+</span><span class="boring">            content: String::new(),
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    pub fn add_text(&amp;mut self, text: &amp;str) {
+        self.content.push_str(text);
+    }
+}
+<span class="boring">
+</span><span class="boring">trait State {}
+</span><span class="boring">
+</span><span class="boring">struct Draft {}
+</span><span class="boring">
+</span><span class="boring">impl State for Draft {}</span></code></pre>
+<figcaption><a href="#listing-18-13">Listing 18-13</a>: Bir gönderinin <code>content</code> alanına metin eklemek için <code>add_text</code> metodunu uygulama</figcaption>
+</figure>
+<p><code>add_text</code> metodu <code>self</code>e değiştirilebilir bir reference alır, çünkü <code>add_text</code> çağırdığımız <code>Post</code> örneğini değiştiriyoruz. Ardından <code>content</code> içindeki <code>String</code> üzerinde <code>push_str</code> çağırır ve kaydedilmiş <code>content</code>e eklemek için <code>text</code> argümanını geçiririz. Bu davranış, gönderinin içinde bulunduğu duruma bağlı değildir; dolayısıyla state pattern’in bir parçası değildir. <code>add_text</code> metodu <code>state</code> alanıyla hiç etkileşime girmez, ancak desteklemek istediğimiz davranışın bir parçasıdır.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="ensuring-the-content-of-a-draft-post-is-empty"></a></p>
+<h4 id="ensuring-that-the-content-of-a-draft-post-is-empty"><a class="header" href="#ensuring-that-the-content-of-a-draft-post-is-empty">Taslak Gönderinin İçeriğinin Boş Olduğundan Emin Olmak</a></h4>
+<p><code>add_text</code> çağrısı yapıp gönderimize bir miktar içerik ekledikten sonra bile, gönderi hâlâ taslak durumunda olduğu için <code>content</code> metodunun boş bir string slice döndürmesini istiyoruz; Listing 18-11’deki ilk <code>assert_eq!</code> bunu göstermektedir. Şimdilik <code>content</code> metodunu bu gereksinimi karşılayacak en basit biçimde uygulayalım: her zaman boş bir string slice döndürmek. Gönderinin yayımlanabilmesi için durumunu değiştirme yeteneğini uyguladığımızda bunu daha sonra değiştireceğiz. Şu ana kadar gönderiler yalnızca taslak durumunda olabildiğinden, gönderi içeriği her zaman boş olmalıdır. Listing 18-14 bu yer tutucu uygulamayı göstermektedir.</p>
+<figure class="listing" id="listing-18-14">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub struct Post {
+</span><span class="boring">    state: Option&lt;Box&lt;dyn State&gt;&gt;,
+</span><span class="boring">    content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Post {
+    // --snip--
+<span class="boring">    pub fn new() -&gt; Post {
+</span><span class="boring">        Post {
+</span><span class="boring">            state: Some(Box::new(Draft {})),
+</span><span class="boring">            content: String::new(),
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn add_text(&amp;mut self, text: &amp;str) {
+</span><span class="boring">        self.content.push_str(text);
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    pub fn content(&amp;self) -&gt; &amp;str {
+        ""
+    }
+}
+<span class="boring">
+</span><span class="boring">trait State {}
+</span><span class="boring">
+</span><span class="boring">struct Draft {}
+</span><span class="boring">
+</span><span class="boring">impl State for Draft {}</span></code></pre>
+<figcaption><a href="#listing-18-14">Listing 18-14</a>: <code>Post</code> üzerindeki <code>content</code> metodu için her zaman boş bir string slice döndüren bir yer tutucu uygulama ekleme</figcaption>
+</figure>
+<p>Bu eklenen <code>content</code> metoduyla birlikte, Listing 18-11’deki ilk <code>assert_eq!</code> kısmına kadar olan her şey amaçlandığı gibi çalışır.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="requesting-a-review-of-the-post-changes-its-state"></a>
+<a id="requesting-a-review-changes-the-posts-state"></a></p>
+<h4 id="requesting-a-review-which-changes-the-posts-state"><a class="header" href="#requesting-a-review-which-changes-the-posts-state">Gönderinin Durumunu Değiştiren İnceleme Talebinde Bulunma</a></h4>
+<p>Sonraki adımda, bir gönderi için inceleme talep etme ve bunun durumunu <code>Draft</code> durumundan <code>PendingReview</code> durumuna değiştirmesi gereken işlevselliği eklememiz gerekiyor. Liste 18-15 bu kodu gösterir.</p>
+<figure class="listing" id="listing-18-15">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub struct Post {
+</span><span class="boring">    state: Option&lt;Box&lt;dyn State&gt;&gt;,
+</span><span class="boring">    content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Post {
+    // --snip--
+<span class="boring">    pub fn new() -&gt; Post {
+</span><span class="boring">        Post {
+</span><span class="boring">            state: Some(Box::new(Draft {})),
+</span><span class="boring">            content: String::new(),
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn add_text(&amp;mut self, text: &amp;str) {
+</span><span class="boring">        self.content.push_str(text);
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn content(&amp;self) -&gt; &amp;str {
+</span><span class="boring">        ""
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    pub fn request_review(&amp;mut self) {
+        if let Some(s) = self.state.take() {
+            self.state = Some(s.request_review())
+        }
+    }
+}
+
+trait State {
+    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt;;
+}
+
+struct Draft {}
+
+impl State for Draft {
+    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+        Box::new(PendingReview {})
+    }
+}
+
+struct PendingReview {}
+
+impl State for PendingReview {
+    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+        self
+    }
+}</code></pre>
+<figcaption><a href="#listing-18-15">Listing 18-15</a>: <code>Post</code> ve <code>State</code> trait’i üzerinde <code>request_review</code> metotlarını uygulama</figcaption>
+</figure>
+<p><code>Post</code> türüne, <code>self</code> için mutable bir reference alacak <code>request_review</code> adında public bir metot veriyoruz. Ardından <code>Post</code>’un mevcut durumu üzerinde içsel bir <code>request_review</code> metodu çağırıyoruz; bu ikinci <code>request_review</code> metodu mevcut durumu tüketir ve yeni bir durum döndürür.</p>
+<p><code>request_review</code> metodunu <code>State</code> trait’ine ekliyoruz; artık bu trait’i implement eden tüm türlerin <code>request_review</code> metodunu implement etmesi gerekecek. Metodun ilk parametresi olarak <code>self</code>, <code>&amp;self</code> veya <code>&amp;mut self</code> yerine <code>self: Box&lt;Self&gt;</code> kullandığımıza dikkat edin. Bu sözdizimi, metodun yalnızca türü tutan bir <code>Box</code> üzerinde çağrıldığında geçerli olduğu anlamına gelir. Bu sözdizimi <code>Box&lt;Self&gt;</code>’in sahipliğini alır ve eski durumu geçersiz kılar; böylece <code>Post</code>’un durum değeri yeni bir duruma dönüşebilir.</p>
+<p>Eski durumu tüketmek için <code>request_review</code> metodunun durum değerinin sahipliğini alması gerekir. İşte burada <code>Post</code>’un <code>state</code> alanındaki <code>Option</code> devreye girer: <code>state</code> alanından <code>Some</code> değerini çıkarmak ve yerine <code>None</code> bırakmak için <code>take</code> metodunu çağırırız; çünkü Rust, struct’larda doldurulmamış alanlar bulundurmamıza izin vermez. Bu, <code>state</code> değerini ödünç almak yerine <code>Post</code>’un dışına taşımamızı sağlar. Ardından gönderinin <code>state</code> değerini bu işlemin sonucuna ayarlarız.</p>
+<p><code>state</code> değerinin sahipliğini almak için <code>self.state = self.state.request_review();</code> gibi bir kodla doğrudan ayarlamak yerine <code>state</code>’i geçici olarak <code>None</code> yapmamız gerekir. Bu, <code>Post</code>’un eski <code>state</code> değerini yeni bir duruma dönüştürdükten sonra kullanamamasını sağlar.</p>
+<p><code>Draft</code> üzerindeki <code>request_review</code> metodu, bir gönderi inceleme beklerken durumu temsil eden yeni bir <code>PendingReview</code> struct’ının boxed bir örneğini döndürür. <code>PendingReview</code> struct’ı da <code>request_review</code> metodunu implement eder ancak herhangi bir dönüşüm yapmaz. Bunun yerine kendisini döndürür; çünkü zaten <code>PendingReview</code> durumunda olan bir gönderi için inceleme talep ettiğimizde gönderi <code>PendingReview</code> durumunda kalmalıdır.</p>
+<p>Artık state pattern’in avantajlarını görmeye başlayabiliriz: <code>Post</code> üzerindeki <code>request_review</code> metodu, <code>state</code> değeri ne olursa olsun aynıdır. Her durum kendi kurallarından sorumludur.</p>
+<p><code>Post</code> üzerindeki <code>content</code> metodunu olduğu gibi bırakacağız; boş bir string slice döndürecek. Artık <code>Draft</code> durumunun yanı sıra <code>PendingReview</code> durumunda da bir <code>Post</code>’a sahip olabiliriz, ancak <code>PendingReview</code> durumunda da aynı davranışı istiyoruz. Liste 18-11 artık ikinci <code>assert_eq!</code> çağrısına kadar çalışıyor!</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="adding-the-approve-method-that-changes-the-behavior-of-content"></a>
+<a id="adding-approve-to-change-the-behavior-of-content"></a></p>
+<h4 id="adding-approve-to-change-contents-behavior"><a class="header" href="#adding-approve-to-change-contents-behavior"><code>content</code> Davranışını Değiştirmek İçin <code>approve</code> Ekleme</a></h4>
+<p><code>approve</code> method’u <code>request_review</code> method’una benzer olacak: Mevcut durumun, onaylandığında sahip olması gerektiğini söylediği değeri <code>state</code> alanına ayarlayacak; Listing 18-16’da gösterildiği gibi.</p>
+<figure class="listing" id="listing-18-16">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub struct Post {
+</span><span class="boring">    state: Option&lt;Box&lt;dyn State&gt;&gt;,
+</span><span class="boring">    content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Post {
+    // --snip--
+<span class="boring">    pub fn new() -&gt; Post {
+</span><span class="boring">        Post {
+</span><span class="boring">            state: Some(Box::new(Draft {})),
+</span><span class="boring">            content: String::new(),
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn add_text(&amp;mut self, text: &amp;str) {
+</span><span class="boring">        self.content.push_str(text);
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn content(&amp;self) -&gt; &amp;str {
+</span><span class="boring">        ""
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn request_review(&amp;mut self) {
+</span><span class="boring">        if let Some(s) = self.state.take() {
+</span><span class="boring">            self.state = Some(s.request_review())
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    pub fn approve(&amp;mut self) {
+        if let Some(s) = self.state.take() {
+            self.state = Some(s.approve())
+        }
+    }
+}
+
+trait State {
+    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt;;
+    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt;;
+}
+
+struct Draft {}
+
+impl State for Draft {
+    // --snip--
+<span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        Box::new(PendingReview {})
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+        self
+    }
+}
+
+struct PendingReview {}
+
+impl State for PendingReview {
+    // --snip--
+<span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+        Box::new(Published {})
+    }
+}
+
+struct Published {}
+
+impl State for Published {
+    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+        self
+    }
+
+    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+        self
+    }
+}</code></pre>
+<figcaption><a href="#listing-18-16">Listing 18-16</a>: <code>Post</code> üzerinde <code>approve</code> method’unu ve <code>State</code> trait’ini uygulama</figcaption>
+</figure>
+<p><code>State</code> trait’ine <code>approve</code> method’unu ekliyoruz ve <code>State</code> trait’ini uygulayan yeni bir struct, yani <code>Published</code> durumunu ekliyoruz.</p>
+<p><code>PendingReview</code> üzerindeki <code>request_review</code> method’unun çalışma şekline benzer biçimde, bir <code>Draft</code> üzerinde <code>approve</code> method’unu çağırırsak hiçbir etkisi olmayacaktır çünkü <code>approve</code> <code>self</code> döndürecektir. <code>PendingReview</code> üzerinde <code>approve</code> çağırdığımızda ise yeni, boxed bir <code>Published</code> struct örneği döndürür. <code>Published</code> struct’ı <code>State</code> trait’ini uygular ve hem <code>request_review</code> method’u hem de <code>approve</code> method’u için kendini döndürür; çünkü bu durumlarda gönderi <code>Published</code> durumunda kalmalıdır.</p>
+<p>Şimdi <code>Post</code> üzerindeki <code>content</code> method’unu güncellememiz gerekiyor. <code>content</code>’ten döndürülen değerin <code>Post</code>’un mevcut durumuna bağlı olmasını istiyoruz; bu yüzden Listing 18-17’de gösterildiği gibi <code>Post</code>’un, <code>state</code> alanında tanımlı bir <code>content</code> method’una delege etmesini sağlayacağız.</p>
+<figure class="listing" id="listing-18-17">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">pub struct Post {
+</span><span class="boring">    state: Option&lt;Box&lt;dyn State&gt;&gt;,
+</span><span class="boring">    content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Post {
+    // --snip--
+<span class="boring">    pub fn new() -&gt; Post {
+</span><span class="boring">        Post {
+</span><span class="boring">            state: Some(Box::new(Draft {})),
+</span><span class="boring">            content: String::new(),
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn add_text(&amp;mut self, text: &amp;str) {
+</span><span class="boring">        self.content.push_str(text);
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    pub fn content(&amp;self) -&gt; &amp;str {
+        self.state.as_ref().unwrap().content(self)
+    }
+    // --snip--
+<span class="boring">
+</span><span class="boring">    pub fn request_review(&amp;mut self) {
+</span><span class="boring">        if let Some(s) = self.state.take() {
+</span><span class="boring">            self.state = Some(s.request_review())
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn approve(&amp;mut self) {
+</span><span class="boring">        if let Some(s) = self.state.take() {
+</span><span class="boring">            self.state = Some(s.approve())
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span>}
+<span class="boring">
+</span><span class="boring">trait State {
+</span><span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt;;
+</span><span class="boring">    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt;;
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Draft {}
+</span><span class="boring">
+</span><span class="boring">impl State for Draft {
+</span><span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        Box::new(PendingReview {})
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct PendingReview {}
+</span><span class="boring">
+</span><span class="boring">impl State for PendingReview {
+</span><span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        Box::new(Published {})
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Published {}
+</span><span class="boring">
+</span><span class="boring">impl State for Published {
+</span><span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-18-17">Listing 18-17</a>: <code>Post</code> üzerindeki <code>content</code> method’unu, <code>State</code> üzerindeki bir <code>content</code> method’una delege edecek şekilde güncelleme</figcaption>
+</figure>
+<p>Amaç bu kuralların tümünü <code>State</code> trait’ini uygulayan struct’ların içinde tutmak olduğundan, <code>state</code> içindeki değer üzerinde bir <code>content</code> method’u çağırıyoruz ve gönderi örneğini (yani <code>self</code>’i) argüman olarak geçiyoruz. Ardından, <code>state</code> değeri üzerinde <code>content</code> method’u kullanılarak döndürülen değeri döndürüyoruz.</p>
+<p><code>Option</code> üzerinde <code>as_ref</code> method’unu çağırıyoruz çünkü değerin sahipliği yerine <code>Option</code> içindeki değere bir reference istiyoruz. <code>state</code> bir <code>Option&lt;Box&lt;dyn State&gt;&gt;</code> olduğundan, <code>as_ref</code> çağırdığımızda bir <code>Option&lt;&amp;Box&lt;dyn State&gt;&gt;</code> döndürülür. <code>as_ref</code>’i çağırmasaydık hata alırdık çünkü fonksiyon parametresinin ödünç alınmış <code>&amp;self</code>’inden <code>state</code>’i taşıyamayız.</p>
+<p>Sonra <code>unwrap</code> method’unu çağırıyoruz; bunun asla panic vermeyeceğini biliyoruz çünkü <code>Post</code> üzerindeki method’ların, tamamlandıklarında <code>state</code>’in her zaman bir <code>Some</code> değeri içermesini sağladığını biliyoruz. Bu, 9. Bölüm’ün <a href="ch09-03-to-panic-or-not-to-panic.html#cases-in-which-you-have-more-information-than-the-compiler">“Derleyiciden Daha Fazla Bilgiye Sahip Olduğunuzda”</a><!-- ignore --> kısmında konuştuğumuz durumlardan biridir; burada bir <code>None</code> değerinin asla mümkün olmadığını biliriz, derleyici bunu anlayamasa bile.</p>
+<p>Bu noktada, <code>&amp;Box&lt;dyn State&gt;</code> üzerinde <code>content</code> çağırdığımızda, deref coercion <code>&amp;</code> ve <code>Box</code> üzerinde devreye girecek; böylece <code>content</code> method’u sonunda <code>State</code> trait’ini uygulayan tür üzerinde çağrılacaktır. Bu da <code>content</code>’i <code>State</code> trait tanımına eklememiz gerektiği anlamına gelir; hangi duruma sahip olduğumuza bağlı olarak hangi içeriğin döndürüleceğine dair mantığı da buraya koyacağız, Listing 18-18’de gösterildiği gibi.</p>
+<figure class="listing" id="listing-18-18">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub struct Post {
+</span><span class="boring">    state: Option&lt;Box&lt;dyn State&gt;&gt;,
+</span><span class="boring">    content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Post {
+</span><span class="boring">    pub fn new() -&gt; Post {
+</span><span class="boring">        Post {
+</span><span class="boring">            state: Some(Box::new(Draft {})),
+</span><span class="boring">            content: String::new(),
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn add_text(&amp;mut self, text: &amp;str) {
+</span><span class="boring">        self.content.push_str(text);
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn content(&amp;self) -&gt; &amp;str {
+</span><span class="boring">        self.state.as_ref().unwrap().content(self)
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn request_review(&amp;mut self) {
+</span><span class="boring">        if let Some(s) = self.state.take() {
+</span><span class="boring">            self.state = Some(s.request_review())
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn approve(&amp;mut self) {
+</span><span class="boring">        if let Some(s) = self.state.take() {
+</span><span class="boring">            self.state = Some(s.approve())
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>trait State {
+    // --snip--
+<span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt;;
+</span><span class="boring">    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt;;
+</span><span class="boring">
+</span>    fn content&lt;'a&gt;(&amp;self, post: &amp;'a Post) -&gt; &amp;'a str {
+        ""
+    }
+}
+
+// --snip--
+<span class="boring">
+</span><span class="boring">struct Draft {}
+</span><span class="boring">
+</span><span class="boring">impl State for Draft {
+</span><span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        Box::new(PendingReview {})
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct PendingReview {}
+</span><span class="boring">
+</span><span class="boring">impl State for PendingReview {
+</span><span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        Box::new(Published {})
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>struct Published {}
+
+impl State for Published {
+    // --snip--
+<span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    fn content&lt;'a&gt;(&amp;self, post: &amp;'a Post) -&gt; &amp;'a str {
+        &amp;post.content
+    }
+}</code></pre>
+<figcaption><a href="#listing-18-18">Listing 18-18</a>: <code>State</code> trait’ine <code>content</code> method’unu ekleme</figcaption>
+</figure>
+<p><code>content</code> method’u için boş bir string slice döndüren bir varsayılan uygulama ekliyoruz. Bu, <code>Draft</code> ve <code>PendingReview</code> struct’larında <code>content</code>’i uygulamamız gerekmediği anlamına gelir. <code>Published</code> struct’ı <code>content</code> method’unu override edecek ve <code>post.content</code> içindeki değeri döndürecektir. Kullanışlı olsa da, <code>State</code> üzerindeki <code>content</code> method’unun <code>Post</code>’un içeriğini belirlemesi, <code>State</code>’in sorumluluğu ile <code>Post</code>’un sorumluluğu arasındaki çizgileri bulanıklaştırır.</p>
+<p>Bu method üzerinde lifetime ek açıklamalarına ihtiyacımız olduğunu unutmayın; 10. Bölüm’de tartıştığımız gibi. Bir <code>post</code>’a reference’ı argüman olarak alıyoruz ve o <code>post</code>’un bir kısmına reference döndürüyoruz; dolayısıyla döndürülen reference’ın lifetime’ı, <code>post</code> argümanının lifetime’ı ile ilişkilidir.</p>
+<p>Ve tamamlandı—Listing 18-11’in tamamı artık çalışıyor! Blog gönderisi iş akışının kurallarıyla durum desenini uyguladık. Kurallarla ilgili mantık, <code>Post</code> boyunca dağılmak yerine durum nesnelerinde yaşıyor.</p>
+<section class="note" aria-role="note">
+<h3 id="why-not-an-enum"><a class="header" href="#why-not-an-enum">Neden Enum Değil?</a></h3>
+<p>Farklı olası gönderi durumlarını varyant olarak içeren bir enum’u neden kullanmadığımızı merak etmiş olabilirsiniz. Bu kesinlikle olası bir çözümdür; deneyin ve hangisini tercih ettiğinizi görmek için nihai sonuçları karşılaştırın! Enum kullanmanın bir dezavantajı, enum’un değerini kontrol eden her yerin olası her varyantı ele almak için bir <code>match</code> ifadesine veya benzerine ihtiyaç duymasıdır. Bu, bu trait object çözümünden daha tekrarlı hale gelebilir.</p>
+</section>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="trade-offs-of-the-state-pattern"></a></p>
+<h4 id="evaluating-the-state-pattern"><a class="header" href="#evaluating-the-state-pattern">State Pattern’ini Değerlendirme</a></h4>
+<p>Rust’ın, bir gönderinin her durumda sahip olması gereken farklı davranış türlerini kapsüllemek için nesne yönelimli state pattern’ini uygulayabildiğini gösterdik. <code>Post</code> üzerindeki metotlar çeşitli davranışlar hakkında hiçbir şey bilmez. Kodu düzenleme biçimimiz sayesinde, yayımlanmış bir gönderinin farklı nasıl davranabileceğini öğrenmek için yalnızca tek bir yere bakmamız yeterlidir: <code>Published</code> struct’ı üzerindeki <code>State</code> trait uygulaması.</p>
+<p>State pattern kullanmayan alternatif bir uygulama oluştursaydık, bunun yerine <code>Post</code> üzerindeki metotlarda, hatta gönderinin durumunu kontrol edip davranışı o yerlerde değiştiren <code>main</code> kodunda <code>match</code> ifadeleri kullanabilirdik. Bu, bir gönderinin yayımlanmış durumda olmasının tüm sonuçlarını anlamak için birkaç yere bakmamız gerekeceği anlamına gelirdi.</p>
+<p>State pattern ile <code>Post</code> metotları ve <code>Post</code>’u kullandığımız yerler <code>match</code> ifadelerine ihtiyaç duymaz; yeni bir durum eklemek için yalnızca yeni bir struct eklememiz ve trait metotlarını tek bir konumda o struct üzerinde implement etmemiz yeterli olur.</p>
+<p>State pattern kullanan uygulamayı daha fazla işlevsellik ekleyecek şekilde genişletmek kolaydır. State pattern kullanan kodu sürdürmenin basitliğini görmek için bu önerilerden birkaçını deneyin:</p>
+<ul>
+<li>Gönderinin durumunu <code>PendingReview</code>’dan tekrar <code>Draft</code>’a değiştiren bir <code>reject</code> metodu ekleyin.</li>
+<li>Durumun <code>Published</code> olarak değiştirilebilmesi için iki <code>approve</code> çağrısı gerektirin.</li>
+<li>Kullanıcıların yalnızca gönderi <code>Draft</code> durumundayken metin içeriği eklemesine izin verin.
+İpucu: state nesnesini içerikte nelerin değişebileceğinden sorumlu yapın, ancak <code>Post</code>’u değiştirmekten sorumlu yapmayın.</li>
+</ul>
+<p>State pattern’in bir dezavantajı, durumlar arasındaki geçişleri durumların kendisi implement ettiği için bazı durumların birbirine bağlı olmasıdır. <code>PendingReview</code> ile <code>Published</code> arasına <code>Scheduled</code> gibi başka bir durum eklersek, <code>PendingReview</code> içindeki kodu bunun yerine <code>Scheduled</code>’a geçiş yapacak şekilde değiştirmemiz gerekir. Yeni bir durum eklendiğinde <code>PendingReview</code>’un değişmesi gerekmese daha az iş olurdu, ancak bu başka bir tasarım desenine geçmek anlamına gelirdi.</p>
+<p>Bir başka dezavantaj, bazı mantığı yinelemiş olmamızdır. Tekrarın bir kısmını ortadan kaldırmak için <code>State</code> trait’i üzerindeki <code>request_review</code> ve <code>approve</code> metotları için <code>self</code> döndüren varsayılan implementasyonlar yapmayı deneyebiliriz. Ancak bu işe yaramaz: <code>State</code>’i bir trait object olarak kullanırken trait, somut <code>self</code>’in tam olarak ne olacağını bilmez, dolayısıyla dönüş türü derleme zamanında bilinmez. (Bu, daha önce bahsedilen dyn compatibility kurallarından biridir.)</p>
+<p>Diğer tekrar, <code>Post</code> üzerindeki <code>request_review</code> ve <code>approve</code> metotlarının benzer implementasyonlarını içerir. Her iki metot da <code>Post</code>’un <code>state</code> alanıyla <code>Option::take</code> kullanır ve <code>state</code> <code>Some</code> ise aynı metodun sarılı değer üzerindeki implementasyonuna devreder ve <code>state</code> alanının yeni değerini sonuç olarak ayarlar. <code>Post</code> üzerinde bu pattern’i izleyen çok sayıda metot olsaydı, tekrarı ortadan kaldırmak için bir macro tanımlamayı düşünebilirdik (20. Bölüm’deki <a href="ch20-05-macros.html#macros">“Makrolar”</a><!-- ignore --> bölümüne bakın).</p>
+<p>State pattern’ini nesne yönelimli diller için tanımlandığı biçimde birebir uygulayarak Rust’ın güçlü yanlarından alabileceğimiz kadar tam yararlanmıyoruz. Geçersiz durumları ve geçişleri derleme zamanı hatalarına dönüştürebilecek <code>blog</code> crate’inde yapabileceğimiz bazı değişikliklere bakalım.</p>
+<h3 id="encoding-states-and-behavior-as-types"><a class="header" href="#encoding-states-and-behavior-as-types">Durumları ve Davranışı Türler Olarak Kodlamak</a></h3>
+<p>Durum desenini farklı bir dizi ödünleşim elde etmek için nasıl yeniden düşüneceğinizi göstereceğiz. Durumları ve geçişleri, dışarıdaki kodun bunlar hakkında hiçbir bilgisi olmayacak şekilde tamamen kapsüllemek yerine, durumları farklı türlere kodlayacağız. Sonuç olarak Rust’ın tür denetleme sistemi, yalnızca yayımlanmış gönderilere izin verilen yerlerde taslak gönderileri kullanma girişimlerini bir derleyici hatası vererek engelleyecek.</p>
+<p>Listing 18-11’deki <code>main</code> bölümünün ilk kısmını ele alalım:</p>
+<figure class="listing">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use blog::Post;
+</span><span class="boring">
+</span>fn main() {
+    let mut post = Post::new();
+
+    post.add_text("I ate a salad for lunch today");
+    assert_eq!("", post.content());
+<span class="boring">
+</span><span class="boring">    post.request_review();
+</span><span class="boring">    assert_eq!("", post.content());
+</span><span class="boring">
+</span><span class="boring">    post.approve();
+</span><span class="boring">    assert_eq!("I ate a salad for lunch today", post.content());
+</span>}</code></pre>
+</figure>
+<p>Hâlâ <code>Post::new</code> kullanarak taslak durumunda yeni gönderiler oluşturmayı ve gönderinin içeriğine metin eklemeyi etkinleştiriyoruz. Ancak bir taslak gönderide boş bir string döndüren bir <code>content</code> metodu bulundurmak yerine, taslak gönderilerin <code>content</code> metoduna hiç sahip olmamasını sağlayacağız. Bu sayede bir taslak gönderinin içeriğini almaya çalışırsak, metodun var olmadığını söyleyen bir derleyici hatası alırız. Sonuç olarak, taslak gönderi içeriğini üretimde yanlışlıkla görüntülememiz imkânsız olacak çünkü bu kod derlenmeyecek bile. Listing 18-19 bir <code>Post</code> struct’ının ve bir <code>DraftPost</code> struct’ının tanımını ve her biri üzerindeki metotları gösterir.</p>
+<figure class="listing" id="listing-18-19">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">pub struct Post {
+    content: String,
+}
+
+pub struct DraftPost {
+    content: String,
+}
+
+impl Post {
+    pub fn new() -&gt; DraftPost {
+        DraftPost {
+            content: String::new(),
+        }
+    }
+
+    pub fn content(&amp;self) -&gt; &amp;str {
+        &amp;self.content
+    }
+}
+
+impl DraftPost {
+    pub fn add_text(&amp;mut self, text: &amp;str) {
+        self.content.push_str(text);
+    }
+}</code></pre>
+<figcaption><a href="#listing-18-19">Listing 18-19</a>: <code>content</code> metodu olan bir <code>Post</code> ve <code>content</code> metodu olmayan bir <code>DraftPost</code></figcaption>
+</figure>
+<p>Her iki <code>Post</code> ve <code>DraftPost</code> struct’ının da blog gönderisi metnini saklayan private bir <code>content</code> alanı vardır. Struct’lar artık <code>state</code> alanına sahip değildir çünkü durumun kodlanmasını struct’ların türlerine taşıyoruz. <code>Post</code> struct’ı yayımlanmış bir gönderiyi temsil edecek ve <code>content</code> değerini döndüren bir <code>content</code> metoduna sahip olacak.</p>
+<p>Hâlâ bir <code>Post::new</code> fonksiyonumuz var, ancak <code>Post</code> örneği döndürmek yerine bir <code>DraftPost</code> örneği döndürür. <code>content</code> private olduğundan ve <code>Post</code> döndüren hiçbir fonksiyon bulunmadığından, şu anda bir <code>Post</code> örneği oluşturmak mümkün değildir.</p>
+<p><code>DraftPost</code> struct’ının bir <code>add_text</code> metodu vardır, dolayısıyla daha önce olduğu gibi <code>content</code> alanına metin ekleyebiliriz; ancak <code>DraftPost</code> üzerinde tanımlı bir <code>content</code> metodu olmadığına dikkat edin! Böylece program artık tüm gönderilerin taslak gönderi olarak başlamasını sağlar ve taslak gönderilerin içerikleri görüntülenebilir durumda değildir. Bu kısıtlamaları aşmaya yönelik her girişim bir derleyici hatasıyla sonuçlanacaktır.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="implementing-transitions-as-transformations-into-different-types"></a></p>
+<p>Peki yayımlanmış bir gönderiyi nasıl elde edeceğiz? Bir taslak gönderinin yayımlanabilmesi için önce incelenmesi ve onaylanması gerektiği kuralını uygulamak istiyoruz. İnceleme bekleyen durumdaki bir gönderi de hâlâ hiçbir içerik görüntülememelidir. Bu kısıtlamaları, <code>PendingReviewPost</code> adlı başka bir struct ekleyerek, <code>DraftPost</code> üzerinde bir <code>PendingReviewPost</code> döndüren <code>request_review</code> metodunu tanımlayarak ve <code>PendingReviewPost</code> üzerinde bir <code>Post</code> döndüren bir <code>approve</code> metodunu tanımlayarak uygulayalım; Listing 18-20’de gösterildiği gibi.</p>
+<figure class="listing" id="listing-18-20">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub struct Post {
+</span><span class="boring">    content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">pub struct DraftPost {
+</span><span class="boring">    content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Post {
+</span><span class="boring">    pub fn new() -&gt; DraftPost {
+</span><span class="boring">        DraftPost {
+</span><span class="boring">            content: String::new(),
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn content(&amp;self) -&gt; &amp;str {
+</span><span class="boring">        &amp;self.content
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl DraftPost {
+    // --snip--
+<span class="boring">    pub fn add_text(&amp;mut self, text: &amp;str) {
+</span><span class="boring">        self.content.push_str(text);
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    pub fn request_review(self) -&gt; PendingReviewPost {
+        PendingReviewPost {
+            content: self.content,
+        }
+    }
+}
+
+pub struct PendingReviewPost {
+    content: String,
+}
+
+impl PendingReviewPost {
+    pub fn approve(self) -&gt; Post {
+        Post {
+            content: self.content,
+        }
+    }
+}</code></pre>
+<figcaption><a href="#listing-18-20">Listing 18-20</a>: <code>DraftPost</code> üzerinde <code>request_review</code> çağrılarak oluşturulan bir <code>PendingReviewPost</code> ve bir <code>PendingReviewPost</code>’u yayımlanmış bir <code>Post</code>’a dönüştüren bir <code>approve</code> metodu</figcaption>
+</figure>
+<p><code>request_review</code> ve <code>approve</code> metotları <code>self</code> üzerinde sahiplik alır; böylece <code>DraftPost</code> ve <code>PendingReviewPost</code> örneklerini tüketir ve bunları sırasıyla bir <code>PendingReviewPost</code> ve yayımlanmış bir <code>Post</code>’a dönüştürür. Bu sayede, üzerlerinde <code>request_review</code> çağırdıktan sonra elimizde kalan <code>DraftPost</code> örnekleri olmaz ve bu böyle devam eder. <code>PendingReviewPost</code> struct’ında tanımlı bir <code>content</code> metodu yoktur, dolayısıyla <code>DraftPost</code>’ta olduğu gibi içeriğini okumaya çalışmak bir derleyici hatasıyla sonuçlanır. Tanımlı bir <code>content</code> metoduna sahip yayımlanmış bir <code>Post</code> örneği elde etmenin tek yolu bir <code>PendingReviewPost</code> üzerinde <code>approve</code> metodunu çağırmak ve bir <code>PendingReviewPost</code> elde etmenin tek yolu da bir <code>DraftPost</code> üzerinde <code>request_review</code> metodunu çağırmak olduğundan, blog gönderisi iş akışını artık tür sistemine kodlamış olduk.</p>
+<p>Ancak <code>main</code> üzerinde de bazı küçük değişiklikler yapmamız gerekiyor. <code>request_review</code> ve <code>approve</code> metotları, çağrıldıkları struct’ı değiştirmek yerine yeni örnekler döndürür; bu nedenle döndürülen örnekleri saklamak için daha fazla <code>let post =</code> gölgeleme ataması eklememiz gerekir. Ayrıca taslak ve inceleme bekleyen gönderilerin içeriklerine ilişkin doğrulamaların boş string’ler olmasını sağlayamayız; buna ihtiyacımız da yoktur: Artık bu durumlardaki gönderilerin içeriğini kullanmaya çalışan kodu derleyemeyiz. <code>main</code> içindeki güncellenmiş kod Listing 18-21’de gösterilmiştir.</p>
+<figure class="listing" id="listing-18-21">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore">use blog::Post;
+
+fn main() {
+    let mut post = Post::new();
+
+    post.add_text("I ate a salad for lunch today");
+
+    let post = post.request_review();
+
+    let post = post.approve();
+
+    assert_eq!("I ate a salad for lunch today", post.content());
+}</code></pre>
+<figcaption><a href="#listing-18-21">Listing 18-21</a>: Blog gönderisi iş akışının yeni uygulamasını kullanmak için <code>main</code> üzerinde yapılan değişiklikler</figcaption>
+</figure>
+<p><code>post</code> değişkenini yeniden atamak için <code>main</code> üzerinde yapmamız gereken değişiklikler, bu uygulamanın artık nesne yönelimli durum desenini tam olarak izlemediği anlamına gelir: Durumlar arasındaki dönüşümler artık tamamen <code>Post</code> uygulamasının içinde kapsüllenmez. Ancak kazancımız, tür sistemi ve derleme zamanında gerçekleşen tür denetimi sayesinde geçersiz durumların artık imkânsız olmasıdır! Bu, yayımlanmamış bir gönderinin içeriğinin görüntülenmesi gibi belirli hataların üretime ulaşmadan önce keşfedilmesini sağlar.</p>
+<p>Listing 18-21’den sonraki haliyle <code>blog</code> crate’i üzerinde bu bölümün başında önerilen görevleri deneyerek kodun bu sürümünün tasarımı hakkında ne düşündüğünüzü görün. Bazı görevlerin bu tasarımda zaten tamamlanmış olabileceğini unutmayın.</p>
+<p>Rust nesne yönelimli tasarım desenlerini uygulayabilse de, durumu tür sistemine kodlamak gibi başka desenlerin de Rust’ta mevcut olduğunu gördük. Bu desenlerin farklı ödünleşimleri vardır. Nesne yönelimli desenlere çok aşina olsanız bile, sorunu Rust’ın özelliklerinden yararlanacak şekilde yeniden düşünmek, bazı hataları derleme zamanında önlemek gibi faydalar sağlayabilir. Nesne yönelimli dillerde bulunmayan sahiplik gibi belirli özellikler nedeniyle nesne yönelimli desenler Rust’ta her zaman en iyi çözüm olmayacaktır.</p>
+<h2 id="summary"><a class="header" href="#summary">Özet</a></h2>
+<p>Bu bölümü okuduktan sonra Rust’ın nesne yönelimli bir dil olup olmadığını düşünseniz de artık trait nesnelerini kullanarak Rust’ta bazı nesne yönelimli özellikleri elde edebileceğinizi biliyorsunuz. Dinamik dispatch, biraz çalışma zamanı performansı karşılığında kodunuza bir miktar esneklik kazandırabilir. Bu esnekliği, kodunuzun bakımını kolaylaştırabilecek nesne yönelimli pattern’leri uygulamak için kullanabilirsiniz. Rust ayrıca sahiplik gibi nesne yönelimli dillerde bulunmayan başka özelliklere de sahiptir. Bir nesne yönelimli pattern, Rust’ın güçlü yanlarından yararlanmanın her zaman en iyi yolu olmayabilir, ancak kullanılabilir bir seçenektir.</p>
+<p>Sırada, Rust’ın çok fazla esneklik sağlayan bir diğer özelliği olan pattern’lere bakacağız. Kitap boyunca bunlara kısaca değindik ancak henüz tam kapasitelerini görmedik. Hadi başlayalım!</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch18-02-trait-objects.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch19-00-patterns.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch18-02-trait-objects.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch19-00-patterns.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

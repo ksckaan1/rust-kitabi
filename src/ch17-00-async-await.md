@@ -1,167 +1,73 @@
-# Fundamentals of Asynchronous Programming: Async, Await, Futures, and Streams
+# Asenkron Programlamanın Temelleri: Async, Await, Future'lar ve Stream'ler {#fundamentals-of-asynchronous-programming-async-await-futures-and-streams}
 
-Many operations we ask the computer to do can take a while to finish. It would
-be nice if we could do something else while we’re waiting for those
-long-running processes to complete. Modern computers offer two techniques for
-working on more than one operation at a time: parallelism and concurrency. Our
-programs’ logic, however, is written in a mostly linear fashion. We’d like to
-be able to specify the operations a program should perform and points at which
-a function could pause and some other part of the program could run instead,
-without needing to specify up front exactly the order and manner in which each
-bit of code should run. _Asynchronous programming_ is an abstraction that lets
-us express our code in terms of potential pausing points and eventual results
-that takes care of the details of coordination for us.
+Bilgisayardan yapmasını istediğimiz birçok işlem tamamlanana kadar epey zaman alabilir. Bu uzun süreli süreçlerin tamamlanmasını beklerken başka bir şeyler yapabilmek güzel olurdu. Modern bilgisayarlar, aynı anda birden fazla işlem üzerinde çalışmak için iki teknik sunar: paralellik ve eşzamanlılık. Ancak programlarımızın mantığı çoğunlukla doğrusal bir biçimde yazılır. Bir programın gerçekleştirmesi gereken işlemleri ve bir fonksiyonun duraklayıp yerine programın başka bir bölümünün çalışabileceği noktaları, her kod parçasının hangi sırayla ve nasıl çalışacağını baştan tam olarak belirtmeye gerek kalmadan ifade edebilmek isteriz. *Asenkron programlama*, kodumuzu olası duraklama noktaları ve eninde sonunda elde edilecek sonuçlar cinsinden ifade etmemize olanak tanıyan ve koordinasyon ayrıntılarını bizim için halleden bir soyutlamadır.
 
-This chapter builds on Chapter 16’s use of threads for parallelism and
-concurrency by introducing an alternative approach to writing code: Rust’s
-futures, streams, and the `async` and `await` syntax that let us express how
-operations could be asynchronous, and the third-party crates that implement
-asynchronous runtimes: code that manages and coordinates the execution of
-asynchronous operations.
+Bu bölüm, 16. Bölüm'de thread'lerin paralellik ve eşzamanlılık için kullanımını temel alarak kod yazmaya alternatif bir yaklaşım sunar: Rust'ın future'ları, stream'leri, işlemlerin nasıl asenkron olabileceğini ifade etmemizi sağlayan `async` ve `await` sözdizimi ve asenkron runtime'ları uygulayan üçüncü taraf crate'ler; yani asenkron işlemlerin yürütülmesini yöneten ve koordine eden kod.
 
-Let’s consider an example. Say you’re exporting a video you’ve created of a
-family celebration, an operation that could take anywhere from minutes to
-hours. The video export will use as much CPU and GPU power as it can. If you
-had only one CPU core and your operating system didn’t pause that export until
-it completed—that is, if it executed the export _synchronously_—you couldn’t do
-anything else on your computer while that task was running. That would be a
-pretty frustrating experience. Fortunately, your computer’s operating system
-can, and does, invisibly interrupt the export often enough to let you get other
-work done simultaneously.
+Bir örnek düşünelim. Bir aile kutlamasının videosunu dışa aktardığınızı söyleyin; bu işlem dakikalardan saatlere kadar sürebilir. Video dışa aktarımı elinden geldiğince çok CPU ve GPU gücü kullanacaktır. Yalnızca tek bir CPU çekirdeğiniz olsaydı ve işletim sisteminiz bu dışa aktarımı tamamlanana kadar duraklatmasaydı — yani dışa aktarımı *eşzamanlı olarak* yürütseydi — bu görev çalışırken bilgisayarınızda başka hiçbir şey yapamazdınız. Bu epey sinir bozucu bir deneyim olurdu. Neyse ki bilgisayarınızın işletim sistemi, dışa aktarımı sık sık görünmez biçimde kesintiye uğratabilir ve gerçekten de uğratır; böylece aynı anda başka işleri de halledebilirsiniz.
 
-Now say you’re downloading a video shared by someone else, which can also take
-a while but does not take up as much CPU time. In this case, the CPU has to
-wait for data to arrive from the network. While you can start reading the data
-once it starts to arrive, it might take some time for all of it to show up.
-Even once the data is all present, if the video is quite large, it could take
-at least a second or two to load it all. That might not sound like much, but
-it’s a very long time for a modern processor, which can perform billions of
-operations every second. Again, your operating system will invisibly interrupt
-your program to allow the CPU to perform other work while waiting for the
-network call to finish.
+Şimdi başkasının paylaştığı bir videoyu indirdiğinizi varsayalım; bu da epey zaman alabilir ancak o kadar çok CPU zamanı harcamaz. Bu durumda CPU, ağdan verinin gelmesini beklemek zorundadır. Veri gelmeye başlar başlamaz okumaya başlayabilirsiniz, ancak tamamının ortaya çıkması biraz zaman alabilir. Verinin tamamı mevcut olduğunda bile video epey büyükse hepsini yüklemek en az bir iki saniye sürebilir. Bu kulağa pek fazla gelmeyebilir, ama saniyede milyarlarca işlem yapabilen modern bir işlemci için bu çok uzun bir süredir. Yine de işletim sisteminiz, ağ çağrısının tamamlanmasını beklerken CPU'nun başka işler yapabilmesi için programınızı görünmez biçimde kesintiye uğratacaktır.
 
-The video export is an example of a _CPU-bound_ or _compute-bound_ operation.
-It’s limited by the computer’s potential data processing speed within the CPU
-or GPU, and how much of that speed it can dedicate to the operation. The video
-download is an example of an _I/O-bound_ operation, because it’s limited by the
-speed of the computer’s _input and output_; it can only go as fast as the data
-can be sent across the network.
+Video dışa aktarımı, bir *CPU-bound* ya da *compute-bound* işleme örnektir. Bu, bilgisayarın CPU veya GPU içindeki potansiyel veri işleme hızıyla ve bu hızın ne kadarını işleme ayırabileceğiyle sınırlıdır. Video indirme ise bir *I/O-bound* işleme örnektir; çünkü bilgisayarın *girdi ve çıktı* hızıyla sınırlıdır; ancak verinin ağ üzerinden gönderilebildiği kadar hızlı gidebilir.
 
-In both of these examples, the operating system’s invisible interrupts provide
-a form of concurrency. That concurrency happens only at the level of the entire
-program, though: the operating system interrupts one program to let other
-programs get work done. In many cases, because we understand our programs at a
-much more granular level than the operating system does, we can spot
-opportunities for concurrency that the operating system can’t see.
+Bu iki örnekte de işletim sisteminin görünmez kesintileri bir tür eşzamanlılık sağlar. Ancak bu eşzamanlılık yalnızca tüm program düzeyinde gerçekleşir: işletim sistemi bir programı kesintiye uğratarak diğer programların işlerini yapmasına izin verir. Çoğu durumda, programlarımızı işletim sisteminin anladığından çok daha ince taneli bir düzeyde anladığımız için, işletim sisteminin göremediği eşzamanlılık fırsatlarını fark edebiliriz.
 
-For example, if we’re building a tool to manage file downloads, we should be
-able to write our program so that starting one download won’t lock up the UI,
-and users should be able to start multiple downloads at the same time. Many
-operating system APIs for interacting with the network are _blocking_, though;
-that is, they block the program’s progress until the data they’re processing is
-completely ready.
+Örneğin, dosya indirmelerini yöneten bir araç geliştiriyorsak, programımızı bir indirmeyi başlatmanın kullanıcı arayüzünü kilitlemeyeceği şekilde yazabilmeliyiz ve kullanıcılar aynı anda birden çok indirme başlatabilmelidir. Ancak ağla etkileşim için pek çok işletim sistemi API'si *blocking*'dir; yani işledikleri veri tamamen hazır olana kadar programın ilerlemesini engellerler.
 
-> Note: This is how _most_ function calls work, if you think about it. However,
-> the term _blocking_ is usually reserved for function calls that interact with
-> files, the network, or other resources on the computer, because those are the
-> cases where an individual program would benefit from the operation being
-> _non_-blocking.
+> Not: Düşünürseniz *çoğu* fonksiyon çağrısı zaten böyle çalışır. Ancak *blocking* terimi genellikle dosyalar, ağ ya da bilgisayardaki diğer kaynaklarla etkileşen fonksiyon çağrıları için ayrılır; çünkü bunlar, tek bir programın işlemin *non*-blocking olmasından fayda sağlayacağı durumlardır.
 
-We could avoid blocking our main thread by spawning a dedicated thread to
-download each file. However, the overhead of the system resources used by those
-threads would eventually become a problem. It would be preferable if the call
-didn’t block in the first place, and instead we could define a number of tasks
-that we’d like our program to complete and allow the runtime to choose the best
-order and manner in which to run them.
+Ana thread'imizi engellemekten, her dosyayı indirmek için ayrı bir thread başlatarak kaçınabiliriz. Ancak bu thread'lerin kullandığı sistem kaynaklarının ek yükü zamanla bir sorun haline gelecektir. Çağrının baştan engellememesi ve bunun yerine programımızın tamamlamasını istediğimiz bir dizi görevi tanımlayıp runtime'ın bunları çalıştırmak için en iyi sırayı ve yöntemi seçmesine izin verebilmemiz tercih edilirdi.
 
-That is exactly what Rust’s _async_ (short for _asynchronous_) abstraction
-gives us. In this chapter, you’ll learn all about async as we cover the
-following topics:
+İşte Rust'ın *async* (yani *asynchronous* / *asenkron* sözcüğünün kısaltması) soyutlaması tam olarak bize bunu verir. Bu bölümde asenkron hakkında her şeyi öğreneceksiniz; şu konuları ele alacağız:
 
-- How to use Rust’s `async` and `await` syntax and execute asynchronous
-  functions with a runtime
-- How to use the async model to solve some of the same challenges we looked at
-  in Chapter 16
-- How multithreading and async provide complementary solutions that you can
-  combine in many cases
+- Rust'ın `async` ve `await` sözdiziminin nasıl kullanılacağı ve asenkron fonksiyonların bir runtime ile nasıl yürütüleceği
+- Asenkron modelini, 16. Bölüm'de ele aldığımız aynı zorluklardan bazılarını çözmek için nasıl kullanacağınız
+- Çoklu thread kullanımı ile async'in, birçok durumda birleştirebileceğiniz tamamlayıcı çözümleri nasıl sağladığı
 
-Before we see how async works in practice, though, we need to take a short
-detour to discuss the differences between parallelism and concurrency.
+Ancak async'in pratikte nasıl çalıştığını görmeden önce, paralellik ile eşzamanlılık arasındaki farkları tartışmak için kısa bir ara vermemiz gerekiyor.
 
-## Parallelism and Concurrency
+## Paralellik ve Eşzamanlılık {#parallelism-and-concurrency}
 
-We’ve treated parallelism and concurrency as mostly interchangeable so far. Now
-we need to distinguish between them more precisely, because the differences
-will show up as we start working.
+Şimdiye kadar paralellik ve eşzamanlılığı çoğunlukla birbirinin yerine kullanılabilir kavramlar olarak ele aldık. Şimdi ise aralarındaki farkı daha kesin bir şekilde ayırmamız gerekiyor; çünkü çalışmaya başladıkça bu farklar kendini gösterecek.
 
-Consider the different ways a team could split up work on a software project.
-You could assign a single member multiple tasks, assign each member one task,
-or use a mix of the two approaches.
+Bir yazılım projesindeki işi bir ekibin farklı şekillerde nasıl bölüşebileceğini düşünün. Tek bir üyeye birden fazla görev atayabilir, her üyeye bir görev verebilir ya da bu iki yaklaşımın bir karışımını kullanabilirsiniz.
 
-When an individual works on several different tasks before any of them is
-complete, this is _concurrency_. One way to implement concurrency is similar to
-having two different projects checked out on your computer, and when you get
-bored or stuck on one project, you switch to the other. You’re just one person,
-so you can’t make progress on both tasks at the exact same time, but you can
-multitask, making progress on one at a time by switching between them (see
-Figure 17-1).
+Bir kişi, görevlerden herhangi biri tamamlanmadan önce birkaç farklı görev üzerinde çalışıyorsa bu _eşzamanlılıktır_. Eşzamanlılığı uygulamanın bir yolu, bilgisayarınızda iki farklı projenin açık olmasına benzer: bir projeden sıkıldığınızda ya da tıkandığınızda diğerine geçersiniz. Tek bir kişi olduğunuz için iki görevde de tam olarak aynı anda ilerleyemezsiniz; ancak aralarında geçiş yaparak bir seferde birinde ilerleyebilir, yani çoklu görev yapabilirsiniz (bkz. Şekil 17-1).
 
 <figure>
 
-<img src="img/trpl17-01.svg" class="center" alt="A diagram with stacked boxes labeled Task A and Task B, with diamonds in them representing subtasks. Arrows point from A1 to B1, B1 to A2, A2 to B2, B2 to A3, A3 to A4, and A4 to B3. The arrows between the subtasks cross the boxes between Task A and Task B." />
+<img src="img/trpl17-01.svg" class="center" alt="Görev A ve Görev B olarak etiketlenmiş, içlerinde alt görevleri temsil eden elmaslar bulunan üst üste kutulardan oluşan bir diyagram. Oklar A1'den B1'e, B1'den A2'ye, A2'den B2'ye, B2'den A3'e, A3'ten A4'e ve A4'ten B3'e gidiyor. Alt görevler arasındaki oklar Görev A ile Görev B arasındaki kutuları kesiyor." />
 
-<figcaption>Figure 17-1: A concurrent workflow, switching between Task A and Task B</figcaption>
+<figcaption>Şekil 17-1: Görev A ile Görev B arasında geçiş yapılan eşzamanlı bir iş akışı</figcaption>
 
 </figure>
 
-When the team splits up a group of tasks by having each member take one task
-and work on it alone, this is _parallelism_. Each person on the team can make
-progress at the exact same time (see Figure 17-2).
+Ekip, bir görev grubunu her üyeye bir görev verip bu görev üzerinde tek başına çalışmasını sağlayarak böldüğünde bu _paralelliktir_. Ekipteki herkes tam olarak aynı anda ilerleyebilir (bkz. Şekil 17-2).
 
 <figure>
 
-<img src="img/trpl17-02.svg" class="center" alt="A diagram with stacked boxes labeled Task A and Task B, with diamonds in them representing subtasks. Arrows point from A1 to A2, A2 to A3, A3 to A4, B1 to B2, and B2 to B3. No arrows cross between the boxes for Task A and Task B." />
+<img src="img/trpl17-02.svg" class="center" alt="Görev A ve Görev B olarak etiketlenmiş, içlerinde alt görevleri temsil eden elmaslar bulunan üst üste kutulardan oluşan bir diyagram. Oklar A1'den A2'ye, A2'den A3'e, A3'ten A4'e, B1'den B2'ye ve B2'den B3'e gidiyor. Görev A ve Görev B kutuları arasında geçen ok yok." />
 
-<figcaption>Figure 17-2: A parallel workflow, where work happens on Task A and Task B independently</figcaption>
+<figcaption>Şekil 17-2: Görev A ve Görev B üzerinde işlerin bağımsız olarak yürüdüğü paralel bir iş akışı</figcaption>
 
 </figure>
 
-In both of these workflows, you might have to coordinate between different
-tasks. Maybe you thought the task assigned to one person was totally
-independent from everyone else’s work, but it actually requires another person
-on the team to finish their task first. Some of the work could be done in
-parallel, but some of it was actually _serial_: it could only happen in a
-series, one task after the other, as in Figure 17-3.
+Bu iş akışlarının her ikisinde de farklı görevler arasında koordinasyon sağlamanız gerekebilir. Belki bir kişiye atanan görevin diğer herkesin işinden tamamen bağımsız olduğunu düşünmüştünüz; ancak bu görev, ekipteki başka birinin kendi görevini önce bitirmesini gerektiriyor olabilir. İşin bir kısmı paralel yapılabilirken bir kısmı aslında _seriydi_: yalnızca bir dizi halinde, bir görevden sonra diğeri gelecek şekilde yürütülebilirdi; tıpkı Şekil 17-3'te olduğu gibi.
 
 <figure>
 
-<img src="img/trpl17-03.svg" class="center" alt="A diagram with stacked boxes labeled Task A and Task B, with diamonds in them representing subtasks. In Task A, arrows point from A1 to A2, from A2 to a pair of thick vertical lines like a “pause” symbol, and from that symbol to A3. In task B, arrows point from B1 to B2, from B2 to B3, from B3 to A3, and from B3 to B4." />
+<img src="img/trpl17-03.svg" class="center" alt="Görev A ve Görev B olarak etiketlenmiş, içlerinde alt görevleri temsil eden elmaslar bulunan üst üste kutulardan oluşan bir diyagram. Görev A'da oklar A1'den A2'ye, A2'den bir “duraklatma” simgesi gibi görünen iki kalın dikey çizgiye ve bu simgeden A3'e gidiyor. Görev B'de oklar B1'den B2'ye, B2'den B3'e, B3'ten A3'e ve B3'ten B4'e gidiyor." />
 
-<figcaption>Figure 17-3: A partially parallel workflow, where work happens on Task A and Task B independently until Task A3 is blocked on the results of Task B3.</figcaption>
+<figcaption>Şekil 17-3: Görev A3, Görev B3'ün sonuçlarını beklemek zorunda kalana kadar Görev A ve Görev B üzerindeki işlerin bağımsız yürüdüğü kısmen paralel bir iş akışı.</figcaption>
 
 </figure>
 
-Likewise, you might realize that one of your own tasks depends on another of
-your tasks. Now your concurrent work has also become serial.
+Benzer şekilde, kendi görevlerinizden birinin yine kendi görevlerinizden bir diğerine bağlı olduğunu fark edebilirsiniz. Artık eşzamanlı çalışmanız da seri hale gelmiştir.
 
-Parallelism and concurrency can intersect with each other, too. If you learn
-that a colleague is stuck until you finish one of your tasks, you’ll probably
-focus all your efforts on that task to “unblock” your colleague. You and your
-coworker are no longer able to work in parallel, and you’re also no longer able
-to work concurrently on your own tasks.
+Paralellik ve eşzamanlılık birbiriyle kesişebilir de. Bir iş arkadaşınızın, siz görevlerinizden birini tamamlayana kadar tıkandığını öğrenirseniz, muhtemelen iş arkadaşınızın “önünü açmak” için tüm çabanızı o göreve odaklarsınız. Artık siz ve iş arkadaşınız paralel çalışamazsınız; ayrıca kendi görevleriniz üzerinde eşzamanlı olarak da çalışamazsınız.
 
-The same basic dynamics come into play with software and hardware. On a machine
-with a single CPU core, the CPU can perform only one operation at a time, but
-it can still work concurrently. Using tools such as threads, processes, and
-async, the computer can pause one activity and switch to others before
-eventually cycling back to that first activity again. On a machine with
-multiple CPU cores, it can also do work in parallel. One core can be performing
-one task while another core performs a completely unrelated one, and those
-operations actually happen at the same time.
+Aynı temel dinamikler yazılım ve donanım için de geçerlidir. Tek CPU çekirdeğine sahip bir makinede CPU aynı anda yalnızca bir işlem yapabilir; ancak yine de eşzamanlı çalışabilir. Thread, process ve async gibi araçları kullanarak bilgisayar bir etkinliği duraklatıp diğerlerine geçebilir ve sonunda yeniden ilk etkinliğe dönebilir. Birden fazla CPU çekirdeğine sahip bir makinede ise paralel olarak da çalışabilir. Bir çekirdek bir görevi yürütürken başka bir çekirdek tamamen ilgisiz bir görevi yürütebilir ve bu işlemler gerçekten aynı anda gerçekleşir.
 
-Running async code in Rust usually happens concurrently. Depending on the
-hardware, the operating system, and the async runtime we are using (more on
-async runtimes shortly), that concurrency may also use parallelism under the
-hood.
+Rust'ta async kod çalıştırmak genellikle eşzamanlı olarak gerçekleşir. Kullandığımız donanıma, işletim sistemine ve async runtime'a bağlı olarak bu eşzamanlılık arka planda paralellikten de yararlanabilir (async runtime'lar hakkında birazdan daha fazla bilgi vereceğiz).
 
-Now, let’s dive into how async programming in Rust actually works.
+Şimdi Rust'ta async programlamanın gerçekte nasıl çalıştığına daha yakından bakalım.

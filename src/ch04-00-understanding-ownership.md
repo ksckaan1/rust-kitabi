@@ -1,7 +1,7 @@
-# Understanding Ownership
+# Sahipliği Anlamak {#understanding-ownership}
 
-Ownership is Rust’s most unique feature and has deep implications for the rest
-of the language. It enables Rust to make memory safety guarantees without
-needing a garbage collector, so it’s important to understand how ownership
-works. In this chapter, we’ll talk about ownership as well as several related
-features: borrowing, slices, and how Rust lays data out in memory.
+Sahiplik, Rust'ın en kendine özgü özelliğidir ve dilin geri kalanı üzerinde derin
+etkileri vardır. Rust'ın bir garbage collector'a ihtiyaç duymadan bellek güvenliği
+garantileri verebilmesini sağlar; bu nedenle sahipliğin nasıl çalıştığını anlamak
+önemlidir. Bu bölümde sahipliğin yanı sıra birkaç ilgili özellikten de söz
+edeceğiz: ödünç alma, slice'lar ve Rust'ın verileri bellekte nasıl düzenlediği.

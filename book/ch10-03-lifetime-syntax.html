@@ -1,0 +1,688 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Reference&#x27;ları Lifetime&#x27;larla Doğrulamak - The Rust Programming Language</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-b73713ca.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-4daf6f15.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Rust Programming Language</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="validating-references-with-lifetimes"><a class="header" href="#validating-references-with-lifetimes">Reference’ları Lifetime’larla Doğrulama</a></h2>
+<p>Lifetime’lar, hâlihazırda kullanmakta olduğumuz başka bir generic türüdür. Bir türün istediğimiz davranışı sergilemesini sağlamak yerine lifetime’lar, reference’ların ihtiyaç duyduğumuz süre boyunca geçerli olmasını sağlar.</p>
+<ol start="4">
+<li>Bölüm’deki <a href="ch04-02-references-and-borrowing.html#references-and-borrowing">“Reference’lar ve Ödünç Alma”</a><!-- ignore --> bölümünde değinmediğimiz bir ayrıntı, Rust’taki her reference’ın bir lifetime’a sahip olmasıdır; bu da o reference’ın geçerli olduğu kapsamdır. Çoğu zaman lifetime’lar örtük ve çıkarımsaldır, tıpkı çoğu zaman türlerin çıkarımsal olması gibi. Türleri yalnızca birden fazla türün mümkün olduğu durumlarda annotate etmemiz gerekir. Benzer şekilde, reference’ların lifetime’ları birkaç farklı biçimde ilişkilendirilebildiğinde lifetime’ları annotate etmemiz gerekir. Rust, runtime’da kullanılan gerçek reference’ların kesinlikle geçerli olacağından emin olmak için bu ilişkileri generic lifetime parametreleriyle annotate etmemizi şart koşar.</li>
+</ol>
+<p>Lifetime’ları annotate etmek, diğer çoğu programlama dilinde bulunmayan bir kavramdır bile, dolayısıyla bu size yabancı gelecek. Bu bölümde lifetime’ları tümüyle ele almayacak olsak da, kavrama alışabilmeniz için lifetime sözdizimiyle karşılaşabileceğiniz yaygın durumları tartışacağız.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="preventing-dangling-references-with-lifetimes"></a></p>
+<h3 id="dangling-references"><a class="header" href="#dangling-references">Sarkan Referanslar</a></h3>
+<p>Lifetime’ların temel amacı, sarkan referansları önlemektir; izin verilmiş olsalardı bu referanslar, bir programın amaçladığı veriden farklı bir veriye referans vermesine yol açardı. Dış kapsam ve iç kapsam barındıran Listing 10-16’daki programı ele alalım.</p>
+<figure class="listing" id="listing-10-16">
+<pre><code class="language-rust ignore does_not_compile">fn main() {
+    let r;
+
+    {
+        let x = 5;
+        r = &amp;x;
+    }
+
+    println!("r: {r}");
+}</code></pre>
+<figcaption><a href="#listing-10-16">Listing 10-16</a>: Değeri kapsamın dışına çıkmış bir referansı kullanma girişimi</figcaption>
+</figure>
+<blockquote>
+<p>Not: Listing 10-16, 10-17 ve 10-23’teki örnekler, değişkenleri başlangıç değeri vermeden tanımlar; bu nedenle değişken adı dış kapsamda var olur. İlk bakışta bu, Rust’ın null değerlere sahip olmamasıyla çelişiyor gibi görünebilir. Ancak bir değişkeni değer vermeden önce kullanmaya çalışırsak, bir derleme zamanı hatası alırız; bu da Rust’ın gerçekten de null değerlere izin vermediğini gösterir.</p>
+</blockquote>
+<p>Dış kapsam, başlangıç değeri olmayan <code>r</code> adlı bir değişken tanımlar; iç kapsam ise başlangıç değeri <code>5</code> olan <code>x</code> adlı bir değişken tanımlar. İç kapsamın içinde, <code>r</code>’nin değerini <code>x</code>’e bir referans olarak atamaya çalışırız. Sonra iç kapsam sona erer ve <code>r</code>’deki değeri yazdırmaya çalışırız. Bu kod derlenmez, çünkü <code>r</code>’nin referans verdiği değer, biz onu kullanmaya çalışmadan önce kapsamın dışına çıkmıştır. İşte hata mesajı:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling chapter10 v0.1.0 (file:///projects/chapter10)
+error[E0597]: `x` does not live long enough
+ --&gt; src/main.rs:6:13
+  |
+5 |         let x = 5;
+  |             - binding `x` declared here
+6 |         r = &amp;x;
+  |             ^^ borrowed value does not live long enough
+7 |     }
+  |     - `x` dropped here while still borrowed
+8 |
+9 |     println!("r: {r}");
+  |                   - borrow later used here
+
+For more information about this error, try `rustc --explain E0597`.
+error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
+</code></pre>
+<p>Hata mesajı, <code>x</code> değişkeninin “yeterince uzun yaşamadığını” söyler. Bunun nedeni, iç kapsam 7. satırda sona erdiğinde <code>x</code>’in kapsam dışına çıkacak olmasıdır. Ancak <code>r</code> dış kapsam için hâlâ geçerlidir; kapsamı daha büyük olduğundan, onun “daha uzun yaşadığını” söyleriz. Rust bu kodun çalışmasına izin verseydi, <code>r</code> <code>x</code> kapsam dışına çıktığında serbest bırakılan belleğe referans verecekti ve <code>r</code> ile yapmaya çalıştığımız hiçbir şey doğru çalışmayacaktı. Peki Rust bu kodun geçersiz olduğunu nasıl belirler? Bir ödünç alma denetleyicisi kullanır.</p>
+<h3 id="the-borrow-checker"><a class="header" href="#the-borrow-checker">Borrow Checker</a></h3>
+<p>Rust derleyicisi, tüm ödünç almaların geçerli olup olmadığını belirlemek için kapsamları karşılaştıran bir <em>borrow checker</em>’a sahiptir. Listing 10-17, Listing 10-16’daki kodun aynısını, ancak değişkenlerin lifetime’larını gösteren açıklamalarla birlikte gösterir.</p>
+<figure class="listing" id="listing-10-17">
+<pre><code class="language-rust ignore does_not_compile">fn main() {
+    let r;                // ---------+-- 'a
+                          //          |
+    {                     //          |
+        let x = 5;        // -+-- 'b  |
+        r = &amp;x;           //  |       |
+    }                     // -+       |
+                          //          |
+    println!("r: {r}");   //          |
+}                         // ---------+</code></pre>
+<figcaption><a href="#listing-10-17">Listing 10-17</a>: <code>r</code> ve <code>x</code>’in lifetime’larının sırasıyla <code>'a</code> ve <code>'b</code> olarak adlandırılmış açıklamaları</figcaption>
+</figure>
+<p>Burada, <code>r</code>’nin lifetime’ını <code>'a</code> ile ve <code>x</code>’in lifetime’ını <code>'b</code> ile açıkladık. Gördüğünüz gibi, içteki <code>'b</code> bloğu, dıştaki <code>'a</code> lifetime bloğundan çok daha küçüktür. Derleme zamanında Rust iki lifetime’ın boyutunu karşılaştırır ve <code>r</code>’nin <code>'a</code> lifetime’ına sahip olduğunu, ancak <code>'b</code> lifetime’ına sahip bir belleğe referans verdiğini görür. Program reddedilir çünkü <code>'b</code>, <code>'a</code>’dan daha kısadır: Referansın hedefi, referans kadar uzun yaşamaz.</p>
+<p>Listing 10-18, sarkan bir referans (dangling reference) olmayacak şekilde kodu düzeltir ve kod herhangi bir hata olmadan derlenir.</p>
+<figure class="listing" id="listing-10-18">
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let x = 5;            // ----------+-- 'b
+                          //           |
+    let r = &amp;x;           // --+-- 'a  |
+                          //   |       |
+    println!("r: {r}");   //   |       |
+                          // --+       |
+}                         // ----------+</code></pre>
+<figcaption><a href="#listing-10-18">Listing 10-18</a>: Verilerin lifetime’ı referanstan daha uzun olduğu için geçerli bir referans</figcaption>
+</figure>
+<p>Burada <code>x</code>, bu durumda <code>'a</code>’dan daha büyük olan <code>'b</code> lifetime’ına sahiptir. Bu, <code>r</code>’nin <code>x</code>’e referans verebileceği anlamına gelir; çünkü Rust, <code>r</code> içindeki referansın <code>x</code> geçerli olduğu sürece her zaman geçerli olacağını bilir.</p>
+<p>Artık referansların lifetime’larının nerede olduğunu ve Rust’ın referansların her zaman geçerli olmasını sağlamak için lifetime’ları nasıl analiz ettiğini bildiğinize göre, fonksiyon parametrelerinde ve dönüş değerlerinde generic lifetime’ları inceleyelim.</p>
+<h3 id="generic-lifetimes-in-functions"><a class="header" href="#generic-lifetimes-in-functions">Fonksiyonlarda Generic Lifetime’lar</a></h3>
+<p>İki string slice’ından daha uzun olanını döndüren bir fonksiyon yazacağız. Bu fonksiyon iki string slice alacak ve tek bir string slice döndürecek. <code>longest</code> fonksiyonunu uyguladıktan sonra, Listing 10-19’daki kod <code>The longest string is abcd</code> yazdırmalıdır.</p>
+<figure class="listing" id="listing-10-19">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore">fn main() {
+    let string1 = String::from("abcd");
+    let string2 = "xyz";
+
+    let result = longest(string1.as_str(), string2);
+    println!("The longest string is {result}");
+}</code></pre>
+<figcaption><a href="#listing-10-19">Listing 10-19</a>: İki string slice arasından daha uzun olanını bulmak için <code>longest</code> fonksiyonunu çağıran bir <code>main</code> fonksiyonu</figcaption>
+</figure>
+<p>Fonksiyonun string’ler yerine reference olan string slice’ları almasını istediğimize dikkat edin; çünkü <code>longest</code> fonksiyonunun parametrelerinin sahipliğini almasını istemiyoruz. Listing 10-19’da kullandığımız parametrelerin neden istediğimiz parametreler olduğuna dair daha fazla tartışma için Bölüm 4’teki <a href="ch04-03-slices.html#string-slices-as-parameters">“Parametre Olarak String Slice’ları”</a><!-- ignore --> bölümüne bakın.</p>
+<p><code>longest</code> fonksiyonunu Listing 10-20’de gösterildiği gibi uygulamaya çalışırsak, derlenmeyecektir.</p>
+<figure class="listing" id="listing-10-20">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span><span class="boring">    let string1 = String::from("abcd");
+</span><span class="boring">    let string2 = "xyz";
+</span><span class="boring">
+</span><span class="boring">    let result = longest(string1.as_str(), string2);
+</span><span class="boring">    println!("The longest string is {result}");
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn longest(x: &amp;str, y: &amp;str) -&gt; &amp;str {
+    if x.len() &gt; y.len() { x } else { y }
+}</code></pre>
+<figcaption><a href="#listing-10-20">Listing 10-20</a>: İki string slice’dan daha uzun olanını döndüren ancak henüz derlenmeyen bir <code>longest</code> fonksiyonu uygulaması</figcaption>
+</figure>
+<p>Bunun yerine, lifetime’lardan bahseden aşağıdaki hatayı alırız:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling chapter10 v0.1.0 (file:///projects/chapter10)
+error[E0106]: missing lifetime specifier
+ --&gt; src/main.rs:9:33
+  |
+9 | fn longest(x: &amp;str, y: &amp;str) -&gt; &amp;str {
+  |               ----     ----     ^ expected named lifetime parameter
+  |
+  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `x` or `y`
+help: consider introducing a named lifetime parameter
+  |
+9 | fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
+  |           ++++     ++          ++          ++
+
+For more information about this error, try `rustc --explain E0106`.
+error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
+</code></pre>
+<p>Yardım metni, dönüş türünün üzerinde bir generic lifetime parametresine ihtiyaç duyduğunu ortaya koyar; çünkü Rust, döndürülen reference’ın <code>x</code>’e mi yoksa <code>y</code>’ye mi işaret ettiğini söyleyemez. Aslında biz de bilmiyoruz; çünkü bu fonksiyonun gövdesindeki <code>if</code> bloğu <code>x</code>’e bir reference döndürürken <code>else</code> bloğu <code>y</code>’ye bir reference döndürür!</p>
+<p>Bu fonksiyonu tanımlarken bu fonksiyona aktarılacak somut değerleri bilmeyiz, dolayısıyla <code>if</code> durumunun mu yoksa <code>else</code> durumunun mu yürütüleceğini bilmeyiz. Ayrıca aktarılacak reference’ların somut lifetime’larını da bilmeyiz; bu yüzden döndürdüğümüz reference’ın her zaman geçerli olup olmayacağını belirlemek için Listing 10-17 ve 10-18’de yaptığımız gibi kapsamlara bakamayız. Borrow checker da bunu belirleyemez; çünkü <code>x</code> ve <code>y</code>’nin lifetime’larının dönüş değerinin lifetime’ıyla nasıl ilişkili olduğunu bilmez. Bu hatayı düzeltmek için, borrow checker’ın analizini yapabilmesi amacıyla reference’lar arasındaki ilişkiyi tanımlayan generic lifetime parametreleri ekleyeceğiz.</p>
+<h3 id="lifetime-annotation-syntax"><a class="header" href="#lifetime-annotation-syntax">Lifetime Açıklama Sözdizimi</a></h3>
+<p>Lifetime açıklamaları, referansların ne kadar süre yaşadığını değiştirmez. Bunun yerine, lifetime’ları etkilemeden birden fazla referansın lifetime’ları arasındaki ilişkileri tanımlarlar. Tıpkı fonksiyonların imza generic bir tür parametresi belirttiğinde herhangi bir türü kabul edebilmesi gibi, fonksiyonlar da generic bir lifetime parametresi belirterek herhangi bir lifetime’a sahip referansları kabul edebilir.</p>
+<p>Lifetime açıklamaları biraz sıra dışı bir sözdizimine sahiptir: Lifetime parametrelerinin adları bir kesme işaretiyle (<code>'</code>) başlamalıdır ve generic türler gibi genellikle tamamen küçük harfli ve çok kısadır. Çoğu kişi ilk lifetime açıklaması için <code>'a</code> adını kullanır. Lifetime parametre açıklamalarını bir referansın <code>&amp;</code> işaretinden sonra, açıklamayı referansın türünden ayırmak için bir boşluk kullanarak yerleştiririz.</p>
+<p>İşte bazı örnekler—lifetime parametresi olmayan bir <code>i32</code> referansı, <code>'a</code> adlı bir lifetime parametresine sahip bir <code>i32</code> referansı ve yine <code>'a</code> lifetime’ına sahip bir <code>i32</code> mutable referansı:</p>
+<pre><code class="language-rust ignore">&amp;i32        // bir referans
+&amp;'a i32     // açık lifetime içeren bir referans
+&amp;'a mut i32 // açık lifetime içeren bir mutable referans</code></pre>
+<p>Tek başına bir lifetime açıklaması pek bir anlam taşımaz, çünkü açıklamalar Rust’a birden fazla referansın generic lifetime parametrelerinin birbiriyle nasıl ilişkili olduğunu anlatmak içindir. <code>longest</code> fonksiyonu bağlamında lifetime açıklamalarının birbiriyle nasıl ilişkili olduğunu inceleyelim.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="lifetime-annotations-in-function-signatures"></a></p>
+<h3 id="in-function-signatures"><a class="header" href="#in-function-signatures">Fonksiyon İmzalarında</a></h3>
+<p>Fonksiyon imzalarında lifetime ek açıklamalarını kullanmak için, generic tür parametrelerinde yaptığımız gibi, generic lifetime parametrelerini fonksiyon adı ile parametre listesi arasındaki açılı parantezlerin içinde bildirmemiz gerekir.</p>
+<p>İmzanın şu kısıtı ifade etmesini istiyoruz: Döndürülen reference, her iki parametre de geçerli olduğu sürece geçerli olacaktır. Parametrelerin lifetime’ları ile dönüş değeri arasındaki ilişki budur. Lifetime’a <code>'a</code> adını verip Listing 10-21’de gösterildiği gibi her reference’a ekleyeceğiz.</p>
+<figure class="listing" id="listing-10-21">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span><span class="boring">    let string1 = String::from("abcd");
+</span><span class="boring">    let string2 = "xyz";
+</span><span class="boring">
+</span><span class="boring">    let result = longest(string1.as_str(), string2);
+</span><span class="boring">    println!("The longest string is {result}");
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
+    if x.len() &gt; y.len() { x } else { y }
+}</code></pre>
+<figcaption><a href="#listing-10-21">Listing 10-21</a>: İmzadaki tüm reference’ların aynı <code>'a</code> lifetime’ına sahip olması gerektiğini belirten <code>longest</code> fonksiyon tanımı</figcaption>
+</figure>
+<p>Bu kod, Listing 10-19’daki <code>main</code> fonksiyonuyla birlikte kullandığımızda derlenmeli ve istediğimiz sonucu üretmelidir.</p>
+<p>Fonksiyon imzası artık Rust’a, bir <code>'a</code> lifetime’ı için fonksiyonun, her ikisi de en az <code>'a</code> lifetime’ı kadar yaşayan string slice’lar olan iki parametre aldığını söyler. Fonksiyon imzası ayrıca Rust’a, fonksiyondan döndürülen string slice’ın da en az <code>'a</code> lifetime’ı kadar yaşayacağını söyler. Pratikte bu, <code>longest</code> fonksiyonundan döndürülen reference’ın lifetime’ının, fonksiyon argümanlarının başvurduğu değerlerin lifetime’larından küçük olanıyla aynı olduğu anlamına gelir. Bu kod analiz edilirken Rust’ın kullanmasını istediğimiz ilişkiler tam olarak bunlardır.</p>
+<p>Unutmayın, bu fonksiyon imzasında lifetime parametrelerini belirttiğimizde, geçirilen ya da döndürülen herhangi bir değerin lifetime’ını değiştirmiyoruz. Bunun yerine, borrow checker’ın bu kısıtlara uymayan değerleri reddetmesi gerektiğini belirtiyoruz. <code>longest</code> fonksiyonunun <code>x</code> ve <code>y</code>’nin tam olarak ne kadar yaşayacağını bilmesi gerekmediğini, yalnızca bu imzayı karşılayacak bir kapsamın <code>'a</code> yerine konulabileceğini bilmesi gerektiğini unutmayın.</p>
+<p>Fonksiyonlarda lifetime’lara ek açıklama eklerken, ek açıklamalar fonksiyon gövdesine değil, fonksiyon imzasına gider. Lifetime ek açıklamaları, tıpkı imzadaki türler gibi, fonksiyonun sözleşmesinin bir parçası haline gelir. Fonksiyon imzalarının lifetime sözleşmesini içermesi, Rust derleyicisinin yaptığı analizin daha basit olabilmesi anlamına gelir. Bir fonksiyonun ek açıklama biçiminde ya da çağrılma biçiminde bir sorun varsa, derleyici hataları kodumuzun ilgili kısmına ve kısıtlara daha kesin biçimde işaret edebilir. Bunun yerine Rust derleyicisi, lifetime’ların ilişkilerine dair ne kastettiğimiz konusunda daha fazla çıkarım yapsaydı, derleyici belki de yalnızca kodumuzda sorunun kaynağından çok uzaklardaki bir kullanıma işaret edebilirdi.</p>
+<p><code>longest</code> fonksiyonuna somut reference’lar geçirdiğimizde, <code>'a</code> yerine konan somut lifetime, <code>x</code>’in kapsamının <code>y</code>’nin kapsamıyla örtüşen kısmıdır. Bir başka deyişle, generic lifetime <code>'a</code>, <code>x</code> ve <code>y</code>’nin lifetime’larından küçük olanına eşit olan somut lifetime’ı alacaktır. Döndürülen reference’a aynı lifetime parametresi <code>'a</code> ile ek açıklama eklediğimiz için, döndürülen reference da <code>x</code> ve <code>y</code>’nin lifetime’larından küçük olanının süresi boyunca geçerli olacaktır.</p>
+<p>Şimdi, farklı somut lifetime’lara sahip reference’lar geçirerek lifetime ek açıklamalarının <code>longest</code> fonksiyonunu nasıl kısıtladığına bakalım. Listing 10-22 açık bir örnektir.</p>
+<figure class="listing" id="listing-10-22">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let string1 = String::from("long string is long");
+
+    {
+        let string2 = String::from("xyz");
+        let result = longest(string1.as_str(), string2.as_str());
+        println!("The longest string is {result}");
+    }
+}
+<span class="boring">
+</span><span class="boring">fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
+</span><span class="boring">    if x.len() &gt; y.len() { x } else { y }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-10-22">Listing 10-22</a>: Farklı somut lifetime’lara sahip <code>String</code> değerlerine reference’larla <code>longest</code> fonksiyonunun kullanımı</figcaption>
+</figure>
+<p>Bu örnekte <code>string1</code>, dış kapsamın sonuna kadar geçerlidir; <code>string2</code>, iç kapsamın sonuna kadar geçerlidir; ve <code>result</code>, iç kapsamın sonuna kadar geçerli olan bir şeye başvurur. Bu kodu çalıştırdığınızda borrow checker’ın onayladığını göreceksiniz; derlenecek ve <code>The longest string is long string is long</code> çıktısını verecektir.</p>
+<p>Şimdi, <code>result</code> içindeki reference’ın lifetime’ının iki argümanın küçük olan lifetime’ı olması gerektiğini gösteren bir örnek deneyelim. <code>result</code> değişkeninin bildirimini iç kapsamın dışına taşıyacağız, ancak değerin <code>result</code> değişkenine atanmasını <code>string2</code>’nin bulunduğu kapsamın içinde bırakacağız. Ardından, <code>result</code>’ı kullanan <code>println!</code>’i iç kapsamın dışına, iç kapsam sona erdikten sonraya taşıyacağız. Listing 10-23’teki kod derlenmeyecektir.</p>
+<figure class="listing" id="listing-10-23">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile">fn main() {
+    let string1 = String::from("long string is long");
+    let result;
+    {
+        let string2 = String::from("xyz");
+        result = longest(string1.as_str(), string2.as_str());
+    }
+    println!("The longest string is {result}");
+}
+<span class="boring">
+</span><span class="boring">fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
+</span><span class="boring">    if x.len() &gt; y.len() { x } else { y }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-10-23">Listing 10-23</a>: <code>string2</code> kapsam dışına çıktıktan sonra <code>result</code>’ı kullanmaya çalışmak</figcaption>
+</figure>
+<p>Bu kodu derlemeye çalıştığımızda şu hatayı alırız:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling chapter10 v0.1.0 (file:///projects/chapter10)
+error[E0597]: `string2` does not live long enough
+ --&gt; src/main.rs:6:44
+  |
+5 |         let string2 = String::from("xyz");
+  |             ------- binding `string2` declared here
+6 |         result = longest(string1.as_str(), string2.as_str());
+  |                                            ^^^^^^^ borrowed value does not live long enough
+7 |     }
+  |     - `string2` dropped here while still borrowed
+8 |     println!("The longest string is {result}");
+  |                                      ------ borrow later used here
+
+For more information about this error, try `rustc --explain E0597`.
+error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
+</code></pre>
+<p>Hata, <code>result</code>’ın <code>println!</code> deyimi için geçerli olabilmesi adına <code>string2</code>’nin dış kapsamın sonuna kadar geçerli olması gerektiğini gösterir. Rust bunu biliyor çünkü fonksiyon parametrelerinin ve dönüş değerlerinin lifetime’larına aynı <code>'a</code> lifetime parametresiyle ek açıklama ekledik.</p>
+<p>İnsan olarak bu koda bakıp <code>string1</code>’in <code>string2</code>’den daha uzun olduğunu ve dolayısıyla <code>result</code>’ın <code>string1</code>’e bir reference içereceğini görebiliriz. <code>string1</code> henüz kapsam dışına çıkmadığı için <code>string1</code>’e bir reference <code>println!</code> deyimi için hâlâ geçerli olacaktır. Ancak derleyici, bu durumda reference’ın geçerli olduğunu göremez. Rust’a, <code>longest</code> fonksiyonundan döndürülen reference’ın lifetime’ının, geçirilen reference’ların lifetime’larından küçük olanıyla aynı olduğunu söyledik. Bu nedenle borrow checker, Listing 10-23’teki kodu geçersiz bir reference’a sahip olma olasılığı nedeniyle reddeder.</p>
+<p><code>longest</code> fonksiyonuna geçirilen reference’ların değerlerini ve lifetime’larını ve döndürülen reference’ın nasıl kullanıldığını değiştiren daha fazla deney tasarlamayı deneyin. Deneylerinizin borrow checker’ı geçip geçmeyeceğine dair derlemeden önce varsayımlar oluşturun; sonra haklı olup olmadığınızı kontrol edin!</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="thinking-in-terms-of-lifetimes"></a></p>
+<h3 id="relationships"><a class="header" href="#relationships">İlişkiler</a></h3>
+<p>Lifetime parametrelerini belirtme şekliniz, fonksiyonunuzun ne yaptığına bağlıdır. Örneğin, <code>longest</code> fonksiyonunun implementasyonunu, en uzun string slice yerine her zaman ilk parametreyi döndürecek şekilde değiştirseydik, <code>y</code> parametresi için bir lifetime belirtmemiz gerekmeyecekti. Aşağıdaki kod derlenecektir:</p>
+<figure class="listing">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span><span class="boring">    let string1 = String::from("abcd");
+</span><span class="boring">    let string2 = "efghijklmnopqrstuvwxyz";
+</span><span class="boring">
+</span><span class="boring">    let result = longest(string1.as_str(), string2);
+</span><span class="boring">    println!("The longest string is {result}");
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;str) -&gt; &amp;'a str {
+    x
+}</code></pre>
+</figure>
+<p><code>x</code> parametresi ve dönüş türü için bir <code>'a</code> lifetime parametresi belirttik, ancak <code>y</code> parametresi için belirtmedik; çünkü <code>y</code>’nin lifetime’ı, <code>x</code>’in lifetime’ı ya da dönüş değeriyle herhangi bir ilişkiye sahip değildir.</p>
+<p>Bir fonksiyondan reference döndürürken, dönüş türünün lifetime parametresinin parametrelerden birinin lifetime parametresiyle eşleşmesi gerekir. Döndürülen reference parametrelerden birine <em>işaret etmiyorsa</em>, bu fonksiyon içinde oluşturulmuş bir değere işaret etmelidir. Ancak bu, dangling reference olur; çünkü değer fonksiyonun sonunda kapsam dışına çıkacaktır. Derlenmeyecek bu <code>longest</code> fonksiyonu denemesini ele alalım:</p>
+<figure class="listing">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span><span class="boring">    let string1 = String::from("abcd");
+</span><span class="boring">    let string2 = "xyz";
+</span><span class="boring">
+</span><span class="boring">    let result = longest(string1.as_str(), string2);
+</span><span class="boring">    println!("The longest string is {result}");
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn longest&lt;'a&gt;(x: &amp;str, y: &amp;str) -&gt; &amp;'a str {
+    let result = String::from("really long string");
+    result.as_str()
+}</code></pre>
+</figure>
+<p>Burada, dönüş türü için bir <code>'a</code> lifetime parametresi belirtmiş olsak da, dönüş değerinin lifetime’ı parametrelerin lifetime’ıyla hiçbir şekilde ilişkili olmadığından bu implementasyon derlenemeyecektir. Aldığımız hata mesajı şöyledir:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling chapter10 v0.1.0 (file:///projects/chapter10)
+error[E0515]: cannot return value referencing local variable `result`
+  --&gt; src/main.rs:11:5
+   |
+11 |     result.as_str()
+   |     ------^^^^^^^^^
+   |     |
+   |     returns a value referencing data owned by the current function
+   |     `result` is borrowed here
+
+For more information about this error, try `rustc --explain E0515`.
+error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
+</code></pre>
+<p>Sorun, <code>result</code>’ın kapsam dışına çıkması ve <code>longest</code> fonksiyonunun sonunda temizlenmesidir. Ayrıca fonksiyondan <code>result</code>’a bir reference döndürmeye çalışıyoruz. Dangling reference’ı değiştirecek lifetime parametreleri belirtmemizin hiçbir yolu yoktur ve Rust dangling reference oluşturmamıza izin vermeyecektir. Bu durumda en iyi düzeltme, reference yerine sahiplenilmiş (owned) bir veri türü döndürmek olurdu; böylece değeri temizleme sorumluluğu çağıran fonksiyonda olur.</p>
+<p>Sonuç olarak lifetime sözdizimi, fonksiyonların çeşitli parametrelerinin ve dönüş değerlerinin lifetime’larını birbirine bağlamakla ilgilidir. Bir kez bağlandıklarında, Rust bellek açısından güvenli işlemlere izin vermek ve dangling pointer oluşturacak ya da bellek güvenliğini başka bir şekilde ihlal edecek işlemlere izin vermemek için yeterli bilgiye sahip olur.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="lifetime-annotations-in-struct-definitions"></a></p>
+<h3 id="in-struct-definitions"><a class="header" href="#in-struct-definitions">Struct Tanımlarında</a></h3>
+<p>Şimdiye kadar tanımladığımız struct’ların hepsi sahipli türler tutuyor. Struct’ları referans tutacak şekilde tanımlayabiliriz, ancak bu durumda struct tanımındaki her referansa bir lifetime annotation eklememiz gerekir. Listing 10-24’te, string slice tutan <code>ImportantExcerpt</code> adlı bir struct yer alıyor.</p>
+<figure class="listing" id="listing-10-24">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">struct ImportantExcerpt&lt;'a&gt; {
+    part: &amp;'a str,
+}
+
+fn main() {
+    let novel = String::from("Call me Ishmael. Some years ago...");
+    let first_sentence = novel.split('.').next().unwrap();
+    let i = ImportantExcerpt {
+        part: first_sentence,
+    };
+}</code></pre>
+<figcaption><a href="#listing-10-24">Listing 10-24</a>: Referans tutan ve lifetime annotation gerektiren bir struct</figcaption>
+</figure>
+<p>Bu struct, referans olan bir string slice tutan tek bir <code>part</code> alanına sahip. Generic veri türlerinde olduğu gibi, lifetime parametresini struct tanımının gövdesinde kullanabilmek için generic lifetime parametresinin adını struct’ın adından sonra açılı parantezler içinde bildiririz. Bu annotation, bir <code>ImportantExcerpt</code> örneğinin <code>part</code> alanında tuttuğu referanstan daha uzun yaşayamayacağı anlamına gelir.</p>
+<p>Buradaki <code>main</code> fonksiyonu, <code>novel</code> değişkeninin sahip olduğu <code>String</code>’in ilk cümlesine bir referans tutan <code>ImportantExcerpt</code> struct’ının bir örneğini oluşturur. <code>novel</code> içindeki veriler, <code>ImportantExcerpt</code> örneği oluşturulmadan önce var olur. Ayrıca <code>novel</code>, <code>ImportantExcerpt</code> kapsam dışına çıktıktan sonra kapsam dışına çıkar; dolayısıyla <code>ImportantExcerpt</code> örneğindeki referans geçerlidir.</p>
+<h3 id="lifetime-elision"><a class="header" href="#lifetime-elision">Lifetime Elision</a></h3>
+<p>Her reference’ın bir lifetime’ı olduğunu ve reference kullanan fonksiyonlar veya struct’lar için lifetime parametreleri belirtmeniz gerektiğini öğrendiniz. Ancak Listing 4-9’da, Listing 10-25’te tekrar gösterilen ve lifetime annotasyonları olmadan derlenen bir fonksiyonumuz vardı.</p>
+<figure class="listing" id="listing-10-25">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn first_word(s: &amp;str) -&gt; &amp;str {
+    let bytes = s.as_bytes();
+
+    for (i, &amp;item) in bytes.iter().enumerate() {
+        if item == b' ' {
+            return &amp;s[0..i];
+        }
+    }
+
+    &amp;s[..]
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let my_string = String::from("hello world");
+</span><span class="boring">
+</span><span class="boring">    // first_word works on slices of `String`s
+</span><span class="boring">    let word = first_word(&amp;my_string[..]);
+</span><span class="boring">
+</span><span class="boring">    let my_string_literal = "hello world";
+</span><span class="boring">
+</span><span class="boring">    // first_word works on slices of string literals
+</span><span class="boring">    let word = first_word(&amp;my_string_literal[..]);
+</span><span class="boring">
+</span><span class="boring">    // Because string literals *are* string slices already,
+</span><span class="boring">    // this works too, without the slice syntax!
+</span><span class="boring">    let word = first_word(my_string_literal);
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-10-25">Listing 10-25</a>: Listing 4-9’da tanımladığımız, parametresi ve dönüş türü reference olmasına rağmen lifetime annotasyonları olmadan derlenen bir fonksiyon</figcaption>
+</figure>
+<p>Bu fonksiyonun lifetime annotasyonları olmadan derlenmesinin nedeni tarihseldir: Rust’ın erken sürümlerinde (1.0 öncesi), her reference açık bir lifetime gerektirdiğinden bu kod derlenmezdi. O zamanlar fonksiyon imzası şöyle yazılırdı:</p>
+<pre><code class="language-rust ignore">fn first_word&lt;'a&gt;(s: &amp;'a str) -&gt; &amp;'a str {</code></pre>
+<p>Çok fazla Rust kodu yazdıktan sonra Rust ekibi, Rust programcılarının belirli durumlarda aynı lifetime annotasyonlarını tekrar tekrar girdiğini fark etti. Bu durumlar öngörülebilirdi ve birkaç deterministik kalıbı izliyordu. Geliştiriciler bu kalıpları derleyicinin koduna programladı; böylece borrow checker bu durumlarda lifetime’ları çıkarımlayabiliyor ve açık annotasyonlara ihtiyaç duymuyordu.</p>
+<p>Rust tarihinin bu kısmı önemlidir, çünkü daha fazla deterministik kalıbın ortaya çıkması ve derleyiciye eklenmesi mümkündür. Gelecekte daha da az lifetime annotasyonu gerekebilir.</p>
+<p>Rust’ın reference analizine programlanan kalıplara <em>lifetime elision rules</em> denir. Bunlar programcıların uyması gereken kurallar değildir; derleyicinin dikkate alacağı belirli durumlar kümesidir ve kodunuz bu durumlara uyuyorsa lifetime’ları açıkça yazmanız gerekmez.</p>
+<p>Elision kuralları tam bir çıkarım sağlamaz. Rust kuralları uyguladıktan sonra reference’ların hangi lifetime’lara sahip olduğu konusunda hâlâ belirsizlik varsa derleyici, kalan reference’ların lifetime’ının ne olması gerektiğini tahmin etmez. Tahmin etmek yerine, lifetime annotasyonları ekleyerek çözebileceğiniz bir hata verir.</p>
+<p>Fonksiyon veya metot parametrelerindeki lifetime’lara <em>input lifetimes</em>, dönüş değerlerindeki lifetime’lara ise <em>output lifetimes</em> denir.</p>
+<p>Açık annotasyonlar yokken derleyici, reference’ların lifetime’larını belirlemek için üç kural kullanır. Birinci kural input lifetimes için, ikinci ve üçüncü kurallar ise output lifetimes için geçerlidir. Derleyici üç kuralın sonuna geldiğinde hâlâ lifetime’larını belirleyemediği reference’lar varsa bir hatayla durur. Bu kurallar <code>impl</code> bloklarının yanı sıra <code>fn</code> tanımları için de geçerlidir.</p>
+<p>Birinci kural, derleyicinin reference olan her parametreye bir lifetime parametresi atamasıdır. Başka bir deyişle, tek parametreli bir fonksiyon bir lifetime parametresi alır: <code>fn foo&lt;'a&gt;(x: &amp;'a i32)</code>; iki parametreli bir fonksiyon iki ayrı lifetime parametresi alır: <code>fn foo&lt;'a, 'b&gt;(x: &amp;'a i32, y: &amp;'b i32)</code>; ve böyle devam eder.</p>
+<p>İkinci kural, tam olarak bir input lifetime parametresi varsa bu lifetime’ın tüm output lifetime parametrelerine atanmasıdır: <code>fn foo&lt;'a&gt;(x: &amp;'a i32) -&gt; &amp;'a i32</code>.</p>
+<p>Üçüncü kural, birden fazla input lifetime parametresi varsa ancak bu bir metot olduğu için bunlardan biri <code>&amp;self</code> veya <code>&amp;mut self</code> ise <code>self</code>’in lifetime’ının tüm output lifetime parametrelerine atanmasıdır. Bu üçüncü kural, daha az sembol gerektiğinden metotları okumayı ve yazmayı çok daha hoş hale getirir.</p>
+<p>Kendimizi derleyici yerine koyalım. Listing 10-25’teki <code>first_word</code> fonksiyonunun imzasındaki reference’ların lifetime’larını belirlemek için bu kuralları uygulayacağız. İmza, reference’larla ilişkilendirilmiş hiçbir lifetime olmadan başlıyor:</p>
+<pre><code class="language-rust ignore">fn first_word(s: &amp;str) -&gt; &amp;str {</code></pre>
+<p>Ardından derleyici, her parametrenin kendi lifetime’ını almasını belirten birinci kuralı uygular. Her zamanki gibi buna <code>'a</code> diyeceğiz, dolayısıyla imza artık şöyle:</p>
+<pre><code class="language-rust ignore">fn first_word&lt;'a&gt;(s: &amp;'a str) -&gt; &amp;str {</code></pre>
+<p>Tam olarak bir input lifetime olduğu için ikinci kural uygulanır. İkinci kural, tek input parametresinin lifetime’ının output lifetime’a atanmasını belirtir, dolayısıyla imza artık şöyle:</p>
+<pre><code class="language-rust ignore">fn first_word&lt;'a&gt;(s: &amp;'a str) -&gt; &amp;'a str {</code></pre>
+<p>Artık bu fonksiyon imzasındaki tüm reference’ların lifetime’ları vardır ve derleyici, programcının bu fonksiyon imzasındaki lifetime’ları annotasyonlamasına gerek kalmadan analizine devam edebilir.</p>
+<p>Başka bir örneğe bakalım; bu kez Listing 10-20’de üzerinde çalışmaya başladığımızda hiç lifetime parametresi olmayan <code>longest</code> fonksiyonunu kullanacağız:</p>
+<pre><code class="language-rust ignore">fn longest(x: &amp;str, y: &amp;str) -&gt; &amp;str {</code></pre>
+<p>Birinci kuralı uygulayalım: Her parametre kendi lifetime’ını alır. Bu kez bir yerine iki parametremiz var, dolayısıyla iki lifetime’ımız var:</p>
+<pre><code class="language-rust ignore">fn longest&lt;'a, 'b&gt;(x: &amp;'a str, y: &amp;'b str) -&gt; &amp;str {</code></pre>
+<p>İkinci kuralın uygulanmadığını görebilirsiniz, çünkü birden fazla input lifetime var. Üçüncü kural da uygulanmaz, çünkü <code>longest</code> bir metot değil fonksiyondur, dolayısıyla parametrelerin hiçbiri <code>self</code> değildir. Üç kuralın tümünü işledikten sonra hâlâ dönüş türünün lifetime’ının ne olduğunu belirleyemedik. Listing 10-20’deki kodu derlemeye çalışırken hata almamızın nedeni budur: Derleyici lifetime elision kurallarını işledi ancak yine de imzadaki reference’ların tüm lifetime’larını belirleyemedi.</p>
+<p>Üçüncü kural gerçekten yalnızca metot imzalarında uygulandığından, üçüncü kuralın metot imzalarında lifetime’ları neden çok sık annotasyonlamamız gerekmediği anlamına geldiğini görmek için sırada bu bağlamdaki lifetime’lara bakacağız.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="lifetime-annotations-in-method-definitions"></a></p>
+<h3 id="in-method-definitions"><a class="header" href="#in-method-definitions">Metot Tanımlarında</a></h3>
+<p>lifetime parametrelerine sahip bir struct üzerinde metotları implement ettiğimizde, Listing 10-11’de gösterildiği gibi, generic tür parametreleriyle aynı sözdizimini kullanırız. lifetime parametrelerini nerede tanımlayıp kullanacağımız, bunların struct alanlarıyla mı yoksa metot parametreleri ve dönüş değerleriyle mi ilişkili olduğuna bağlıdır.</p>
+<p>struct alanlarına ait lifetime adlarının her zaman <code>impl</code> anahtar kelimesinden sonra tanımlanması ve ardından struct’ın adından sonra kullanılması gerekir; çünkü bu lifetime’lar struct’ın türünün bir parçasıdır.</p>
+<p><code>impl</code> bloğu içindeki metot imzalarında, reference’lar struct alanlarındaki reference’ların lifetime’ına bağlı olabilir ya da bağımsız olabilir. Ayrıca lifetime elision kuralları çoğu zaman metot imzalarında lifetime ek açıklamalarının gerekli olmamasını sağlar. Listing 10-24’te tanımladığımız <code>ImportantExcerpt</code> adlı struct’ı kullanan bazı örneklere bakalım.</p>
+<p>Önce, tek parametresi <code>self</code>’e bir reference olan ve dönüş değeri herhangi bir şeye reference olmayan bir <code>i32</code> olan <code>level</code> adlı bir metodu kullanacağız:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">struct ImportantExcerpt&lt;'a&gt; {
+</span><span class="boring">    part: &amp;'a str,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl&lt;'a&gt; ImportantExcerpt&lt;'a&gt; {
+    fn level(&amp;self) -&gt; i32 {
+        3
+    }
+}
+<span class="boring">
+</span><span class="boring">impl&lt;'a&gt; ImportantExcerpt&lt;'a&gt; {
+</span><span class="boring">    fn announce_and_return_part(&amp;self, announcement: &amp;str) -&gt; &amp;str {
+</span><span class="boring">        println!("Attention please: {announcement}");
+</span><span class="boring">        self.part
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let novel = String::from("Call me Ishmael. Some years ago...");
+</span><span class="boring">    let first_sentence = novel.split('.').next().unwrap();
+</span><span class="boring">    let i = ImportantExcerpt {
+</span><span class="boring">        part: first_sentence,
+</span><span class="boring">    };
+</span><span class="boring">}</span></code></pre>
+<p><code>impl</code> sonrasındaki lifetime parametre tanımı ve tür adından sonraki kullanımı zorunludur; ancak ilk elision kuralı nedeniyle <code>self</code>’e olan reference’ın lifetime’ını ek açıklamayla belirtmemiz gerekmez.</p>
+<p>Üçüncü lifetime elision kuralının uygulandığı bir örnek şöyledir:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">struct ImportantExcerpt&lt;'a&gt; {
+</span><span class="boring">    part: &amp;'a str,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl&lt;'a&gt; ImportantExcerpt&lt;'a&gt; {
+</span><span class="boring">    fn level(&amp;self) -&gt; i32 {
+</span><span class="boring">        3
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl&lt;'a&gt; ImportantExcerpt&lt;'a&gt; {
+    fn announce_and_return_part(&amp;self, announcement: &amp;str) -&gt; &amp;str {
+        println!("Attention please: {announcement}");
+        self.part
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let novel = String::from("Call me Ishmael. Some years ago...");
+</span><span class="boring">    let first_sentence = novel.split('.').next().unwrap();
+</span><span class="boring">    let i = ImportantExcerpt {
+</span><span class="boring">        part: first_sentence,
+</span><span class="boring">    };
+</span><span class="boring">}</span></code></pre>
+<p>İki girdi lifetime’ı vardır; bu yüzden Rust ilk lifetime elision kuralını uygular ve hem <code>&amp;self</code> hem de <code>announcement</code> için kendi lifetime’larını verir. Ardından, parametrelerden biri <code>&amp;self</code> olduğundan, dönüş türü <code>&amp;self</code>’in lifetime’ını alır ve böylece tüm lifetime’lar hesaba katılmış olur.</p>
+<h3 id="the-static-lifetime"><a class="header" href="#the-static-lifetime">Static Lifetime</a></h3>
+<p>Tartışmamız gereken özel bir lifetime vardır: <code>'static</code>. Bu, etkilenen reference’ın programın tüm süresi boyunca <em>yaşayabileceğini</em> belirtir. Tüm string literal’leri <code>'static</code> lifetime’ına sahiptir; bunu şu şekilde işaretleyebiliriz:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let s: &amp;'static str = "I have a static lifetime.";
+<span class="boring">}</span></code></pre>
+<p>Bu string’in metni doğrudan programın binary’sinde saklanır ve her zaman kullanılabilirdir. Dolayısıyla tüm string literal’lerinin lifetime’ı <code>'static</code> olur.</p>
+<p>Hata mesajlarında <code>'static</code> lifetime’ını kullanmanız yönünde öneriler görebilirsiniz. Ancak bir reference için lifetime olarak <code>'static</code> belirtmeden önce, sahip olduğunuz reference’ın gerçekten programınızın tüm ömrü boyunca yaşayıp yaşamadığını ve bunu isteyip istemediğinizi düşünün. Çoğu zaman, <code>'static</code> lifetime’ını öneren bir hata mesajı, dangling bir reference oluşturmaya çalışmaktan ya da mevcut lifetime’lar arasındaki uyumsuzluktan kaynaklanır. Bu gibi durumlarda çözüm, <code>'static</code> lifetime’ını belirtmek değil, bu sorunları düzeltmektir.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="generic-type-parameters-trait-bounds-and-lifetimes-together"></a></p>
+<h2 id="generic-type-parameters-trait-bounds-and-lifetimes"><a class="header" href="#generic-type-parameters-trait-bounds-and-lifetimes">Generic Type Parametreleri, Trait Bound’ları ve Lifetime’lar</a></h2>
+<p>Generic type parametrelerini, trait bound’larını ve lifetime’ları tek bir fonksiyonda belirtmenin sözdizimine kısaca bir göz atalım!</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span><span class="boring">    let string1 = String::from("abcd");
+</span><span class="boring">    let string2 = "xyz";
+</span><span class="boring">
+</span><span class="boring">    let result = longest_with_an_announcement(
+</span><span class="boring">        string1.as_str(),
+</span><span class="boring">        string2,
+</span><span class="boring">        "Today is someone's birthday!",
+</span><span class="boring">    );
+</span><span class="boring">    println!("The longest string is {result}");
+</span><span class="boring">}
+</span><span class="boring">
+</span>use std::fmt::Display;
+
+fn longest_with_an_announcement&lt;'a, T&gt;(
+    x: &amp;'a str,
+    y: &amp;'a str,
+    ann: T,
+) -&gt; &amp;'a str
+where
+    T: Display,
+{
+    println!("Announcement! {ann}");
+    if x.len() &gt; y.len() { x } else { y }
+}</code></pre>
+<p>Bu, Listing 10-21’deki, iki string slice arasından daha uzun olanını döndüren <code>longest</code> fonksiyonudur. Ancak şimdi, <code>where</code> clause’unda belirtildiği üzere <code>Display</code> trait’ini implement eden herhangi bir tür tarafından doldurulabilecek, <code>T</code> generic türünde <code>ann</code> adlı ekstra bir parametresi vardır. Bu ekstra parametre <code>{}</code> kullanılarak yazdırılacaktır; <code>Display</code> trait bound’unun gerekli olmasının nedeni de budur. Lifetime’lar bir tür generic olduğundan, lifetime parametresi <code>'a</code> ile generic tür parametresi <code>T</code>’nin bildirimleri fonksiyon adından sonraki açılı parantezlerin içindeki aynı listede yer alır.</p>
+<h2 id="summary"><a class="header" href="#summary">Özet</a></h2>
+<p>Bu bölümde çok şey ele aldık! Artık generic tür parametrelerini, trait’leri ve trait bound’larını ve generic lifetime parametrelerini bildiğinize göre, birçok farklı durumda çalışan ve tekrar içermeyen kod yazmaya hazırsınız. Generic tür parametreleri, kodu farklı türlere uygulamanıza olanak tanır. Trait’ler ve trait bound’ları, türler generic olsa bile kodun ihtiyaç duyduğu davranışa sahip olmalarını sağlar. Esnek kodun herhangi bir dangling reference’a sahip olmamasını sağlamak için lifetime annotation’larını nasıl kullanacağınızı öğrendiniz. Ve tüm bu analiz derleme zamanında gerçekleşir, bu da çalışma zamanı performansını etkilemez!</p>
+<p>İster inanın ister inanmayın, bu bölümde ele aldığımız konularda öğrenilecek çok daha fazla şey var: Bölüm 18, trait’leri kullanmanın başka bir yolu olan trait object’lerini ele alıyor. Yalnızca çok ileri düzey senaryolarda ihtiyaç duyacağınız, lifetime annotation’larını içeren daha karmaşık senaryolar da var; bunlar için <a href="../reference/trait-bounds.html">Rust Reference</a> kitabını okumalısınız. Ancak sırada, kodunuzun olması gerektiği gibi çalıştığından emin olabilmeniz için Rust’ta nasıl test yazacağınızı öğreneceksiniz.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch10-02-traits.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch11-00-testing.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch10-02-traits.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch11-00-testing.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

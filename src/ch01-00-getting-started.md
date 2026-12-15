@@ -1,8 +1,7 @@
-# Getting Started
+# Başlarken {#getting-started}
 
-Let’s start your Rust journey! There’s a lot to learn, but every journey starts
-somewhere. In this chapter, we’ll discuss:
+Rust yolculuğunuza başlayalım! Öğrenecek çok şey var, ancak her yolculuk bir yerden başlar. Bu bölümde şunları ele alacağız:
 
-- Installing Rust on Linux, macOS, and Windows
-- Writing a program that prints `Hello, world!`
-- Using `cargo`, Rust’s package manager and build system
+- Rust'ı Linux, macOS ve Windows'a kurma
+- `Hello, world!` yazdıran bir program yazma
+- Rust'ın paket yöneticisi ve derleme sistemi olan `cargo`'yu kullanma

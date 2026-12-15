@@ -1,206 +1,195 @@
-## Appendix B: Operators and Symbols
+## Ek B: Operatörler ve Semboller {#appendix-b-operators-and-symbols}
 
-This appendix contains a glossary of Rust’s syntax, including operators and
-other symbols that appear by themselves or in the context of paths, generics,
-trait bounds, macros, attributes, comments, tuples, and brackets.
+Bu ek, Rust sözdiziminin bir sözlüğünü içerir; operatörlerin yanı sıra tek başına ya da path'ler, generics, trait bounds, macro'lar, attribute'lar, yorumlar, tuple'lar ve parantezler bağlamında ortaya çıkan diğer sembolleri de kapsar.
 
-### Operators
+### Operatörler {#operators}
 
-Table B-1 contains the operators in Rust, an example of how the operator would
-appear in context, a short explanation, and whether that operator is
-overloadable. If an operator is overloadable, the relevant trait to use to
-overload that operator is listed.
+Tablo B-1, Rust'taki operatörleri, operatörün bağlam içinde nasıl görüneceğine dair bir örneği, kısa bir açıklamayı ve operatörün aşırı yüklenebilir olup olmadığını içerir. Bir operatör aşırı yüklenebiliyorsa, o operatörü aşırı yüklemek için kullanılacak ilgili trait listelenir.
 
-<span class="caption">Table B-1: Operators</span>
+<span class="caption">Tablo B-1: Operatörler</span>
 
-| Operator                  | Example                                                 | Explanation                                                           | Overloadable?  |
+| Operatör                  | Örnek                                                   | Açıklama                                                              | Aşırı yüklenebilir mi? |
 | ------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------- | -------------- |
-| `!`                       | `ident!(...)`, `ident!{...}`, `ident![...]`             | Macro expansion                                                       |                |
-| `!`                       | `!expr`                                                 | Bitwise or logical complement                                         | `Not`          |
-| `!=`                      | `expr != expr`                                          | Nonequality comparison                                                | `PartialEq`    |
-| `%`                       | `expr % expr`                                           | Arithmetic remainder                                                  | `Rem`          |
-| `%=`                      | `var %= expr`                                           | Arithmetic remainder and assignment                                   | `RemAssign`    |
-| `&`                       | `&expr`, `&mut expr`                                    | Borrow                                                                |                |
-| `&`                       | `&type`, `&mut type`, `&'a type`, `&'a mut type`        | Borrowed pointer type                                                 |                |
-| `&`                       | `expr & expr`                                           | Bitwise AND                                                           | `BitAnd`       |
-| `&=`                      | `var &= expr`                                           | Bitwise AND and assignment                                            | `BitAndAssign` |
-| `&&`                      | `expr && expr`                                          | Short-circuiting logical AND                                          |                |
-| `*`                       | `expr * expr`                                           | Arithmetic multiplication                                             | `Mul`          |
-| `*=`                      | `var *= expr`                                           | Arithmetic multiplication and assignment                              | `MulAssign`    |
+| `!`                       | `ident!(...)`, `ident!{...}`, `ident![...]`             | Macro genişletmesi                                                    |                |
+| `!`                       | `!expr`                                                 | Bit düzeyinde veya mantıksal tümleyen                                 | `Not`          |
+| `!=`                      | `expr != expr`                                          | Eşitsizlik karşılaştırması                                            | `PartialEq`    |
+| `%`                       | `expr % expr`                                           | Aritmetik kalan                                                       | `Rem`          |
+| `%=`                      | `var %= expr`                                           | Aritmetik kalan ve atama                                              | `RemAssign`    |
+| `&`                       | `&expr`, `&mut expr`                                    | Ödünç alma                                                            |                |
+| `&`                       | `&type`, `&mut type`, `&'a type`, `&'a mut type`        | Ödünç alınmış pointer türü                                            |                |
+| `&`                       | `expr & expr`                                           | Bit düzeyinde AND                                                     | `BitAnd`       |
+| `&=`                      | `var &= expr`                                           | Bit düzeyinde AND ve atama                                            | `BitAndAssign` |
+| `&&`                      | `expr && expr`                                          | Kısa devre yapan mantıksal AND                                        |                |
+| `*`                       | `expr * expr`                                           | Aritmetik çarpma                                                      | `Mul`          |
+| `*=`                      | `var *= expr`                                           | Aritmetik çarpma ve atama                                             | `MulAssign`    |
 | `*`                       | `*expr`                                                 | Dereference                                                           | `Deref`        |
 | `*`                       | `*const type`, `*mut type`                              | Raw pointer                                                           |                |
-| `+`                       | `trait + trait`, `'a + trait`                           | Compound type constraint                                              |                |
-| `+`                       | `expr + expr`                                           | Arithmetic addition                                                   | `Add`          |
-| `+=`                      | `var += expr`                                           | Arithmetic addition and assignment                                    | `AddAssign`    |
-| `,`                       | `expr, expr`                                            | Argument and element separator                                        |                |
-| `-`                       | `- expr`                                                | Arithmetic negation                                                   | `Neg`          |
-| `-`                       | `expr - expr`                                           | Arithmetic subtraction                                                | `Sub`          |
-| `-=`                      | `var -= expr`                                           | Arithmetic subtraction and assignment                                 | `SubAssign`    |
-| `->`                      | `fn(...) -> type`, <code>&vert;...&vert; -> type</code> | Function and closure return type                                      |                |
-| `.`                       | `expr.ident`                                            | Field access                                                          |                |
-| `.`                       | `expr.ident(expr, ...)`                                 | Method call                                                           |                |
-| `.`                       | `expr.0`, `expr.1`, and so on                           | Tuple indexing                                                        |                |
-| `..`                      | `..`, `expr..`, `..expr`, `expr..expr`                  | Right-exclusive range literal                                         | `PartialOrd`   |
-| `..=`                     | `..=expr`, `expr..=expr`                                | Right-inclusive range literal                                         | `PartialOrd`   |
-| `..`                      | `..expr`                                                | Struct literal update syntax                                          |                |
-| `..`                      | `variant(x, ..)`, `struct_type { x, .. }`               | “And the rest” pattern binding                                        |                |
-| `...`                     | `expr...expr`                                           | (Deprecated, use `..=` instead) In a pattern: inclusive range pattern |                |
-| `/`                       | `expr / expr`                                           | Arithmetic division                                                   | `Div`          |
-| `/=`                      | `var /= expr`                                           | Arithmetic division and assignment                                    | `DivAssign`    |
-| `:`                       | `pat: type`, `ident: type`                              | Constraints                                                           |                |
-| `:`                       | `ident: expr`                                           | Struct field initializer                                              |                |
-| `:`                       | `'a: loop {...}`                                        | Loop label                                                            |                |
-| `;`                       | `expr;`                                                 | Statement and item terminator                                         |                |
-| `;`                       | `[...; len]`                                            | Part of fixed-size array syntax                                       |                |
-| `<<`                      | `expr << expr`                                          | Left-shift                                                            | `Shl`          |
-| `<<=`                     | `var <<= expr`                                          | Left-shift and assignment                                             | `ShlAssign`    |
-| `<`                       | `expr < expr`                                           | Less than comparison                                                  | `PartialOrd`   |
-| `<=`                      | `expr <= expr`                                          | Less than or equal to comparison                                      | `PartialOrd`   |
-| `=`                       | `var = expr`, `ident = type`                            | Assignment/equivalence                                                |                |
-| `==`                      | `expr == expr`                                          | Equality comparison                                                   | `PartialEq`    |
-| `=>`                      | `pat => expr`                                           | Part of match arm syntax                                              |                |
-| `>`                       | `expr > expr`                                           | Greater than comparison                                               | `PartialOrd`   |
-| `>=`                      | `expr >= expr`                                          | Greater than or equal to comparison                                   | `PartialOrd`   |
-| `>>`                      | `expr >> expr`                                          | Right-shift                                                           | `Shr`          |
-| `>>=`                     | `var >>= expr`                                          | Right-shift and assignment                                            | `ShrAssign`    |
-| `@`                       | `ident @ pat`                                           | Pattern binding                                                       |                |
-| `^`                       | `expr ^ expr`                                           | Bitwise exclusive OR                                                  | `BitXor`       |
-| `^=`                      | `var ^= expr`                                           | Bitwise exclusive OR and assignment                                   | `BitXorAssign` |
-| <code>&vert;</code>       | <code>pat &vert; pat</code>                             | Pattern alternatives                                                  |                |
-| <code>&vert;</code>       | <code>expr &vert; expr</code>                           | Bitwise OR                                                            | `BitOr`        |
-| <code>&vert;=</code>      | <code>var &vert;= expr</code>                           | Bitwise OR and assignment                                             | `BitOrAssign`  |
-| <code>&vert;&vert;</code> | <code>expr &vert;&vert; expr</code>                     | Short-circuiting logical OR                                           |                |
-| `?`                       | `expr?`                                                 | Error propagation                                                     |                |
+| `+`                       | `trait + trait`, `'a + trait`                           | Bileşik tür kısıtı                                                    |                |
+| `+`                       | `expr + expr`                                           | Aritmetik toplama                                                     | `Add`          |
+| `+=`                      | `var += expr`                                           | Aritmetik toplama ve atama                                            | `AddAssign`    |
+| `,`                       | `expr, expr`                                            | Argüman ve öğe ayırıcı                                                |                |
+| `-`                       | `- expr`                                                | Aritmetik negasyon                                                    | `Neg`          |
+| `-`                       | `expr - expr`                                           | Aritmetik çıkarma                                                     | `Sub`          |
+| `-=`                      | `var -= expr`                                           | Aritmetik çıkarma ve atama                                            | `SubAssign`    |
+| `->`                      | `fn(...) -> type`, <code>&vert;...&vert; -> type</code> | Fonksiyon ve closure dönüş türü                                       |                |
+| `.`                       | `expr.ident`                                            | Alan erişimi                                                          |                |
+| `.`                       | `expr.ident(expr, ...)`                                 | Metot çağrısı                                                         |                |
+| `.`                       | `expr.0`, `expr.1`, and so on                           | Tuple indeksleme                                                      |                |
+| `..`                      | `..`, `expr..`, `..expr`, `expr..expr`                  | Sağ uç hariç range literali                                           | `PartialOrd`   |
+| `..=`                     | `..=expr`, `expr..=expr`                                | Sağ uç dahil range literali                                           | `PartialOrd`   |
+| `..`                      | `..expr`                                                | Struct literal güncelleme sözdizimi                                   |                |
+| `..`                      | `variant(x, ..)`, `struct_type { x, .. }`               | "Ve geri kalanı" pattern bağlama                                      |                |
+| `...`                     | `expr...expr`                                           | (Kullanımdan kaldırıldı, bunun yerine `..=` kullanın) Bir pattern içinde: kapsayıcı aralık pattern'i |                |
+| `/`                       | `expr / expr`                                           | Aritmetik bölme                                                       | `Div`          |
+| `/=`                      | `var /= expr`                                           | Aritmetik bölme ve atama                                              | `DivAssign`    |
+| `:`                       | `pat: type`, `ident: type`                              | Kısıtlar                                                              |                |
+| `:`                       | `ident: expr`                                           | Struct alan başlatıcı                                                 |                |
+| `:`                       | `'a: loop {...}`                                        | Döngü etiketi                                                         |                |
+| `;`                       | `expr;`                                                 | Statement ve item sonlandırıcı                                        |                |
+| `;`                       | `[...; len]`                                            | Sabit boyutlu dizi sözdiziminin parçası                               |                |
+| `<<`                      | `expr << expr`                                          | Sola kaydırma                                                         | `Shl`          |
+| `<<=`                     | `var <<= expr`                                          | Sola kaydırma ve atama                                                | `ShlAssign`    |
+| `<`                       | `expr < expr`                                           | Küçüktür karşılaştırması                                              | `PartialOrd`   |
+| `<=`                      | `expr <= expr`                                          | Küçük veya eşittir karşılaştırması                                    | `PartialOrd`   |
+| `=`                       | `var = expr`, `ident = type`                            | Atama/eşdeğerlik                                                      |                |
+| `==`                      | `expr == expr`                                          | Eşitlik karşılaştırması                                               | `PartialEq`    |
+| `=>`                      | `pat => expr`                                           | Match kolu sözdiziminin parçası                                        |                |
+| `>`                       | `expr > expr`                                           | Büyüktür karşılaştırması                                              | `PartialOrd`   |
+| `>=`                      | `expr >= expr`                                          | Büyük veya eşittir karşılaştırması                                    | `PartialOrd`   |
+| `>>`                      | `expr >> expr`                                          | Sağa kaydırma                                                         | `Shr`          |
+| `>>=`                     | `var >>= expr`                                          | Sağa kaydırma ve atama                                                | `ShrAssign`    |
+| `@`                       | `ident @ pat`                                           | Pattern bağlama                                                       |                |
+| `^`                       | `expr ^ expr`                                           | Bit düzeyinde XOR                                                     | `BitXor`       |
+| `^=`                      | `var ^= expr`                                           | Bit düzeyinde XOR ve atama                                            | `BitXorAssign` |
+| <code>&vert;</code>       | <code>pat &vert; pat</code>                             | Pattern alternatifleri                                                |                |
+| <code>&vert;</code>       | <code>expr &vert; expr</code>                           | Bit düzeyinde OR                                                      | `BitOr`        |
+| <code>&vert;=</code>      | <code>var &vert;= expr</code>                           | Bit düzeyinde OR ve atama                                             | `BitOrAssign`  |
+| <code>&vert;&vert;</code> | <code>expr &vert;&vert; expr</code>                     | Kısa devre yapan mantıksal OR                                         |                |
+| `?`                       | `expr?`                                                 | Hata yayılımı                                                         |                |
 
-### Non-operator Symbols
+### Operatör Olmayan Semboller {#non-operator-symbols}
 
-The following tables contain all symbols that don’t function as operators; that
-is, they don’t behave like a function or method call.
+Aşağıdaki tablolar, operatör olarak işlev görmeyen; yani bir fonksiyon veya metot çağrısı gibi davranmayan tüm sembolleri içerir.
 
-Table B-2 shows symbols that appear on their own and are valid in a variety of
-locations.
+Tablo B-2, tek başına görünen ve çeşitli konumlarda geçerli olan sembolleri gösterir.
 
-<span class="caption">Table B-2: Stand-alone Syntax</span>
+<span class="caption">Tablo B-2: Bağımsız Sözdizimi</span>
 
-| Symbol                                                                 | Explanation                                                            |
+| Sembol                                                                 | Açıklama                                                               |
 | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `'ident`                                                               | Named lifetime or loop label                                           |
-| Digits immediately followed by `u8`, `i32`, `f64`, `usize`, and so on  | Numeric literal of specific type                                       |
+| `'ident`                                                               | Adlandırılmış lifetime veya döngü etiketi                              |
+| Hemen ardından `u8`, `i32`, `f64`, `usize` vb. gelen rakamlar          | Belirli türde sayısal literal                                          |
 | `"..."`                                                                | String literal                                                         |
-| `r"..."`, `r#"..."#`, `r##"..."##`, and so on                          | Raw string literal; escape characters not processed                    |
-| `b"..."`                                                               | Byte string literal; constructs an array of bytes instead of a string  |
-| `br"..."`, `br#"..."#`, `br##"..."##`, and so on                       | Raw byte string literal; combination of raw and byte string literal    |
-| `'...'`                                                                | Character literal                                                      |
-| `b'...'`                                                               | ASCII byte literal                                                     |
+| `r"..."`, `r#"..."#`, `r##"..."##` vb.                                 | Raw string literal; kaçış karakterleri işlenmez                        |
+| `b"..."`                                                               | Byte string literal; string yerine bayt dizisi oluşturur               |
+| `br"..."`, `br#"..."#`, `br##"..."##` vb.                              | Raw byte string literal; raw ve byte string literal'ın birleşimi       |
+| `'...'`                                                                | Karakter literal'i                                                     |
+| `b'...'`                                                               | ASCII bayt literal'i                                                   |
 | <code>&vert;...&vert; expr</code>                                      | Closure                                                                |
-| `!`                                                                    | Always-empty bottom type for diverging functions                       |
-| `_`                                                                    | “Ignored” pattern binding; also used to make integer literals readable |
+| `!`                                                                    | Diverge eden fonksiyonlar için her zaman boş olan bottom türü          |
+| `_`                                                                    | “Yok sayılan” pattern bağlaması; tam sayı literal'lerini okunaklı hale getirmek için de kullanılır |
 
-Table B-3 shows symbols that appear in the context of a path through the module
-hierarchy to an item.
+Tablo B-3, modül hiyerarşisi boyunca bir öğeye giden yol bağlamında görünen sembolleri gösterir.
 
-<span class="caption">Table B-3: Path-Related Syntax</span>
+<span class="caption">Tablo B-3: Yol ile İlgili Sözdizimi</span>
 
-| Symbol                                  | Explanation                                                                                                  |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------|
-| `ident::ident`                          | Namespace path                                                                                               |
-| `::path`                                | Path relative to the crate root (that is, an explicitly absolute path)                                       |
-| `self::path`                            | Path relative to the current module (that is, an explicitly relative path)                                   |
-| `super::path`                           | Path relative to the parent of the current module                                                            |
-| `type::ident`, `<type as trait>::ident` | Associated constants, functions, and types                                                                   |
-| `<type>::...`                           | Associated item for a type that cannot be directly named (for example, `<&T>::...`, `<[T]>::...`, and so on) |
-| `trait::method(...)`                    | Disambiguating a method call by naming the trait that defines it                                             |
-| `type::method(...)`                     | Disambiguating a method call by naming the type for which it’s defined                                       |
-| `<type as trait>::method(...)`          | Disambiguating a method call by naming the trait and type                                                    |
+| Sembol                                  | Açıklama                                                                                                       |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------|
+| `ident::ident`                          | Namespace yolu                                                                                                 |
+| `::path`                                | Crate köküne göre yol (yani açıkça mutlak bir yol)                                                             |
+| `self::path`                            | Geçerli modüle göre yol (yani açıkça göreli bir yol)                                                           |
+| `super::path`                           | Geçerli modülün üst modülüne göre yol                                                                          |
+| `type::ident`, `<type as trait>::ident` | İlişkili sabitler, fonksiyonlar ve türler                                                                      |
+| `<type>::...`                           | Doğrudan adlandırılamayan bir tür için ilişkili öğe (örneğin `<&T>::...`, `<[T]>::...` vb.)                   |
+| `trait::method(...)`                    | Onu tanımlayan trait'i adlandırarak bir metot çağrısının belirsizliğini giderme                                |
+| `type::method(...)`                     | Tanımlandığı türü adlandırarak bir metot çağrısının belirsizliğini giderme                                     |
+| `<type as trait>::method(...)`          | Trait'i ve türü adlandırarak bir metot çağrısının belirsizliğini giderme                                       |
 
-Table B-4 shows symbols that appear in the context of using generic type
-parameters.
+Tablo B-4, generic tür parametrelerinin kullanımı bağlamında görünen sembolleri gösterir.
 
-<span class="caption">Table B-4: Generics</span>
+<span class="caption">Tablo B-4: Generic'ler</span>
 
-| Symbol                         | Explanation                                                                                                                                         |
+| Sembol                         | Açıklama                                                                                                                                         |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `path<...>`                    | Specifies parameters to a generic type in a type (for example, `Vec<u8>`)                                                                           |
-| `path::<...>`, `method::<...>` | Specifies parameters to a generic type, function, or method in an expression; often referred to as _turbofish_ (for example, `"42".parse::<i32>()`) |
-| `fn ident<...> ...`            | Define generic function                                                                                                                             |
-| `struct ident<...> ...`        | Define generic structure                                                                                                                            |
-| `enum ident<...> ...`          | Define generic enumeration                                                                                                                          |
-| `impl<...> ...`                | Define generic implementation                                                                                                                       |
-| `for<...> type`                | Higher ranked lifetime bounds                                                                                                                       |
-| `type<ident=type>`             | A generic type where one or more associated types have specific assignments (for example, `Iterator<Item=T>`)                                       |
+| `path<...>`                    | Bir türde generic türe parametre belirtir (örneğin `Vec<u8>`)                                                                                      |
+| `path::<...>`, `method::<...>` | Bir ifadede generic tür, fonksiyon veya metoda parametre belirtir; genellikle _turbofish_ olarak anılır (örneğin `"42".parse::<i32>()`)           |
+| `fn ident<...> ...`            | Generic fonksiyon tanımlar                                                                                                                         |
+| `struct ident<...> ...`        | Generic struct tanımlar                                                                                                                            |
+| `enum ident<...> ...`          | Generic enum tanımlar                                                                                                                              |
+| `impl<...> ...`                | Generic impl tanımlar                                                                                                                              |
+| `for<...> type`                | Higher-ranked lifetime sınırları                                                                                                                   |
+| `type<ident=type>`             | Bir veya daha fazla ilişkili türün belirli atamalara sahip olduğu generic tür (örneğin `Iterator<Item=T>`)                                        |
 
-Table B-5 shows symbols that appear in the context of constraining generic type
-parameters with trait bounds.
+Tablo B-5, generic tür parametrelerinin trait bound'larıyla kısıtlanması bağlamında görünen sembolleri gösterir.
 
-<span class="caption">Table B-5: Trait Bound Constraints</span>
+<span class="caption">Tablo B-5: Trait Bound Kısıtları</span>
 
-| Symbol                        | Explanation                                                                                                                                |
+| Sembol                        | Açıklama                                                                                                                                   |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `T: U`                        | Generic parameter `T` constrained to types that implement `U`                                                                              |
-| `T: 'a`                       | Generic type `T` must outlive lifetime `'a` (meaning the type cannot transitively contain any references with lifetimes shorter than `'a`) |
-| `T: 'static`                  | Generic type `T` contains no borrowed references other than `'static` ones                                                                 |
-| `'b: 'a`                      | Generic lifetime `'b` must outlive lifetime `'a`                                                                                           |
-| `T: ?Sized`                   | Allow generic type parameter to be a dynamically sized type                                                                                |
-| `'a + trait`, `trait + trait` | Compound type constraint                                                                                                                   |
+| `T: U`                        | `U`'yu implement eden türlerle kısıtlanmış generic parametre `T`                                                                           |
+| `T: 'a`                       | Generic tür `T`, `'a` lifetime'ından daha uzun yaşamalıdır (yani tür, geçişli olarak `'a`'dan daha kısa lifetime'a sahip herhangi bir referans içeremez) |
+| `T: 'static`                  | Generic tür `T`, `'static` olanların dışında ödünç alınmış referans içermez                                                                 |
+| `'b: 'a`                      | Generic lifetime `'b`, `'a` lifetime'ından daha uzun yaşamalıdır                                                                            |
+| `T: ?Sized`                   | Generic tür parametresinin dinamik boyutlu bir tür olmasına izin verir                                                                      |
+| `'a + trait`, `trait + trait` | Bileşik tür kısıtı                                                                                                                         |
 
-Table B-6 shows symbols that appear in the context of calling or defining
-macros and specifying attributes on an item.
+Tablo B-6, macro'ların çağrılması veya tanımlanması ve bir öğede attribute belirtilmesi bağlamında görünen sembolleri gösterir.
 
-<span class="caption">Table B-6: Macros and Attributes</span>
+<span class="caption">Tablo B-6: Macro'lar ve Attribute'lar</span>
 
-| Symbol                                      | Explanation        |
+| Sembol                                      | Açıklama           |
 | ------------------------------------------- | ------------------ |
-| `#[meta]`                                   | Outer attribute    |
-| `#![meta]`                                  | Inner attribute    |
-| `$ident`                                    | Macro substitution |
-| `$ident:kind`                               | Macro metavariable |
-| `$(...)...`                                 | Macro repetition   |
-| `ident!(...)`, `ident!{...}`, `ident![...]` | Macro invocation   |
+| `#[meta]`                                   | Dış attribute      |
+| `#![meta]`                                  | İç attribute       |
+| `$ident`                                    | Macro yerine koyma |
+| `$ident:kind`                               | Macro meta değişkeni |
+| `$(...)...`                                 | Macro tekrarı      |
+| `ident!(...)`, `ident!{...}`, `ident![...]` | Macro çağrısı      |
 
-Table B-7 shows symbols that create comments.
+Tablo B-7, yorum oluşturan sembolleri gösterir.
 
-<span class="caption">Table B-7: Comments</span>
+<span class="caption">Tablo B-7: Yorumlar</span>
 
-| Symbol     | Explanation             |
+| Sembol     | Açıklama                |
 | ---------- | ----------------------- |
-| `//`       | Line comment            |
-| `//!`      | Inner line doc comment  |
-| `///`      | Outer line doc comment  |
-| `/*...*/`  | Block comment           |
-| `/*!...*/` | Inner block doc comment |
-| `/**...*/` | Outer block doc comment |
+| `//`       | Satır yorumu            |
+| `//!`      | İç satır doküman yorumu |
+| `///`      | Dış satır doküman yorumu |
+| `/*...*/`  | Blok yorumu             |
+| `/*!...*/` | İç blok doküman yorumu  |
+| `/**...*/` | Dış blok doküman yorumu |
 
-Table B-8 shows the contexts in which parentheses are used.
+Tablo B-8, parantezlerin kullanıldığı bağlamları gösterir.
 
-<span class="caption">Table B-8: Parentheses</span>
+<span class="caption">Tablo B-8: Parantezler</span>
 
-| Symbol                   | Explanation                                                                                 |
+| Sembol                   | Açıklama                                                                                    |
 | ------------------------ | ------------------------------------------------------------------------------------------- |
-| `()`                     | Empty tuple (aka unit), both literal and type                                               |
-| `(expr)`                 | Parenthesized expression                                                                    |
-| `(expr,)`                | Single-element tuple expression                                                             |
-| `(type,)`                | Single-element tuple type                                                                   |
-| `(expr, ...)`            | Tuple expression                                                                            |
-| `(type, ...)`            | Tuple type                                                                                  |
-| `expr(expr, ...)`        | Function call expression; also used to initialize tuple `struct`s and tuple `enum` variants |
+| `()`                     | Boş tuple (diğer adıyla unit), hem literal hem tür olarak                                    |
+| `(expr)`                 | Parantez içine alınmış ifade                                                                |
+| `(expr,)`                | Tek öğeli tuple ifadesi                                                                     |
+| `(type,)`                | Tek öğeli tuple türü                                                                        |
+| `(expr, ...)`            | Tuple ifadesi                                                                               |
+| `(type, ...)`            | Tuple türü                                                                                  |
+| `expr(expr, ...)`        | Fonksiyon çağrısı ifadesi; ayrıca tuple `struct`'larını ve tuple `enum` varyantlarını başlatmak için kullanılır |
 
-Table B-9 shows the contexts in which curly brackets are used.
+Tablo B-9, süslü parantezlerin kullanıldığı bağlamları gösterir.
 
-<span class="caption">Table B-9: Curly Brackets</span>
+<span class="caption">Tablo B-9: Süslü Parantezler</span>
 
-| Context      | Explanation      |
+| Bağlam       | Açıklama         |
 | ------------ | ---------------- |
-| `{...}`      | Block expression |
-| `Type {...}` | Struct literal   |
+| `{...}`      | Blok ifadesi     |
+| `Type {...}` | Struct literal'i |
 
-Table B-10 shows the contexts in which square brackets are used.
+Tablo B-10, köşeli parantezlerin kullanıldığı bağlamları gösterir.
 
-<span class="caption">Table B-10: Square Brackets</span>
+<span class="caption">Tablo B-10: Köşeli Parantezler</span>
 
-| Context                                            | Explanation                                                                                                                   |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `[...]`                                            | Array literal                                                                                                                 |
-| `[expr; len]`                                      | Array literal containing `len` copies of `expr`                                                                               |
-| `[type; len]`                                      | Array type containing `len` instances of `type`                                                                               |
-| `expr[expr]`                                       | Collection indexing; overloadable (`Index`, `IndexMut`)                                                                       |
-| `expr[..]`, `expr[a..]`, `expr[..b]`, `expr[a..b]` | Collection indexing pretending to be collection slicing, using `Range`, `RangeFrom`, `RangeTo`, or `RangeFull` as the “index” |
+| Bağlam                                             | Açıklama                                                                                                                                     |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `[...]`                                            | Dizi literal'i                                                                                                                               |
+| `[expr; len]`                                      | `expr`'nin `len` kopyasını içeren dizi literal'i                                                                                             |
+| `[type; len]`                                      | `type`'ın `len` örneğini içeren dizi türü                                                                                                    |
+| `expr[expr]`                                       | Koleksiyon indeksleme; aşırı yüklenebilir (`Index`, `IndexMut`)                                                                              |
+| `expr[..]`, `expr[a..]`, `expr[..b]`, `expr[a..b]` | Koleksiyon dilimlemesi gibi görünen koleksiyon indeksleme; “indeks” olarak `Range`, `RangeFrom`, `RangeTo` veya `RangeFull` kullanılır |

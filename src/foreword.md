@@ -1,51 +1,15 @@
-# Foreword
+# Önsöz {#foreword}
 
-Taking a moment to reflect, it is truly remarkable how far the Rust Programming
-Language has come since its first stable release back in 2015. At that point it
-was nurtured by a small community of enthusiasts, incubated within Mozilla, and
-was slowly but surely turning heads. Today, a little over a decade later, it is
-one of the most loved and in-demand programming languages in the world. Was it
-inevitable that this one-time niche language would gain a serious foothold in
-systems programming? Maybe, in time, given Rust’s many excellent features. But
-the rapid scaling and embrace of Rust at a global level took many of us by
-surprise. Rust has increasingly appeared in a multitude of places no-one
-expected, and behind every use is a community of innovators working together to
-make things better with Rust.
+Bir an durup düşününce, Rust Programlama Dilinin 2015'teki ilk kararlı sürümünden bu yana kat ettiği yol gerçekten etkileyici. O dönemde küçük bir meraklı topluluğu tarafından besleniyor, Mozilla içinde olgunlaşıyor ve yavaş ama emin adımlarla dikkatleri üzerine çekiyordu. Bugün, on yılı biraz aşkın bir süre sonra, dünyanın en sevilen ve en çok talep gören programlama dillerinden biri. Bir zamanlar niş olan bu dilin sistem programlamada ciddi bir yer edinmesi kaçınılmaz mıydı? Rust'ın birçok mükemmel özelliği göz önüne alındığında, belki zamanla. Ancak Rust'ın küresel ölçekte bu denli hızlı yayılması ve benimsenmesi çoğumuzu şaşırttı. Rust, kimsenin beklemediği pek çok yerde giderek daha fazla karşımıza çıkıyor ve her kullanımının arkasında, Rust ile işleri daha iyi hale getirmek için birlikte çalışan bir yenilikçi topluluğu var.
 
-It is easy to explain this popularity simply by pointing to the good stuff. Who
-doesn’t want memory safety, *and* fast performance, *and* a friendly compiler,
-*and* great tooling, amongst a host of other wonderful features? But neither
-individuals nor corporations choose a language only on the basis of good
-features. The adoption of new languages requires the investment of time, effort
-and money before any potential pay-off in speed or security, and adopters need
-to have confidence that the Rust they are investing in is here to stay. The
-fact that Rust is seen as a safe bet, a good investment, and time well spent,
-speaks to its overall quality as a language, and the trust that exists in the
-passionate community that builds and maintains it.
+Bu popülerliği yalnızca iyi özelliklere işaret ederek açıklamak kolaydır. Bellek güvenliğini, *ve* yüksek performansı, *ve* dost canlısı bir derleyiciyi, *ve* harika araçları, *ve* daha pek çok olağanüstü özelliği kim istemez ki? Ancak ne bireyler ne de şirketler bir dili yalnızca iyi özelliklerine bakarak seçer. Yeni dillerin benimsenmesi, hız ya da güvenlik açısından olası bir getiriden önce zaman, çaba ve para yatırımı gerektirir; benimseyenlerin, yatırım yaptıkları Rust'ın kalıcı olduğuna güvenmesi gerekir. Rust'ın güvenli bir bahis, iyi bir yatırım ve iyi değerlendirilmiş bir zaman olarak görülmesi, bir dil olarak genel kalitesine ve onu inşa edip sürdüren tutkulu topluluğa duyulan güvene işaret eder.
 
-What makes Rust truly special, in my opinion, is its ability to empower you,
-the user, to achieve your goals, both individually and through collaboration.
-Thoughtful design is a core principle of the Rust community, and the language
-is built to support and enable you to bring your ideas to life. A diverse and
-passionate community of Rustaceans is here to welcome you. The Rust Project
-exists to maintain and develop this wonderful language, and the Rust Foundation
-works to ensure that the Rust ecosystem is secure, sustainable and well
-supported.
+Bence Rust'ı gerçekten özel kılan şey, hedeflerinize hem bireysel olarak hem de işbirliği yoluyla ulaşmanız için size, yani kullanıcıya güç verme yeteneğidir. Düşünceli tasarım, Rust topluluğunun temel bir ilkesidir ve dil, fikirlerinizi hayata geçirmenizi destekleyip mümkün kılmak üzere inşa edilmiştir. Çeşitli ve tutkulu bir Rustaceans topluluğu sizi karşılamak için burada. Rust Project bu harika dili sürdürmek ve geliştirmek için vardır; Rust Foundation ise Rust ekosisteminin güvenli, sürdürülebilir ve iyi desteklenen bir yapıya sahip olmasını sağlamak için çalışır.
 
-This edition of *The Rust Programming Language* provides comprehensive updates
-and important new information. It reflects the evolution of the language, and
-encompasses many new developments. Importantly, it represents the enormous
-amount of thought, expertise, time and collaboration, devoted to making Rust
-even better, by a deeply committed community. This book has something for
-everyone, whether you are an experienced developer exploring Rust for the first
-time, or you are an established Rustacean looking for something specific.
+*The Rust Programming Language* kitabının bu edition'ı kapsamlı güncellemeler ve önemli yeni bilgiler sunuyor. Dilin evrimini yansıtıyor ve birçok yeni gelişmeyi içeriyor. Daha da önemlisi, Rust'ı daha da iyi hale getirmeye kendini adamış bir topluluğun ortaya koyduğu muazzam düşünce, uzmanlık, zaman ve işbirliğini temsil ediyor. Bu kitapta herkes için bir şeyler var: ister Rust'ı ilk kez keşfeden deneyimli bir geliştirici olun, ister belirli bir konuyu arayan yerleşik bir Rustacean.
 
-*The Rust Programming Language* is a beloved asset in the Rust community, and I
-am certain that this edition will prove to be a helpful tutor and comforting
-guide to you in your Rust journey. In learning Rust, you are joining thousands
-of people around the world in making software better, safer and more enjoyable
-to work with, and I hope this book inspires you to create great things.
+*The Rust Programming Language*, Rust topluluğunun sevilen bir değeridir ve eminim ki bu edition, Rust yolculuğunuzda size yardımcı bir öğretmen ve rahatlatıcı bir rehber olacaktır. Rust öğrenerek, dünyanın dört bir yanındaki binlerce insana yazılımı daha iyi, daha güvenli ve daha keyifli hale getirme çabasında katılıyorsunuz; umarım bu kitap size harika şeyler yaratmanız için ilham verir.
 
-Welcome to the Rust community!
+Rust topluluğuna hoş geldiniz!
 
-- Bec Rumbul, Executive Director of the Rust Foundation
+- Bec Rumbul, Rust Foundation İcra Direktörü

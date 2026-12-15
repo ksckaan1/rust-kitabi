@@ -1,352 +1,275 @@
-## Data Types
+## Veri Türleri {#data-types}
 
-Every value in Rust is of a certain _data type_, which tells Rust what kind of
-data is being specified so that it knows how to work with that data. We’ll look
-at two data type subsets: scalar and compound.
+Rust'taki her değer belirli bir _veri türüne_ sahiptir; bu tür, Rust'a ne tür bir verinin belirtildiğini söyler, böylece Rust o veriyle nasıl çalışacağını bilir. İki veri türü alt kümesine bakacağız: skaler ve bileşik.
 
-Keep in mind that Rust is a _statically typed_ language, which means that it
-must know the types of all variables at compile time. The compiler can usually
-infer what type we want to use based on the value and how we use it. In cases
-when many types are possible, such as when we converted a `String` to a numeric
-type using `parse` in the [“Comparing the Guess to the Secret
-Number”][comparing-the-guess-to-the-secret-number]<!-- ignore --> section in
-Chapter 2, we must add a type annotation, like this:
+Rust'ın _statik olarak türlendirilmiş_ bir dil olduğunu unutmayın; bu, derleme zamanında tüm değişkenlerin türlerini bilmesi gerektiği anlamına gelir. Derleyici, değere ve onu nasıl kullandığımıza bakarak genellikle hangi türü kullanmak istediğimizi çıkarabilir. Birçok türün mümkün olduğu durumlarda—örneğin Bölüm 2'deki [“Tahmini Gizli Sayıyla Karşılaştırma”][comparing-the-guess-to-the-secret-number]<!-- ignore --> bölümünde `parse` kullanarak bir `String` değerini sayısal bir türe dönüştürdüğümüzde olduğu gibi—aşağıdaki gibi bir tür açıklaması eklememiz gerekir:
 
 ```rust
 let guess: u32 = "42".parse().expect("Not a number!");
 ```
 
-If we don’t add the `: u32` type annotation shown in the preceding code, Rust
-will display the following error, which means the compiler needs more
-information from us to know which type we want to use:
+Önceki kodda gösterilen `: u32` tür açıklamasını eklemezsek Rust aşağıdaki hatayı gösterecektir; bu, derleyicinin hangi türü kullanmak istediğimizi bilmesi için bizden daha fazla bilgiye ihtiyaç duyduğu anlamına gelir:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/output-only-01-no-type-annotations/output.txt}}
 ```
 
-You’ll see different type annotations for other data types.
+Diğer veri türleri için farklı tür açıklamaları göreceksiniz.
 
-### Scalar Types
+### Skaler Türler {#scalar-types}
 
-A _scalar_ type represents a single value. Rust has four primary scalar types:
-integers, floating-point numbers, Booleans, and characters. You may recognize
-these from other programming languages. Let’s jump into how they work in Rust.
+Bir _skaler_ tür tek bir değeri temsil eder. Rust'ta dört temel skaler tür vardır:
+tamsayılar, kayan noktalı sayılar, Boolean'lar ve karakterler. Bunları
+diğer programlama dillerinden tanıyor olabilirsiniz. Gelin Rust'ta nasıl
+çalıştıklarına bakalım.
 
-#### Integer Types
+#### Tamsayı Türleri {#integer-types}
 
-An _integer_ is a number without a fractional component. We used one integer
-type in Chapter 2, the `u32` type. This type declaration indicates that the
-value it’s associated with should be an unsigned integer (signed integer types
-start with `i` instead of `u`) that takes up 32 bits of space. Table 3-1 shows
-the built-in integer types in Rust. We can use any of these variants to declare
-the type of an integer value.
+Bir _tamsayı_, kesirli bileşeni olmayan bir sayıdır. 2. Bölüm'de,
+`u32` türü olan bir tamsayı türü kullandık. Bu tür bildirimi, ilişkili
+olduğu değerin 32 bit yer kaplayan işaretsiz bir tamsayı olması gerektiğini
+belirtir (işaretli tamsayı türleri `u` yerine `i` ile başlar).
+Tablo 3-1, Rust'taki yerleşik tamsayı türlerini gösterir. Bir tamsayı değerinin
+türünü bildirmek için bu varyantlardan herhangi birini kullanabiliriz.
 
-<span class="caption">Table 3-1: Integer Types in Rust</span>
+<span class="caption">Tablo 3-1: Rust'taki Tamsayı Türleri</span>
 
-| Length  | Signed  | Unsigned |
+| Uzunluk  | İşaretli  | İşaretsiz |
 | ------- | ------- | -------- |
 | 8-bit   | `i8`    | `u8`     |
 | 16-bit  | `i16`   | `u16`    |
 | 32-bit  | `i32`   | `u32`    |
 | 64-bit  | `i64`   | `u64`    |
 | 128-bit | `i128`  | `u128`   |
-| Architecture-dependent | `isize` | `usize`  |
+| Mimariye bağlı | `isize` | `usize`  |
 
-Each variant can be either signed or unsigned and has an explicit size.
-_Signed_ and _unsigned_ refer to whether it’s possible for the number to be
-negative—in other words, whether the number needs to have a sign with it
-(signed) or whether it will only ever be positive and can therefore be
-represented without a sign (unsigned). It’s like writing numbers on paper: When
-the sign matters, a number is shown with a plus sign or a minus sign; however,
-when it’s safe to assume the number is positive, it’s shown with no sign.
-Signed numbers are stored using [two’s complement][twos-complement]<!-- ignore
---> representation.
+Her varyant işaretli veya işaretsiz olabilir ve açık bir boyuta sahiptir.
+_İşaretli_ ve _işaretsiz_, sayının negatif olup olamayacağını ifade eder—başka
+bir deyişle, sayının yanında bir işaret taşıması gerekip gerekmediğini
+(işaretli) yoksa sayının yalnızca pozitif olup bu nedenle işaretsiz temsil
+edilip edilebileceğini (işaretsiz) belirtir. Bu, sayıları kağıda yazmaya
+benzer: İşaret önemli olduğunda sayı bir artı veya eksi işaretiyle gösterilir;
+ancak sayının pozitif olduğunu varsaymak güvenli olduğunda işaretsiz gösterilir.
+İşaretli sayılar, [two’s complement][twos-complement]<!-- ignore
+--> gösterimi kullanılarak
+saklanır.
 
-Each signed variant can store numbers from −(2<sup>n − 1</sup>) to 2<sup>n −
-1</sup> − 1 inclusive, where _n_ is the number of bits that variant uses. So, an
-`i8` can store numbers from −(2<sup>7</sup>) to 2<sup>7</sup> − 1, which equals
-−128 to 127. Unsigned variants can store numbers from 0 to 2<sup>n</sup> − 1,
-so a `u8` can store numbers from 0 to 2<sup>8</sup> − 1, which equals 0 to 255.
+Her işaretli varyant, −(2<sup>n − 1</sup>) ile 2<sup>n − 1</sup> − 1 arasındaki
+(uçlar dahil) sayıları saklayabilir; burada _n_, varyantın kullandığı bit
+sayısıdır. Dolayısıyla bir `i8`, −(2<sup>7</sup>) ile 2<sup>7</sup> − 1
+arasındaki, yani −128 ile 127 arasındaki sayıları saklayabilir. İşaretsiz
+varyantlar 0 ile 2<sup>n</sup> − 1 arasındaki sayıları saklayabilir; bu nedenle
+bir `u8`, 0 ile 2<sup>8</sup> − 1 arasındaki, yani 0 ile 255 arasındaki
+sayıları saklayabilir.
 
-Additionally, the `isize` and `usize` types depend on the architecture of the
-computer your program is running on: 64 bits if you’re on a 64-bit architecture
-and 32 bits if you’re on a 32-bit architecture.
+Ayrıca `isize` ve `usize` türleri, programınızın çalıştığı bilgisayarın
+mimarisine bağlıdır: 64 bitlik bir mimarideyseniz 64 bit, 32 bitlik bir
+mimarideyseniz 32 bittir.
 
-You can write integer literals in any of the forms shown in Table 3-2. Note
-that number literals that can be multiple numeric types allow a type suffix,
-such as `57u8`, to designate the type. Number literals can also use `_` as a
-visual separator to make the number easier to read, such as `1_000`, which will
-have the same value as if you had specified `1000`.
+Tamsayı literal'lerini Tablo 3-2'de gösterilen biçimlerden herhangi birinde
+yazabilirsiniz. Birden fazla sayısal tür olabilen sayı literal'lerinin, türü
+belirtmek için `57u8` gibi bir tür soneki kullanmasına izin verildiğini
+unutmayın. Sayı literal'leri ayrıca, sayıyı okumayı kolaylaştırmak için görsel
+bir ayırıcı olarak `_` kullanabilir; örneğin `1_000`, `1000`
+belirtmişsiniz gibi aynı değere sahip olur.
 
-<span class="caption">Table 3-2: Integer Literals in Rust</span>
+<span class="caption">Tablo 3-2: Rust'taki Tamsayı Literal'leri</span>
 
-| Number literals  | Example       |
+| Sayı literal'leri  | Örnek       |
 | ---------------- | ------------- |
-| Decimal          | `98_222`      |
-| Hex              | `0xff`        |
-| Octal            | `0o77`        |
-| Binary           | `0b1111_0000` |
-| Byte (`u8` only) | `b'A'`        |
+| Ondalık          | `98_222`      |
+| Onaltılık              | `0xff`        |
+| Sekizlik            | `0o77`        |
+| İkili           | `0b1111_0000` |
+| Bayt (yalnızca `u8`) | `b'A'`        |
 
-So how do you know which type of integer to use? If you’re unsure, Rust’s
-defaults are generally good places to start: Integer types default to `i32`.
-The primary situation in which you’d use `isize` or `usize` is when indexing
-some sort of collection.
+Peki hangi tamsayı türünü kullanacağınızı nasıl bileceksiniz? Emin değilseniz,
+Rust'ın varsayılanları genellikle iyi bir başlangıç noktasıdır: Tamsayı türleri
+varsayılan olarak `i32` türündedir. `isize` veya `usize` kullanacağınız
+başlıca durum, bir tür koleksiyonu indekslemektir.
 
-> ##### Integer Overflow
+> ##### Tamsayı Taşması {#integer-overflow}
 >
-> Let’s say you have a variable of type `u8` that can hold values between 0 and
-> 255. If you try to change the variable to a value outside that range, such as
-> 256, _integer overflow_ will occur, which can result in one of two behaviors.
-> When you’re compiling in debug mode, Rust includes checks for integer overflow
-> that cause your program to _panic_ at runtime if this behavior occurs. Rust
-> uses the term _panicking_ when a program exits with an error; we’ll discuss
-> panics in more depth in the [“Unrecoverable Errors with
-> `panic!`”][unrecoverable-errors-with-panic]<!-- ignore --> section in Chapter
-> 9.
+> 0 ile 255 arasındaki değerleri tutabilen `u8` türünde bir değişkeniniz
+> olduğunu varsayalım. Değişkeni bu aralığın dışında bir değere, örneğin 256'ya
+> değiştirmeye çalışırsanız _integer overflow_ meydana gelir; bu da iki
+> davranıştan birine yol açabilir. debug modunda derleme yaparken Rust, bu
+> davranış oluşursa programınızın çalışma zamanında _panic_ olmasına neden olan
+> tamsayı taşması denetimleri ekler. Rust, bir program hata ile sonlandığında
+> _panicking_ terimini kullanır; panic'leri 9. Bölüm'deki [“`panic!` ile
+> Kurtarılamaz Hatalar”][unrecoverable-errors-with-panic]<!-- ignore --> bölümünde
+> daha ayrıntılı olarak ele alacağız.
 >
-> When you’re compiling in release mode with the `--release` flag, Rust does
-> _not_ include checks for integer overflow that cause panics. Instead, if
-> overflow occurs, Rust performs _two’s complement wrapping_. In short, values
-> greater than the maximum value the type can hold “wrap around” to the minimum
-> of the values the type can hold. In the case of a `u8`, the value 256 becomes
-> 0, the value 257 becomes 1, and so on. The program won’t panic, but the
-> variable will have a value that probably isn’t what you were expecting it to
-> have. Relying on integer overflow’s wrapping behavior is considered an error.
+> `--release` bayrağıyla release modunda derleme yaparken Rust, panic'e neden
+> olan tamsayı taşması denetimlerini _dahil etmez_. Bunun yerine, taşma
+> oluşursa Rust _two’s complement wrapping_ işlemini gerçekleştirir. Kısacası,
+> türün tutabileceği en büyük değerden büyük değerler, türün tutabileceği en
+> küçük değere “sarılır”. `u8` söz konusu olduğunda 256 değeri 0 olur, 257
+> değeri 1 olur ve bu böyle devam eder. Program panic yapmaz, ancak değişken
+> muhtemelen beklemediğiniz bir değere sahip olur. Tamsayı taşmasının sarma
+> davranışına güvenmek bir hata olarak kabul edilir.
 >
-> To explicitly handle the possibility of overflow, you can use these families
-> of methods provided by the standard library for primitive numeric types:
+> Taşma olasılığını açıkça ele almak için standart kütüphanenin ilkel sayısal
+> türler için sağladığı şu yöntem ailelerini kullanabilirsiniz:
 >
-> - Wrap in all compilation modes with the `wrapping_*` methods, such as 
->   `wrapping_add`.
-> - Return the `None` value if there is overflow with the `checked_*` methods.
-> - Return the value and a Boolean indicating whether there was overflow with
->   the `overflowing_*` methods.
-> - Saturate at the value’s minimum or maximum values with the `saturating_*`
->   methods.
+> - Tüm derleme modlarında `wrapping_*` yöntemleriyle, örneğin
+>   `wrapping_add` ile sarma yapın.
+> - Taşma durumunda `checked_*` yöntemleriyle `None` değerini döndürün.
+> - `overflowing_*` yöntemleriyle değeri ve taşma olup olmadığını belirten bir
+>   Boolean döndürün.
+> - `saturating_*` yöntemleriyle değeri en küçük veya en büyük değerde doyurun.
 
-#### Floating-Point Types
+#### Kayan Noktalı Sayı Türleri {#floating-point-types}
 
-Rust also has two primitive types for _floating-point numbers_, which are
-numbers with decimal points. Rust’s floating-point types are `f32` and `f64`,
-which are 32 bits and 64 bits in size, respectively. The default type is `f64`
-because on modern CPUs, it’s roughly the same speed as `f32` but is capable of
-more precision. All floating-point types are signed.
+Rust'ta ayrıca _kayan noktalı sayılar_, yani ondalık nokta içeren sayılar için iki ilkel tür bulunur. Rust'ın kayan noktalı türleri sırasıyla 32 bit ve 64 bit boyutunda olan `f32` ve `f64` türleridir. Varsayılan tür `f64`'tür; çünkü modern CPU'larda kabaca `f32` ile aynı hızdadır, ancak daha fazla hassasiyet sunabilir. Tüm kayan noktalı türler işaretlidir.
 
-Here’s an example that shows floating-point numbers in action:
+İşte kayan noktalı sayıların kullanımını gösteren bir örnek:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-06-floating-point/src/main.rs}}
 ```
 
-Floating-point numbers are represented according to the IEEE-754 standard.
+Kayan noktalı sayılar IEEE-754 standardına göre temsil edilir.
 
-#### Numeric Operations
+#### Sayısal İşlemler {#numeric-operations}
 
-Rust supports the basic mathematical operations you’d expect for all the number
-types: addition, subtraction, multiplication, division, and remainder. Integer
-division truncates toward zero to the nearest integer. The following code shows
-how you’d use each numeric operation in a `let` statement:
+Rust, tüm sayı türleri için bekleyeceğiniz temel matematiksel işlemleri destekler: toplama, çıkarma, çarpma, bölme ve kalan. Tam sayı bölmesi, sıfıra doğru en yakın tam sayıya keser. Aşağıdaki kod, her sayısal işlemi bir `let` statement içinde nasıl kullanacağınızı gösterir:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-07-numeric-operations/src/main.rs}}
 ```
 
-Each expression in these statements uses a mathematical operator and evaluates
-to a single value, which is then bound to a variable. [Appendix
-B][appendix_b]<!-- ignore --> contains a list of all operators that Rust
-provides.
+Bu statement'lardaki her ifade bir matematiksel operatör kullanır ve tek bir değere indirgenir; bu değer de ardından bir değişkene bağlanır. Rust'ın sağladığı tüm operatörlerin listesi [Ek B][appendix_b]<!-- ignore --> içinde yer alır.
 
-#### The Boolean Type
+#### Boolean Türü {#the-boolean-type}
 
-As in most other programming languages, a Boolean type in Rust has two possible
-values: `true` and `false`. Booleans are one byte in size. The Boolean type in
-Rust is specified using `bool`. For example:
+Diğer birçok programlama dilinde olduğu gibi Rust'ta da Boolean türünün iki olası değeri vardır: `true` ve `false`. Boolean değerler bir bayt boyutundadır. Rust'taki Boolean türü `bool` kullanılarak belirtilir. Örneğin:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-08-boolean/src/main.rs}}
 ```
 
-The main way to use Boolean values is through conditionals, such as an `if`
-expression. We’ll cover how `if` expressions work in Rust in the [“Control
-Flow”][control-flow]<!-- ignore --> section.
+Boolean değerleri kullanmanın temel yolu, bir `if` ifadesi gibi koşullu ifadelerdir. `if` ifadelerinin Rust'ta nasıl çalıştığını [“Kontrol Akışı”][control-flow]<!-- ignore --> bölümünde ele alacağız.
 
-#### The Character Type
+#### Karakter Türü {#the-character-type}
 
-Rust’s `char` type is the language’s most primitive alphabetic type. Here are
-some examples of declaring `char` values:
+Rust'ın `char` türü, dilin en ilkel alfabetik türüdür. İşte `char` değerleri tanımlamaya dair bazı örnekler:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-09-char/src/main.rs}}
 ```
 
-Note that we specify `char` literals with single quotation marks, as opposed to
-string literals, which use double quotation marks. Rust’s `char` type is 4
-bytes in size and represents a Unicode scalar value, which means it can
-represent a lot more than just ASCII. Accented letters; Chinese, Japanese, and
-Korean characters; emojis; and zero-width spaces are all valid `char` values in
-Rust. Unicode scalar values range from `U+0000` to `U+D7FF` and `U+E000` to
-`U+10FFFF` inclusive. However, a “character” isn’t really a concept in Unicode,
-so your human intuition for what a “character” is may not match up with what a
-`char` is in Rust. We’ll discuss this topic in detail in [“Storing UTF-8
-Encoded Text with Strings”][strings]<!-- ignore --> in Chapter 8.
+`char` literallerini, çift tırnak kullanan string literallerinin aksine tek tırnakla belirttiğimize dikkat edin. Rust'ın `char` türü 4 bayt boyutundadır ve bir Unicode scalar değerini temsil eder; bu da yalnızca ASCII'den çok daha fazlasını temsil edebileceği anlamına gelir. Vurgulu harfler; Çince, Japonca ve Korece karakterler; emojiler ve sıfır genişlikli boşluklar Rust'ta geçerli `char` değerleridir. Unicode scalar değerleri `U+0000` ile `U+D7FF` ve `U+E000` ile `U+10FFFF` aralıklarında (uçlar dahil) yer alır. Ancak Unicode'da bir “karakter” gerçekte bir kavram değildir; dolayısıyla “karakter”in ne olduğuna dair insani sezginiz, Rust'taki bir `char` ile örtüşmeyebilir. Bu konuyu Bölüm 8'de [“String'lerle UTF-8 Kodlanmış Metni Saklamak”][strings]<!-- ignore --> başlığında ayrıntılı olarak ele alacağız.
 
-### Compound Types
+### Bileşik Türler {#compound-types}
 
-_Compound types_ can group multiple values into one type. Rust has two
-primitive compound types: tuples and arrays.
+_Bileşik türler_, birden fazla değeri tek bir türde gruplayabilir. Rust'ta iki ilkel bileşik tür vardır: tuple'lar ve array'ler.
 
-#### The Tuple Type
+#### Tuple Türü {#the-tuple-type}
 
-A _tuple_ is a general way of grouping together a number of values with a
-variety of types into one compound type. Tuples have a fixed length: Once
-declared, they cannot grow or shrink in size.
+_Tuple_, farklı türlerde bir dizi değeri tek bir bileşik türde gruplamanın genel bir yoludur. Tuple'lar sabit uzunluğa sahiptir: Bir kez bildirildiklerinde boyut olarak büyüyemez veya küçülemezler.
 
-We create a tuple by writing a comma-separated list of values inside
-parentheses. Each position in the tuple has a type, and the types of the
-different values in the tuple don’t have to be the same. We’ve added optional
-type annotations in this example:
+Bir tuple'ı, parantez içinde virgülle ayrılmış bir değer listesi yazarak oluştururuz. Tuple içindeki her konumun bir türü vardır ve tuple'daki farklı değerlerin türlerinin aynı olması gerekmez. Bu örnekte isteğe bağlı tür açıklamaları ekledik:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-10-tuples/src/main.rs}}
 ```
 
-The variable `tup` binds to the entire tuple because a tuple is considered a
-single compound element. To get the individual values out of a tuple, we can
-use pattern matching to destructure a tuple value, like this:
+`tup` değişkeni tüm tuple'a bağlanır çünkü tuple tek bir bileşik öğe olarak kabul edilir. Bir tuple'dan tek tek değerleri çıkarmak için aşağıdaki gibi bir tuple değerinin yapısını çözmek üzere desen eşleştirme kullanabiliriz:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-11-destructuring-tuples/src/main.rs}}
 ```
 
-This program first creates a tuple and binds it to the variable `tup`. It then
-uses a pattern with `let` to take `tup` and turn it into three separate
-variables, `x`, `y`, and `z`. This is called _destructuring_ because it breaks
-the single tuple into three parts. Finally, the program prints the value of
-`y`, which is `6.4`.
+Bu program önce bir tuple oluşturur ve onu `tup` değişkenine bağlar. Ardından `let` içeren bir desen kullanarak `tup` değerini alır ve onu üç ayrı değişkene dönüştürür: `x`, `y` ve `z`. Buna _destructuring_ denir çünkü tek tuple'ı üç parçaya ayırır. Son olarak program, değeri `6.4` olan `y` değerini yazdırır.
 
-We can also access a tuple element directly by using a period (`.`) followed by
-the index of the value we want to access. For example:
+Ayrıca bir nokta (`.`) ve ardından erişmek istediğimiz değerin dizini ile bir tuple öğesine doğrudan erişebiliriz. Örneğin:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-12-tuple-indexing/src/main.rs}}
 ```
 
-This program creates the tuple `x` and then accesses each element of the tuple
-using their respective indices. As with most programming languages, the first
-index in a tuple is 0.
+Bu program `x` tuple'ını oluşturur ve ardından tuple'ın her öğesine ilgili dizinlerini kullanarak erişir. Çoğu programlama dilinde olduğu gibi, bir tuple'daki ilk dizin 0'dır.
 
-The tuple without any values has a special name, _unit_. This value and its
-corresponding type are both written `()` and represent an empty value or an
-empty return type. Expressions implicitly return the unit value if they don’t
-return any other value.
+Hiç değeri olmayan tuple'ın özel bir adı vardır: _unit_. Bu değer ve karşılık gelen türün ikisi de `()` olarak yazılır ve boş bir değeri veya boş bir dönüş türünü temsil eder. İfadeler başka bir değer döndürmezlerse örtük olarak unit değerini döndürürler.
 
-#### The Array Type
+#### Array Türü {#the-array-type}
 
-Another way to have a collection of multiple values is with an _array_. Unlike
-a tuple, every element of an array must have the same type. Unlike arrays in
-some other languages, arrays in Rust have a fixed length.
+Birden çok değerden oluşan bir koleksiyona sahip olmanın bir başka yolu da bir _array_ kullanmaktır. Bir tuple'ın aksine, bir array'in her elemanı aynı türe sahip olmalıdır. Bazı diğer dillerdeki array'lerin aksine, Rust'taki array'ler sabit bir uzunluğa sahiptir.
 
-We write the values in an array as a comma-separated list inside square
-brackets:
+Bir array'deki değerleri köşeli parantezler içinde virgülle ayrılmış bir liste olarak yazarız:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-13-arrays/src/main.rs}}
 ```
 
-Arrays are useful when you want your data allocated on the stack, the same as
-the other types we have seen so far, rather than the heap (we will discuss the
-stack and the heap more in [Chapter 4][stack-and-heap]<!-- ignore -->) or when
-you want to ensure that you always have a fixed number of elements. An array
-isn’t as flexible as the vector type, though. A vector is a similar collection
-type provided by the standard library that _is_ allowed to grow or shrink in
-size because its contents live on the heap. If you’re unsure whether to use an
-array or a vector, chances are you should use a vector. [Chapter
-8][vectors]<!-- ignore --> discusses vectors in more detail.
+Array'ler, verilerinizin şimdiye kadar gördüğümüz diğer türler gibi heap yerine stack'te tahsis edilmesini istediğinizde (stack ve heap'i [4. Bölüm][stack-and-heap]<!-- ignore --> bölümünde daha ayrıntılı ele alacağız) veya her zaman sabit sayıda elemana sahip olacağınızdan emin olmak istediğinizde kullanışlıdır. Bununla birlikte bir array, vector türü kadar esnek değildir. Bir vector, standart kütüphane tarafından sağlanan benzer bir koleksiyon türüdür ve içeriği heap'te yaşadığı için boyut olarak büyüyüp küçülmesine _izin verilir_. Bir array mi yoksa vector mü kullanacağınızdan emin değilseniz, büyük ihtimalle vector kullanmalısınız. [8. Bölüm][vectors]<!-- ignore --> bölümü vector'leri daha ayrıntılı ele alır.
 
-However, arrays are more useful when you know the number of elements will not
-need to change. For example, if you were using the names of the month in a
-program, you would probably use an array rather than a vector because you know
-it will always contain 12 elements:
+Bununla birlikte array'ler, eleman sayısının değişmesi gerekmeyeceğini bildiğiniz durumlarda daha kullanışlıdır. Örneğin bir programda ayların adlarını kullanıyorsanız, her zaman 12 eleman içereceğini bildiğinizden vector yerine muhtemelen bir array kullanırdınız:
 
 ```rust
 let months = ["January", "February", "March", "April", "May", "June", "July",
               "August", "September", "October", "November", "December"];
 ```
 
-You write an array’s type using square brackets with the type of each element,
-a semicolon, and then the number of elements in the array, like so:
+Bir array'in türünü, köşeli parantez içinde her elemanın türünü, bir noktalı virgülü ve ardından array'deki eleman sayısını yazacak şekilde belirtirsiniz, tıpkı şöyle:
 
 ```rust
 let a: [i32; 5] = [1, 2, 3, 4, 5];
 ```
 
-Here, `i32` is the type of each element. After the semicolon, the number `5`
-indicates the array contains five elements.
+Burada `i32` her elemanın türüdür. Noktalı virgülden sonraki `5` sayısı, array'in beş eleman içerdiğini belirtir.
 
-You can also initialize an array to contain the same value for each element by
-specifying the initial value, followed by a semicolon, and then the length of
-the array in square brackets, as shown here:
+Ayrıca bir array'i, her eleman için aynı değeri içerecek şekilde, başlangıç değerini belirtip ardından bir noktalı virgül ve köşeli parantez içinde array'in uzunluğunu yazarak da başlatabilirsiniz, tıpkı burada gösterildiği gibi:
 
 ```rust
 let a = [3; 5];
 ```
 
-The array named `a` will contain `5` elements that will all be set to the value
-`3` initially. This is the same as writing `let a = [3, 3, 3, 3, 3];` but in a
-more concise way.
+`a` adlı array, başlangıçta hepsi `3` değerine ayarlanmış `5` eleman içerecektir. Bu, `let a = [3, 3, 3, 3, 3];` yazmakla aynıdır, ancak daha kısa bir yoldur.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="accessing-array-elements"></a>
 
-#### Array Element Access
+#### Dizi Öğelerine Erişim {#array-element-access}
 
-An array is a single chunk of memory of a known, fixed size that can be
-allocated on the stack. You can access elements of an array using indexing,
-like this:
+Bir dizi, stack üzerinde ayrılabilen, boyutu bilinen ve sabit olan tek bir bellek parçasıdır. Dizinin öğelerine şu şekilde indeksleme kullanarak erişebilirsiniz:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-14-array-indexing/src/main.rs}}
 ```
 
-In this example, the variable named `first` will get the value `1` because that
-is the value at index `[0]` in the array. The variable named `second` will get
-the value `2` from index `[1]` in the array.
+Bu örnekte `first` adlı değişken `1` değerini alır, çünkü bu dizideki `[0]` indeksindeki değerdir. `second` adlı değişken ise dizideki `[1]` indeksinden `2` değerini alır.
 
-#### Invalid Array Element Access
+#### Geçersiz Dizi Öğesi Erişimi {#invalid-array-element-access}
 
-Let’s see what happens if you try to access an element of an array that is past
-the end of the array. Say you run this code, similar to the guessing game in
-Chapter 2, to get an array index from the user:
+Dizinin sonunu aşan bir öğeye erişmeye çalıştığınızda ne olduğunu görelim. Kullanıcıdan bir dizi indeksi almak için Bölüm 2'deki tahmin oyununa benzer şu kodu çalıştırdığınızı varsayalım:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust,ignore,panics
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-15-invalid-array-access/src/main.rs}}
 ```
 
-This code compiles successfully. If you run this code using `cargo run` and
-enter `0`, `1`, `2`, `3`, or `4`, the program will print out the corresponding
-value at that index in the array. If you instead enter a number past the end of
-the array, such as `10`, you’ll see output like this:
+Bu kod başarıyla derlenir. Bu kodu `cargo run` kullanarak çalıştırır ve `0`, `1`, `2`, `3` veya `4` girerseniz, program dizideki o indekse karşılık gelen değeri yazdırır. Bunun yerine dizinin sonunu aşan bir sayı girerseniz, örneğin `10`, aşağıdakine benzer bir çıktı görürsünüz:
 
 <!-- manual-regeneration
 cd listings/ch03-common-programming-concepts/no-listing-15-invalid-array-access
@@ -360,21 +283,9 @@ index out of bounds: the len is 5 but the index is 10
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
 
-The program resulted in a runtime error at the point of using an invalid
-value in the indexing operation. The program exited with an error message and
-didn’t execute the final `println!` statement. When you attempt to access an
-element using indexing, Rust will check that the index you’ve specified is less
-than the array length. If the index is greater than or equal to the length,
-Rust will panic. This check has to happen at runtime, especially in this case,
-because the compiler can’t possibly know what value a user will enter when they
-run the code later.
+Program, indeksleme işleminde geçersiz bir değer kullanıldığı noktada bir runtime hatasıyla sonuçlandı. Program bir hata mesajıyla çıktı ve son `println!` statement'ını çalıştırmadı. İndeksleme kullanarak bir öğeye erişmeye çalıştığınızda Rust, belirttiğiniz indeksin dizi uzunluğundan küçük olduğunu kontrol eder. İndeks uzunluğa eşit ya da ondan büyükse Rust panic yapar. Bu kontrolün runtime'da yapılması gerekir, özellikle de bu durumda, çünkü derleyicinin kullanıcının kodu daha sonra çalıştırdığında hangi değeri gireceğini bilmesi mümkün değildir.
 
-This is an example of Rust’s memory safety principles in action. In many
-low-level languages, this kind of check is not done, and when you provide an
-incorrect index, invalid memory can be accessed. Rust protects you against this
-kind of error by immediately exiting instead of allowing the memory access and
-continuing. Chapter 9 discusses more of Rust’s error handling and how you can
-write readable, safe code that neither panics nor allows invalid memory access.
+Bu, Rust'ın bellek güvenliği ilkelerinin iş başında olduğu bir örnektir. Birçok düşük seviyeli dilde bu tür bir kontrol yapılmaz ve yanlış bir indeks sağladığınızda geçersiz belleğe erişilebilir. Rust, belleğe erişime izin verip devam etmek yerine hemen çıkarak sizi bu tür bir hatadan korur. Bölüm 9, Rust'ın hata yönetimini ve ne panic yapan ne de geçersiz bellek erişimine izin veren okunabilir, güvenli kod yazmayı daha ayrıntılı ele alır.
 
 [comparing-the-guess-to-the-secret-number]: ch02-00-guessing-game-tutorial.html#comparing-the-guess-to-the-secret-number
 [twos-complement]: https://en.wikipedia.org/wiki/Two%27s_complement

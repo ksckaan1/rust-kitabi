@@ -1,32 +1,16 @@
-## Publishing a Crate to Crates.io
+## Bir Crate'i Crates.io'da Yayımlama {#publishing-a-crate-to-cratesio}
 
-We’ve used packages from [crates.io](https://crates.io/)<!-- ignore --> as
-dependencies of our project, but you can also share your code with other people
-by publishing your own packages. The crate registry at
-[crates.io](https://crates.io/)<!-- ignore --> distributes the source code of
-your packages, so it primarily hosts code that is open source.
+Projemizin bağımlılıkları olarak [crates.io](https://crates.io/)<!-- ignore --> üzerindeki paketleri kullandık, ancak kendi paketlerinizi yayımlayarak kodunuzu başkalarıyla da paylaşabilirsiniz. [crates.io](https://crates.io/)<!-- ignore --> üzerindeki crate kayıt defteri paketlerinizin kaynak kodunu dağıtır, bu nedenle ağırlıklı olarak açık kaynak kod barındırır.
 
-Rust and Cargo have features that make your published package easier for people
-to find and use. We’ll talk about some of these features next and then explain
-how to publish a package.
+Rust ve Cargo, yayımladığınız paketin insanlar tarafından daha kolay bulunup kullanılmasını sağlayan özelliklere sahiptir. Şimdi bu özelliklerden bazılarından bahsedeceğiz ve ardından bir paketin nasıl yayımlanacağını açıklayacağız.
 
-### Making Useful Documentation Comments
+### Faydalı Dokümantasyon Yorumları Oluşturma {#making-useful-documentation-comments}
 
-Accurately documenting your packages will help other users know how and when to
-use them, so it’s worth investing the time to write documentation. In Chapter
-3, we discussed how to comment Rust code using two slashes, `//`. Rust also has
-a particular kind of comment for documentation, known conveniently as a
-_documentation comment_, that will generate HTML documentation. The HTML
-displays the contents of documentation comments for public API items intended
-for programmers interested in knowing how to _use_ your crate as opposed to how
-your crate is _implemented_.
+Paketlerinizi doğru bir şekilde belgelemek, diğer kullanıcıların bunları nasıl ve ne zaman kullanacaklarını bilmelerine yardımcı olur; bu nedenle dokümantasyon yazmaya zaman ayırmaya değer. Bölüm 3'te, Rust koduna iki eğik çizgi, `//`, kullanarak nasıl yorum yapılacağını tartışmıştık. Rust ayrıca, uygun bir adla _dokümantasyon yorumu_ olarak bilinen ve HTML dokümantasyonu üretecek özel bir yorum türüne sahiptir. HTML, crate'inizin _nasıl uygulandığından_ ziyade onu _nasıl kullanacağınızı_ bilmekle ilgilenen programcılara yönelik genel API öğeleri için dokümantasyon yorumlarının içeriğini görüntüler.
 
-Documentation comments use three slashes, `///`, instead of two and support
-Markdown notation for formatting the text. Place documentation comments just
-before the item they’re documenting. Listing 14-1 shows documentation comments
-for an `add_one` function in a crate named `my_crate`.
+Dokümantasyon yorumları iki yerine üç eğik çizgi, `///`, kullanır ve metni biçimlendirmek için Markdown notasyonunu destekler. Dokümantasyon yorumlarını, belgeledikleri öğenin hemen öncesine yerleştirin. Listing 14-1, `my_crate` adlı bir crate'teki `add_one` fonksiyonu için dokümantasyon yorumlarını gösterir.
 
-<Listing number="14-1" file-name="src/lib.rs" caption="A documentation comment for a function">
+<Listing number="14-1" file-name="src/lib.rs" caption="Bir fonksiyon için dokümantasyon yorumu">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch14-more-about-cargo/listing-14-01/src/lib.rs}}
@@ -34,54 +18,27 @@ for an `add_one` function in a crate named `my_crate`.
 
 </Listing>
 
-Here, we give a description of what the `add_one` function does, start a
-section with the heading `Examples`, and then provide code that demonstrates
-how to use the `add_one` function. We can generate the HTML documentation from
-this documentation comment by running `cargo doc`. This command runs the
-`rustdoc` tool distributed with Rust and puts the generated HTML documentation
-in the _target/doc_ directory.
+Burada, `add_one` fonksiyonunun ne yaptığının bir açıklamasını veriyoruz, `Examples` başlığıyla bir bölüm başlatıyoruz ve ardından `add_one` fonksiyonunun nasıl kullanılacağını gösteren kod sunuyoruz. `cargo doc` çalıştırarak bu dokümantasyon yorumundan HTML dokümantasyonu üretebiliriz. Bu komut, Rust ile birlikte dağıtılan `rustdoc` aracını çalıştırır ve üretilen HTML dokümantasyonunu _target/doc_ dizinine koyar.
 
-For convenience, running `cargo doc --open` will build the HTML for your
-current crate’s documentation (as well as the documentation for all of your
-crate’s dependencies) and open the result in a web browser. Navigate to the
-`add_one` function and you’ll see how the text in the documentation comments is
-rendered, as shown in Figure 14-1.
+Kolaylık sağlamak için, `cargo doc --open` çalıştırmak mevcut crate'inizin dokümantasyonunun (ve crate'inizin tüm bağımlılıklarının dokümantasyonunun) HTML'ini oluşturacak ve sonucu bir web tarayıcısında açacaktır. `add_one` fonksiyonuna gidin ve Şekil 14-1'de gösterildiği gibi dokümantasyon yorumlarındaki metnin nasıl işlendiğini göreceksiniz.
 
-<img alt="Rendered HTML documentation for the `add_one` function of `my_crate`" src="img/trpl14-01.png" class="center" />
+<img alt="`my_crate` içindeki `add_one` fonksiyonu için işlenmiş HTML dokümantasyonu" src="img/trpl14-01.png" class="center" />
 
-<span class="caption">Figure 14-1: The HTML documentation for the `add_one`
-function</span>
+<span class="caption">Şekil 14-1: `add_one` fonksiyonu için HTML dokümantasyonu</span>
 
-#### Commonly Used Sections
+#### Yaygın Olarak Kullanılan Bölümler {#commonly-used-sections}
 
-We used the `# Examples` Markdown heading in Listing 14-1 to create a section
-in the HTML with the title “Examples.” Here are some other sections that crate
-authors commonly use in their documentation:
+Listeleme 14-1'de HTML'de "Examples" başlıklı bir bölüm oluşturmak için `# Examples` Markdown başlığını kullandık. Crate yazarlarının belgelerinde yaygın olarak kullandığı diğer bazı bölümler şunlardır:
 
-- **Panics**: These are the scenarios in which the function being documented
-  could panic. Callers of the function who don’t want their programs to panic
-  should make sure they don’t call the function in these situations.
-- **Errors**: If the function returns a `Result`, describing the kinds of
-  errors that might occur and what conditions might cause those errors to be
-  returned can be helpful to callers so that they can write code to handle the
-  different kinds of errors in different ways.
-- **Safety**: If the function is `unsafe` to call (we discuss unsafety in
-  Chapter 20), there should be a section explaining why the function is unsafe
-  and covering the invariants that the function expects callers to uphold.
+- **Panics**: Belgelenen fonksiyonun panic'e yol açabileceği senaryolardır. Programlarının panic olmasını istemeyen fonksiyon çağıranlar, bu durumlarda fonksiyonu çağırmadıklarından emin olmalıdır.
+- **Errors**: Fonksiyon bir `Result` döndürüyorsa, ortaya çıkabilecek hata türlerini ve bu hataların döndürülmesine hangi koşulların yol açabileceğini açıklamak, çağıranların farklı hata türlerini farklı şekillerde işleyecek kod yazabilmeleri açısından faydalı olabilir.
+- **Safety**: Fonksiyonu çağırmak `unsafe` ise (güvensizlik konusunu 20. Bölüm'de ele alıyoruz), fonksiyonun neden unsafe olduğunu açıklayan ve fonksiyonun çağıranların korumasını beklediği invariant'ları kapsayan bir bölüm olmalıdır.
 
-Most documentation comments don’t need all of these sections, but this is a
-good checklist to remind you of the aspects of your code users will be
-interested in knowing about.
+Çoğu belge yorumunun tüm bu bölümlere ihtiyacı yoktur, ancak bu, kullanıcıların kodunuz hakkında bilmek isteyeceği yönleri size hatırlatacak iyi bir kontrol listesidir.
 
-#### Documentation Comments as Tests
+#### Test Olarak Dokümantasyon Yorumları {#documentation-comments-as-tests}
 
-Adding example code blocks in your documentation comments can help demonstrate
-how to use your library and has an additional bonus: Running `cargo test` will
-run the code examples in your documentation as tests! Nothing is better than
-documentation with examples. But nothing is worse than examples that don’t work
-because the code has changed since the documentation was written. If we run
-`cargo test` with the documentation for the `add_one` function from Listing
-14-1, we will see a section in the test results that looks like this:
+Dokümantasyon yorumlarınıza örnek kod blokları eklemek, kütüphanenizin nasıl kullanılacağını göstermeye yardımcı olabilir ve ek bir bonus daha sunar: `cargo test` komutunu çalıştırmak, dokümantasyonunuzdaki kod örneklerini test olarak çalıştırır! Örnekler içeren dokümantasyondan daha iyi bir şey yoktur. Ancak dokümantasyon yazıldığından beri kod değiştiği için çalışmayan örneklerden daha kötü bir şey de yoktur. Listing 14-1'deki `add_one` fonksiyonunun dokümantasyonuyla birlikte `cargo test` komutunu çalıştırırsak, test sonuçlarında şuna benzeyen bir bölüm görürüz:
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/listing-14-01/
@@ -98,27 +55,19 @@ test src/lib.rs - add_one (line 5) ... ok
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
 ```
 
-Now, if we change either the function or the example so that the `assert_eq!`
-in the example panics, and run `cargo test` again, we’ll see that the doc tests
-catch that the example and the code are out of sync with each other!
+Şimdi, fonksiyonu ya da örneği, örnekteki `assert_eq!` panic verecek şekilde değiştirip `cargo test` komutunu yeniden çalıştırırsak, dokümantasyon testlerinin örnek ile kodun birbiriyle uyumsuz hale geldiğini yakaladığını görürüz!
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="commenting-contained-items"></a>
 
-#### Contained Item Comments
+#### Yer Alan Öğe Yorumları {#contained-item-comments}
 
-The style of doc comment `//!` adds documentation to the item that *contains*
-the comments rather than to the items *following* the comments. We typically
-use these doc comments inside the crate root file (_src/lib.rs_ by convention)
-or inside a module to document the crate or the module as a whole.
+`//!` doc comment tarzı, belgelendirmeyi yorumlardan *sonra* gelen öğelere değil, yorumları *içeren* öğeye ekler. Bu doc comment'leri tipik olarak crate root dosyasının içinde (_src/lib.rs_ geleneksel olarak) ya da bir modülün içinde, crate'i veya modülün tamamını belgelemek için kullanırız.
 
-For example, to add documentation that describes the purpose of the `my_crate`
-crate that contains the `add_one` function, we add documentation comments that
-start with `//!` to the beginning of the _src/lib.rs_ file, as shown in Listing
-14-2.
+Örneğin, `add_one` fonksiyonunu içeren `my_crate` crate'inin amacını açıklayan bir belgelendirme eklemek için _src/lib.rs_ dosyasının başına `//!` ile başlayan belgelendirme yorumları ekleriz; Listing 14-2'de gösterildiği gibi.
 
-<Listing number="14-2" file-name="src/lib.rs" caption="The documentation for the `my_crate` crate as a whole">
+<Listing number="14-2" file-name="src/lib.rs" caption="`my_crate` crate'inin tamamına yönelik belgelendirme">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch14-more-about-cargo/listing-14-02/src/lib.rs:here}}
@@ -126,59 +75,31 @@ start with `//!` to the beginning of the _src/lib.rs_ file, as shown in Listing
 
 </Listing>
 
-Notice there isn’t any code after the last line that begins with `//!`. Because
-we started the comments with `//!` instead of `///`, we’re documenting the item
-that contains this comment rather than an item that follows this comment. In
-this case, that item is the _src/lib.rs_ file, which is the crate root. These
-comments describe the entire crate.
+`//!` ile başlayan son satırdan sonra hiç kod olmadığına dikkat edin. Yorumlara `///` yerine `//!` ile başladığımız için, bu yorumdan sonra gelen bir öğeyi değil, bu yorumu içeren öğeyi belgeliyoruz. Bu durumda o öğe, crate root olan _src/lib.rs_ dosyasıdır. Bu yorumlar crate'in tamamını açıklar.
 
-When we run `cargo doc --open`, these comments will display on the front page
-of the documentation for `my_crate` above the list of public items in the
-crate, as shown in Figure 14-2.
+`cargo doc --open` komutunu çalıştırdığımızda bu yorumlar, `my_crate` belgelendirmesinin ön sayfasında, crate'teki public öğelerin listesinin üzerinde görüntülenir; Figure 14-2'de gösterildiği gibi.
 
-Documentation comments within items are useful for describing crates and
-modules especially. Use them to explain the overall purpose of the container to
-help your users understand the crate’s organization.
+Öğelerin içindeki belgelendirme yorumları özellikle crate'leri ve modülleri açıklamak için kullanışlıdır. Kapsayıcının genel amacını açıklamak ve kullanıcılarınızın crate'in yapılanmasını anlamasına yardımcı olmak için bunları kullanın.
 
-<img alt="Rendered HTML documentation with a comment for the crate as a whole" src="img/trpl14-02.png" class="center" />
+<img alt="Crate'in tamamı için bir yorum içeren işlenmiş HTML belgelendirmesi" src="img/trpl14-02.png" class="center" />
 
-<span class="caption">Figure 14-2: The rendered documentation for `my_crate`,
-including the comment describing the crate as a whole</span>
+<span class="caption">Figure 14-2: `my_crate` için işlenmiş belgelendirme; crate'in tamamını açıklayan yorum dahil</span>
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="exporting-a-convenient-public-api-with-pub-use"></a>
 
-### Exporting a Convenient Public API
+### Kullanışlı Bir Public API Dışa Aktarma {#exporting-a-convenient-public-api}
 
-The structure of your public API is a major consideration when publishing a
-crate. People who use your crate are less familiar with the structure than you
-are and might have difficulty finding the pieces they want to use if your crate
-has a large module hierarchy.
+Bir crate yayımlarken public API'nizin yapısı önemli bir değerlendirme konusudur. Crate'inizi kullanan kişiler yapıya sizden daha az aşinadır ve crate'iniz büyük bir modül hiyerarşisine sahipse kullanmak istedikleri parçaları bulmakta zorlanabilirler.
 
-In Chapter 7, we covered how to make items public using the `pub` keyword, and
-how to bring items into a scope with the `use` keyword. However, the structure
-that makes sense to you while you’re developing a crate might not be very
-convenient for your users. You might want to organize your structs in a
-hierarchy containing multiple levels, but then people who want to use a type
-you’ve defined deep in the hierarchy might have trouble finding out that type
-exists. They might also be annoyed at having to enter `use
-my_crate::some_module::another_module::UsefulType;` rather than `use
-my_crate::UsefulType;`.
+Bölüm 7'de `pub` anahtar kelimesini kullanarak öğeleri nasıl public yapacağınızı ve `use` anahtar kelimesiyle öğeleri bir kapsama nasıl getireceğinizi ele almıştık. Ancak bir crate geliştirirken size mantıklı gelen yapı, kullanıcılarınız için pek kullanışlı olmayabilir. Struct'larınızı birden çok seviye içeren bir hiyerarşide düzenlemek isteyebilirsiniz; ancak bu durumda hiyerarşinin derinliklerinde tanımladığınız bir türü kullanmak isteyen kişiler o türün var olduğunu bulmakta zorlanabilir. Ayrıca `use my_crate::UsefulType;` yerine `use my_crate::some_module::another_module::UsefulType;` yazmak zorunda kalmaktan rahatsız olabilirler.
 
-The good news is that if the structure _isn’t_ convenient for others to use
-from another library, you don’t have to rearrange your internal organization:
-Instead, you can re-export items to make a public structure that’s different
-from your private structure by using `pub use`. *Re-exporting* takes a public
-item in one location and makes it public in another location, as if it were
-defined in the other location instead.
+İyi haber şu ki, yapı başkalarının onu başka bir kütüphaneden kullanması için _kullanışlı değilse_, iç düzeninizi yeniden düzenlemek zorunda değilsiniz: Bunun yerine, `pub use` kullanarak öğeleri yeniden dışa aktarabilir ve private yapınızdan farklı bir public yapı oluşturabilirsiniz. *Yeniden dışa aktarma*, bir konumdaki public bir öğeyi alır ve onu, sanki bunun yerine diğer konumda tanımlanmış gibi başka bir konumda public hale getirir.
 
-For example, say we made a library named `art` for modeling artistic concepts.
-Within this library are two modules: a `kinds` module containing two enums
-named `PrimaryColor` and `SecondaryColor` and a `utils` module containing a
-function named `mix`, as shown in Listing 14-3.
+Örneğin, sanatsal kavramları modellemek için `art` adında bir kütüphane yaptığımızı varsayalım. Bu kütüphanenin içinde iki modül bulunur: `PrimaryColor` ve `SecondaryColor` adlı iki enum içeren bir `kinds` modülü ve `mix` adlı bir fonksiyon içeren bir `utils` modülü; Listing 14-3'te gösterildiği gibi.
 
-<Listing number="14-3" file-name="src/lib.rs" caption="An `art` library with items organized into `kinds` and `utils` modules">
+<Listing number="14-3" file-name="src/lib.rs" caption="Öğeleri `kinds` ve `utils` modüllerine göre düzenlenmiş bir `art` kütüphanesi">
 
 ```rust,noplayground,test_harness
 {{#rustdoc_include ../listings/ch14-more-about-cargo/listing-14-03/src/lib.rs:here}}
@@ -186,24 +107,17 @@ function named `mix`, as shown in Listing 14-3.
 
 </Listing>
 
-Figure 14-3 shows what the front page of the documentation for this crate
-generated by `cargo doc` would look like.
+Şekil 14-3, bu crate için `cargo doc` tarafından oluşturulan dokümantasyonun ana sayfasının nasıl görüneceğini gösterir.
 
-<img alt="Rendered documentation for the `art` crate that lists the `kinds` and `utils` modules" src="img/trpl14-03.png" class="center" />
+<img alt="`kinds` ve `utils` modüllerini listeleyen `art` crate'i için oluşturulmuş dokümantasyon" src="img/trpl14-03.png" class="center" />
 
-<span class="caption">Figure 14-3: The front page of the documentation for `art`
-that lists the `kinds` and `utils` modules</span>
+<span class="caption">Şekil 14-3: `kinds` ve `utils` modüllerini listeleyen `art` dokümantasyonunun ana sayfası</span>
 
-Note that the `PrimaryColor` and `SecondaryColor` types aren’t listed on the
-front page, nor is the `mix` function. We have to click `kinds` and `utils` to
-see them.
+`PrimaryColor` ve `SecondaryColor` türlerinin ana sayfada listelenmediğini ve `mix` fonksiyonunun da listelenmediğini unutmayın. Onları görmek için `kinds` ve `utils` üzerine tıklamamız gerekir.
 
-Another crate that depends on this library would need `use` statements that
-bring the items from `art` into scope, specifying the module structure that’s
-currently defined. Listing 14-4 shows an example of a crate that uses the
-`PrimaryColor` and `mix` items from the `art` crate.
+Bu kütüphaneye bağımlı olan başka bir crate'in, `art` içindeki öğeleri kapsama getiren ve şu anda tanımlı olan modül yapısını belirten `use` ifadelerine ihtiyacı olur. Listing 14-4, `art` crate'indeki `PrimaryColor` ve `mix` öğelerini kullanan bir crate örneği gösterir.
 
-<Listing number="14-4" file-name="src/main.rs" caption="A crate using the `art` crate’s items with its internal structure exported">
+<Listing number="14-4" file-name="src/main.rs" caption="`art` crate'inin öğelerini, iç yapısı dışa aktarılmış biçimde kullanan bir crate">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch14-more-about-cargo/listing-14-04/src/main.rs}}
@@ -211,20 +125,11 @@ currently defined. Listing 14-4 shows an example of a crate that uses the
 
 </Listing>
 
-The author of the code in Listing 14-4, which uses the `art` crate, had to
-figure out that `PrimaryColor` is in the `kinds` module and `mix` is in the
-`utils` module. The module structure of the `art` crate is more relevant to
-developers working on the `art` crate than to those using it. The internal
-structure doesn’t contain any useful information for someone trying to
-understand how to use the `art` crate, but rather causes confusion because
-developers who use it have to figure out where to look, and must specify the
-module names in the `use` statements.
+`art` crate'ini kullanan Listing 14-4'teki kodun yazarı, `PrimaryColor`'ın `kinds` modülünde ve `mix`'in `utils` modülünde olduğunu bulmak zorunda kaldı. `art` crate'inin modül yapısı, onu kullananlardan çok `art` crate'i üzerinde çalışan geliştiriciler için daha anlamlıdır. İç yapı, `art` crate'inin nasıl kullanılacağını anlamaya çalışan biri için yararlı hiçbir bilgi içermez; aksine kafa karışıklığına yol açar, çünkü onu kullanan geliştiriciler nereye bakacaklarını bulmak ve `use` ifadelerinde modül adlarını belirtmek zorunda kalır.
 
-To remove the internal organization from the public API, we can modify the
-`art` crate code in Listing 14-3 to add `pub use` statements to re-export the
-items at the top level, as shown in Listing 14-5.
+İç düzeni public API'den çıkarmak için Listing 14-3'teki `art` crate kodunu değiştirip, Listing 14-5'te gösterildiği gibi öğeleri üst düzeyde yeniden dışa aktarmak üzere `pub use` ifadeleri ekleyebiliriz.
 
-<Listing number="14-5" file-name="src/lib.rs" caption="Adding `pub use` statements to re-export items">
+<Listing number="14-5" file-name="src/lib.rs" caption="Öğeleri yeniden dışa aktarmak için `pub use` ifadeleri ekleme">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch14-more-about-cargo/listing-14-05/src/lib.rs:here}}
@@ -232,20 +137,15 @@ items at the top level, as shown in Listing 14-5.
 
 </Listing>
 
-The API documentation that `cargo doc` generates for this crate will now list
-and link re-exports on the front page, as shown in Figure 14-4, making the
-`PrimaryColor` and `SecondaryColor` types and the `mix` function easier to find.
+`cargo doc`'un bu crate için oluşturduğu API dokümantasyonu artık Şekil 14-4'te gösterildiği gibi ana sayfada yeniden dışa aktarımları listeleyecek ve bağlantılandıracak; bu da `PrimaryColor` ve `SecondaryColor` türleri ile `mix` fonksiyonunu bulmayı kolaylaştıracaktır.
 
-<img alt="Rendered documentation for the `art` crate with the re-exports on the front page" src="img/trpl14-04.png" class="center" />
+<img alt="Yeniden dışa aktarımların ana sayfada yer aldığı `art` crate'i için oluşturulmuş dokümantasyon" src="img/trpl14-04.png" class="center" />
 
-<span class="caption">Figure 14-4: The front page of the documentation for `art`
-that lists the re-exports</span>
+<span class="caption">Şekil 14-4: Yeniden dışa aktarımları listeleyen `art` dokümantasyonunun ana sayfası</span>
 
-The `art` crate users can still see and use the internal structure from Listing
-14-3 as demonstrated in Listing 14-4, or they can use the more convenient
-structure in Listing 14-5, as shown in Listing 14-6.
+`art` crate'inin kullanıcıları, Listing 14-4'te gösterildiği gibi Listing 14-3'teki iç yapıyı hâlâ görebilir ve kullanabilir ya da Listing 14-6'da gösterildiği gibi Listing 14-5'teki daha kullanışlı yapıyı kullanabilir.
 
-<Listing number="14-6" file-name="src/main.rs" caption="A program using the re-exported items from the `art` crate">
+<Listing number="14-6" file-name="src/main.rs" caption="`art` crate'inden yeniden dışa aktarılan öğeleri kullanan bir program">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch14-more-about-cargo/listing-14-06/src/main.rs:here}}
@@ -253,65 +153,36 @@ structure in Listing 14-5, as shown in Listing 14-6.
 
 </Listing>
 
-In cases where there are many nested modules, re-exporting the types at the top
-level with `pub use` can make a significant difference in the experience of
-people who use the crate. Another common use of `pub use` is to re-export
-definitions of a dependency in the current crate to make that crate's
-definitions part of your crate’s public API.
+Çok sayıda iç içe modülün bulunduğu durumlarda, türleri `pub use` ile üst düzeyde yeniden dışa aktarmak, crate'i kullanan kişilerin deneyiminde önemli bir fark yaratabilir. `pub use` için bir başka yaygın kullanım, bir bağımlılığın tanımlarını mevcut crate içinde yeniden dışa aktararak o crate'in tanımlarını sizin crate'inizin public API'sinin parçası haline getirmektir.
 
-Creating a useful public API structure is more an art than a science, and you
-can iterate to find the API that works best for your users. Choosing `pub use`
-gives you flexibility in how you structure your crate internally and decouples
-that internal structure from what you present to your users. Look at some of
-the code of crates you’ve installed to see if their internal structure differs
-from their public API.
+Kullanışlı bir public API yapısı oluşturmak bilimden çok sanattır ve kullanıcılarınız için en iyi çalışan API'yi bulmak üzere denemeler yaparak ilerleyebilirsiniz. `pub use` seçimi, crate'inizi dahili olarak nasıl yapılandıracağınız konusunda size esneklik tanır ve bu iç yapıyı kullanıcılarınıza sunduğunuz yapıdan bağımsız hale getirir. Yüklediğiniz crate'lerin kodlarının bir kısmına göz atarak iç yapılarının public API'lerinden farklı olup olmadığını görebilirsiniz.
 
-### Setting Up a Crates.io Account
+### Bir Crates.io Hesabı Oluşturma {#setting-up-a-cratesio-account}
 
-Before you can publish any crates, you need to create an account on
-[crates.io](https://crates.io/)<!-- ignore --> and get an API token. To do so,
-visit the home page at [crates.io](https://crates.io/)<!-- ignore --> and log
-in via a GitHub account. (The GitHub account is currently a requirement, but
-the site might support other ways of creating an account in the future.) Once
-you’re logged in, visit your account settings at
-[https://crates.io/me/](https://crates.io/me/)<!-- ignore --> and retrieve your
-API key. Then, run the `cargo login` command and paste your API key when prompted, like this:
+Herhangi bir crate yayımlamadan önce, [crates.io](https://crates.io/)<!-- ignore --> üzerinde bir hesap oluşturmanız ve bir API token'ı almanız gerekir. Bunu yapmak için [crates.io](https://crates.io/)<!-- ignore --> ana sayfasını ziyaret edin ve bir GitHub hesabı üzerinden oturum açın. (GitHub hesabı şu anda bir gerekliliktir, ancak site gelecekte hesap oluşturmanın başka yollarını destekleyebilir.) Oturum açtıktan sonra [https://crates.io/me/](https://crates.io/me/)<!-- ignore --> adresindeki hesap ayarlarınızı ziyaret edin ve API anahtarınızı alın. Ardından, `cargo login` komutunu çalıştırın ve istendiğinde API anahtarınızı şöyle yapıştırın:
 
 ```console
 $ cargo login
 abcdefghijklmnopqrstuvwxyz012345
 ```
 
-This command will inform Cargo of your API token and store it locally in
-_~/.cargo/credentials.toml_. Note that this token is a secret: Do not share
-it with anyone else. If you do share it with anyone for any reason, you should
-revoke it and generate a new token on [crates.io](https://crates.io/)<!-- ignore
--->.
+Bu komut Cargo'ya API token'ınızı bildirir ve yerel olarak _~/.cargo/credentials.toml_ dosyasında saklar. Bu token'ın bir sır olduğunu unutmayın: Kimseyle paylaşmayın. Herhangi bir nedenle bir başkasıyla paylaşırsanız, onu iptal etmeli ve [crates.io](https://crates.io/)<!-- ignore
+--> üzerinde yeni bir token oluşturmalısınız.
 
-### Adding Metadata to a New Crate
+### Yeni Bir Crate'e Metadata Ekleme {#adding-metadata-to-a-new-crate}
 
-Let’s say you have a crate you want to publish. Before publishing, you’ll need
-to add some metadata in the `[package]` section of the crate’s _Cargo.toml_
-file.
+Yayınlamak istediğiniz bir crate'iniz olduğunu düşünelim. Yayınlamadan önce, crate'in _Cargo.toml_ dosyasındaki `[package]` bölümüne bazı metadata eklemeniz gerekir.
 
-Your crate will need a unique name. While you’re working on a crate locally,
-you can name a crate whatever you’d like. However, crate names on
-[crates.io](https://crates.io/)<!-- ignore --> are allocated on a first-come,
-first-served basis. Once a crate name is taken, no one else can publish a crate
-with that name. Before attempting to publish a crate, search for the name you
-want to use. If the name has been used, you will need to find another name and
-edit the `name` field in the _Cargo.toml_ file under the `[package]` section to
-use the new name for publishing, like so:
+Crate'inizin benzersiz bir isme ihtiyacı olacak. Bir crate üzerinde yerel olarak çalışırken, crate'e dilediğiniz ismi verebilirsiniz. Ancak [crates.io](https://crates.io/)<!-- ignore --> üzerindeki crate isimleri ilk gelenin kazandığı esasına göre tahsis edilir. Bir crate ismi alındıktan sonra, başka kimse o isimle bir crate yayınlayamaz. Bir crate yayınlamayı denemeden önce, kullanmak istediğiniz ismi arayın. İsim zaten kullanılmışsa, başka bir isim bulmanız ve yayınlama için yeni ismi kullanmak üzere _Cargo.toml_ dosyasının `[package]` bölümü altındaki `name` alanını düzenlemeniz gerekecektir, örneğin:
 
-<span class="filename">Filename: Cargo.toml</span>
+<span class="filename">Dosya adı: Cargo.toml</span>
 
 ```toml
 [package]
 name = "guessing_game"
 ```
 
-Even if you’ve chosen a unique name, when you run `cargo publish` to publish
-the crate at this point, you’ll get a warning and then an error:
+Benzersiz bir isim seçmiş olsanız bile, bu noktada crate'i yayınlamak için `cargo publish` komutunu çalıştırdığınızda bir uyarı ve ardından bir hata alırsınız:
 
 <!-- manual-regeneration
 Create a new package with an unregistered name, making no further modifications
@@ -332,16 +203,9 @@ Caused by:
   the remote server responded with an error (status 400 Bad Request): missing or empty metadata fields: description, license. Please see https://doc.rust-lang.org/cargo/reference/manifest.html for more information on configuring these fields
 ```
 
-This results in an error because you’re missing some crucial information: A
-description and license are required so that people will know what your crate
-does and under what terms they can use it. In _Cargo.toml_, add a description
-that's just a sentence or two, because it will appear with your crate in search
-results. For the `license` field, you need to give a _license identifier
-value_. The [Linux Foundation’s Software Package Data Exchange (SPDX)][spdx]
-lists the identifiers you can use for this value. For example, to specify that
-you’ve licensed your crate using the MIT License, add the `MIT` identifier:
+Bu, bir hatayla sonuçlanır çünkü bazı önemli bilgiler eksiktir: İnsanların crate'inizin ne yaptığını ve hangi koşullar altında kullanabileceklerini bilmeleri için bir açıklama ve lisans gereklidir. _Cargo.toml_ içinde bir veya iki cümlelik bir açıklama ekleyin; çünkü bu, arama sonuçlarında crate'inizle birlikte görünecektir. `license` alanı için bir _lisans tanımlayıcı değeri_ vermeniz gerekir. [Linux Foundation’s Software Package Data Exchange (SPDX)][spdx], bu değer için kullanabileceğiniz tanımlayıcıları listeler. Örneğin, crate'inizi MIT Lisansı kullanarak lisansladığınızı belirtmek için `MIT` tanımlayıcısını ekleyin:
 
-<span class="filename">Filename: Cargo.toml</span>
+<span class="filename">Dosya adı: Cargo.toml</span>
 
 ```toml
 [package]
@@ -349,21 +213,13 @@ name = "guessing_game"
 license = "MIT"
 ```
 
-If you want to use a license that doesn’t appear in the SPDX, you need to place
-the text of that license in a file, include the file in your project, and then
-use `license-file` to specify the name of that file instead of using the
-`license` key.
+SPDX'te yer almayan bir lisans kullanmak isterseniz, o lisansın metnini bir dosyaya koymanız, dosyayı projenize dahil etmeniz ve ardından `license` anahtarını kullanmak yerine o dosyanın adını belirtmek için `license-file` kullanmanız gerekir.
 
-Guidance on which license is appropriate for your project is beyond the scope
-of this book. Many people in the Rust community license their projects in the
-same way as Rust by using a dual license of `MIT OR Apache-2.0`. This practice
-demonstrates that you can also specify multiple license identifiers separated
-by `OR` to have multiple licenses for your project.
+Projeniz için hangi lisansın uygun olduğuna dair rehberlik bu kitabın kapsamı dışındadır. Rust topluluğundaki birçok kişi, projelerini Rust ile aynı şekilde `MIT OR Apache-2.0` çift lisansıyla lisanslar. Bu uygulama, projeniz için birden fazla lisansa sahip olmak üzere `OR` ile ayrılmış birden fazla lisans tanımlayıcısı da belirtebileceğinizi gösterir.
 
-With a unique name, the version, your description, and a license added, the
-_Cargo.toml_ file for a project that is ready to publish might look like this:
+Benzersiz bir isim, sürüm, açıklamanız ve bir lisans eklenmiş haliyle, yayınlamaya hazır bir projenin _Cargo.toml_ dosyası şöyle görünebilir:
 
-<span class="filename">Filename: Cargo.toml</span>
+<span class="filename">Dosya adı: Cargo.toml</span>
 
 ```toml
 [package]
@@ -376,26 +232,15 @@ license = "MIT OR Apache-2.0"
 [dependencies]
 ```
 
-[Cargo’s documentation](https://doc.rust-lang.org/cargo/) describes other
-metadata you can specify to ensure that others can discover and use your crate
-more easily.
+[Cargo’nun dokümantasyonu](https://doc.rust-lang.org/cargo/), başkalarının crate'inizi daha kolay keşfedebilmesi ve kullanabilmesi için belirtebileceğiniz diğer metadata bilgilerini açıklar.
 
-### Publishing to Crates.io
+### Crates.io'ya Yayımlama {#publishing-to-cratesio}
 
-Now that you’ve created an account, saved your API token, chosen a name for
-your crate, and specified the required metadata, you’re ready to publish!
-Publishing a crate uploads a specific version to
-[crates.io](https://crates.io/)<!-- ignore --> for others to use.
+Artık bir hesap oluşturduğunuza, API token'ınızı kaydettiğinize, crate'iniz için bir ad seçtiğinize ve gerekli metadata'yı belirttiğinize göre yayımlamaya hazırsınız! Bir crate yayımlamak, belirli bir sürümü başkalarının kullanabilmesi için [crates.io](https://crates.io/)<!-- ignore --> adresine yükler.
 
-Be careful, because a publish is _permanent_. The version can never be
-overwritten, and the code cannot be deleted except in certain circumstances.
-One major goal of Crates.io is to act as a permanent archive of code so that
-builds of all projects that depend on crates from
-[crates.io](https://crates.io/)<!-- ignore --> will continue to work. Allowing
-version deletions would make fulfilling that goal impossible. However, there is
-no limit to the number of crate versions you can publish.
+Dikkatli olun, çünkü bir yayımlama _kalıcıdır_. Sürüm asla üzerine yazılamaz ve kod, belirli durumlar dışında silinemez. Crates.io'nun temel amaçlarından biri, [crates.io](https://crates.io/)<!-- ignore --> üzerindeki crate'lere bağımlı olan tüm projelerin derlemelerinin çalışmaya devam etmesi için kalıcı bir kod arşivi görevi görmektir. Sürüm silmelerine izin vermek, bu amacı gerçekleştirmeyi imkânsız hale getirirdi. Ancak yayımlayabileceğiniz crate sürümü sayısında bir sınır yoktur.
 
-Run the `cargo publish` command again. It should succeed now:
+`cargo publish` komutunu yeniden çalıştırın. Artık başarılı olmalıdır:
 
 <!-- manual-regeneration
 go to some valid crate, publish a new version
@@ -420,39 +265,24 @@ You may press ctrl-c to skip waiting; the crate should be available shortly.
    Published guessing_game v0.1.0 at registry `crates-io`
 ```
 
-Congratulations! You’ve now shared your code with the Rust community, and
-anyone can easily add your crate as a dependency of their project.
+Tebrikler! Artık kodunuzu Rust topluluğuyla paylaştınız ve herkes crate'inizi projelerinin bir bağımlılığı olarak kolayca ekleyebilir.
 
-### Publishing a New Version of an Existing Crate
+### Mevcut Bir Crate'in Yeni Bir Sürümünü Yayımlama {#publishing-a-new-version-of-an-existing-crate}
 
-When you’ve made changes to your crate and are ready to release a new version,
-you change the `version` value specified in your _Cargo.toml_ file and
-republish. Use the [Semantic Versioning rules][semver] to decide what an
-appropriate next version number is, based on the kinds of changes you’ve made.
-Then, run `cargo publish` to upload the new version.
+Crate'inizde değişiklikler yaptığınızda ve yeni bir sürüm yayımlamaya hazır olduğunuzda, _Cargo.toml_ dosyanızda belirtilen `version` değerini değiştirir ve yeniden yayımlarsınız. Yaptığınız değişikliklerin türüne bağlı olarak uygun bir sonraki sürüm numarasına karar vermek için [Semantic Versioning kurallarını][semver] kullanın. Ardından yeni sürümü yüklemek için `cargo publish` komutunu çalıştırın.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="removing-versions-from-cratesio-with-cargo-yank"></a>
 <a id="deprecating-versions-from-cratesio-with-cargo-yank"></a>
 
-### Deprecating Versions from Crates.io
+### Crates.io'daki Sürümleri Kullanımdan Kaldırma {#deprecating-versions-from-cratesio}
 
-Although you can’t remove previous versions of a crate, you can prevent any
-future projects from adding them as a new dependency. This is useful when a
-crate version is broken for one reason or another. In such situations, Cargo
-supports yanking a crate version.
+Bir crate'in önceki sürümlerini kaldıramasanız da, gelecekteki projelerin bu sürümleri yeni bir bağımlılık olarak eklemesini engelleyebilirsiniz. Bu, bir crate sürümü şu ya da bu nedenle bozuk olduğunda kullanışlıdır. Bu gibi durumlarda Cargo, bir crate sürümünü yank etmeyi destekler.
 
-_Yanking_ a version prevents new projects from depending on that version while
-allowing all existing projects that depend on it to continue. Essentially, a
-yank means that all projects with a _Cargo.lock_ will not break, and any future
-_Cargo.lock_ files generated will not use the yanked version.
+Bir sürümü _yank etmek_, yeni projelerin o sürüme bağımlı olmasını engellerken ona bağımlı olan mevcut tüm projelerin çalışmaya devam etmesini sağlar. Esasen bir yank, _Cargo.lock_ dosyası olan tüm projelerin bozulmayacağı ve gelecekte oluşturulacak _Cargo.lock_ dosyalarının yank edilen sürümü kullanmayacağı anlamına gelir.
 
-To yank a version of a crate, in the directory of the crate that you’ve
-previously published, run `cargo yank` and specify which version you want to
-yank. For example, if we’ve published a crate named `guessing_game` version
-1.0.1 and we want to yank it, then we’d run the following in the project
-directory for `guessing_game`:
+Bir crate sürümünü yank etmek için daha önce yayımladığınız crate'in dizininde `cargo yank` komutunu çalıştırın ve hangi sürümü yank etmek istediğinizi belirtin. Örneğin, `guessing_game` adlı bir crate'in 1.0.1 sürümünü yayımladıysak ve bunu yank etmek istiyorsak, `guessing_game` proje dizininde aşağıdakini çalıştırırız:
 
 <!-- manual-regeneration:
 cargo yank carol-test --version 2.1.0
@@ -465,8 +295,7 @@ $ cargo yank --vers 1.0.1
         Yank guessing_game@1.0.1
 ```
 
-By adding `--undo` to the command, you can also undo a yank and allow projects
-to start depending on a version again:
+Komuta `--undo` ekleyerek bir yank'ı geri alabilir ve projelerin yeniden bir sürüme bağımlı olmaya başlamasına izin verebilirsiniz:
 
 ```console
 $ cargo yank --vers 1.0.1 --undo
@@ -474,8 +303,7 @@ $ cargo yank --vers 1.0.1 --undo
       Unyank guessing_game@1.0.1
 ```
 
-A yank _does not_ delete any code. It cannot, for example, delete accidentally
-uploaded secrets. If that happens, you must reset those secrets immediately.
+Bir yank _hiçbir_ kodu silmez. Örneğin, yanlışlıkla yüklenmiş gizli bilgileri silemez. Böyle bir durum olursa, o gizli bilgileri derhal sıfırlamalısınız.
 
 [spdx]: https://spdx.org/licenses/
 [semver]: https://semver.org/

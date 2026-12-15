@@ -1,46 +1,19 @@
-# Smart Pointers
+# Smart Pointer'lar {#smart-pointers}
 
-A pointer is a general concept for a variable that contains an address in
-memory. This address refers to, or “points at,” some other data. The most
-common kind of pointer in Rust is a reference, which you learned about in
-Chapter 4. References are indicated by the `&` symbol and borrow the value they
-point to. They don’t have any special capabilities other than referring to
-data, and they have no overhead.
+Bir pointer, bellekte bir adres içeren değişken için genel bir kavramdır. Bu adres başka bir veriye atıfta bulunur ya da onu "işaret eder". Rust'ta en yaygın pointer türü, 4. Bölüm'de öğrendiğiniz reference'tır. Reference'lar `&` simgesiyle gösterilir ve işaret ettikleri değeri ödünç alır. Veriye atıfta bulunmaktan başka özel bir yetenekleri yoktur ve ek bir maliyetleri de yoktur.
 
-_Smart pointers_, on the other hand, are data structures that act like a
-pointer but also have additional metadata and capabilities. The concept of
-smart pointers isn’t unique to Rust: Smart pointers originated in C++ and exist
-in other languages as well. Rust has a variety of smart pointers defined in the
-standard library that provide functionality beyond that provided by references.
-To explore the general concept, we’ll look at a couple of different examples of
-smart pointers, including a _reference counting_ smart pointer type. This
-pointer enables you to allow data to have multiple owners by keeping track of
-the number of owners and, when no owners remain, cleaning up the data.
+_Smart pointer_'lar ise pointer gibi davranan ama aynı zamanda ek metadata ve yeteneklere de sahip olan veri yapılarıdır. Smart pointer kavramı Rust'a özgü değildir: Smart pointer'lar C++'ta ortaya çıkmıştır ve başka dillerde de bulunur. Rust, standart kütüphanede tanımlanmış ve reference'ların sunduğundan daha fazla işlevsellik sağlayan çeşitli smart pointer'lara sahiptir. Genel kavramı keşfetmek için, bir _reference counting_ smart pointer türü de dahil olmak üzere birkaç farklı smart pointer örneğine bakacağız. Bu pointer, sahiplerin sayısını takip ederek ve hiç sahip kalmadığında veriyi temizleyerek verinin birden fazla sahibi olmasına izin verir.
 
-In Rust, with its concept of ownership and borrowing, there is an additional
-difference between references and smart pointers: While references only borrow
-data, in many cases smart pointers _own_ the data they point to.
+Sahiplik ve ödünç alma kavramına sahip olan Rust'ta, reference'lar ile smart pointer'lar arasında ek bir fark daha vardır: Reference'lar yalnızca veriyi ödünç alırken, smart pointer'lar çoğu durumda işaret ettikleri veriye _sahiptir_.
 
-Smart pointers are usually implemented using structs. Unlike an ordinary
-struct, smart pointers implement the `Deref` and `Drop` traits. The `Deref`
-trait allows an instance of the smart pointer struct to behave like a reference
-so that you can write your code to work with either references or smart
-pointers. The `Drop` trait allows you to customize the code that’s run when an
-instance of the smart pointer goes out of scope. In this chapter, we’ll discuss
-both of these traits and demonstrate why they’re important to smart pointers.
+Smart pointer'lar genellikle struct kullanılarak gerçekleştirilir. Sıradan bir struct'ın aksine, smart pointer'lar `Deref` ve `Drop` trait'lerini implement eder. `Deref` trait'i, smart pointer struct'ının bir örneğinin reference gibi davranmasını sağlar; böylece kodunuzu hem reference'larla hem de smart pointer'larla çalışacak şekilde yazabilirsiniz. `Drop` trait'i ise smart pointer'ın bir örneği kapsam dışına çıktığında çalışan kodu özelleştirmenize olanak tanır. Bu bölümde her iki trait'i de ele alacak ve smart pointer'lar için neden önemli olduklarını göstereceğiz.
 
-Given that the smart pointer pattern is a general design pattern used
-frequently in Rust, this chapter won’t cover every existing smart pointer. Many
-libraries have their own smart pointers, and you can even write your own. We’ll
-cover the most common smart pointers in the standard library:
+Smart pointer deseni Rust'ta sıkça kullanılan genel bir tasarım deseni olduğundan, bu bölüm mevcut her smart pointer'ı kapsamayacaktır. Birçok kütüphanenin kendi smart pointer'ları vardır ve hatta kendinizinkini de yazabilirsiniz. Standart kütüphanedeki en yaygın smart pointer'ları ele alacağız:
 
-- `Box<T>`, for allocating values on the heap
-- `Rc<T>`, a reference counting type that enables multiple ownership
-- `Ref<T>` and `RefMut<T>`, accessed through `RefCell<T>`, a type that enforces
-  the borrowing rules at runtime instead of compile time
+- Heap üzerinde değer ayırmak için `Box<T>`
+- Birden fazla sahipliğe olanak tanıyan reference counting türü `Rc<T>`
+- `RefCell<T>` üzerinden erişilen, ödünç alma kurallarını derleme zamanı yerine çalışma zamanında zorlayan bir tür olan `Ref<T>` ve `RefMut<T>`
 
-In addition, we’ll cover the _interior mutability_ pattern where an immutable
-type exposes an API for mutating an interior value. We’ll also discuss
-reference cycles: how they can leak memory and how to prevent them.
+Ayrıca, değiştirilemez bir türün iç değeri değiştirmek için bir API sunduğu _interior mutability_ desenini de ele alacağız. Reference cycle'lardan da bahsedeceğiz: bunların belleği nasıl sızdırabildiğini ve nasıl önleneceğini göreceğiz.
 
-Let’s dive in!
+Hadi başlayalım!

@@ -1,28 +1,16 @@
-
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="yielding"></a>
 
-### Yielding Control to the Runtime
+### Runtime'a Kontrolü Devretmek {#yielding-control-to-the-runtime}
 
-Recall from the [“Our First Async Program”][async-program]<!-- ignore -->
-section that at each await point, Rust gives a runtime a chance to pause the
-task and switch to another one if the future being awaited isn’t ready. The
-inverse is also true: Rust _only_ pauses async blocks and hands control back to
-a runtime at an await point. Everything between await points is synchronous.
+[“İlk Async Programımız”][async-program]<!-- ignore --> bölümünden hatırlayacağınız gibi, her await noktasında Rust, runtime'a await edilen future hazır değilse görevi duraklatma ve başka bir göreve geçme fırsatı verir. Bunun tersi de doğrudur: Rust async blokları _yalnızca_ bir await noktasında duraklatır ve kontrolü runtime'a geri verir. Await noktaları arasındaki her şey senkrondur.
 
-That means if you do a bunch of work in an async block without an await point,
-that future will block any other futures from making progress. You may sometimes
-hear this referred to as one future _starving_ other futures. In some cases,
-that may not be a big deal. However, if you are doing some kind of expensive
-setup or long-running work, or if you have a future that will keep doing some
-particular task indefinitely, you’ll need to think about when and where to hand
-control back to the runtime.
+Bu, bir async blok içinde await noktası olmadan bir sürü iş yaparsanız, o future'ın diğer future'ların ilerleme kaydetmesini bloklayacağı anlamına gelir. Bunun bazen bir future'ın diğer future'ları _aç bırakması_ olarak adlandırıldığını duyabilirsiniz. Bazı durumlarda bu büyük bir sorun olmayabilir. Ancak bir tür maliyetli kurulum veya uzun süre çalışan bir iş yapıyorsanız ya da belirli bir görevi süresiz olarak yapmaya devam edecek bir future'ınız varsa, kontrolü runtime'a ne zaman ve nerede geri vereceğinizi düşünmeniz gerekir.
 
-Let’s simulate a long-running operation to illustrate the starvation problem,
-then explore how to solve it. Listing 17-14 introduces a `slow` function.
+Aç bırakma sorununu göstermek için uzun süre çalışan bir işlemi simüle edelim, ardından nasıl çözeceğimizi inceleyelim. Liste 17-14 bir `slow` fonksiyonu sunar.
 
-<Listing number="17-14" caption="Using `thread::sleep` to simulate slow operations" file-name="src/main.rs">
+<Listing number="17-14" caption="Yavaş işlemleri simüle etmek için `thread::sleep` kullanma" file-name="src/main.rs">
 
 ```rust
 {{#rustdoc_include ../listings/ch17-async-await/listing-17-14/src/main.rs:slow}}
@@ -30,15 +18,11 @@ then explore how to solve it. Listing 17-14 introduces a `slow` function.
 
 </Listing>
 
-This code uses `std::thread::sleep` instead of `trpl::sleep` so that calling
-`slow` will block the current thread for some number of milliseconds. We can
-use `slow` to stand in for real-world operations that are both long-running and
-blocking.
+Bu kod, `slow` çağrısının geçerli thread'i belirli sayıda milisaniye boyunca bloklaması için `trpl::sleep` yerine `std::thread::sleep` kullanır. `slow`'u hem uzun süre çalışan hem de bloklayan gerçek dünya işlemlerinin yerine kullanabiliriz.
 
-In Listing 17-15, we use `slow` to emulate doing this kind of CPU-bound work in
-a pair of futures.
+Liste 17-15'te, bir çift future içinde bu tür CPU-bound işi yapmayı taklit etmek için `slow` kullanıyoruz.
 
-<Listing number="17-15" caption="Calling the `slow` function to simulate slow operations" file-name="src/main.rs">
+<Listing number="17-15" caption="Yavaş işlemleri simüle etmek için `slow` fonksiyonunu çağırma" file-name="src/main.rs">
 
 ```rust
 {{#rustdoc_include ../listings/ch17-async-await/listing-17-15/src/main.rs:slow-futures}}
@@ -46,8 +30,7 @@ a pair of futures.
 
 </Listing>
 
-Each future hands control back to the runtime only _after_ carrying out a bunch
-of slow operations. If you run this code, you will see this output:
+Her future, kontrolü runtime'a yalnızca bir sürü yavaş işlemi gerçekleştirdikten _sonra_ geri verir. Bu kodu çalıştırırsanız şu çıktıyı görürsünüz:
 
 <!-- manual-regeneration
 cd listings/ch17-async-await/listing-17-15/
@@ -68,22 +51,11 @@ copy just the output
 'a' finished.
 ```
 
-As with Listing 17-5 where we used `trpl::select` to race futures fetching two
-URLs, `select` still finishes as soon as `a` is done. There’s no interleaving
-between the calls to `slow` in the two futures, though. The `a` future does all
-of its work until the `trpl::sleep` call is awaited, then the `b` future does
-all of its work until its own `trpl::sleep` call is awaited, and finally the
-`a` future completes. To allow both futures to make progress between their slow
-tasks, we need await points so we can hand control back to the runtime. That
-means we need something we can await!
+İki URL getiren future'ları yarıştırdığımız `trpl::select` kullanımlı Liste 17-5'te olduğu gibi, `select` yine de `a` tamamlanır tamamlanmaz biter. Ancak iki future'daki `slow` çağrıları arasında iç içe geçme yoktur. `a` future'ı, `trpl::sleep` çağrısı await edilene kadar tüm işini yapar; ardından `b` future'ı kendi `trpl::sleep` çağrısı await edilene kadar tüm işini yapar ve sonunda `a` future'ı tamamlanır. Her iki future'ın da yavaş görevleri arasında ilerleme kaydetmesine izin vermek için, kontrolü runtime'a geri verebileceğimiz await noktalarına ihtiyacımız var. Bu da await edebileceğimiz bir şeye ihtiyacımız olduğu anlamına gelir!
 
-We can already see this kind of handoff happening in Listing 17-15: if we
-removed the `trpl::sleep` at the end of the `a` future, it would complete
-without the `b` future running _at all_. Let’s try using the `trpl::sleep`
-function as a starting point for letting operations switch off making progress,
-as shown in Listing 17-16.
+Bu tür bir kontrol devrinin Liste 17-15'te zaten gerçekleştiğini görebiliriz: `a` future'ının sonundaki `trpl::sleep`'i kaldırsaydık, `b` future'ı _hiç_ çalışmadan tamamlanırdı. Liste 17-16'da gösterildiği gibi, işlemlerin ilerleme kaydetmeyi bırakmasına izin vermek için başlangıç noktası olarak `trpl::sleep` fonksiyonunu kullanmayı deneyelim.
 
-<Listing number="17-16" caption="Using `trpl::sleep` to let operations switch off making progress" file-name="src/main.rs">
+<Listing number="17-16" caption="İşlemlerin ilerleme kaydetmeyi bırakmasına izin vermek için `trpl::sleep` kullanma" file-name="src/main.rs">
 
 ```rust
 {{#rustdoc_include ../listings/ch17-async-await/listing-17-16/src/main.rs:here}}
@@ -91,8 +63,7 @@ as shown in Listing 17-16.
 
 </Listing>
 
-We’ve added `trpl::sleep` calls with await points between each call to `slow`.
-Now the two futures’ work is interleaved:
+`slow` çağrılarının her biri arasına await noktaları olan `trpl::sleep` çağrıları ekledik. Artık iki future'ın işi iç içe geçiyor:
 
 <!-- manual-regeneration
 cd listings/ch17-async-await/listing-17-16
@@ -112,18 +83,11 @@ copy just the output
 'a' finished.
 ```
 
-The `a` future still runs for a bit before handing off control to `b`, because
-it calls `slow` before ever calling `trpl::sleep`, but after that the futures
-swap back and forth each time one of them hits an await point. In this case, we
-have done that after every call to `slow`, but we could break up the work in
-whatever way makes the most sense to us.
+`a` future'ı, `trpl::sleep`'i çağırmadan önce `slow`'u çağırdığı için kontrolü `b`'ye devretmeden önce bir süre daha çalışır; ancak bundan sonra future'lar, her biri bir await noktasına ulaştığında sırayla birbirlerine kontrol verir. Bu durumda bunu `slow`'a yapılan her çağrıdan sonra yaptık, ancak işi bize en mantıklı gelen şekilde bölebiliriz.
 
-We don’t really want to _sleep_ here, though: we want to make progress as fast
-as we can. We just need to hand back control to the runtime. We can do that
-directly, using the `trpl::yield_now` function. In Listing 17-17, we replace
-all those `trpl::sleep` calls with `trpl::yield_now`.
+Ancak burada gerçekten _sleep_ yapmak istemiyoruz: mümkün olduğunca hızlı ilerlemek istiyoruz. Yalnızca kontrolü runtime'a geri vermemiz gerekiyor. Bunu doğrudan `trpl::yield_now` fonksiyonunu kullanarak yapabiliriz. Liste 17-17'de tüm bu `trpl::sleep` çağrılarını `trpl::yield_now` ile değiştiriyoruz.
 
-<Listing number="17-17" caption="Using `yield_now` to let operations switch off making progress" file-name="src/main.rs">
+<Listing number="17-17" caption="İşlemlerin ilerleme kaydetmeyi bırakmasına izin vermek için `yield_now` kullanma" file-name="src/main.rs">
 
 ```rust
 {{#rustdoc_include ../listings/ch17-async-await/listing-17-17/src/main.rs:yields}}
@@ -131,42 +95,19 @@ all those `trpl::sleep` calls with `trpl::yield_now`.
 
 </Listing>
 
-This code is both clearer about the actual intent and can be significantly
-faster than using `sleep`, because timers such as the one used by `sleep` often
-have limits on how granular they can be. The version of `sleep` we are using,
-for example, will always sleep for at least a millisecond, even if we pass it a
-`Duration` of one nanosecond. Again, modern computers are _fast_: they can do a
-lot in one millisecond!
+Bu kod hem gerçek amacı daha açık hale getirir hem de `sleep` kullanmaktan önemli ölçüde daha hızlı olabilir; çünkü `sleep` tarafından kullanılan zamanlayıcı gibi zamanlayıcıların ne kadar ince taneli olabilecekleri konusunda sıklıkla sınırlar vardır. Örneğin, kullandığımız `sleep` sürümü, ona bir nanosaniyelik bir `Duration` iletssek bile her zaman en az bir milisaniye uyur. Yine de modern bilgisayarlar _hızlıdır_: bir milisaniyede çok şey yapabilirler!
 
-This means that async can be useful even for compute-bound tasks, depending on
-what else your program is doing, because it provides a useful tool for
-structuring the relationships between different parts of the program (but at a
-cost of the overhead of the async state machine). This is a form of
-_cooperative multitasking_, where each future has the power to determine when
-it hands over control via await points. Each future therefore also has the
-responsibility to avoid blocking for too long. In some Rust-based embedded
-operating systems, this is the _only_ kind of multitasking!
+Bu, async'in hesaplama yoğun görevler için bile yararlı olabileceği anlamına gelir; çünkü programınızın başka neler yaptığına bağlı olarak, programın farklı bölümleri arasındaki ilişkileri yapılandırmak için kullanışlı bir araç sunar (ancak async state machine'in ek yükü maliyetiyle). Bu, her future'ın kontrolü await noktaları aracılığıyla ne zaman devredeceğini belirleme gücüne sahip olduğu bir _işbirlikçi çoklu görev_ (cooperative multitasking) biçimidir. Dolayısıyla her future, aynı zamanda çok uzun süre bloklamaktan kaçınma sorumluluğunu da taşır. Bazı Rust tabanlı gömülü işletim sistemlerinde bu, çoklu görevin _tek_ türüdür!
 
-In real-world code, you won’t usually be alternating function calls with await
-points on every single line, of course. While yielding control in this way is
-relatively inexpensive, it’s not free. In many cases, trying to break up a
-compute-bound task might make it significantly slower, so sometimes it’s better
-for _overall_ performance to let an operation block briefly. Always
-measure to see what your code’s actual performance bottlenecks are. The
-underlying dynamic is important to keep in mind, though, if you _are_ seeing a
-lot of work happening in serial that you expected to happen concurrently!
+Gerçek dünyadaki kodda, elbette genellikle her satırda await noktalarıyla işlev çağrılarını dönüşümlü olarak çalıştırmazsınız. Kontrolü bu şekilde devretmek görece ucuz olsa da bedava değildir. Çoğu durumda, hesaplama yoğun bir görevi parçalara ayırmaya çalışmak onu önemli ölçüde yavaşlatabilir; bu nedenle bazen _genel_ performans için bir işlemin kısa süreliğine bloklamasına izin vermek daha iyidir. Kodunuzun gerçek performans darboğazlarının neler olduğunu görmek için her zaman ölçüm yapın. Ancak, eşzamanlı gerçekleşmesini beklediğiniz çok sayıda işin seri olarak gerçekleştiğini _görüyorsanız_, altta yatan dinamiği akılda tutmak önemlidir!
 
-### Building Our Own Async Abstractions
+### Kendi Async Soyutlamalarımızı Oluşturma {#building-our-own-async-abstractions}
 
-We can also compose futures together to create new patterns. For example, we can
-build a `timeout` function with async building blocks we already have. When
-we’re done, the result will be another building block we could use to create
-still more async abstractions.
+Future'ları bir araya getirerek yeni desenler de oluşturabiliriz. Örneğin, zaten sahip olduğumuz async yapı taşlarını kullanarak bir `timeout` fonksiyonu oluşturabiliriz. İşimiz bittiğinde, sonuç daha da fazla async soyutlama oluşturmak için kullanabileceğimiz başka bir yapı taşı olacaktır.
 
-Listing 17-18 shows how we would expect this `timeout` to work with a slow
-future.
+Listing 17-18, bu `timeout`'un yavaş bir future ile nasıl çalışmasını beklediğimizi gösterir.
 
-<Listing number="17-18" caption="Using our imagined `timeout` to run a slow operation with a time limit" file-name="src/main.rs">
+<Listing number="17-18" caption="Hayal ettiğimiz `timeout`'u yavaş bir işlemi zaman sınırıyla çalıştırmak için kullanma" file-name="src/main.rs">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch17-async-await/listing-17-18/src/main.rs:here}}
@@ -174,23 +115,18 @@ future.
 
 </Listing>
 
-Let’s implement this! To begin, let’s think about the API for `timeout`:
+Hadi bunu uygulayalım! Başlamak için `timeout` API'sini düşünelim:
 
-- It needs to be an async function itself so we can await it.
-- Its first parameter should be a future to run. We can make it generic to allow
-  it to work with any future.
-- Its second parameter will be the maximum time to wait. If we use a `Duration`,
-  that will make it easy to pass along to `trpl::sleep`.
-- It should return a `Result`. If the future completes successfully, the
-  `Result` will be `Ok` with the value produced by the future. If the timeout
-  elapses first, the `Result` will be `Err` with the duration that the timeout
-  waited for.
+- Kendisi de async bir fonksiyon olmalı, böylece onu await edebilelim.
+- İlk parametresi çalıştırılacak bir future olmalı. Herhangi bir future ile çalışabilmesi için onu generic yapabiliriz.
+- İkinci parametresi beklenecek maksimum süre olacak. Bir `Duration` kullanırsak, bunu `trpl::sleep`'e aktarmak kolay olur.
+- Bir `Result` döndürmelidir. Future başarıyla tamamlanırsa, `Result`, future'ın ürettiği değerle `Ok` olur. Önce zaman aşımı gerçekleşirse, `Result`, zaman aşımının beklediği süreyle `Err` olur.
 
-Listing 17-19 shows this declaration.
+Listing 17-19 bu bildirimi gösterir.
 
 <!-- This is not tested because it intentionally does not compile. -->
 
-<Listing number="17-19" caption="Defining the signature of `timeout`" file-name="src/main.rs">
+<Listing number="17-19" caption="`timeout` imzasını tanımlama" file-name="src/main.rs">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch17-async-await/listing-17-19/src/main.rs:declaration}}
@@ -198,15 +134,11 @@ Listing 17-19 shows this declaration.
 
 </Listing>
 
-That satisfies our goals for the types. Now let’s think about the _behavior_ we
-need: we want to race the future passed in against the duration. We can use
-`trpl::sleep` to make a timer future from the duration, and use `trpl::select`
-to run that timer with the future the caller passes in.
+Bu, türlerle ilgili hedeflerimizi karşılar. Şimdi ihtiyaç duyduğumuz _davranışı_ düşünelim: geçirilen future'ı süreyle yarıştırmak istiyoruz. Süreden bir zamanlayıcı future'ı oluşturmak için `trpl::sleep` kullanabilir ve bu zamanlayıcıyı çağıranın geçirdiği future ile çalıştırmak için `trpl::select` kullanabiliriz.
 
-In Listing 17-20, we implement `timeout` by matching on the result of awaiting
-`trpl::select`.
+Listing 17-20'de `timeout`'u, `trpl::select`'i await etmenin sonucu üzerinde match yaparak uyguluyoruz.
 
-<Listing number="17-20" caption="Defining `timeout` with `select` and `sleep`" file-name="src/main.rs">
+<Listing number="17-20" caption="`select` ve `sleep` ile `timeout`'u tanımlama" file-name="src/main.rs">
 
 ```rust
 {{#rustdoc_include ../listings/ch17-async-await/listing-17-20/src/main.rs:implementation}}
@@ -214,36 +146,20 @@ In Listing 17-20, we implement `timeout` by matching on the result of awaiting
 
 </Listing>
 
-The implementation of `trpl::select` is not fair: it always polls arguments in
-the order in which they are passed (other `select` implementations will
-randomly choose which argument to poll first). Thus, we pass `future_to_try` to
-`select` first so it gets a chance to complete even if `max_time` is a very
-short duration. If `future_to_try` finishes first, `select` will return `Left`
-with the output from `future_to_try`. If `timer` finishes first, `select` will
-return `Right` with the timer’s output of `()`.
+`trpl::select`'in uygulaması adil değildir: argümanları her zaman kendisine aktarıldıkları sırayla poll eder (diğer `select` uygulamaları hangi argümanı önce poll edeceğini rastgele seçer). Bu nedenle, `future_to_try`'ı önce `select`'e geçiririz; böylece `max_time` çok kısa bir süre olsa bile tamamlanma şansı bulur. `future_to_try` önce biterse, `select`, `future_to_try`'ın çıktısıyla `Left` döndürür. `timer` önce biterse, `select`, timer'ın `()` çıktısıyla `Right` döndürür.
 
-If the `future_to_try` succeeds and we get a `Left(output)`, we return
-`Ok(output)`. If the sleep timer elapses instead and we get a `Right(())`, we
-ignore the `()` with `_` and return `Err(max_time)` instead.
+`future_to_try` başarılı olur ve `Left(output)` alırsak, `Ok(output)` döndürürüz. Bunun yerine uyku zamanlayıcısı sona erer ve `Right(())` alırsak, `()`'i `_` ile yoksayar ve bunun yerine `Err(max_time)` döndürürüz.
 
-With that, we have a working `timeout` built out of two other async helpers. If
-we run our code, it will print the failure mode after the timeout:
+Bununla birlikte, diğer iki async yardımcısından oluşturulmuş çalışan bir `timeout`'umuz var. Kodumuzu çalıştırırsak, zaman aşımından sonra hata modunu yazdıracaktır:
 
 ```text
 Failed after 2 seconds
 ```
 
-Because futures compose with other futures, you can build really powerful tools
-using smaller async building blocks. For example, you can use this same
-approach to combine timeouts with retries, and in turn use those with
-operations such as network calls (such as those in Listing 17-5).
+Future'lar diğer future'larla bir araya getirilebildiğinden, daha küçük async yapı taşları kullanarak gerçekten güçlü araçlar oluşturabilirsiniz. Örneğin, bu aynı yaklaşımı zaman aşımlarını yeniden denemelerle birleştirmek için kullanabilir, bunları da ağ çağrıları gibi işlemlerle (Listing 17-5'tekiler gibi) kullanabilirsiniz.
 
-In practice, you’ll usually work directly with `async` and `await`, and
-secondarily with functions such as `select` and macros such as the `join!`
-macro to control how the outermost futures are executed.
+Pratikte, genellikle doğrudan `async` ve `await` ile, ikincil olarak da en dıştaki future'ların nasıl çalıştırılacağını kontrol etmek için `select` gibi fonksiyonlar ve `join!` macro'su gibi macro'larla çalışırsınız.
 
-We’ve now seen a number of ways to work with multiple futures at the same time.
-Up next, we’ll look at how we can work with multiple futures in a sequence over
-time with _streams_.
+Artık birden fazla future ile aynı anda çalışmanın birkaç yolunu gördük. Sırada, _streams_ ile zaman içinde bir dizi halinde birden fazla future ile nasıl çalışabileceğimize bakacağız.
 
 [async-program]: ch17-01-futures-and-syntax.html#our-first-async-program

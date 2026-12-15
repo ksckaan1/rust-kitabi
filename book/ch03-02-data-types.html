@@ -1,0 +1,530 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Veri Türleri - The Rust Programming Language</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-b73713ca.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-4daf6f15.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Rust Programming Language</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="data-types"><a class="header" href="#data-types">Veri Türleri</a></h2>
+<p>Rust’taki her değer belirli bir <em>veri türüne</em> sahiptir; bu tür, Rust’a ne tür bir verinin belirtildiğini söyler, böylece Rust o veriyle nasıl çalışacağını bilir. İki veri türü alt kümesine bakacağız: skaler ve bileşik.</p>
+<p>Rust’ın <em>statik olarak türlendirilmiş</em> bir dil olduğunu unutmayın; bu, derleme zamanında tüm değişkenlerin türlerini bilmesi gerektiği anlamına gelir. Derleyici, değere ve onu nasıl kullandığımıza bakarak genellikle hangi türü kullanmak istediğimizi çıkarabilir. Birçok türün mümkün olduğu durumlarda—örneğin Bölüm 2’deki <a href="ch02-00-guessing-game-tutorial.html#comparing-the-guess-to-the-secret-number">“Tahmini Gizli Sayıyla Karşılaştırma”</a><!-- ignore --> bölümünde <code>parse</code> kullanarak bir <code>String</code> değerini sayısal bir türe dönüştürdüğümüzde olduğu gibi—aşağıdaki gibi bir tür açıklaması eklememiz gerekir:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let guess: u32 = "42".parse().expect("Not a number!");
+<span class="boring">}</span></code></pre>
+<p>Önceki kodda gösterilen <code>: u32</code> tür açıklamasını eklemezsek Rust aşağıdaki hatayı gösterecektir; bu, derleyicinin hangi türü kullanmak istediğimizi bilmesi için bizden daha fazla bilgiye ihtiyaç duyduğu anlamına gelir:</p>
+<pre><code class="language-console">$ cargo build
+   Compiling no_type_annotations v0.1.0 (file:///projects/no_type_annotations)
+error[E0284]: type annotations needed
+ --&gt; src/main.rs:2:9
+  |
+2 |     let guess = "42".parse().expect("Not a number!");
+  |         ^^^^^        ----- type must be known at this point
+  |
+  = note: cannot satisfy `&lt;_ as FromStr&gt;::Err == _`
+  = note: the type must also implement `FromStr`
+note: required by a bound in `core::str::&lt;impl str&gt;::parse`
+ --&gt; /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/str/mod.rs:2782:4
+help: consider giving `guess` an explicit type
+  |
+2 |     let guess: /* Type */ = "42".parse().expect("Not a number!");
+  |              ++++++++++++
+
+For more information about this error, try `rustc --explain E0284`.
+error: could not compile `no_type_annotations` (bin "no_type_annotations") due to 1 previous error
+</code></pre>
+<p>Diğer veri türleri için farklı tür açıklamaları göreceksiniz.</p>
+<h3 id="scalar-types"><a class="header" href="#scalar-types">Skaler Türler</a></h3>
+<p>Bir <em>skaler</em> tür tek bir değeri temsil eder. Rust’ta dört temel skaler tür vardır:
+tamsayılar, kayan noktalı sayılar, Boolean’lar ve karakterler. Bunları
+diğer programlama dillerinden tanıyor olabilirsiniz. Gelin Rust’ta nasıl
+çalıştıklarına bakalım.</p>
+<h4 id="integer-types"><a class="header" href="#integer-types">Tamsayı Türleri</a></h4>
+<p>Bir <em>tamsayı</em>, kesirli bileşeni olmayan bir sayıdır. 2. Bölüm’de,
+<code>u32</code> türü olan bir tamsayı türü kullandık. Bu tür bildirimi, ilişkili
+olduğu değerin 32 bit yer kaplayan işaretsiz bir tamsayı olması gerektiğini
+belirtir (işaretli tamsayı türleri <code>u</code> yerine <code>i</code> ile başlar).
+Tablo 3-1, Rust’taki yerleşik tamsayı türlerini gösterir. Bir tamsayı değerinin
+türünü bildirmek için bu varyantlardan herhangi birini kullanabiliriz.</p>
+<p><span class="caption">Tablo 3-1: Rust’taki Tamsayı Türleri</span></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Uzunluk</th><th>İşaretli</th><th>İşaretsiz</th></tr>
+</thead>
+<tbody>
+<tr><td>8-bit</td><td><code>i8</code></td><td><code>u8</code></td></tr>
+<tr><td>16-bit</td><td><code>i16</code></td><td><code>u16</code></td></tr>
+<tr><td>32-bit</td><td><code>i32</code></td><td><code>u32</code></td></tr>
+<tr><td>64-bit</td><td><code>i64</code></td><td><code>u64</code></td></tr>
+<tr><td>128-bit</td><td><code>i128</code></td><td><code>u128</code></td></tr>
+<tr><td>Mimariye bağlı</td><td><code>isize</code></td><td><code>usize</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Her varyant işaretli veya işaretsiz olabilir ve açık bir boyuta sahiptir.
+<em>İşaretli</em> ve <em>işaretsiz</em>, sayının negatif olup olamayacağını ifade eder—başka
+bir deyişle, sayının yanında bir işaret taşıması gerekip gerekmediğini
+(işaretli) yoksa sayının yalnızca pozitif olup bu nedenle işaretsiz temsil
+edilip edilebileceğini (işaretsiz) belirtir. Bu, sayıları kağıda yazmaya
+benzer: İşaret önemli olduğunda sayı bir artı veya eksi işaretiyle gösterilir;
+ancak sayının pozitif olduğunu varsaymak güvenli olduğunda işaretsiz gösterilir.
+İşaretli sayılar, <a href="https://en.wikipedia.org/wiki/Two%27s_complement">two’s complement</a><!-- ignore
+--> gösterimi kullanılarak
+saklanır.</p>
+<p>Her işaretli varyant, −(2<sup>n − 1</sup>) ile 2<sup>n − 1</sup> − 1 arasındaki
+(uçlar dahil) sayıları saklayabilir; burada <em>n</em>, varyantın kullandığı bit
+sayısıdır. Dolayısıyla bir <code>i8</code>, −(2<sup>7</sup>) ile 2<sup>7</sup> − 1
+arasındaki, yani −128 ile 127 arasındaki sayıları saklayabilir. İşaretsiz
+varyantlar 0 ile 2<sup>n</sup> − 1 arasındaki sayıları saklayabilir; bu nedenle
+bir <code>u8</code>, 0 ile 2<sup>8</sup> − 1 arasındaki, yani 0 ile 255 arasındaki
+sayıları saklayabilir.</p>
+<p>Ayrıca <code>isize</code> ve <code>usize</code> türleri, programınızın çalıştığı bilgisayarın
+mimarisine bağlıdır: 64 bitlik bir mimarideyseniz 64 bit, 32 bitlik bir
+mimarideyseniz 32 bittir.</p>
+<p>Tamsayı literal’lerini Tablo 3-2’de gösterilen biçimlerden herhangi birinde
+yazabilirsiniz. Birden fazla sayısal tür olabilen sayı literal’lerinin, türü
+belirtmek için <code>57u8</code> gibi bir tür soneki kullanmasına izin verildiğini
+unutmayın. Sayı literal’leri ayrıca, sayıyı okumayı kolaylaştırmak için görsel
+bir ayırıcı olarak <code>_</code> kullanabilir; örneğin <code>1_000</code>, <code>1000</code>
+belirtmişsiniz gibi aynı değere sahip olur.</p>
+<p><span class="caption">Tablo 3-2: Rust’taki Tamsayı Literal’leri</span></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Sayı literal’leri</th><th>Örnek</th></tr>
+</thead>
+<tbody>
+<tr><td>Ondalık</td><td><code>98_222</code></td></tr>
+<tr><td>Onaltılık</td><td><code>0xff</code></td></tr>
+<tr><td>Sekizlik</td><td><code>0o77</code></td></tr>
+<tr><td>İkili</td><td><code>0b1111_0000</code></td></tr>
+<tr><td>Bayt (yalnızca <code>u8</code>)</td><td><code>b'A'</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Peki hangi tamsayı türünü kullanacağınızı nasıl bileceksiniz? Emin değilseniz,
+Rust’ın varsayılanları genellikle iyi bir başlangıç noktasıdır: Tamsayı türleri
+varsayılan olarak <code>i32</code> türündedir. <code>isize</code> veya <code>usize</code> kullanacağınız
+başlıca durum, bir tür koleksiyonu indekslemektir.</p>
+<section class="note" aria-role="note">
+<h5 id="integer-overflow"><a class="header" href="#integer-overflow">Tamsayı Taşması</a></h5>
+<p>0 ile 255 arasındaki değerleri tutabilen <code>u8</code> türünde bir değişkeniniz
+olduğunu varsayalım. Değişkeni bu aralığın dışında bir değere, örneğin 256’ya
+değiştirmeye çalışırsanız <em>integer overflow</em> meydana gelir; bu da iki
+davranıştan birine yol açabilir. debug modunda derleme yaparken Rust, bu
+davranış oluşursa programınızın çalışma zamanında <em>panic</em> olmasına neden olan
+tamsayı taşması denetimleri ekler. Rust, bir program hata ile sonlandığında
+<em>panicking</em> terimini kullanır; panic’leri 9. Bölüm’deki <a href="ch09-01-unrecoverable-errors-with-panic.html">“<code>panic!</code> ile
+Kurtarılamaz Hatalar”</a><!-- ignore --> bölümünde
+daha ayrıntılı olarak ele alacağız.</p>
+<p><code>--release</code> bayrağıyla release modunda derleme yaparken Rust, panic’e neden
+olan tamsayı taşması denetimlerini <em>dahil etmez</em>. Bunun yerine, taşma
+oluşursa Rust <em>two’s complement wrapping</em> işlemini gerçekleştirir. Kısacası,
+türün tutabileceği en büyük değerden büyük değerler, türün tutabileceği en
+küçük değere “sarılır”. <code>u8</code> söz konusu olduğunda 256 değeri 0 olur, 257
+değeri 1 olur ve bu böyle devam eder. Program panic yapmaz, ancak değişken
+muhtemelen beklemediğiniz bir değere sahip olur. Tamsayı taşmasının sarma
+davranışına güvenmek bir hata olarak kabul edilir.</p>
+<p>Taşma olasılığını açıkça ele almak için standart kütüphanenin ilkel sayısal
+türler için sağladığı şu yöntem ailelerini kullanabilirsiniz:</p>
+<ul>
+<li>Tüm derleme modlarında <code>wrapping_*</code> yöntemleriyle, örneğin
+<code>wrapping_add</code> ile sarma yapın.</li>
+<li>Taşma durumunda <code>checked_*</code> yöntemleriyle <code>None</code> değerini döndürün.</li>
+<li><code>overflowing_*</code> yöntemleriyle değeri ve taşma olup olmadığını belirten bir
+Boolean döndürün.</li>
+<li><code>saturating_*</code> yöntemleriyle değeri en küçük veya en büyük değerde doyurun.</li>
+</ul>
+</section>
+<h4 id="floating-point-types"><a class="header" href="#floating-point-types">Kayan Noktalı Sayı Türleri</a></h4>
+<p>Rust’ta ayrıca <em>kayan noktalı sayılar</em>, yani ondalık nokta içeren sayılar için iki ilkel tür bulunur. Rust’ın kayan noktalı türleri sırasıyla 32 bit ve 64 bit boyutunda olan <code>f32</code> ve <code>f64</code> türleridir. Varsayılan tür <code>f64</code>’tür; çünkü modern CPU’larda kabaca <code>f32</code> ile aynı hızdadır, ancak daha fazla hassasiyet sunabilir. Tüm kayan noktalı türler işaretlidir.</p>
+<p>İşte kayan noktalı sayıların kullanımını gösteren bir örnek:</p>
+<p><span class="filename">Dosya adı: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let x = 2.0; // f64
+
+    let y: f32 = 3.0; // f32
+}</code></pre>
+<p>Kayan noktalı sayılar IEEE-754 standardına göre temsil edilir.</p>
+<h4 id="numeric-operations"><a class="header" href="#numeric-operations">Sayısal İşlemler</a></h4>
+<p>Rust, tüm sayı türleri için bekleyeceğiniz temel matematiksel işlemleri destekler: toplama, çıkarma, çarpma, bölme ve kalan. Tam sayı bölmesi, sıfıra doğru en yakın tam sayıya keser. Aşağıdaki kod, her sayısal işlemi bir <code>let</code> statement içinde nasıl kullanacağınızı gösterir:</p>
+<p><span class="filename">Dosya adı: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    // addition
+    let sum = 5 + 10;
+
+    // subtraction
+    let difference = 95.5 - 4.3;
+
+    // multiplication
+    let product = 4 * 30;
+
+    // division
+    let quotient = 56.7 / 32.2;
+    let truncated = -5 / 3; // Results in -1
+
+    // remainder
+    let remainder = 43 % 5;
+}</code></pre>
+<p>Bu statement’lardaki her ifade bir matematiksel operatör kullanır ve tek bir değere indirgenir; bu değer de ardından bir değişkene bağlanır. Rust’ın sağladığı tüm operatörlerin listesi <a href="appendix-02-operators.html">Ek B</a><!-- ignore --> içinde yer alır.</p>
+<h4 id="the-boolean-type"><a class="header" href="#the-boolean-type">Boolean Türü</a></h4>
+<p>Diğer birçok programlama dilinde olduğu gibi Rust’ta da Boolean türünün iki olası değeri vardır: <code>true</code> ve <code>false</code>. Boolean değerler bir bayt boyutundadır. Rust’taki Boolean türü <code>bool</code> kullanılarak belirtilir. Örneğin:</p>
+<p><span class="filename">Dosya adı: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let t = true;
+
+    let f: bool = false; // with explicit type annotation
+}</code></pre>
+<p>Boolean değerleri kullanmanın temel yolu, bir <code>if</code> ifadesi gibi koşullu ifadelerdir. <code>if</code> ifadelerinin Rust’ta nasıl çalıştığını <a href="ch03-05-control-flow.html#control-flow">“Kontrol Akışı”</a><!-- ignore --> bölümünde ele alacağız.</p>
+<h4 id="the-character-type"><a class="header" href="#the-character-type">Karakter Türü</a></h4>
+<p>Rust’ın <code>char</code> türü, dilin en ilkel alfabetik türüdür. İşte <code>char</code> değerleri tanımlamaya dair bazı örnekler:</p>
+<p><span class="filename">Dosya adı: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let c = 'z';
+    let z: char = 'ℤ'; // with explicit type annotation
+    let heart_eyed_cat = '😻';
+}</code></pre>
+<p><code>char</code> literallerini, çift tırnak kullanan string literallerinin aksine tek tırnakla belirttiğimize dikkat edin. Rust’ın <code>char</code> türü 4 bayt boyutundadır ve bir Unicode scalar değerini temsil eder; bu da yalnızca ASCII’den çok daha fazlasını temsil edebileceği anlamına gelir. Vurgulu harfler; Çince, Japonca ve Korece karakterler; emojiler ve sıfır genişlikli boşluklar Rust’ta geçerli <code>char</code> değerleridir. Unicode scalar değerleri <code>U+0000</code> ile <code>U+D7FF</code> ve <code>U+E000</code> ile <code>U+10FFFF</code> aralıklarında (uçlar dahil) yer alır. Ancak Unicode’da bir “karakter” gerçekte bir kavram değildir; dolayısıyla “karakter”in ne olduğuna dair insani sezginiz, Rust’taki bir <code>char</code> ile örtüşmeyebilir. Bu konuyu Bölüm 8’de <a href="ch08-02-strings.html#storing-utf-8-encoded-text-with-strings">“String’lerle UTF-8 Kodlanmış Metni Saklamak”</a><!-- ignore --> başlığında ayrıntılı olarak ele alacağız.</p>
+<h3 id="compound-types"><a class="header" href="#compound-types">Bileşik Türler</a></h3>
+<p><em>Bileşik türler</em>, birden fazla değeri tek bir türde gruplayabilir. Rust’ta iki ilkel bileşik tür vardır: tuple’lar ve array’ler.</p>
+<h4 id="the-tuple-type"><a class="header" href="#the-tuple-type">Tuple Türü</a></h4>
+<p><em>Tuple</em>, farklı türlerde bir dizi değeri tek bir bileşik türde gruplamanın genel bir yoludur. Tuple’lar sabit uzunluğa sahiptir: Bir kez bildirildiklerinde boyut olarak büyüyemez veya küçülemezler.</p>
+<p>Bir tuple’ı, parantez içinde virgülle ayrılmış bir değer listesi yazarak oluştururuz. Tuple içindeki her konumun bir türü vardır ve tuple’daki farklı değerlerin türlerinin aynı olması gerekmez. Bu örnekte isteğe bağlı tür açıklamaları ekledik:</p>
+<p><span class="filename">Dosya adı: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let tup: (i32, f64, u8) = (500, 6.4, 1);
+}</code></pre>
+<p><code>tup</code> değişkeni tüm tuple’a bağlanır çünkü tuple tek bir bileşik öğe olarak kabul edilir. Bir tuple’dan tek tek değerleri çıkarmak için aşağıdaki gibi bir tuple değerinin yapısını çözmek üzere desen eşleştirme kullanabiliriz:</p>
+<p><span class="filename">Dosya adı: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let tup = (500, 6.4, 1);
+
+    let (x, y, z) = tup;
+
+    println!("The value of y is: {y}");
+}</code></pre>
+<p>Bu program önce bir tuple oluşturur ve onu <code>tup</code> değişkenine bağlar. Ardından <code>let</code> içeren bir desen kullanarak <code>tup</code> değerini alır ve onu üç ayrı değişkene dönüştürür: <code>x</code>, <code>y</code> ve <code>z</code>. Buna <em>destructuring</em> denir çünkü tek tuple’ı üç parçaya ayırır. Son olarak program, değeri <code>6.4</code> olan <code>y</code> değerini yazdırır.</p>
+<p>Ayrıca bir nokta (<code>.</code>) ve ardından erişmek istediğimiz değerin dizini ile bir tuple öğesine doğrudan erişebiliriz. Örneğin:</p>
+<p><span class="filename">Dosya adı: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let x: (i32, f64, u8) = (500, 6.4, 1);
+
+    let five_hundred = x.0;
+
+    let six_point_four = x.1;
+
+    let one = x.2;
+}</code></pre>
+<p>Bu program <code>x</code> tuple’ını oluşturur ve ardından tuple’ın her öğesine ilgili dizinlerini kullanarak erişir. Çoğu programlama dilinde olduğu gibi, bir tuple’daki ilk dizin 0’dır.</p>
+<p>Hiç değeri olmayan tuple’ın özel bir adı vardır: <em>unit</em>. Bu değer ve karşılık gelen türün ikisi de <code>()</code> olarak yazılır ve boş bir değeri veya boş bir dönüş türünü temsil eder. İfadeler başka bir değer döndürmezlerse örtük olarak unit değerini döndürürler.</p>
+<h4 id="the-array-type"><a class="header" href="#the-array-type">Array Türü</a></h4>
+<p>Birden çok değerden oluşan bir koleksiyona sahip olmanın bir başka yolu da bir <em>array</em> kullanmaktır. Bir tuple’ın aksine, bir array’in her elemanı aynı türe sahip olmalıdır. Bazı diğer dillerdeki array’lerin aksine, Rust’taki array’ler sabit bir uzunluğa sahiptir.</p>
+<p>Bir array’deki değerleri köşeli parantezler içinde virgülle ayrılmış bir liste olarak yazarız:</p>
+<p><span class="filename">Dosya adı: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let a = [1, 2, 3, 4, 5];
+}</code></pre>
+<p>Array’ler, verilerinizin şimdiye kadar gördüğümüz diğer türler gibi heap yerine stack’te tahsis edilmesini istediğinizde (stack ve heap’i <a href="ch04-01-what-is-ownership.html#the-stack-and-the-heap">4. Bölüm</a><!-- ignore --> bölümünde daha ayrıntılı ele alacağız) veya her zaman sabit sayıda elemana sahip olacağınızdan emin olmak istediğinizde kullanışlıdır. Bununla birlikte bir array, vector türü kadar esnek değildir. Bir vector, standart kütüphane tarafından sağlanan benzer bir koleksiyon türüdür ve içeriği heap’te yaşadığı için boyut olarak büyüyüp küçülmesine <em>izin verilir</em>. Bir array mi yoksa vector mü kullanacağınızdan emin değilseniz, büyük ihtimalle vector kullanmalısınız. <a href="ch08-01-vectors.html">8. Bölüm</a><!-- ignore --> bölümü vector’leri daha ayrıntılı ele alır.</p>
+<p>Bununla birlikte array’ler, eleman sayısının değişmesi gerekmeyeceğini bildiğiniz durumlarda daha kullanışlıdır. Örneğin bir programda ayların adlarını kullanıyorsanız, her zaman 12 eleman içereceğini bildiğinizden vector yerine muhtemelen bir array kullanırdınız:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let months = ["January", "February", "March", "April", "May", "June", "July",
+              "August", "September", "October", "November", "December"];
+<span class="boring">}</span></code></pre>
+<p>Bir array’in türünü, köşeli parantez içinde her elemanın türünü, bir noktalı virgülü ve ardından array’deki eleman sayısını yazacak şekilde belirtirsiniz, tıpkı şöyle:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let a: [i32; 5] = [1, 2, 3, 4, 5];
+<span class="boring">}</span></code></pre>
+<p>Burada <code>i32</code> her elemanın türüdür. Noktalı virgülden sonraki <code>5</code> sayısı, array’in beş eleman içerdiğini belirtir.</p>
+<p>Ayrıca bir array’i, her eleman için aynı değeri içerecek şekilde, başlangıç değerini belirtip ardından bir noktalı virgül ve köşeli parantez içinde array’in uzunluğunu yazarak da başlatabilirsiniz, tıpkı burada gösterildiği gibi:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let a = [3; 5];
+<span class="boring">}</span></code></pre>
+<p><code>a</code> adlı array, başlangıçta hepsi <code>3</code> değerine ayarlanmış <code>5</code> eleman içerecektir. Bu, <code>let a = [3, 3, 3, 3, 3];</code> yazmakla aynıdır, ancak daha kısa bir yoldur.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="accessing-array-elements"></a></p>
+<h4 id="array-element-access"><a class="header" href="#array-element-access">Dizi Öğelerine Erişim</a></h4>
+<p>Bir dizi, stack üzerinde ayrılabilen, boyutu bilinen ve sabit olan tek bir bellek parçasıdır. Dizinin öğelerine şu şekilde indeksleme kullanarak erişebilirsiniz:</p>
+<p><span class="filename">Dosya adı: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let a = [1, 2, 3, 4, 5];
+
+    let first = a[0];
+    let second = a[1];
+}</code></pre>
+<p>Bu örnekte <code>first</code> adlı değişken <code>1</code> değerini alır, çünkü bu dizideki <code>[0]</code> indeksindeki değerdir. <code>second</code> adlı değişken ise dizideki <code>[1]</code> indeksinden <code>2</code> değerini alır.</p>
+<h4 id="invalid-array-element-access"><a class="header" href="#invalid-array-element-access">Geçersiz Dizi Öğesi Erişimi</a></h4>
+<p>Dizinin sonunu aşan bir öğeye erişmeye çalıştığınızda ne olduğunu görelim. Kullanıcıdan bir dizi indeksi almak için Bölüm 2’deki tahmin oyununa benzer şu kodu çalıştırdığınızı varsayalım:</p>
+<p><span class="filename">Dosya adı: src/main.rs</span></p>
+<pre><code class="language-rust ignore panics">use std::io;
+
+fn main() {
+    let a = [1, 2, 3, 4, 5];
+
+    println!("Please enter an array index.");
+
+    let mut index = String::new();
+
+    io::stdin()
+        .read_line(&amp;mut index)
+        .expect("Failed to read line");
+
+    let index: usize = index
+        .trim()
+        .parse()
+        .expect("Index entered was not a number");
+
+    let element = a[index];
+
+    println!("The value of the element at index {index} is: {element}");
+}</code></pre>
+<p>Bu kod başarıyla derlenir. Bu kodu <code>cargo run</code> kullanarak çalıştırır ve <code>0</code>, <code>1</code>, <code>2</code>, <code>3</code> veya <code>4</code> girerseniz, program dizideki o indekse karşılık gelen değeri yazdırır. Bunun yerine dizinin sonunu aşan bir sayı girerseniz, örneğin <code>10</code>, aşağıdakine benzer bir çıktı görürsünüz:</p>
+<!-- manual-regeneration
+cd listings/ch03-common-programming-concepts/no-listing-15-invalid-array-access
+cargo run
+10
+-->
+<pre><code class="language-console">thread 'main' panicked at src/main.rs:19:19:
+index out of bounds: the len is 5 but the index is 10
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</code></pre>
+<p>Program, indeksleme işleminde geçersiz bir değer kullanıldığı noktada bir runtime hatasıyla sonuçlandı. Program bir hata mesajıyla çıktı ve son <code>println!</code> statement’ını çalıştırmadı. İndeksleme kullanarak bir öğeye erişmeye çalıştığınızda Rust, belirttiğiniz indeksin dizi uzunluğundan küçük olduğunu kontrol eder. İndeks uzunluğa eşit ya da ondan büyükse Rust panic yapar. Bu kontrolün runtime’da yapılması gerekir, özellikle de bu durumda, çünkü derleyicinin kullanıcının kodu daha sonra çalıştırdığında hangi değeri gireceğini bilmesi mümkün değildir.</p>
+<p>Bu, Rust’ın bellek güvenliği ilkelerinin iş başında olduğu bir örnektir. Birçok düşük seviyeli dilde bu tür bir kontrol yapılmaz ve yanlış bir indeks sağladığınızda geçersiz belleğe erişilebilir. Rust, belleğe erişime izin verip devam etmek yerine hemen çıkarak sizi bu tür bir hatadan korur. Bölüm 9, Rust’ın hata yönetimini ve ne panic yapan ne de geçersiz bellek erişimine izin veren okunabilir, güvenli kod yazmayı daha ayrıntılı ele alır.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch03-01-variables-and-mutability.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch03-03-how-functions-work.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch03-01-variables-and-mutability.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch03-03-how-functions-work.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

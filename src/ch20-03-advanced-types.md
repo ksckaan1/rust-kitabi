@@ -1,84 +1,48 @@
-## Advanced Types
+## Gelişmiş Türler {#advanced-types}
 
-The Rust type system has some features that we’ve so far mentioned but haven’t
-yet discussed. We’ll start by discussing newtypes in general as we examine why
-they are useful as types. Then, we’ll move on to type aliases, a feature
-similar to newtypes but with slightly different semantics. We’ll also discuss
-the `!` type and dynamically sized types.
+Rust tür sistemi, şimdiye kadar bahsettiğimiz ancak henüz tartışmadığımız bazı özelliklere sahiptir. Önce newtype'ları genel olarak ele alıp tür olarak neden faydalı olduklarını inceleyeceğiz. Ardından, newtype'lara benzer ancak biraz farklı semantiğe sahip bir özellik olan type alias'lara geçeceğiz. Ayrıca `!` türünü ve dinamik boyutlu türleri de ele alacağız.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="using-the-newtype-pattern-for-type-safety-and-abstraction"></a>
 
-### Type Safety and Abstraction with the Newtype Pattern
+### Newtype Pattern ile Tür Güvenliği ve Soyutlama {#type-safety-and-abstraction-with-the-newtype-pattern}
 
-This section assumes you’ve read the earlier section [“Implementing External
-Traits with the Newtype Pattern”][newtype]<!-- ignore -->. The newtype pattern
-is also useful for tasks beyond those we’ve discussed so far, including
-statically enforcing that values are never confused and indicating the units of
-a value. You saw an example of using newtypes to indicate units in Listing
-20-16: Recall that the `Millimeters` and `Meters` structs wrapped `u32` values
-in a newtype. If we wrote a function with a parameter of type `Millimeters`, we
-wouldn’t be able to compile a program that accidentally tried to call that
-function with a value of type `Meters` or a plain `u32`.
+Bu bölüm, daha önceki [“Newtype Pattern ile Harici Trait'leri Uygulama”][newtype]<!-- ignore --> bölümünü okuduğunuzu varsayar. Newtype pattern, şimdiye kadar tartıştıklarımızın ötesindeki görevler için de faydalıdır; bunlar arasında değerlerin asla karıştırılmamasını statik olarak zorunlu kılmak ve bir değerin birimlerini belirtmek yer alır. Listing 20-16'da birimleri belirtmek için newtype kullanımına dair bir örnek görmüştünüz: Hatırlayın, `Millimeters` ve `Meters` adlı struct'lar `u32` değerlerini bir newtype içinde sarmalıyordu. Parametresi `Millimeters` türünde olan bir fonksiyon yazsaydık, yanlışlıkla bu fonksiyonu `Meters` türünde bir değerle veya düz bir `u32` ile çağırmaya çalışan bir programı derleyemezdik.
 
-We can also use the newtype pattern to abstract away some implementation
-details of a type: The new type can expose a public API that is different from
-the API of the private inner type.
+Newtype pattern'ı bir türün bazı uygulama ayrıntılarını soyutlamak için de kullanabiliriz: Yeni tür, private iç türün API'sinden farklı bir public API sunabilir.
 
-Newtypes can also hide internal implementation. For example, we could provide a
-`People` type to wrap a `HashMap<i32, String>` that stores a person’s ID
-associated with their name. Code using `People` would only interact with the
-public API we provide, such as a method to add a name string to the `People`
-collection; that code wouldn’t need to know that we assign an `i32` ID to names
-internally. The newtype pattern is a lightweight way to achieve encapsulation
-to hide implementation details, which we discussed in the [“Encapsulation that
-Hides Implementation
-Details”][encapsulation-that-hides-implementation-details]<!-- ignore -->
-section in Chapter 18.
+Newtype'lar iç uygulamayı da gizleyebilir. Örneğin, bir kişinin adıyla ilişkilendirilmiş ID'sini saklayan bir `HashMap<i32, String>`'i sarmalamak için bir `People` türü sunabiliriz. `People` kullanan kod, yalnızca sağladığımız public API ile etkileşime girer; örneğin `People` koleksiyonuna bir ad string'i ekleyen bir metot gibi; bu kod, adlara dahili olarak bir `i32` ID atadığımızı bilmek zorunda kalmaz. Newtype pattern, uygulama ayrıntılarını gizlemek için kapsülleme elde etmenin hafif bir yoludur; bundan 18. Bölüm'deki [“Uygulama Ayrıntılarını Gizleyen Kapsülleme”][encapsulation-that-hides-implementation-details]<!-- ignore --> kısmında bahsetmiştik.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="creating-type-synonyms-with-type-aliases"></a>
 
-### Type Synonyms and Type Aliases
+### Tür Eşanlamlıları ve Tür Takma Adları {#type-synonyms-and-type-aliases}
 
-Rust provides the ability to declare a _type alias_ to give an existing type
-another name. For this we use the `type` keyword. For example, we can create
-the alias `Kilometers` to `i32` like so:
+Rust, mevcut bir türe başka bir ad vermek için bir _tür takma adı_ bildirme yeteneği sunar. Bunun için `type` anahtar kelimesini kullanırız. Örneğin, `i32` için `Kilometers` adlı takma adı şu şekilde oluşturabiliriz:
 
 ```rust
 {{#rustdoc_include ../listings/ch20-advanced-features/no-listing-04-kilometers-alias/src/main.rs:here}}
 ```
 
-Now the alias `Kilometers` is a _synonym_ for `i32`; unlike the `Millimeters`
-and `Meters` types we created in Listing 20-16, `Kilometers` is not a separate,
-new type. Values that have the type `Kilometers` will be treated the same as
-values of type `i32`:
+Artık `Kilometers` takma adı `i32` için bir _eşanlamlıdır_; 20-16 numaralı Listing'de oluşturduğumuz `Millimeters` ve `Meters` türlerinin aksine, `Kilometers` ayrı, yeni bir tür değildir. `Kilometers` türündeki değerler, `i32` türündeki değerlerle aynı şekilde ele alınır:
 
 ```rust
 {{#rustdoc_include ../listings/ch20-advanced-features/no-listing-04-kilometers-alias/src/main.rs:there}}
 ```
 
-Because `Kilometers` and `i32` are the same type, we can add values of both
-types and can pass `Kilometers` values to functions that take `i32`
-parameters. However, using this method, we don’t get the type-checking benefits
-that we get from the newtype pattern discussed earlier. In other words, if we
-mix up `Kilometers` and `i32` values somewhere, the compiler will not give us
-an error.
+`Kilometers` ve `i32` aynı tür olduğundan, her iki türdeki değerleri toplayabilir ve `Kilometers` değerlerini `i32` parametresi alan fonksiyonlara geçirebiliriz. Ancak bu yöntemi kullanarak daha önce ele aldığımız newtype pattern'inden elde ettiğimiz tür denetimi avantajlarını elde edemeyiz. Başka bir deyişle, `Kilometers` ve `i32` değerlerini bir yerde karıştırırsak derleyici bize hata vermez.
 
-The main use case for type synonyms is to reduce repetition. For example, we
-might have a lengthy type like this:
+Tür eşanlamlılarının ana kullanım durumu tekrarı azaltmaktır. Örneğin, şöyle uzun bir türümüz olabilir:
 
 ```rust,ignore
 Box<dyn Fn() + Send + 'static>
 ```
 
-Writing this lengthy type in function signatures and as type annotations all
-over the code can be tiresome and error-prone. Imagine having a project full of
-code like that in Listing 20-25.
+Bu uzun türü fonksiyon imzalarında ve kodun her yerinde tür belirtimi olarak yazmak yorucu ve hataya açık olabilir. 20-25 numaralı Listing'deki gibi kodlarla dolu bir projeniz olduğunu düşünün.
 
-<Listing number="20-25" caption="Using a long type in many places">
+<Listing number="20-25" caption="Uzun bir türü birçok yerde kullanma">
 
 ```rust
 {{#rustdoc_include ../listings/ch20-advanced-features/listing-20-25/src/main.rs:here}}
@@ -86,11 +50,9 @@ code like that in Listing 20-25.
 
 </Listing>
 
-A type alias makes this code more manageable by reducing the repetition. In
-Listing 20-26, we’ve introduced an alias named `Thunk` for the verbose type and
-can replace all uses of the type with the shorter alias `Thunk`.
+Bir tür takma adı, tekrarı azaltarak bu kodu daha yönetilebilir hale getirir. 20-26 numaralı Listing'de, ayrıntılı tür için `Thunk` adlı bir takma ad ekledik ve bu türün tüm kullanımlarını daha kısa olan `Thunk` takma adıyla değiştirebiliriz.
 
-<Listing number="20-26" caption="Introducing a type alias, `Thunk`, to reduce repetition">
+<Listing number="20-26" caption="Tekrarı azaltmak için `Thunk` adlı bir tür takma adı ekleme">
 
 ```rust
 {{#rustdoc_include ../listings/ch20-advanced-features/listing-20-26/src/main.rs:here}}
@@ -98,64 +60,41 @@ can replace all uses of the type with the shorter alias `Thunk`.
 
 </Listing>
 
-This code is much easier to read and write! Choosing a meaningful name for a
-type alias can help communicate your intent as well (_thunk_ is a word for code
-to be evaluated at a later time, so it’s an appropriate name for a closure that
-gets stored).
+Bu kodun okunması ve yazılması çok daha kolay! Bir tür takma adı için anlamlı bir ad seçmek, amacınızı iletmeye de yardımcı olabilir (_thunk_, daha sonra değerlendirilecek kod için kullanılan bir sözcüktür; dolayısıyla saklanan bir closure için uygun bir addır).
 
-Type aliases are also commonly used with the `Result<T, E>` type for reducing
-repetition. Consider the `std::io` module in the standard library. I/O
-operations often return a `Result<T, E>` to handle situations when operations
-fail to work. This library has a `std::io::Error` struct that represents all
-possible I/O errors. Many of the functions in `std::io` will be returning
-`Result<T, E>` where the `E` is `std::io::Error`, such as these functions in
-the `Write` trait:
+Tür takma adları, tekrarı azaltmak için `Result<T, E>` türüyle de yaygın olarak kullanılır. Standart kütüphanedeki `std::io` modülünü ele alalım. I/O işlemleri, işlemlerin başarısız olduğu durumları ele almak için sıklıkla bir `Result<T, E>` döndürür. Bu kütüphanede olası tüm I/O hatalarını temsil eden bir `std::io::Error` struct'ı vardır. `std::io` içindeki birçok fonksiyon, `E`'nin `std::io::Error` olduğu `Result<T, E>` döndürür; `Write` trait'indeki şu fonksiyonlar gibi:
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch20-advanced-features/no-listing-05-write-trait/src/lib.rs}}
 ```
 
-The `Result<..., Error>` is repeated a lot. As such, `std::io` has this type
-alias declaration:
+`Result<..., Error>` çok sık tekrarlanır. Bu nedenle `std::io` şu tür takma adı bildirimine sahiptir:
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch20-advanced-features/no-listing-06-result-alias/src/lib.rs:here}}
 ```
 
-Because this declaration is in the `std::io` module, we can use the fully
-qualified alias `std::io::Result<T>`; that is, a `Result<T, E>` with the `E`
-filled in as `std::io::Error`. The `Write` trait function signatures end up
-looking like this:
+Bu bildirim `std::io` modülünde olduğundan, tam nitelikli `std::io::Result<T>` takma adını kullanabiliriz; yani `E`'si `std::io::Error` olarak doldurulmuş bir `Result<T, E>`. `Write` trait'inin fonksiyon imzaları sonunda şöyle görünür:
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch20-advanced-features/no-listing-06-result-alias/src/lib.rs:there}}
 ```
 
-The type alias helps in two ways: It makes code easier to write _and_ it gives
-us a consistent interface across all of `std::io`. Because it’s an alias, it’s
-just another `Result<T, E>`, which means we can use any methods that work on
-`Result<T, E>` with it, as well as special syntax like the `?` operator.
+Tür takma adı iki şekilde yardımcı olur: Kodu yazmayı kolaylaştırır _ve_ `std::io` genelinde tutarlı bir arayüz sağlar. Bir takma ad olduğu için yalnızca başka bir `Result<T, E>`'dir; bu da `Result<T, E>` üzerinde çalışan herhangi bir metodu ve `?` operatörü gibi özel sözdizimini onunla kullanabileceğimiz anlamına gelir.
 
-### The Never Type That Never Returns
+### Asla Geri Dönmeyen Never Türü {#the-never-type-that-never-returns}
 
-Rust has a special type named `!` that’s known in type theory lingo as the
-_empty type_ because it has no values. We prefer to call it the _never type_
-because it stands in the place of the return type when a function will never
-return. Here is an example:
+Rust'ta, tür teorisi jargonunda _empty type_ olarak bilinen `!` adında özel bir tür vardır, çünkü hiçbir değeri yoktur. Biz ona _never type_ demeyi tercih ediyoruz, çünkü bir fonksiyon asla geri dönmeyecekse dönüş türünün yerini alır. İşte bir örnek:
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch20-advanced-features/no-listing-07-never-type/src/lib.rs:here}}
 ```
 
-This code is read as “the function `bar` returns never.” Functions that return
-never are called _diverging functions_. We can’t create values of the type `!`,
-so `bar` can never possibly return.
+Bu kod, “`bar` fonksiyonu asla dönmez” şeklinde okunur. Asla dönmeyen fonksiyonlara _diverging functions_ denir. `!` türünde değerler oluşturamayız, dolayısıyla `bar` hiçbir şekilde geri dönemez.
 
-But what use is a type you can never create values for? Recall the code from
-Listing 2-5, part of the number-guessing game; we’ve reproduced a bit of it
-here in Listing 20-27.
+Ancak hiçbir zaman değer oluşturamadığınız bir türün ne faydası olabilir? Sayı tahmin oyununun bir parçası olan Listing 2-5'teki kodu hatırlayın; bunun bir kısmını burada Listing 20-27'de yeniden ürettik.
 
-<Listing number="20-27" caption="A `match` with an arm that ends in `continue`">
+<Listing number="20-27" caption="Sonu `continue` ile biten bir kolu olan `match`">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-05/src/main.rs:ch19}}
@@ -163,138 +102,74 @@ here in Listing 20-27.
 
 </Listing>
 
-At the time, we skipped over some details in this code. In [“The `match`
-Control Flow Construct”][the-match-control-flow-construct]<!-- ignore -->
-section in Chapter 6, we discussed that `match` arms must all return the same
-type. So, for example, the following code doesn’t work:
+O sırada bu koddaki bazı ayrıntıları atlamıştık. Bölüm 6'daki [“`match` Kontrol Akışı Yapısı”][the-match-control-flow-construct]<!-- ignore --> bölümünde, `match` kollarının tümünün aynı türü döndürmesi gerektiğini tartışmıştık. Dolayısıyla, örneğin aşağıdaki kod çalışmaz:
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch20-advanced-features/no-listing-08-match-arms-different-types/src/main.rs:here}}
 ```
 
-The type of `guess` in this code would have to be an integer _and_ a string,
-and Rust requires that `guess` have only one type. So, what does `continue`
-return? How were we allowed to return a `u32` from one arm and have another arm
-that ends with `continue` in Listing 20-27?
+Bu koddaki `guess` değişkeninin türü hem bir tamsayı _ve_ bir string olmak zorunda kalırdı; oysa Rust, `guess` değişkeninin yalnızca tek bir türe sahip olmasını gerektirir. Peki `continue` ne döndürür? Listing 20-27'de bir koldan `u32` döndürmemize ve sonu `continue` ile biten başka bir kola sahip olmamıza nasıl izin verildi?
 
-As you might have guessed, `continue` has a `!` value. That is, when Rust
-computes the type of `guess`, it looks at both match arms, the former with a
-value of `u32` and the latter with a `!` value. Because `!` can never have a
-value, Rust decides that the type of `guess` is `u32`.
+Tahmin edebileceğiniz gibi, `continue` bir `!` değerine sahiptir. Yani Rust, `guess` değişkeninin türünü hesaplarken her iki match koluna da bakar: ilki `u32` değerine, ikincisi ise `!` değerine sahiptir. `!` hiçbir zaman bir değere sahip olamayacağından Rust, `guess` değişkeninin türünün `u32` olduğuna karar verir.
 
-The formal way of describing this behavior is that expressions of type `!` can
-be coerced into any other type. We’re allowed to end this `match` arm with
-`continue` because `continue` doesn’t return a value; instead, it moves control
-back to the top of the loop, so in the `Err` case, we never assign a value to
-`guess`.
+Bu davranışı resmi olarak açıklama biçimi, `!` türündeki ifadelerin başka herhangi bir türe coerce edilebilmesidir. Bu `match` kolunu `continue` ile bitirmemize izin verilir, çünkü `continue` bir değer döndürmez; bunun yerine kontrolü döngünün başına geri taşır; böylece `Err` durumunda `guess` değişkenine hiçbir zaman bir değer atamayız.
 
-The never type is useful with the `panic!` macro as well. Recall the `unwrap`
-function that we call on `Option<T>` values to produce a value or panic with
-this definition:
+Never türü, `panic!` macro'suyla da kullanışlıdır. Bir değer üretmek ya da panic'e yol açmak için `Option<T>` değerleri üzerinde çağırdığımız `unwrap` fonksiyonunu şu tanımla hatırlayın:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch20-advanced-features/no-listing-09-unwrap-definition/src/lib.rs:here}}
 ```
 
-In this code, the same thing happens as in the `match` in Listing 20-27: Rust
-sees that `val` has the type `T` and `panic!` has the type `!`, so the result
-of the overall `match` expression is `T`. This code works because `panic!`
-doesn’t produce a value; it ends the program. In the `None` case, we won’t be
-returning a value from `unwrap`, so this code is valid.
+Bu kodda, Listing 20-27'deki `match` ifadesindekine benzer bir şey olur: Rust, `val` değişkeninin `T` türüne ve `panic!` ifadesinin `!` türüne sahip olduğunu görür; dolayısıyla genel `match` ifadesinin sonucu `T` olur. Bu kod çalışır çünkü `panic!` bir değer üretmez; programı sonlandırır. `None` durumunda `unwrap` fonksiyonundan bir değer döndürmeyeceğiz, bu nedenle bu kod geçerlidir.
 
-One final expression that has the type `!` is a loop:
+Son olarak, `!` türüne sahip bir ifade de bir döngüdür:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch20-advanced-features/no-listing-10-loop-returns-never/src/main.rs:here}}
 ```
 
-Here, the loop never ends, so `!` is the type of the expression. However, this
-wouldn’t be true if we included a `break`, because the loop would terminate
-when it got to the `break`.
+Burada döngü asla sona ermez, dolayısıyla ifadenin türü `!` olur. Ancak bir `break` ekleseydik bu doğru olmazdı, çünkü döngü `break` ifadesine ulaştığında sonlanırdı.
 
-### Dynamically Sized Types and the `Sized` Trait
+### Dinamik Boyutlu Türler ve `Sized` Trait'i {#dynamically-sized-types-and-the-sized-trait}
 
-Rust needs to know certain details about its types, such as how much space to
-allocate for a value of a particular type. This leaves one corner of its type
-system a little confusing at first: the concept of _dynamically sized types_.
-Sometimes referred to as _DSTs_ or _unsized types_, these types let us write
-code using values whose size we can know only at runtime.
+Rust, türleri hakkında belirli ayrıntıları bilmek zorundadır; örneğin belirli bir türdeki bir değer için ne kadar alan ayıracağını. Bu durum, tür sisteminin bir köşesini ilk başta biraz kafa karıştırıcı bırakır: _dinamik boyutlu türler_ kavramı. Bazen _DST_ ya da _boyutsuz türler_ olarak da adlandırılan bu türler, boyutunu yalnızca çalışma zamanında bilebileceğimiz değerlerle kod yazmamıza olanak tanır.
 
-Let’s dig into the details of a dynamically sized type called `str`, which
-we’ve been using throughout the book. That’s right, not `&str`, but `str` on
-its own, is a DST. In many cases, such as when storing text entered by a user,
-we can’t know how long the string is until runtime. That means we can’t create
-a variable of type `str`, nor can we take an argument of type `str`. Consider
-the following code, which does not work:
+Kitap boyunca kullandığımız `str` adlı dinamik boyutlu türün ayrıntılarına inelim. Doğru duydunuz: `&str` değil, `str`'nin kendisi bir DST'dir. Pek çok durumda, örneğin kullanıcının girdiği metni saklarken, string'in ne kadar uzun olduğunu çalışma zamanına kadar bilemeyiz. Bu da `str` türünde bir değişken oluşturamayacağımız ve `str` türünde bir argüman alamayacağımız anlamına gelir. Çalışmayan aşağıdaki kodu ele alalım:
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch20-advanced-features/no-listing-11-cant-create-str/src/main.rs:here}}
 ```
 
-Rust needs to know how much memory to allocate for any value of a particular
-type, and all values of a type must use the same amount of memory. If Rust
-allowed us to write this code, these two `str` values would need to take up the
-same amount of space. But they have different lengths: `s1` needs 12 bytes of
-storage and `s2` needs 15. This is why it’s not possible to create a variable
-holding a dynamically sized type.
+Rust, belirli bir türdeki her değer için ne kadar bellek ayıracağını bilmek zorundadır ve bir türün tüm değerleri aynı miktarda bellek kullanmalıdır. Rust bu kodu yazmamıza izin verseydi, bu iki `str` değerinin aynı miktarda alan kaplaması gerekirdi. Ancak farklı uzunluktadırlar: `s1` 12 bayt depolama alanına, `s2` ise 15 bayta ihtiyaç duyar. Dinamik boyutlu bir tür barındıran bir değişken oluşturmanın mümkün olmamasının nedeni budur.
 
-So, what do we do? In this case, you already know the answer: We make the type
-of `s1` and `s2` string slice (`&str`) rather than `str`. Recall from the
-[“String Slices”][string-slices]<!-- ignore --> section in Chapter 4 that the
-slice data structure only stores the starting position and the length of the
-slice. So, although `&T` is a single value that stores the memory address of
-where the `T` is located, a string slice is _two_ values: the address of the
-`str` and its length. As such, we can know the size of a string slice value at
-compile time: It’s twice the length of a `usize`. That is, we always know the
-size of a string slice, no matter how long the string it refers to is. In
-general, this is the way in which dynamically sized types are used in Rust:
-They have an extra bit of metadata that stores the size of the dynamic
-information. The golden rule of dynamically sized types is that we must always
-put values of dynamically sized types behind a pointer of some kind.
+Peki ne yapıyoruz? Bu durumda yanıtı zaten biliyorsunuz: `s1` ve `s2`'nin türünü `str` yerine string slice (`&str`) yapıyoruz. Bölüm 4'teki ["String Slice'ları"][string-slices]<!-- ignore --> kısmından, slice veri yapısının yalnızca slice'ın başlangıç konumunu ve uzunluğunu sakladığını hatırlayın. Dolayısıyla, `&T` `T`'nin bulunduğu bellek adresini saklayan tek bir değer olsa da, bir string slice _iki_ değerdir: `str`'nin adresi ve uzunluğu. Bu sayede bir string slice değerinin boyutunu derleme zamanında bilebiliriz: Bu, bir `usize`'ın uzunluğunun iki katıdır. Yani, işaret ettiği string ne kadar uzun olursa olsun, bir string slice'ın boyutunu her zaman biliriz. Genel olarak, dinamik boyutlu türler Rust'ta bu şekilde kullanılır: Dinamik bilginin boyutunu saklayan ek bir meta veri parçasına sahiptirler. Dinamik boyutlu türlerin altın kuralı, bu türdeki değerleri her zaman bir tür pointer'ın arkasına yerleştirmemiz gerektiğidir.
 
-We can combine `str` with all kinds of pointers: for example, `Box<str>` or
-`Rc<str>`. In fact, you’ve seen this before but with a different dynamically
-sized type: traits. Every trait is a dynamically sized type we can refer to by
-using the name of the trait. In the [“Using Trait Objects to Abstract over
-Shared Behavior”][using-trait-objects-to-abstract-over-shared-behavior]<!--
-ignore --> section in Chapter 18, we mentioned that to use traits as trait
-objects, we must put them behind a pointer, such as `&dyn Trait` or `Box<dyn
-Trait>` (`Rc<dyn Trait>` would work too).
+`str`'yi her türlü pointer ile birleştirebiliriz: örneğin `Box<str>` ya da `Rc<str>`. Aslında bunu daha önce görmüştünüz, ancak farklı bir dinamik boyutlu türle: trait'ler. Her trait, adını kullanarak başvurabileceğimiz dinamik boyutlu bir türdür. Bölüm 18'deki ["Ortak Davranışı Soyutlamak için Trait Object'lerini Kullanma"][using-trait-objects-to-abstract-over-shared-behavior]<!--
+ignore --> kısmında, trait'leri trait object olarak kullanmak için onları bir pointer'ın arkasına koymamız gerektiğinden söz etmiştik; örneğin `&dyn Trait` ya da `Box<dyn Trait>` (`Rc<dyn Trait>` de çalışırdı).
 
-To work with DSTs, Rust provides the `Sized` trait to determine whether or not
-a type’s size is known at compile time. This trait is automatically implemented
-for everything whose size is known at compile time. In addition, Rust
-implicitly adds a bound on `Sized` to every generic function. That is, a
-generic function definition like this:
+DST'lerle çalışmak için Rust, bir türün boyutunun derleme zamanında bilinip bilinmediğini belirlemeye yarayan `Sized` trait'ini sağlar. Bu trait, boyutu derleme zamanında bilinen her şey için otomatik olarak implement edilir. Ek olarak, Rust her generic fonksiyona örtük olarak `Sized` üzerinde bir bound ekler. Yani, aşağıdaki gibi bir generic fonksiyon tanımı:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch20-advanced-features/no-listing-12-generic-fn-definition/src/lib.rs}}
 ```
 
-is actually treated as though we had written this:
+aslında şöyle yazmışız gibi ele alınır:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch20-advanced-features/no-listing-13-generic-implicit-sized-bound/src/lib.rs}}
 ```
 
-By default, generic functions will work only on types that have a known size at
-compile time. However, you can use the following special syntax to relax this
-restriction:
+Varsayılan olarak generic fonksiyonlar yalnızca boyutu derleme zamanında bilinen türlerle çalışır. Ancak bu kısıtlamayı gevşetmek için aşağıdaki özel sözdizimini kullanabilirsiniz:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch20-advanced-features/no-listing-14-generic-maybe-sized/src/lib.rs}}
 ```
 
-A trait bound on `?Sized` means “`T` may or may not be `Sized`,” and this
-notation overrides the default that generic types must have a known size at
-compile time. The `?Trait` syntax with this meaning is only available for
-`Sized`, not any other traits.
+`?Sized` üzerindeki bir trait bound, "`T` `Sized` olabilir ya da olmayabilir" anlamına gelir ve bu gösterim, generic türlerin derleme zamanında bilinen bir boyuta sahip olması gerektiğine dair varsayılanı geçersiz kılar. Bu anlamdaki `?Trait` sözdizimi yalnızca `Sized` için kullanılabilir, başka hiçbir trait için değil.
 
-Also note that we switched the type of the `t` parameter from `T` to `&T`.
-Because the type might not be `Sized`, we need to use it behind some kind of
-pointer. In this case, we’ve chosen a reference.
+Ayrıca `t` parametresinin türünü `T`'den `&T`'ye çevirdiğimize dikkat edin. Tür `Sized` olmayabileceği için onu bir tür pointer'ın arkasında kullanmamız gerekir. Bu durumda bir reference seçtik.
 
-Next, we’ll talk about functions and closures!
+Şimdi fonksiyonlar ve closure'lardan söz edeceğiz!
 
 [encapsulation-that-hides-implementation-details]: ch18-01-what-is-oo.html#encapsulation-that-hides-implementation-details
 [string-slices]: ch04-03-slices.html#string-slices

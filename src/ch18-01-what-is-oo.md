@@ -1,50 +1,22 @@
-## Characteristics of Object-Oriented Languages
+## Nesne Yönelimli Dillerin Özellikleri {#characteristics-of-object-oriented-languages}
 
-There is no consensus in the programming community about what features a
-language must have to be considered object oriented. Rust is influenced by many
-programming paradigms, including OOP; for example, we explored the features
-that came from functional programming in Chapter 13. Arguably, OOP languages
-share certain common characteristics—namely, objects, encapsulation, and
-inheritance. Let’s look at what each of those characteristics means and whether
-Rust supports it.
+Programlama topluluğunda bir dilin nesne yönelimli sayılabilmesi için hangi özelliklere sahip olması gerektiği konusunda bir görüş birliği yoktur. Rust, OOP dahil olmak üzere pek çok programlama paradigmasından etkilenmiştir; örneğin 13. Bölüm'de fonksiyonel programlamadan gelen özellikleri incelemiştik. Savunulabileceği üzere OOP dilleri belirli ortak özellikleri paylaşır: nesneler, kapsülleme ve kalıtım. Gelip bu özelliklerin her birinin ne anlama geldiğine ve Rust'ın bunları destekleyip desteklemediğine bakalım.
 
-### Objects Contain Data and Behavior
+### Nesneler Veri ve Davranış İçerir {#objects-contain-data-and-behavior}
 
-The book _Design Patterns: Elements of Reusable Object-Oriented Software_ by
-Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides (Addison-Wesley,
-1994), colloquially referred to as _The Gang of Four_ book, is a catalog of
-object-oriented design patterns. It defines OOP in this way:
+Erich Gamma, Richard Helm, Ralph Johnson ve John Vlissides tarafından yazılan (Addison-Wesley, 1994) ve günlük dilde _The Gang of Four_ kitabı olarak anılan _Design Patterns: Elements of Reusable Object-Oriented Software_ kitabı, nesne yönelimli tasarım desenlerinin bir kataloğudur. OOP'yi şu şekilde tanımlar:
 
-> Object-oriented programs are made up of objects. An **object** packages both
-> data and the procedures that operate on that data. The procedures are
-> typically called **methods** or **operations**.
+> Nesne yönelimli programlar nesnelerden oluşur. Bir **nesne**, hem veriyi hem de bu veri üzerinde çalışan yordamları bir araya paketler. Yordamlar tipik olarak **metotlar** veya **işlemler** olarak adlandırılır.
 
-Using this definition, Rust is object oriented: Structs and enums have data,
-and `impl` blocks provide methods on structs and enums. Even though structs and
-enums with methods aren’t _called_ objects, they provide the same
-functionality, according to the Gang of Four’s definition of objects.
+Bu tanımı kullanarak Rust'ın nesne yönelimli olduğunu söyleyebiliriz: Struct'lar ve enum'lar veriye sahiptir ve `impl` blokları struct'lar ve enum'lar üzerinde metotlar sağlar. Metotları olan struct'lar ve enum'lar _nesne olarak adlandırılmasa_ da Gang of Four'ın nesne tanımına göre aynı işlevselliği sağlarlar.
 
-### Encapsulation That Hides Implementation Details
+### Uygulama Ayrıntılarını Gizleyen Kapsülleme {#encapsulation-that-hides-implementation-details}
 
-Another aspect commonly associated with OOP is the idea of _encapsulation_,
-which means that the implementation details of an object aren’t accessible to
-code using that object. Therefore, the only way to interact with an object is
-through its public API; code using the object shouldn’t be able to reach into
-the object’s internals and change data or behavior directly. This enables the
-programmer to change and refactor an object’s internals without needing to
-change the code that uses the object.
+OOP ile sıklıkla ilişkilendirilen bir başka yön de _kapsülleme_ fikridir; bu, bir nesnenin uygulama ayrıntılarına o nesneyi kullanan kod tarafından erişilememesi anlamına gelir. Dolayısıyla bir nesneyle etkileşim kurmanın tek yolu, onun genel API'sidir; nesneyi kullanan kod, nesnenin iç kısımlarına uzanıp verileri veya davranışı doğrudan değiştirememelidir. Bu, programcının nesneyi kullanan kodu değiştirmeye gerek kalmadan bir nesnenin iç kısımlarını değiştirmesine ve yeniden düzenlemesine olanak tanır.
 
-We discussed how to control encapsulation in Chapter 7: We can use the `pub`
-keyword to decide which modules, types, functions, and methods in our code
-should be public, and by default everything else is private. For example, we
-can define a struct `AveragedCollection` that has a field containing a vector
-of `i32` values. The struct can also have a field that contains the average of
-the values in the vector, meaning the average doesn’t have to be computed on
-demand whenever anyone needs it. In other words, `AveragedCollection` will
-cache the calculated average for us. Listing 18-1 has the definition of the
-`AveragedCollection` struct.
+Bölüm 7'de kapsüllemenin nasıl kontrol edileceğini tartışmıştık: Kodumuzdaki hangi modüllerin, türlerin, fonksiyonların ve metotların genel olması gerektiğine `pub` anahtar kelimesiyle karar verebiliriz; varsayılan olarak diğer her şey özeldir. Örneğin, `i32` değerlerinden oluşan bir vektör içeren bir alana sahip `AveragedCollection` adlı bir struct tanımlayabiliriz. Struct ayrıca vektördeki değerlerin ortalamasını içeren bir alana da sahip olabilir; bu, ortalamanın her ihtiyaç duyulduğunda talep üzerine hesaplanmak zorunda olmadığı anlamına gelir. Başka bir deyişle, `AveragedCollection` hesaplanan ortalamayı bizim için önbelleğe alacaktır. Listing 18-1'de `AveragedCollection` struct'ının tanımı yer alır.
 
-<Listing number="18-1" file-name="src/lib.rs" caption="An `AveragedCollection` struct that maintains a list of integers and the average of the items in the collection">
+<Listing number="18-1" file-name="src/lib.rs" caption="Bir tam sayı listesi ile koleksiyondaki öğelerin ortalamasını tutan bir `AveragedCollection` struct'ı">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch18-oop/listing-18-01/src/lib.rs}}
@@ -52,13 +24,9 @@ cache the calculated average for us. Listing 18-1 has the definition of the
 
 </Listing>
 
-The struct is marked `pub` so that other code can use it, but the fields within
-the struct remain private. This is important in this case because we want to
-ensure that whenever a value is added or removed from the list, the average is
-also updated. We do this by implementing `add`, `remove`, and `average` methods
-on the struct, as shown in Listing 18-2.
+Struct `pub` olarak işaretlenmiştir, böylece başka kodlar onu kullanabilir; ancak struct içindeki alanlar özel kalır. Bu durumda bu önemlidir, çünkü listeye bir değer eklendiğinde veya listeden bir değer çıkarıldığında ortalamanın da güncellenmesini sağlamak isteriz. Bunu, Listing 18-2'de gösterildiği gibi struct üzerinde `add`, `remove` ve `average` metotlarını uygulayarak yaparız.
 
-<Listing number="18-2" file-name="src/lib.rs" caption="Implementations of the public methods `add`, `remove`, and `average` on `AveragedCollection`">
+<Listing number="18-2" file-name="src/lib.rs" caption="`AveragedCollection` üzerindeki genel `add`, `remove` ve `average` metotlarının uygulamaları">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch18-oop/listing-18-02/src/lib.rs:here}}
@@ -66,84 +34,32 @@ on the struct, as shown in Listing 18-2.
 
 </Listing>
 
-The public methods `add`, `remove`, and `average` are the only ways to access
-or modify data in an instance of `AveragedCollection`. When an item is added to
-`list` using the `add` method or removed using the `remove` method, the
-implementations of each call the private `update_average` method that handles
-updating the `average` field as well.
+Genel `add`, `remove` ve `average` metotları, bir `AveragedCollection` örneğindeki verilere erişmenin veya bu verileri değiştirmenin tek yoludur. `add` metoduyla `list`'e bir öğe eklendiğinde veya `remove` metoduyla listeden bir öğe çıkarıldığında, her birinin uygulaması, `average` alanını da güncellemekle ilgilenen özel `update_average` metodunu çağırır.
 
-We leave the `list` and `average` fields private so that there is no way for
-external code to add or remove items to or from the `list` field directly;
-otherwise, the `average` field might become out of sync when the `list`
-changes. The `average` method returns the value in the `average` field,
-allowing external code to read the `average` but not modify it.
+`list` ve `average` alanlarını özel bırakırız; böylece dış kodun `list` alanına doğrudan öğe eklemesinin veya bu alandan öğe çıkarmasının hiçbir yolu olmaz; aksi takdirde `list` değiştiğinde `average` alanı senkronsuz hale gelebilir. `average` metodu, `average` alanındaki değeri döndürür ve dış kodun `average` değerini okumasına izin verirken onu değiştirmesine izin vermez.
 
-Because we’ve encapsulated the implementation details of the struct
-`AveragedCollection`, we can easily change aspects, such as the data structure,
-in the future. For instance, we could use a `HashSet<i32>` instead of a
-`Vec<i32>` for the `list` field. As long as the signatures of the `add`,
-`remove`, and `average` public methods stayed the same, code using
-`AveragedCollection` wouldn’t need to change. If we made `list` public instead,
-this wouldn’t necessarily be the case: `HashSet<i32>` and `Vec<i32>` have
-different methods for adding and removing items, so the external code would
-likely have to change if it were modifying `list` directly.
+`AveragedCollection` struct'ının uygulama ayrıntılarını kapsüllediğimiz için gelecekte veri yapısı gibi yönleri kolayca değiştirebiliriz. Örneğin, `list` alanı için `Vec<i32>` yerine bir `HashSet<i32>` kullanabiliriz. `add`, `remove` ve `average` genel metotlarının imzaları aynı kaldığı sürece, `AveragedCollection`'ı kullanan kodun değişmesi gerekmeyecektir. Bunun yerine `list`'i genel yapsaydık, bu durum mutlaka geçerli olmazdı: `HashSet<i32>` ve `Vec<i32>`, öğe ekleme ve çıkarma için farklı metotlara sahiptir; dolayısıyla dış kod `list`'i doğrudan değiştiriyorsa büyük olasılıkla değişmesi gerekirdi.
 
-If encapsulation is a required aspect for a language to be considered object
-oriented, then Rust meets that requirement. The option to use `pub` or not for
-different parts of code enables encapsulation of implementation details.
+Kapsülleme, bir dilin nesne yönelimli sayılması için gerekli bir yön ise, Rust bu gereksinimi karşılar. Kodun farklı kısımları için `pub` kullanma ya da kullanmama seçeneği, uygulama ayrıntılarının kapsüllenmesini sağlar.
 
-### Inheritance as a Type System and as Code Sharing
+### Bir Tür Sistemi ve Kod Paylaşımı Olarak Kalıtım {#inheritance-as-a-type-system-and-as-code-sharing}
 
-_Inheritance_ is a mechanism whereby an object can inherit elements from
-another object’s definition, thus gaining the parent object’s data and behavior
-without you having to define them again.
+_Kalıtım_, bir nesnenin başka bir nesnenin tanımındaki öğeleri devralabildiği bir mekanizmadır; böylece ebeveyn nesnenin verilerini ve davranışını, siz bunları yeniden tanımlamak zorunda kalmadan elde edersiniz.
 
-If a language must have inheritance to be object oriented, then Rust is not
-such a language. There is no way to define a struct that inherits the parent
-struct’s fields and method implementations without using a macro.
+Bir dilin nesne yönelimli olabilmesi için mutlaka kalıtıma sahip olması gerekiyorsa, Rust böyle bir dil değildir. Bir macro kullanmadan, ebeveyn struct'ın alanlarını ve metot implementasyonlarını devralan bir struct tanımlamanın hiçbir yolu yoktur.
 
-However, if you’re used to having inheritance in your programming toolbox, you
-can use other solutions in Rust, depending on your reason for reaching for
-inheritance in the first place.
+Bununla birlikte, programlama araç kutunuzda kalıtım olmaya alışkınsanız, kalıtıma başvurma nedeninize bağlı olarak Rust'ta başka çözümler kullanabilirsiniz.
 
-You would choose inheritance for two main reasons. One is for reuse of code:
-You can implement particular behavior for one type, and inheritance enables you
-to reuse that implementation for a different type. You can do this in a limited
-way in Rust code using default trait method implementations, which you saw in
-Listing 10-14 when we added a default implementation of the `summarize` method
-on the `Summary` trait. Any type implementing the `Summary` trait would have
-the `summarize` method available on it without any further code. This is
-similar to a parent class having an implementation of a method and an
-inheriting child class also having the implementation of the method. We can
-also override the default implementation of the `summarize` method when we
-implement the `Summary` trait, which is similar to a child class overriding the
-implementation of a method inherited from a parent class.
+Kalıtımı iki temel nedenle tercih edersiniz. Bunlardan biri kod yeniden kullanımıdır: Bir tür için belirli bir davranışı implemente edebilirsiniz ve kalıtım, bu implementasyonu farklı bir tür için yeniden kullanmanıza olanak tanır. Rust kodunda bunu sınırlı bir şekilde, varsayılan trait metot implementasyonlarını kullanarak yapabilirsiniz; nitekim Listing 10-14'te `Summary` trait'i üzerinde `summarize` metodunun varsayılan bir implementasyonunu eklediğimizde bunu görmüştünüz. `Summary` trait'ini implemente eden herhangi bir türde, ek bir kod yazmadan `summarize` metodu kullanılabilir olur. Bu durum, bir metodun implementasyonuna sahip olan bir ebeveyn sınıf ile aynı metodun implementasyonuna sahip olan ve ondan kalıtım alan bir alt sınıfın durumuna benzer. `Summary` trait'ini implemente ederken `summarize` metodunun varsayılan implementasyonunu da override edebiliriz; bu da bir ebeveyn sınıftan kalıtım alınan bir metodun implementasyonunu override eden bir alt sınıfın durumuna benzer.
 
-The other reason to use inheritance relates to the type system: to enable a
-child type to be used in the same places as the parent type. This is also
-called _polymorphism_, which means that you can substitute multiple objects for
-each other at runtime if they share certain characteristics.
+Kalıtımı kullanmanın diğer nedeni tür sistemiyle ilgilidir: bir alt türün, ebeveyn türün kullanıldığı yerlerde kullanılabilmesini sağlamak. Buna _polimorfizm_ de denir; bu, belirli özellikleri paylaşan birden çok nesneyi çalışma zamanında birbirinin yerine koyabileceğiniz anlamına gelir.
 
-> ### Polymorphism
+> ### Polimorfizm {#polymorphism}
 >
-> To many people, polymorphism is synonymous with inheritance. But it’s
-> actually a more general concept that refers to code that can work with data of
-> multiple types. For inheritance, those types are generally subclasses.
+> Birçok insan için polimorfizm, kalıtımla eş anlamlıdır. Ancak aslında bu, birden çok türdeki verilerle çalışabilen kodu ifade eden daha genel bir kavramdır. Kalıtımda bu türler genellikle alt sınıflardır.
 >
-> Rust instead uses generics to abstract over different possible types and
-> trait bounds to impose constraints on what those types must provide. This is
-> sometimes called _bounded parametric polymorphism_.
+> Rust ise farklı olası türler üzerinde soyutlama yapmak için generic'leri ve bu türlerin neler sağlaması gerektiğine dair kısıtlar koymak için trait bound'ları kullanır. Buna bazen _sınırlandırılmış parametrik polimorfizm_ de denir.
 
-Rust has chosen a different set of trade-offs by not offering inheritance.
-Inheritance is often at risk of sharing more code than necessary. Subclasses
-shouldn’t always share all characteristics of their parent class but will do so
-with inheritance. This can make a program’s design less flexible. It also
-introduces the possibility of calling methods on subclasses that don’t make
-sense or that cause errors because the methods don’t apply to the subclass. In
-addition, some languages will only allow _single inheritance_ (meaning a
-subclass can only inherit from one class), further restricting the flexibility
-of a program’s design.
+Rust, kalıtım sunmayarak farklı bir dizi ödünleşim tercih etmiştir. Kalıtım, çoğu zaman gerekenden daha fazla kod paylaşma riski taşır. Alt sınıflar ebeveyn sınıflarının tüm özelliklerini her zaman paylaşmamalıdır, ancak kalıtımda bunu yaparlar. Bu, bir programın tasarımını daha az esnek hale getirebilir. Ayrıca, alt sınıf için geçerli olmayan ya da alt sınıfta anlam ifade etmeyen veya hatalara yol açan metotların alt sınıflar üzerinde çağrılabilmesi olasılığını da beraberinde getirir. Bunlara ek olarak, bazı diller yalnızca _tek kalıtıma_ (single inheritance; yani bir alt sınıfın yalnızca tek bir sınıftan kalıtım alabilmesi) izin verir ve bu da bir programın tasarımının esnekliğini daha da kısıtlar.
 
-For these reasons, Rust takes the different approach of using trait objects
-instead of inheritance to achieve polymorphism at runtime. Let’s look at how
-trait objects work.
+Bu nedenlerle Rust, çalışma zamanında polimorfizmi elde etmek için kalıtım yerine trait object'lerini kullanma gibi farklı bir yaklaşım benimser. Gelin trait object'lerin nasıl çalıştığına bakalım.

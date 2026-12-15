@@ -1,19 +1,11 @@
-## Defining and Instantiating Structs
+## Struct Tanımlama ve Örnek Oluşturma {#defining-and-instantiating-structs}
 
-Structs are similar to tuples, discussed in [“The Tuple Type”][tuples]<!--
-ignore --> section, in that both hold multiple related values. Like tuples, the
-pieces of a struct can be different types. Unlike with tuples, in a struct
-you’ll name each piece of data so it’s clear what the values mean. Adding these
-names means that structs are more flexible than tuples: You don’t have to rely
-on the order of the data to specify or access the values of an instance.
+Struct'lar, [“Tuple Türü”][tuples]<!--
+ignore --> bölümünde ele alınan tuple'lara benzer; her ikisi de birden fazla ilişkili değeri barındırır. Tuple'lar gibi, bir struct'ın parçaları da farklı türlerde olabilir. Tuple'lardan farklı olarak, bir struct'ta her veri parçasını adlandırırsınız, böylece değerlerin ne anlama geldiği açık olur. Bu adları eklemek, struct'ları tuple'lardan daha esnek hale getirir: Bir örneğin değerlerini belirtmek veya bunlara erişmek için verinin sırasına güvenmek zorunda kalmazsınız.
 
-To define a struct, we enter the keyword `struct` and name the entire struct. A
-struct’s name should describe the significance of the pieces of data being
-grouped together. Then, inside curly brackets, we define the names and types of
-the pieces of data, which we call _fields_. For example, Listing 5-1 shows a
-struct that stores information about a user account.
+Bir struct tanımlamak için `struct` anahtar kelimesini girer ve tüm struct'ı adlandırırız. Bir struct'ın adı, birlikte gruplanan veri parçalarının önemini açıklamalıdır. Ardından, küme parantezleri içinde, _field_ adını verdiğimiz veri parçalarının adlarını ve türlerini tanımlarız. Örneğin, Listing 5-1 bir kullanıcı hesabıyla ilgili bilgileri saklayan bir struct gösterir.
 
-<Listing number="5-1" file-name="src/main.rs" caption="A `User` struct definition">
+<Listing number="5-1" file-name="src/main.rs" caption="Bir `User` struct tanımı">
 
 ```rust
 {{#rustdoc_include ../listings/ch05-using-structs-to-structure-related-data/listing-05-01/src/main.rs:here}}
@@ -21,17 +13,9 @@ struct that stores information about a user account.
 
 </Listing>
 
-To use a struct after we’ve defined it, we create an _instance_ of that struct
-by specifying concrete values for each of the fields. We create an instance by
-stating the name of the struct and then add curly brackets containing _`key:
-value`_ pairs, where the keys are the names of the fields and the values are the
-data we want to store in those fields. We don’t have to specify the fields in
-the same order in which we declared them in the struct. In other words, the
-struct definition is like a general template for the type, and instances fill
-in that template with particular data to create values of the type. For
-example, we can declare a particular user as shown in Listing 5-2.
+Bir struct'ı tanımladıktan sonra kullanmak için, her field'a somut değerler belirterek o struct'ın bir _örneğini_ oluştururuz. Bir örnek oluştururken struct'ın adını belirtir, ardından _`key: value`_ çiftlerini içeren küme parantezlerini ekleriz; burada anahtarlar field'ların adları, değerler ise o field'larda saklamak istediğimiz verilerdir. Field'ları struct içinde bildirdiğimiz sırayla belirtmek zorunda değiliz. Başka bir deyişle, struct tanımı tür için genel bir şablon gibidir; örnekler ise bu şablonu belirli verilerle doldurarak türün değerlerini oluşturur. Örneğin, Listing 5-2'de gösterildiği gibi belirli bir kullanıcıyı bildirebiliriz.
 
-<Listing number="5-2" file-name="src/main.rs" caption="Creating an instance of the `User` struct">
+<Listing number="5-2" file-name="src/main.rs" caption="`User` struct'ının bir örneğini oluşturma">
 
 ```rust
 {{#rustdoc_include ../listings/ch05-using-structs-to-structure-related-data/listing-05-02/src/main.rs:here}}
@@ -39,13 +23,9 @@ example, we can declare a particular user as shown in Listing 5-2.
 
 </Listing>
 
-To get a specific value from a struct, we use dot notation. For example, to
-access this user’s email address, we use `user1.email`. If the instance is
-mutable, we can change a value by using the dot notation and assigning into a
-particular field. Listing 5-3 shows how to change the value in the `email`
-field of a mutable `User` instance.
+Bir struct'tan belirli bir değer almak için nokta gösterimini kullanırız. Örneğin, bu kullanıcının e-posta adresine erişmek için `user1.email` ifadesini kullanırız. Örnek mutable ise, nokta gösterimini kullanıp belirli bir field'a atama yaparak bir değeri değiştirebiliriz. Listing 5-3, mutable bir `User` örneğinin `email` field'ındaki değeri nasıl değiştireceğinizi gösterir.
 
-<Listing number="5-3" file-name="src/main.rs" caption="Changing the value in the `email` field of a `User` instance">
+<Listing number="5-3" file-name="src/main.rs" caption="Bir `User` örneğinin `email` field'ındaki değeri değiştirme">
 
 ```rust
 {{#rustdoc_include ../listings/ch05-using-structs-to-structure-related-data/listing-05-03/src/main.rs:here}}
@@ -53,16 +33,11 @@ field of a mutable `User` instance.
 
 </Listing>
 
-Note that the entire instance must be mutable; Rust doesn’t allow us to mark
-only certain fields as mutable. As with any expression, we can construct a new
-instance of the struct as the last expression in the function body to
-implicitly return that new instance.
+Örneğin tamamının mutable olması gerektiğini unutmayın; Rust yalnızca belirli field'ları mutable olarak işaretlememize izin vermez. Herhangi bir ifadede olduğu gibi, struct'ın yeni bir örneğini fonksiyon gövdesindeki son ifade olarak oluşturup o yeni örneği dolaylı olarak döndürebiliriz.
 
-Listing 5-4 shows a `build_user` function that returns a `User` instance with
-the given email and username. The `active` field gets the value `true`, and the
-`sign_in_count` gets a value of `1`.
+Listing 5-4, verilen email ve kullanıcı adıyla bir `User` örneği döndüren bir `build_user` fonksiyonunu gösterir. `active` field'ı `true` değerini alır ve `sign_in_count` değeri `1` olur.
 
-<Listing number="5-4" file-name="src/main.rs" caption="A `build_user` function that takes an email and username and returns a `User` instance">
+<Listing number="5-4" file-name="src/main.rs" caption="Bir email ve kullanıcı adı alıp bir `User` örneği döndüren `build_user` fonksiyonu">
 
 ```rust
 {{#rustdoc_include ../listings/ch05-using-structs-to-structure-related-data/listing-05-04/src/main.rs:here}}
@@ -70,23 +45,17 @@ the given email and username. The `active` field gets the value `true`, and the
 
 </Listing>
 
-It makes sense to name the function parameters with the same name as the struct
-fields, but having to repeat the `email` and `username` field names and
-variables is a bit tedious. If the struct had more fields, repeating each name
-would get even more annoying. Luckily, there’s a convenient shorthand!
+Fonksiyon parametrelerini struct field'larıyla aynı adla adlandırmak mantıklıdır, ancak `email` ve `username` field adlarını ve değişkenlerini tekrar etmek biraz sıkıcıdır. Struct'ın daha fazla field'ı olsaydı, her adı tekrar etmek daha da can sıkıcı olurdu. Neyse ki kullanışlı bir kısayol var!
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="using-the-field-init-shorthand-when-variables-and-fields-have-the-same-name"></a>
 
-### Using the Field Init Shorthand
+### Field Init Kısayolunu Kullanma {#using-the-field-init-shorthand}
 
-Because the parameter names and the struct field names are exactly the same in
-Listing 5-4, we can use the _field init shorthand_ syntax to rewrite
-`build_user` so that it behaves exactly the same but doesn’t have the
-repetition of `username` and `email`, as shown in Listing 5-5.
+Listing 5-4'te parametre adları ve struct alan adları tamamen aynı olduğundan, `build_user` fonksiyonunu `username` ve `email` tekrarı olmadan tamamen aynı şekilde çalışacak biçimde yeniden yazmak için _field init shorthand_ sözdizimini kullanabiliriz; Listing 5-5'te gösterildiği gibi.
 
-<Listing number="5-5" file-name="src/main.rs" caption="A `build_user` function that uses field init shorthand because the `username` and `email` parameters have the same name as struct fields">
+<Listing number="5-5" file-name="src/main.rs" caption="`username` ve `email` parametreleri struct alanlarıyla aynı ada sahip olduğundan field init shorthand kullanan bir `build_user` fonksiyonu">
 
 ```rust
 {{#rustdoc_include ../listings/ch05-using-structs-to-structure-related-data/listing-05-05/src/main.rs:here}}
@@ -94,27 +63,24 @@ repetition of `username` and `email`, as shown in Listing 5-5.
 
 </Listing>
 
-Here, we’re creating a new instance of the `User` struct, which has a field
-named `email`. We want to set the `email` field’s value to the value in the
-`email` parameter of the `build_user` function. Because the `email` field and
-the `email` parameter have the same name, we only need to write `email` rather
-than `email: email`.
+Burada, `email` adında bir alana sahip olan `User` struct'ının yeni bir örneğini oluşturuyoruz. `email` alanının değerini `build_user` fonksiyonunun `email` parametresindeki değere ayarlamak istiyoruz. `email` alanı ile `email` parametresi aynı ada sahip olduğundan, `email: email` yerine yalnızca `email` yazmamız yeterli.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="creating-instances-from-other-instances-with-struct-update-syntax"></a>
 
-### Creating Instances with Struct Update Syntax
+### Struct Güncelleme Sözdizimiyle Örnek Oluşturma {#creating-instances-with-struct-update-syntax}
 
-It’s often useful to create a new instance of a struct that includes most of
-the values from another instance of the same type, but changes some of them.
-You can do this using struct update syntax.
+Aynı türden başka bir örneğin değerlerinin çoğunu içeren, ancak bazılarını
+değiştiren yeni bir struct örneği oluşturmak çoğu zaman yararlıdır. Bunu struct
+güncelleme sözdizimini kullanarak yapabilirsiniz.
 
-First, in Listing 5-6 we show how to create a new `User` instance in `user2` in
-the regular way, without the update syntax. We set a new value for `email` but
-otherwise use the same values from `user1` that we created in Listing 5-2.
+Önce, Listing 5-6'da `user2` içinde yeni bir `User` örneğini güncelleme
+sözdizimi olmadan, normal yolla nasıl oluşturacağımızı gösteriyoruz. `email`
+için yeni bir değer belirliyoruz, ancak bunun dışında Listing 5-2'de
+oluşturduğumuz `user1` içindeki aynı değerleri kullanıyoruz.
 
-<Listing number="5-6" file-name="src/main.rs" caption="Creating a new `User` instance using all but one of the values from `user1`">
+<Listing number="5-6" file-name="src/main.rs" caption="`user1` içindeki değerlerin biri hariç tümünü kullanarak yeni bir `User` örneği oluşturma">
 
 ```rust
 {{#rustdoc_include ../listings/ch05-using-structs-to-structure-related-data/listing-05-06/src/main.rs:here}}
@@ -122,11 +88,12 @@ otherwise use the same values from `user1` that we created in Listing 5-2.
 
 </Listing>
 
-Using struct update syntax, we can achieve the same effect with less code, as
-shown in Listing 5-7. The syntax `..` specifies that the remaining fields not
-explicitly set should have the same value as the fields in the given instance.
+Struct güncelleme sözdizimini kullanarak aynı etkiyi Listing 5-7'de gösterildiği
+gibi daha az kodla elde edebiliriz. `..` sözdizimi, açıkça ayarlanmamış kalan
+alanların verilen örnekteki alanlarla aynı değere sahip olması gerektiğini
+belirtir.
 
-<Listing number="5-7" file-name="src/main.rs" caption="Using struct update syntax to set a new `email` value for a `User` instance but to use the rest of the values from `user1`">
+<Listing number="5-7" file-name="src/main.rs" caption="Bir `User` örneği için yeni bir `email` değeri ayarlamak, ancak kalan değerleri `user1` içinden kullanmak üzere struct güncelleme sözdizimini kullanma">
 
 ```rust
 {{#rustdoc_include ../listings/ch05-using-structs-to-structure-related-data/listing-05-07/src/main.rs:here}}
@@ -134,42 +101,36 @@ explicitly set should have the same value as the fields in the given instance.
 
 </Listing>
 
-The code in Listing 5-7 also creates an instance in `user2` that has a
-different value for `email` but has the same values for the `username`,
-`active`, and `sign_in_count` fields from `user1`. The `..user1` must come last
-to specify that any remaining fields should get their values from the
-corresponding fields in `user1`, but we can choose to specify values for as
-many fields as we want in any order, regardless of the order of the fields in
-the struct’s definition.
+Listing 5-7'deki kod ayrıca `user2` içinde, `email` için farklı bir değere
+sahip olan ancak `username`, `active` ve `sign_in_count` alanları için
+`user1` içindeki aynı değerlere sahip bir örnek oluşturur. Kalan tüm alanların
+değerlerini `user1` içindeki karşılık gelen alanlardan alması gerektiğini
+belirtmek için `..user1` en sonda gelmelidir; ancak struct tanımındaki alanların
+sırasından bağımsız olarak, istediğimiz kadar çok alan için değer
+belirleyebiliriz.
 
-Note that the struct update syntax uses `=` like an assignment; this is because
-it moves the data, just as we saw in the [“Variables and Data Interacting with
-Move”][move]<!-- ignore --> section. In this example, we can no longer use
-`user1` after creating `user2` because the `String` in the `username` field of
-`user1` was moved into `user2`. If we had given `user2` new `String` values for
-both `email` and `username`, and thus only used the `active` and `sign_in_count`
-values from `user1`, then `user1` would still be valid after creating `user2`.
-Both `active` and `sign_in_count` are types that implement the `Copy` trait, so
-the behavior we discussed in the [“Stack-Only Data: Copy”][copy]<!-- ignore -->
-section would apply. We can also still use `user1.email` in this example,
-because its value was not moved out of `user1`.
+Struct güncelleme sözdiziminin bir atama gibi `=` kullandığını unutmayın;
+bunun nedeni, [“Değişkenlerin ve Verilerin Move ile Etkileşimi”][move]<!-- ignore -->
+bölümünde gördüğümüz gibi veriyi taşımasıdır. Bu örnekte, `user2`'yi
+oluşturduktan sonra artık `user1`'i kullanamayız, çünkü `user1`'in `username`
+alanındaki `String`, `user2`'ye taşınmıştır. `user2`'ye hem `email` hem de
+`username` için yeni `String` değerleri verseydik ve böylece `user1`'den yalnızca
+`active` ve `sign_in_count` değerlerini kullansaydık, `user2`'yi oluşturduktan
+sonra `user1` hâlâ geçerli olurdu. Hem `active` hem de `sign_in_count`, `Copy`
+trait'ini implemente eden türlerdir, dolayısıyla [“Yalnızca Stack Verisi:
+Copy”][copy]<!-- ignore --> bölümünde ele aldığımız davranış geçerli olurdu. Bu
+örnekte `user1.email`'i de kullanabiliriz, çünkü değeri `user1`'den dışarı
+taşınmamıştır.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="using-tuple-structs-without-named-fields-to-create-different-types"></a>
 
-### Creating Different Types with Tuple Structs
+### Tuple Struct'lar ile Farklı Türler Oluşturma {#creating-different-types-with-tuple-structs}
 
-Rust also supports structs that look similar to tuples, called _tuple structs_.
-Tuple structs have the added meaning the struct name provides but don’t have
-names associated with their fields; rather, they just have the types of the
-fields. Tuple structs are useful when you want to give the whole tuple a name
-and make the tuple a different type from other tuples, and when naming each
-field as in a regular struct would be verbose or redundant.
+Rust ayrıca tuple'lara benzeyen struct'ları da destekler; bunlara _tuple struct_ adı verilir. Tuple struct'lar, struct adının sağladığı ek anlamı taşır ancak alanlarıyla ilişkili adlara sahip değildir; bunun yerine yalnızca alanların türlerine sahiptir. Tuple struct'lar, tüm tuple'a bir ad vermek ve bu tuple'ı diğer tuple'lardan farklı bir tür yapmak istediğinizde ve normal bir struct'taki gibi her alanı adlandırmak gereksiz yere uzun ya da tekrarlı olacaksa kullanışlıdır.
 
-To define a tuple struct, start with the `struct` keyword and the struct name
-followed by the types in the tuple. For example, here we define and use two
-tuple structs named `Color` and `Point`:
+Bir tuple struct tanımlamak için `struct` anahtar kelimesi ve struct adıyla başlayın, ardından tuple içindeki türleri yazın. Örneğin, burada `Color` ve `Point` adında iki tuple struct tanımlayıp kullanıyoruz:
 
 <Listing file-name="src/main.rs">
 
@@ -179,31 +140,15 @@ tuple structs named `Color` and `Point`:
 
 </Listing>
 
-Note that the `black` and `origin` values are different types because they’re
-instances of different tuple structs. Each struct you define is its own type,
-even though the fields within the struct might have the same types. For
-example, a function that takes a parameter of type `Color` cannot take a
-`Point` as an argument, even though both types are made up of three `i32`
-values. Otherwise, tuple struct instances are similar to tuples in that you can
-destructure them into their individual pieces, and you can use a `.` followed
-by the index to access an individual value. Unlike tuples, tuple structs
-require you to name the type of the struct when you destructure them. For
-example, we would write `let Point(x, y, z) = origin;` to destructure the
-values in the `origin` point into variables named `x`, `y`, and `z`.
+`black` ve `origin` değerlerinin farklı türler olduğuna dikkat edin; çünkü bunlar farklı tuple struct'ların örnekleridir. Tanımladığınız her struct, içindeki alanlar aynı türlere sahip olsa bile kendi türüdür. Örneğin, `Color` türünde bir parametre alan bir fonksiyon, her iki tür de üç adet `i32` değerinden oluşsa bile bir `Point`'i argüman olarak alamaz. Bunun dışında tuple struct örnekleri, tek tek parçalarına ayrıştırılabildikleri ve bir değere erişmek için `.` ve indeks kullanılabildiği için tuple'lara benzer. Tuple'lardan farklı olarak tuple struct'lar, ayrıştırma yaparken struct'ın türünü adlandırmanızı gerektirir. Örneğin, `origin` point'indeki değerleri `x`, `y` ve `z` adlı değişkenlere ayrıştırmak için `let Point(x, y, z) = origin;` yazardık.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="unit-like-structs-without-any-fields"></a>
 
-### Defining Unit-Like Structs
+### Unit-Like Struct Tanımlama {#defining-unit-like-structs}
 
-You can also define structs that don’t have any fields! These are called
-_unit-like structs_ because they behave similarly to `()`, the unit type that
-we mentioned in [“The Tuple Type”][tuples]<!-- ignore --> section. Unit-like
-structs can be useful when you need to implement a trait on some type but don’t
-have any data that you want to store in the type itself. We’ll discuss traits
-in Chapter 10. Here’s an example of declaring and instantiating a unit struct
-named `AlwaysEqual`:
+Hiç alanı olmayan struct'lar da tanımlayabilirsiniz! Bunlara _unit-like struct_ denir, çünkü [“Tuple Türü”][tuples]<!-- ignore --> bölümünde bahsettiğimiz `()` unit türüne benzer şekilde davranırlar. Unit-like struct'lar, bir tür üzerinde bir trait uygulamanız gerektiğinde ancak türün kendisinde saklamak istediğiniz bir veri olmadığında faydalı olabilir. Trait'leri Bölüm 10'da ele alacağız. Aşağıda `AlwaysEqual` adlı bir unit struct'ı bildirme ve örnekleme örneği yer alıyor:
 
 <Listing file-name="src/main.rs">
 
@@ -213,29 +158,13 @@ named `AlwaysEqual`:
 
 </Listing>
 
-To define `AlwaysEqual`, we use the `struct` keyword, the name we want, and
-then a semicolon. No need for curly brackets or parentheses! Then, we can get
-an instance of `AlwaysEqual` in the `subject` variable in a similar way: using
-the name we defined, without any curly brackets or parentheses. Imagine that
-later we’ll implement behavior for this type such that every instance of
-`AlwaysEqual` is always equal to every instance of any other type, perhaps to
-have a known result for testing purposes. We wouldn’t need any data to
-implement that behavior! You’ll see in Chapter 10 how to define traits and
-implement them on any type, including unit-like structs.
+`AlwaysEqual`'i tanımlamak için `struct` anahtar kelimesini, istediğimiz adı ve ardından bir noktalı virgül kullanırız. Süslü parantez veya paranteze gerek yok! Ardından `AlwaysEqual`'ten bir örneği `subject` değişkeninde benzer şekilde alabiliriz: tanımladığımız adı kullanarak, herhangi bir süslü parantez veya parantez olmadan. Farz edin ki ileride bu tür için bir davranış uygulayacağız; öyle ki `AlwaysEqual`'in her örneği, başka herhangi bir türün her örneğine her zaman eşit olsun, belki de test amacıyla bilinen bir sonuç elde etmek için. Bu davranışı uygulamak için herhangi bir veriye ihtiyacımız olmazdı! Bölüm 10'da trait'lerin nasıl tanımlanacağını ve unit-like struct'lar dahil herhangi bir tür üzerinde nasıl uygulanacağını göreceksiniz.
 
-> ### Ownership of Struct Data
+> ### Struct Verisinin Sahipliği {#ownership-of-struct-data}
 >
-> In the `User` struct definition in Listing 5-1, we used the owned `String`
-> type rather than the `&str` string slice type. This is a deliberate choice
-> because we want each instance of this struct to own all of its data and for
-> that data to be valid for as long as the entire struct is valid.
+> Listing 5-1'deki `User` struct tanımında, `&str` string slice türü yerine sahiplenilen `String` türünü kullandık. Bu bilinçli bir tercihtir, çünkü bu struct'ın her örneğinin tüm verisine sahip olmasını ve bu verinin struct'ın tamamı geçerli olduğu sürece geçerli olmasını istiyoruz.
 >
-> It’s also possible for structs to store references to data owned by something
-> else, but to do so requires the use of _lifetimes_, a Rust feature that we’ll
-> discuss in Chapter 10. Lifetimes ensure that the data referenced by a struct
-> is valid for as long as the struct is. Let’s say you try to store a reference
-> in a struct without specifying lifetimes, like the following in
-> *src/main.rs*; this won’t work:
+> Struct'ların, başka bir şeye ait verilere referans saklaması da mümkündür, ancak bunu yapmak _lifetime_'ların kullanımını gerektirir; bu, Bölüm 10'da ele alacağımız bir Rust özelliğidir. Lifetime'lar, bir struct tarafından referans verilen verinin, struct geçerli olduğu sürece geçerli olmasını sağlar. Diyelim ki lifetime'ları belirtmeden bir struct'ta referans saklamayı deniyorsunuz, aşağıdaki *src/main.rs* örneğindeki gibi; bu çalışmayacaktır:
 >
 > <Listing file-name="src/main.rs">
 >
@@ -261,7 +190,7 @@ implement them on any type, including unit-like structs.
 >
 > </Listing>
 >
-> The compiler will complain that it needs lifetime specifiers:
+> Derleyici, lifetime belirteçlerine ihtiyaç duyduğunu bildirerek şikâyet edecektir:
 >
 > ```console
 > $ cargo run
@@ -297,9 +226,7 @@ implement them on any type, including unit-like structs.
 > error: could not compile `structs` (bin "structs") due to 2 previous errors
 > ```
 >
-> In Chapter 10, we’ll discuss how to fix these errors so that you can store
-> references in structs, but for now, we’ll fix errors like these using owned
-> types like `String` instead of references like `&str`.
+> Bölüm 10'da, struct'larda referans saklayabilmeniz için bu hataların nasıl düzeltileceğini ele alacağız; ancak şimdilik bu tür hataları `&str` gibi referanslar yerine `String` gibi sahiplenilen türleri kullanarak düzelteceğiz.
 
 <!-- manual-regeneration
 for the error above

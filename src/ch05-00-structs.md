@@ -1,14 +1,5 @@
-# Using Structs to Structure Related Data
+# İlişkili Verileri Yapılandırmak için Struct Kullanma {#using-structs-to-structure-related-data}
 
-A _struct_, or _structure_, is a custom data type that lets you package
-together and name multiple related values that make up a meaningful group. If
-you’re familiar with an object-oriented language, a struct is like an object’s
-data attributes. In this chapter, we’ll compare and contrast tuples with
-structs to build on what you already know and demonstrate when structs are a
-better way to group data.
+Bir _struct_ ya da _yapı_, anlamlı bir grup oluşturan birden çok ilişkili değeri bir araya paketlemenize ve adlandırmanıza olanak tanıyan özel bir veri türüdür. Nesne yönelimli bir dile aşinaysanız struct, bir nesnenin veri özniteliklerine benzer. Bu bölümde, hâlihazırda bildiklerinizin üzerine inşa etmek için tuple'ları struct'larla karşılaştırıp farklarını ele alacak ve struct'ların verileri gruplamak için ne zaman daha iyi bir yol olduğunu göstereceğiz.
 
-We’ll demonstrate how to define and instantiate structs. We’ll discuss how to
-define associated functions, especially the kind of associated functions called
-_methods_, to specify behavior associated with a struct type. Structs and enums
-(discussed in Chapter 6) are the building blocks for creating new types in your
-program’s domain to take full advantage of Rust’s compile-time type checking.
+Struct'ların nasıl tanımlanacağını ve örnekleneceğini göstereceğiz. Bir struct türüyle ilişkili davranışları belirtmek için ilişkili fonksiyonların, özellikle de _method_ adı verilen türdeki ilişkili fonksiyonların nasıl tanımlanacağını tartışacağız. Struct'lar ve enum'lar (6. Bölüm'de ele alınan), programınızın alanında yeni türler oluşturmanın yapı taşlarıdır ve Rust'ın derleme zamanı tür denetiminden tam olarak yararlanmanızı sağlar.

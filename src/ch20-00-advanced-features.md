@@ -1,22 +1,13 @@
-# Advanced Features
+# İleri Düzey Özellikler {#advanced-features}
 
-By now, you’ve learned the most commonly used parts of the Rust programming
-language. Before we do one more project, in Chapter 21, we’ll look at a few
-aspects of the language you might run into every once in a while but may not
-use every day. You can use this chapter as a reference for when you encounter
-any unknowns. The features covered here are useful in very specific situations.
-Although you might not reach for them often, we want to make sure you have a
-grasp of all the features Rust has to offer.
+Bu noktaya kadar Rust programlama dilinin en yaygın kullanılan kısımlarını öğrendiniz. 21. Bölüm'de bir proje daha yapmadan önce, dilin ara sıra karşınıza çıkabilecek ama her gün kullanmayabileceğiniz birkaç yönüne bakacağız. Bu bölümü, bilinmeyen bir şeyle karşılaştığınızda başvuru kaynağı olarak kullanabilirsiniz. Burada ele alınan özellikler çok özel durumlarda işe yarar. Onlara sık sık başvurmasanız da Rust'ın sunduğu tüm özellikleri kavradığınızdan emin olmak istiyoruz.
 
-In this chapter, we’ll cover:
+Bu bölümde şunları ele alacağız:
 
-- Unsafe Rust: How to opt out of some of Rust’s guarantees and take
-  responsibility for manually upholding those guarantees
-- Advanced traits: Associated types, default type parameters, fully qualified
-  syntax, supertraits, and the newtype pattern in relation to traits
-- Advanced types: More about the newtype pattern, type aliases, the never type,
-  and dynamically sized types
-- Advanced functions and closures: Function pointers and returning closures
-- Macros: Ways to define code that defines more code at compile time
+- Unsafe Rust: Rust'ın bazı garantilerinden nasıl vazgeçilir ve bu garantileri elle koruma sorumluluğu nasıl üstlenilir
+- İleri düzey trait'ler: Associated type'lar, varsayılan tür parametreleri, tam nitelikli sözdizimi, supertrait'ler ve trait'lerle ilişkili olarak newtype deseni
+- İleri düzey türler: Newtype deseni hakkında daha fazlası, tür takma adları, never type ve dinamik olarak boyutlandırılmış türler
+- İleri düzey fonksiyonlar ve closure'lar: Fonksiyon pointer'ları ve closure döndürme
+- Makrolar: Derleme zamanında daha fazla kod tanımlayan kodu tanımlama yolları
 
-It’s a panoply of Rust features with something for everyone! Let’s dive in!
+Bu, herkese uygun bir şeyler barındıran bir Rust özellikleri yelpazesi! Hadi başlayalım!

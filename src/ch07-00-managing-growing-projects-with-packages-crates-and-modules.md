@@ -2,51 +2,52 @@
 
 <a id="managing-growing-projects-with-packages-crates-and-modules"></a>
 
-# Packages, Crates, and Modules
+# Paketler, Crate'ler ve Modüller {#packages-crates-and-modules}
 
-As you write large programs, organizing your code will become increasingly
-important. By grouping related functionality and separating code with distinct
-features, you’ll clarify where to find code that implements a particular
-feature and where to go to change how a feature works.
+Büyük programlar yazdıkça kodunuzu düzenlemek giderek daha önemli hale gelecektir.
+İlgili işlevleri gruplayarak ve farklı özelliklere sahip kodu ayırarak, belirli bir
+özelliği uygulayan kodun nerede bulunduğunu ve bir özelliğin nasıl çalıştığını
+değiştirmek için nereye gideceğinizi netleştirirsiniz.
 
-The programs we’ve written so far have been in one module in one file. As a
-project grows, you should organize code by splitting it into multiple modules
-and then multiple files. A package can contain multiple binary crates and
-optionally one library crate. As a package grows, you can extract parts into
-separate crates that become external dependencies. This chapter covers all
-these techniques. For very large projects comprising a set of interrelated
-packages that evolve together, Cargo provides workspaces, which we’ll cover in
-[“Cargo Workspaces”][workspaces]<!-- ignore --> in Chapter 14.
+Şimdiye kadar yazdığımız programlar tek bir dosyada tek bir modülde yer alıyordu.
+Bir proje büyüdükçe kodu birden fazla modüle ve ardından birden fazla dosyaya
+bölerek düzenlemelisiniz. Bir paket birden fazla binary crate ve isteğe bağlı
+olarak bir library crate içerebilir. Bir paket büyüdükçe parçaları, harici
+bağımlılıklar haline gelen ayrı crate'lere çıkarabilirsiniz. Bu bölüm tüm bu
+teknikleri kapsar. Birlikte evrimleşen bir dizi birbiriyle ilişkili paketten
+oluşan çok büyük projeler için Cargo, 14. Bölüm'de [“Cargo Workspace'leri”][workspaces]<!-- ignore -->
+başlığı altında ele alacağımız workspaces özelliğini sağlar.
 
-We’ll also discuss encapsulating implementation details, which lets you reuse
-code at a higher level: Once you’ve implemented an operation, other code can
-call your code via its public interface without having to know how the
-implementation works. The way you write code defines which parts are public for
-other code to use and which parts are private implementation details that you
-reserve the right to change. This is another way to limit the amount of detail
-you have to keep in your head.
+Ayrıca, kodunuzu daha üst düzeyde yeniden kullanmanıza olanak tanıyan uygulama
+ayrıntılarını kapsüllemeyi de tartışacağız: Bir işlemi uyguladığınızda, diğer
+kodlar uygulamanın nasıl çalıştığını bilmek zorunda kalmadan genel arayüzü
+üzerinden kodunuzu çağırabilir. Kodunuzu yazma biçiminiz, hangi bölümlerin diğer
+kodların kullanımına açık olduğunu ve hangi bölümlerin değiştirme hakkını saklı
+tuttuğunuz özel uygulama ayrıntıları olduğunu tanımlar. Bu da aklınızda tutmanız
+gereken ayrıntı miktarını sınırlamanın bir başka yoludur.
 
-A related concept is scope: The nested context in which code is written has a
-set of names that are defined as “in scope.” When reading, writing, and
-compiling code, programmers and compilers need to know whether a particular
-name at a particular spot refers to a variable, function, struct, enum, module,
-constant, or other item and what that item means. You can create scopes and
-change which names are in or out of scope. You can’t have two items with the
-same name in the same scope; tools are available to resolve name conflicts.
+İlgili bir kavram da kapsamdır (scope): Kodun yazıldığı iç içe bağlam,
+“kapsam içinde” olarak tanımlanan bir dizi ada sahiptir. Kod okurken, yazarken ve
+derlerken programcıların ve derleyicilerin, belirli bir konumdaki belirli bir
+adın bir değişkene, işleve, struct'a, enum'a, modüle, sabite veya başka bir öğeye
+işaret edip etmediğini ve bu öğenin ne anlama geldiğini bilmesi gerekir.
+Kapsamlar oluşturabilir ve hangi adların kapsam içinde ya da dışında olduğunu
+değiştirebilirsiniz. Aynı kapsamda aynı ada sahip iki öğe bulunduramazsınız; ad
+çakışmalarını çözmek için araçlar mevcuttur.
 
-Rust has a number of features that allow you to manage your code’s
-organization, including which details are exposed, which details are private,
-and what names are in each scope in your programs. These features, sometimes
-collectively referred to as the _module system_, include:
+Rust, kodunuzun organizasyonunu yönetmenize olanak tanıyan bir dizi özelliğe
+sahiptir: hangi ayrıntıların açığa çıkarıldığı, hangi ayrıntıların özel olduğu ve
+programlarınızdaki her kapsamda hangi adların bulunduğu dahil. Toplu olarak bazen
+_modül sistemi_ olarak adlandırılan bu özellikler şunları içerir:
 
-* **Packages**: A Cargo feature that lets you build, test, and share crates
-* **Crates**: A tree of modules that produces a library or executable
-* **Modules and use**: Let you control the organization, scope, and privacy of
-paths
-* **Paths**: A way of naming an item, such as a struct, function, or module
+* **Paketler**: Crate'leri derlemenize, test etmenize ve paylaşmanıza olanak tanıyan bir Cargo özelliği
+* **Crate'ler**: Bir library veya çalıştırılabilir üreten modül ağacı
+* **Modüller ve use**: Yolların organizasyonunu, kapsamını ve gizliliğini kontrol etmenize olanak tanır
+* **Yollar**: Bir struct, işlev veya modül gibi bir öğeyi adlandırma biçimi
 
-In this chapter, we’ll cover all these features, discuss how they interact, and
-explain how to use them to manage scope. By the end, you should have a solid
-understanding of the module system and be able to work with scopes like a pro!
+Bu bölümde tüm bu özellikleri ele alacak, nasıl etkileşime girdiklerini
+tartışacak ve kapsamı yönetmek için bunları nasıl kullanacağınızı
+açıklayacağız. Bölümün sonunda modül sistemi hakkında sağlam bir anlayışa sahip
+olmalı ve kapsamlarla bir profesyonel gibi çalışabilmelisiniz!
 
 [workspaces]: ch14-03-cargo-workspaces.html

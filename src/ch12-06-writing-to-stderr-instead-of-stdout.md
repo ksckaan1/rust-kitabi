@@ -2,64 +2,37 @@
 
 <a id="writing-error-messages-to-standard-error-instead-of-standard-output"></a>
 
-## Redirecting Errors to Standard Error
+## Hataları Standart Hataya Yönlendirme {#redirecting-errors-to-standard-error}
 
-At the moment, we’re writing all of our output to the terminal using the
-`println!` macro. In most terminals, there are two kinds of output: _standard
-output_ (`stdout`) for general information and _standard error_ (`stderr`) for
-error messages. This distinction enables users to choose to direct the
-successful output of a program to a file but still print error messages to the
-screen.
+Şu anda tüm çıktımızı `println!` macro'sunu kullanarak terminale yazdırıyoruz. Çoğu terminalde iki tür çıktı vardır: genel bilgiler için _standart çıktı_ (`stdout`) ve hata mesajları için _standart hata_ (`stderr`). Bu ayrım, kullanıcıların bir programın başarılı çıktısını bir dosyaya yönlendirmeyi seçerken hata mesajlarını yine de ekrana yazdırabilmesini sağlar.
 
-The `println!` macro is only capable of printing to standard output, so we have
-to use something else to print to standard error.
+`println!` macro'su yalnızca standart çıktıya yazdırabilir, bu yüzden standart hataya yazdırmak için başka bir şey kullanmamız gerekir.
 
-### Checking Where Errors Are Written
+### Hataların Nereye Yazıldığını Kontrol Etme {#checking-where-errors-are-written}
 
-First, let’s observe how the content printed by `minigrep` is currently being
-written to standard output, including any error messages we want to write to
-standard error instead. We’ll do that by redirecting the standard output stream
-to a file while intentionally causing an error. We won’t redirect the standard
-error stream, so any content sent to standard error will continue to display on
-the screen.
+Öncelikle, `minigrep` tarafından yazdırılan içeriğin, bunun yerine standart hataya yazmak istediğimiz hata mesajları da dahil olmak üzere, şu anda standart çıktıya nasıl yazıldığını gözlemleyelim. Bunu, kasıtlı olarak bir hata oluştururken standart çıktı akışını bir dosyaya yönlendirerek yapacağız. Standart hata akışını yönlendirmeyeceğiz, bu nedenle standart hataya gönderilen herhangi bir içerik ekranda görüntülenmeye devam edecektir.
 
-Command line programs are expected to send error messages to the standard error
-stream so that we can still see error messages on the screen even if we
-redirect the standard output stream to a file. Our program is not currently
-well behaved: We’re about to see that it saves the error message output to a
-file instead!
+Komut satırı programlarının hata mesajlarını standart hata akışına göndermesi beklenir; böylece standart çıktı akışını bir dosyaya yönlendirsek bile hata mesajlarını ekranda görebiliriz. Programımız şu anda doğru davranmıyor: Hata mesajı çıktısını bunun yerine bir dosyaya kaydettiğini birazdan göreceğiz!
 
-To demonstrate this behavior, we’ll run the program with `>` and the file path,
-_output.txt_, that we want to redirect the standard output stream to. We won’t
-pass any arguments, which should cause an error:
+Bu davranışı göstermek için programı `>` ve standart çıktı akışını yönlendirmek istediğimiz _output.txt_ dosya yoluyla çalıştıracağız. Hiçbir argüman geçirmeyeceğiz, bu da bir hataya neden olmalıdır:
 
 ```console
 $ cargo run > output.txt
 ```
 
-The `>` syntax tells the shell to write the contents of standard output to
-_output.txt_ instead of the screen. We didn’t see the error message we were
-expecting printed to the screen, so that means it must have ended up in the
-file. This is what _output.txt_ contains:
+`>` söz dizimi, kabuğa standart çıktının içeriğini ekran yerine _output.txt_ dosyasına yazmasını söyler. Ekrana yazdırılmasını beklediğimiz hata mesajını görmedik, bu da mesajın dosyaya gitmiş olması gerektiği anlamına gelir. _output.txt_ dosyasının içeriği şudur:
 
 ```text
 Problem parsing arguments: not enough arguments
 ```
 
-Yup, our error message is being printed to standard output. It’s much more
-useful for error messages like this to be printed to standard error so that
-only data from a successful run ends up in the file. We’ll change that.
+Evet, hata mesajımız standart çıktıya yazdırılıyor. Bunun gibi hata mesajlarının standart hataya yazdırılması, dosyaya yalnızca başarılı bir çalıştırmadan gelen verilerin gitmesi açısından çok daha kullanışlıdır. Bunu değiştireceğiz.
 
-### Printing Errors to Standard Error
+### Hataları Standart Hataya Yazdırma {#printing-errors-to-standard-error}
 
-We’ll use the code in Listing 12-24 to change how error messages are printed.
-Because of the refactoring we did earlier in this chapter, all the code that
-prints error messages is in one function, `main`. The standard library provides
-the `eprintln!` macro that prints to the standard error stream, so let’s change
-the two places we were calling `println!` to print errors to use `eprintln!`
-instead.
+Hata mesajlarının nasıl yazdırılacağını değiştirmek için Listing 12-24'teki kodu kullanacağız. Bu bölümde daha önce yaptığımız refactoring sayesinde, hata mesajlarını yazdıran kodun tamamı tek bir fonksiyonda, `main` içinde yer alıyor. Standart kütüphane, standart hata akışına yazdıran `eprintln!` macro'sunu sağlar; o halde hataları yazdırmak için `println!` çağırdığımız iki yeri `eprintln!` kullanacak şekilde değiştirelim.
 
-<Listing number="12-24" file-name="src/main.rs" caption="Writing error messages to standard error instead of standard output using `eprintln!`">
+<Listing number="12-24" file-name="src/main.rs" caption="`eprintln!` kullanarak hata mesajlarını standart çıktı yerine standart hataya yazma">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-24/src/main.rs:here}}
@@ -67,46 +40,34 @@ instead.
 
 </Listing>
 
-Let’s now run the program again in the same way, without any arguments and
-redirecting standard output with `>`:
+Şimdi programı aynı şekilde, hiç argüman olmadan ve standart çıktıyı `>` ile yönlendirerek yeniden çalıştıralım:
 
 ```console
 $ cargo run > output.txt
 Problem parsing arguments: not enough arguments
 ```
 
-Now we see the error onscreen and _output.txt_ contains nothing, which is the
-behavior we expect of command line programs.
+Artık hatayı ekranda görüyoruz ve _output.txt_ hiçbir şey içermiyor; bu da komut satırı programlarından beklediğimiz davranıştır.
 
-Let’s run the program again with arguments that don’t cause an error but still
-redirect standard output to a file, like so:
+Şimdi programı, hataya yol açmayan ancak yine de standart çıktıyı bir dosyaya yönlendiren argümanlarla yeniden çalıştıralım:
 
 ```console
 $ cargo run -- to poem.txt > output.txt
 ```
 
-We won’t see any output to the terminal, and _output.txt_ will contain our
-results:
+Terminale herhangi bir çıktı görmeyeceğiz ve _output.txt_ sonuçlarımızı içerecek:
 
-<span class="filename">Filename: output.txt</span>
+<span class="filename">Dosya adı: output.txt</span>
 
 ```text
 Are you nobody, too?
 How dreary to be somebody!
 ```
 
-This demonstrates that we’re now using standard output for successful output
-and standard error for error output as appropriate.
+Bu, artık başarılı çıktı için standart çıktıyı, hata çıktısı için de standart hatayı uygun şekilde kullandığımızı gösterir.
 
-## Summary
+## Özet {#summary}
 
-This chapter recapped some of the major concepts you’ve learned so far and
-covered how to perform common I/O operations in Rust. By using command line
-arguments, files, environment variables, and the `eprintln!` macro for printing
-errors, you’re now prepared to write command line applications. Combined with
-the concepts in previous chapters, your code will be well organized, store data
-effectively in the appropriate data structures, handle errors nicely, and be
-well tested.
+Bu bölüm, şimdiye kadar öğrendiğiniz bazı önemli kavramları özetledi ve Rust'ta yaygın G/Ç işlemlerinin nasıl gerçekleştirileceğini ele aldı. Komut satırı argümanlarını, dosyaları, ortam değişkenlerini ve hataları yazdırmak için `eprintln!` macro'sunu kullanarak artık komut satırı uygulamaları yazmaya hazırsınız. Önceki bölümlerdeki kavramlarla birleştirildiğinde kodunuz düzenli olacak, verileri uygun veri yapıları içinde etkili biçimde depolayacak, hataları düzgünce ele alacak ve iyi test edilmiş olacak.
 
-Next, we’ll explore some Rust features that were influenced by functional
-languages: closures and iterators.
+Sırada, fonksiyonel dillerden etkilenmiş bazı Rust özelliklerini inceleyeceğiz: closure'lar ve iterator'lar.

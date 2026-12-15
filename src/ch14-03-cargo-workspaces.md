@@ -1,43 +1,25 @@
-## Cargo Workspaces
+## Cargo Workspace'leri {#cargo-workspaces}
 
-In Chapter 12, we built a package that included a binary crate and a library
-crate. As your project develops, you might find that the library crate
-continues to get bigger and you want to split your package further into
-multiple library crates. Cargo offers a feature called _workspaces_ that can
-help manage multiple related packages that are developed in tandem.
+12. Bölüm'de bir binary crate ve bir library crate içeren bir paket oluşturmuştuk. Projeniz geliştikçe library crate'in büyümeye devam ettiğini fark edebilir ve paketinizi daha fazla library crate'e bölmek isteyebilirsiniz. Cargo, birlikte geliştirilen birden fazla ilgili paketi yönetmeye yardımcı olabilecek _workspace_ adlı bir özellik sunar.
 
-### Creating a Workspace
+### Bir Workspace Oluşturma {#creating-a-workspace}
 
-A _workspace_ is a set of packages that share the same _Cargo.lock_ and output
-directory. Let’s make a project using a workspace—we’ll use trivial code so
-that we can concentrate on the structure of the workspace. There are multiple
-ways to structure a workspace, so we'll just show one common way. We’ll have a
-workspace containing a binary and two libraries. The binary, which will provide
-the main functionality, will depend on the two libraries. One library will
-provide an `add_one` function and the other library an `add_two` function.
-These three crates will be part of the same workspace. We’ll start by creating
-a new directory for the workspace:
+Bir _workspace_, aynı _Cargo.lock_ dosyasını ve çıktı dizinini paylaşan bir dizi pakettir. Bir workspace kullanarak bir proje yapalım; workspace'in yapısına odaklanabilmek için basit kod kullanacağız. Bir workspace'i yapılandırmanın birden çok yolu vardır; biz yalnızca yaygın bir yolunu göstereceğiz. Bir binary ve iki kütüphane içeren bir workspace'imiz olacak. Ana işlevselliği sağlayacak olan binary, iki kütüphaneye bağımlı olacak. Kütüphanelerden biri bir `add_one` işlevi, diğeri ise bir `add_two` işlevi sağlayacak. Bu üç crate aynı workspace'in parçası olacak. Workspace için yeni bir dizin oluşturarak başlayalım:
 
 ```console
 $ mkdir add
 $ cd add
 ```
 
-Next, in the _add_ directory, we create the _Cargo.toml_ file that will
-configure the entire workspace. This file won’t have a `[package]` section.
-Instead, it will start with a `[workspace]` section that will allow us to add
-members to the workspace. We also make a point to use the latest and greatest
-version of Cargo’s resolver algorithm in our workspace by setting the
-`resolver` value to `"3"`:
+Ardından _add_ dizininde tüm workspace'i yapılandıracak _Cargo.toml_ dosyasını oluştururuz. Bu dosyada bir `[package]` bölümü olmayacak. Bunun yerine, workspace'e üyeler eklememize olanak tanıyan bir `[workspace]` bölümüyle başlayacak. Ayrıca `resolver` değerini `"3"` olarak ayarlayarak workspace'imizde Cargo'nun resolver algoritmasının en yeni ve en gelişmiş sürümünü kullanmaya özen gösteriyoruz:
 
-<span class="filename">Filename: Cargo.toml</span>
+<span class="filename">Dosya adı: Cargo.toml</span>
 
 ```toml
 {{#include ../listings/ch14-more-about-cargo/no-listing-01-workspace/add/Cargo.toml}}
 ```
 
-Next, we’ll create the `adder` binary crate by running `cargo new` within the
-_add_ directory:
+Ardından, _add_ dizini içinde `cargo new` komutunu çalıştırarak `adder` binary crate'ini oluşturacağız:
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/output-only-01-adder-crate/add
@@ -53,16 +35,13 @@ $ cargo new adder
       Adding `adder` as member of workspace at `file:///projects/add`
 ```
 
-Running `cargo new` inside a workspace also automatically adds the newly created
-package to the `members` key in the `[workspace]` definition in the workspace
-_Cargo.toml_, like this:
+Bir workspace içinde `cargo new` çalıştırmak, yeni oluşturulan paketi workspace _Cargo.toml_ dosyasındaki `[workspace]` tanımında `members` anahtarına da otomatik olarak ekler; şöyle:
 
 ```toml
 {{#include ../listings/ch14-more-about-cargo/output-only-01-adder-crate/add/Cargo.toml}}
 ```
 
-At this point, we can build the workspace by running `cargo build`. The files
-in your _add_ directory should look like this:
+Bu noktada `cargo build` çalıştırarak workspace'i derleyebiliriz. _add_ dizininizdeki dosyalar şöyle görünmelidir:
 
 ```text
 ├── Cargo.lock
@@ -74,21 +53,11 @@ in your _add_ directory should look like this:
 └── target
 ```
 
-The workspace has one _target_ directory at the top level that the compiled
-artifacts will be placed into; the `adder` package doesn’t have its own
-_target_ directory. Even if we were to run `cargo build` from inside the
-_adder_ directory, the compiled artifacts would still end up in _add/target_
-rather than _add/adder/target_. Cargo structures the _target_ directory in a
-workspace like this because the crates in a workspace are meant to depend on
-each other. If each crate had its own _target_ directory, each crate would have
-to recompile each of the other crates in the workspace to place the artifacts
-in its own _target_ directory. By sharing one _target_ directory, the crates
-can avoid unnecessary rebuilding.
+Workspace'in üst düzeyinde, derlenmiş çıktıların yerleştirileceği tek bir _target_ dizini vardır; `adder` paketinin kendi _target_ dizini yoktur. _adder_ dizini içinden `cargo build` çalıştırsak bile derlenmiş çıktılar _add/adder/target_ yerine yine _add/target_ içine yerleşecektir. Cargo bir workspace'teki _target_ dizinini bu şekilde yapılandırır, çünkü bir workspace içindeki crate'lerin birbirine bağımlı olması amaçlanır. Her crate'in kendi _target_ dizini olsaydı, her crate çıktıları kendi _target_ dizinine yerleştirmek için workspace'teki diğer crate'lerin her birini yeniden derlemek zorunda kalırdı. Tek bir _target_ dizinini paylaşarak crate'ler gereksiz yeniden derlemelerden kaçınabilir.
 
-### Creating the Second Package in the Workspace
+### Workspace'te İkinci Paketi Oluşturma {#creating-the-second-package-in-the-workspace}
 
-Next, let’s create another member package in the workspace and call it
-`add_one`. Generate a new library crate named `add_one`:
+Şimdi workspace'te başka bir üye paket oluşturalım ve ona `add_one` adını verelim. Adı `add_one` olan yeni bir library crate oluşturun:
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/output-only-02-add-one/add
@@ -104,16 +73,15 @@ $ cargo new add_one --lib
       Adding `add_one` as member of workspace at `file:///projects/add`
 ```
 
-The top-level _Cargo.toml_ will now include the _add_one_ path in the `members`
-list:
+Üst düzey _Cargo.toml_ artık _add_one_ yolunu `members` listesine dahil edecektir:
 
-<span class="filename">Filename: Cargo.toml</span>
+<span class="filename">Dosya adı: Cargo.toml</span>
 
 ```toml
 {{#include ../listings/ch14-more-about-cargo/no-listing-02-workspace-with-two-crates/add/Cargo.toml}}
 ```
 
-Your _add_ directory should now have these directories and files:
+_add_ dizininiz artık şu dizinleri ve dosyaları içermelidir:
 
 ```text
 ├── Cargo.lock
@@ -129,32 +97,27 @@ Your _add_ directory should now have these directories and files:
 └── target
 ```
 
-In the _add_one/src/lib.rs_ file, let’s add an `add_one` function:
+_add_one/src/lib.rs_ dosyasında bir `add_one` fonksiyonu ekleyelim:
 
-<span class="filename">Filename: add_one/src/lib.rs</span>
+<span class="filename">Dosya adı: add_one/src/lib.rs</span>
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch14-more-about-cargo/no-listing-02-workspace-with-two-crates/add/add_one/src/lib.rs}}
 ```
 
-Now we can have the `adder` package with our binary depend on the `add_one`
-package that has our library. First, we’ll need to add a path dependency on
-`add_one` to _adder/Cargo.toml_.
+Artık binary'mizi içeren `adder` paketinin, library'mizi içeren `add_one` paketine bağımlı olmasını sağlayabiliriz. İlk olarak, _adder/Cargo.toml_ dosyasına `add_one` için bir path bağımlılığı eklememiz gerekir.
 
-<span class="filename">Filename: adder/Cargo.toml</span>
+<span class="filename">Dosya adı: adder/Cargo.toml</span>
 
 ```toml
 {{#include ../listings/ch14-more-about-cargo/no-listing-02-workspace-with-two-crates/add/adder/Cargo.toml:6:7}}
 ```
 
-Cargo doesn’t assume that crates in a workspace will depend on each other, so
-we need to be explicit about the dependency relationships.
+Cargo, bir workspace'teki crate'lerin birbirine bağımlı olacağını varsaymaz; bu nedenle bağımlılık ilişkilerini açıkça belirtmemiz gerekir.
 
-Next, let’s use the `add_one` function (from the `add_one` crate) in the
-`adder` crate. Open the _adder/src/main.rs_ file and change the `main`
-function to call the `add_one` function, as in Listing 14-7.
+Şimdi `adder` crate'inde (`add_one` crate'inden gelen) `add_one` fonksiyonunu kullanalım. _adder/src/main.rs_ dosyasını açın ve Listing 14-7'de olduğu gibi `add_one` fonksiyonunu çağırması için `main` fonksiyonunu değiştirin.
 
-<Listing number="14-7" file-name="adder/src/main.rs" caption="Using the `add_one` library crate from the `adder` crate">
+<Listing number="14-7" file-name="adder/src/main.rs" caption="`add_one` library crate'ini `adder` crate'inden kullanma">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch14-more-about-cargo/listing-14-07/add/adder/src/main.rs}}
@@ -162,8 +125,7 @@ function to call the `add_one` function, as in Listing 14-7.
 
 </Listing>
 
-Let’s build the workspace by running `cargo build` in the top-level _add_
-directory!
+Üst düzey _add_ dizininde `cargo build` komutunu çalıştırarak workspace'i derleyelim!
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/listing-14-07/add
@@ -178,9 +140,7 @@ $ cargo build
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.22s
 ```
 
-To run the binary crate from the _add_ directory, we can specify which package
-in the workspace we want to run by using the `-p` argument and the package name
-with `cargo run`:
+Binary crate'i _add_ dizininden çalıştırmak için `-p` argümanını ve `cargo run` ile paket adını kullanarak workspace'te hangi paketi çalıştırmak istediğimizi belirtebiliriz:
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/listing-14-07/add
@@ -195,23 +155,15 @@ $ cargo run -p adder
 Hello, world! 10 plus one is 11!
 ```
 
-This runs the code in _adder/src/main.rs_, which depends on the `add_one` crate.
+Bu, `add_one` crate'ine bağımlı olan _adder/src/main.rs_ içindeki kodu çalıştırır.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="depending-on-an-external-package-in-a-workspace"></a>
 
-### Depending on an External Package
+### Harici Bir Pakete Bağımlı Olmak {#depending-on-an-external-package}
 
-Notice that the workspace has only one _Cargo.lock_ file at the top level,
-rather than having a _Cargo.lock_ in each crate’s directory. This ensures that
-all crates are using the same version of all dependencies. If we add the `rand`
-package to the _adder/Cargo.toml_ and _add_one/Cargo.toml_ files, Cargo will
-resolve both of those to one version of `rand` and record that in the one
-_Cargo.lock_. Making all crates in the workspace use the same dependencies
-means the crates will always be compatible with each other. Let’s add the
-`rand` crate to the `[dependencies]` section in the _add_one/Cargo.toml_ file
-so that we can use the `rand` crate in the `add_one` crate:
+Çalışma alanının, her crate'in kendi dizininde ayrı bir _Cargo.lock_ dosyası bulundurmak yerine en üst düzeyde yalnızca tek bir _Cargo.lock_ dosyasına sahip olduğuna dikkat edin. Bu, tüm crate'lerin tüm bağımlılıkların aynı sürümünü kullanmasını sağlar. _adder/Cargo.toml_ ve _add_one/Cargo.toml_ dosyalarına `rand` paketini eklersek, Cargo bunların her ikisini de `rand`'in tek bir sürümüne çözer ve bunu tek _Cargo.lock_ dosyasına kaydeder. Çalışma alanındaki tüm crate'lerin aynı bağımlılıkları kullanmasını sağlamak, crate'lerin her zaman birbiriyle uyumlu olacağı anlamına gelir. `add_one` crate'inde `rand` crate'ini kullanabilmek için _add_one/Cargo.toml_ dosyasındaki `[dependencies]` bölümüne `rand` crate'ini ekleyelim:
 
 <!-- When updating the version of `rand` used, also update the version of
 `rand` used in these files so they all match:
@@ -221,16 +173,13 @@ so that we can use the `rand` crate in the `add_one` crate:
 * ch07-04-bringing-paths-into-scope-with-the-use-keyword.md
 -->
 
-<span class="filename">Filename: add_one/Cargo.toml</span>
+<span class="filename">Dosya adı: add_one/Cargo.toml</span>
 
 ```toml
 {{#include ../listings/ch14-more-about-cargo/no-listing-03-workspace-with-external-dependency/add/add_one/Cargo.toml:6:7}}
 ```
 
-We can now add `use rand;` to the _add_one/src/lib.rs_ file, and building the
-whole workspace by running `cargo build` in the _add_ directory will bring in
-and compile the `rand` crate. We will get one warning because we aren’t
-referring to the `rand` we brought into scope:
+Artık _add_one/src/lib.rs_ dosyasına `use rand;` ekleyebiliriz ve _add_ dizininde `cargo build` komutunu çalıştırarak tüm çalışma alanını derlemek `rand` crate'ini getirip derleyecektir. Kapsama getirdiğimiz `rand`'e başvurmadığımız için bir uyarı alacağız:
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/no-listing-03-workspace-with-external-dependency/add
@@ -258,11 +207,7 @@ warning: `add_one` (lib) generated 1 warning (run `cargo fix --lib -p add_one` t
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.95s
 ```
 
-The top-level _Cargo.lock_ now contains information about the dependency of
-`add_one` on `rand`. However, even though `rand` is used somewhere in the
-workspace, we can’t use it in other crates in the workspace unless we add
-`rand` to their _Cargo.toml_ files as well. For example, if we add `use rand;`
-to the _adder/src/main.rs_ file for the `adder` package, we’ll get an error:
+Üst düzey _Cargo.lock_ artık `add_one`'ün `rand`'e olan bağımlılığı hakkında bilgi içerir. Ancak, `rand` çalışma alanının bir yerinde kullanılsa da, _Cargo.toml_ dosyalarına `rand` eklemedikçe çalışma alanındaki diğer crate'lerde onu kullanamayız. Örneğin, `adder` paketi için _adder/src/main.rs_ dosyasına `use rand;` eklersek bir hata alırız:
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/output-only-03-use-rand/add
@@ -281,33 +226,21 @@ error[E0432]: unresolved import `rand`
   |     ^^^^ no external crate `rand`
 ```
 
-To fix this, edit the _Cargo.toml_ file for the `adder` package and indicate
-that `rand` is a dependency for it as well. Building the `adder` package will
-add `rand` to the list of dependencies for `adder` in _Cargo.lock_, but no
-additional copies of `rand` will be downloaded. Cargo will ensure that every
-crate in every package in the workspace using the `rand` package will use the
-same version as long as they specify compatible versions of `rand`, saving us
-space and ensuring that the crates in the workspace will be compatible with
-each other.
+Bunu düzeltmek için `adder` paketinin _Cargo.toml_ dosyasını düzenleyin ve `rand`'nin de bunun için bir bağımlılık olduğunu belirtin. `adder` paketini derlemek, _Cargo.lock_ içindeki `adder` için bağımlılıklar listesine `rand` ekleyecektir, ancak `rand`'ün ek kopyaları indirilmeyecektir. Cargo, çalışma alanındaki her pakette bulunan ve `rand` paketini kullanan her crate'in, uyumlu `rand` sürümleri belirttikleri sürece aynı sürümü kullanmasını sağlayacaktır; bu da bizden yer tasarrufu sağlar ve çalışma alanındaki crate'lerin birbiriyle uyumlu olmasını garanti eder.
 
-If crates in the workspace specify incompatible versions of the same
-dependency, Cargo will resolve each of them but will still try to resolve as
-few versions as possible.
+Çalışma alanındaki crate'ler aynı bağımlılığın uyumsuz sürümlerini belirtirse, Cargo bunların her birini çözecek, ancak yine de mümkün olduğunca az sürüm çözmeye çalışacaktır.
 
-### Adding a Test to a Workspace
+### Bir Workspace'e Test Ekleme {#adding-a-test-to-a-workspace}
 
-For another enhancement, let’s add a test of the `add_one::add_one` function
-within the `add_one` crate:
+Başka bir geliştirme olarak, `add_one` crate'i içinde `add_one::add_one` fonksiyonuna bir test ekleyelim:
 
-<span class="filename">Filename: add_one/src/lib.rs</span>
+<span class="filename">Dosya adı: add_one/src/lib.rs</span>
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch14-more-about-cargo/no-listing-04-workspace-with-tests/add/add_one/src/lib.rs}}
 ```
 
-Now run `cargo test` in the top-level _add_ directory. Running `cargo test` in
-a workspace structured like this one will run the tests for all the crates in
-the workspace:
+Şimdi üst düzey _add_ dizininde `cargo test` komutunu çalıştırın. Bu gibi yapılandırılmış bir workspace'te `cargo test` çalıştırmak, workspace'teki tüm crate'lerin testlerini çalıştıracaktır:
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/no-listing-04-workspace-with-tests/add
@@ -341,14 +274,9 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-The first section of the output shows that the `it_works` test in the `add_one`
-crate passed. The next section shows that zero tests were found in the `adder`
-crate, and then the last section shows that zero documentation tests were found
-in the `add_one` crate.
+Çıktının ilk bölümü, `add_one` crate'indeki `it_works` testinin geçtiğini gösterir. Sonraki bölüm, `adder` crate'inde sıfır test bulunduğunu, son bölüm ise `add_one` crate'inde sıfır dokümantasyon testi bulunduğunu gösterir.
 
-We can also run tests for one particular crate in a workspace from the
-top-level directory by using the `-p` flag and specifying the name of the crate
-we want to test:
+Ayrıca, test etmek istediğimiz crate'in adını belirterek `-p` flag'ini kullanarak üst düzey dizinden bir workspace'teki belirli bir crate'in testlerini çalıştırabiliriz:
 
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/no-listing-04-workspace-with-tests/add
@@ -373,19 +301,10 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-This output shows `cargo test` only ran the tests for the `add_one` crate and
-didn’t run the `adder` crate tests.
+Bu çıktı, `cargo test` komutunun yalnızca `add_one` crate'inin testlerini çalıştırdığını ve `adder` crate'inin testlerini çalıştırmadığını gösterir.
 
-If you publish the crates in the workspace to
-[crates.io](https://crates.io/)<!-- ignore -->, each crate in the workspace
-will need to be published separately. Like `cargo test`, we can publish a
-particular crate in our workspace by using the `-p` flag and specifying the
-name of the crate we want to publish.
+Workspace'teki crate'leri [crates.io](https://crates.io/)<!-- ignore --> üzerine yayımlarsanız, workspace'teki her crate'in ayrı ayrı yayımlanması gerekecektir. `cargo test` gibi, yayımlamak istediğimiz crate'in adını belirterek `-p` flag'ini kullanarak workspace'imizdeki belirli bir crate'i yayımlayabiliriz.
 
-For additional practice, add an `add_two` crate to this workspace in a similar
-way as the `add_one` crate!
+Ek alıştırma için, `add_one` crate'ine benzer bir şekilde bu workspace'e bir `add_two` crate'i ekleyin!
 
-As your project grows, consider using a workspace: It enables you to work with
-smaller, easier-to-understand components than one big blob of code.
-Furthermore, keeping the crates in a workspace can make coordination between
-crates easier if they are often changed at the same time.
+Projeniz büyüdükçe bir workspace kullanmayı düşünün: Tek bir büyük kod yığını yerine daha küçük, anlaşılması daha kolay bileşenlerle çalışmanızı sağlar. Ayrıca, crate'leri bir workspace içinde tutmak, sıklıkla aynı anda değiştiriliyorlarsa crate'ler arasındaki koordinasyonu kolaylaştırabilir.

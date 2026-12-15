@@ -1,11 +1,3 @@
-# Enums and Pattern Matching
+# Enum'lar ve Örüntü Eşleştirme {#enums-and-pattern-matching}
 
-In this chapter, we’ll look at enumerations, also referred to as _enums_.
-Enums allow you to define a type by enumerating its possible variants. First
-we’ll define and use an enum to show how an enum can encode meaning along with
-data. Next, we’ll explore a particularly useful enum, called `Option`, which
-expresses that a value can be either something or nothing. Then, we’ll look at
-how pattern matching in the `match` expression makes it easy to run different
-code for different values of an enum. Finally, we’ll cover how the `if let`
-construct is another convenient and concise idiom available to handle enums in
-your code.
+Bu bölümde, _enum_ olarak da adlandırılan numaralandırmalara bakacağız. Enum'lar, olası varyantlarını sıralayarak bir tür tanımlamanıza olanak tanır. İlk olarak, bir enum'un anlamı verilerle birlikte nasıl kodlayabileceğini göstermek üzere bir enum tanımlayıp kullanacağız. Ardından, bir değerin ya bir şey ya da hiçbir şey olabileceğini ifade eden ve `Option` adı verilen özellikle yararlı bir enum'u inceleyeceğiz. Sonra, `match` ifadesindeki örüntü eşleştirmenin, bir enum'un farklı değerleri için farklı kod çalıştırmayı nasıl kolaylaştırdığına bakacağız. Son olarak, kodunuzda enum'ları işlemek için kullanılabilen bir başka kullanışlı ve özlü deyim olan `if let` yapısını ele alacağız.

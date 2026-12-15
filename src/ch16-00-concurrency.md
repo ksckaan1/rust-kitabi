@@ -1,49 +1,50 @@
-# Fearless Concurrency
+# Korkusuz Eşzamanlılık {#fearless-concurrency}
 
-Handling concurrent programming safely and efficiently is another of Rust’s
-major goals. _Concurrent programming_, in which different parts of a program
-execute independently, and _parallel programming_, in which different parts of
-a program execute at the same time, are becoming increasingly important as more
-computers take advantage of their multiple processors. Historically,
-programming in these contexts has been difficult and error-prone. Rust hopes to
-change that.
+Eşzamanlı programlamayı güvenli ve verimli bir şekilde ele almak Rust'ın
+önemli hedeflerinden bir diğeridir. Bir programın farklı kısımlarının bağımsız
+olarak yürütüldüğü _eşzamanlı programlama_ ve bir programın farklı
+kısımlarının aynı anda yürütüldüğü _paralel programlama_, daha fazla bilgisayar
+birden çok işlemcisinden yararlandıkça giderek daha önemli hale gelmektedir.
+Tarihsel olarak, bu bağlamlarda programlama yapmak zor ve hataya açık olmuştur.
+Rust bunu değiştirmeyi umuyor.
 
-Initially, the Rust team thought that ensuring memory safety and preventing
-concurrency problems were two separate challenges to be solved with different
-methods. Over time, the team discovered that the ownership and type systems are
-a powerful set of tools to help manage memory safety _and_ concurrency
-problems! By leveraging ownership and type checking, many concurrency errors
-are compile-time errors in Rust rather than runtime errors. Therefore, rather
-than making you spend lots of time trying to reproduce the exact circumstances
-under which a runtime concurrency bug occurs, incorrect code will refuse to
-compile and present an error explaining the problem. As a result, you can fix
-your code while you’re working on it rather than potentially after it has been
-shipped to production. We’ve nicknamed this aspect of Rust _fearless
-concurrency_. Fearless concurrency allows you to write code that is free of
-subtle bugs and is easy to refactor without introducing new bugs.
+Başlangıçta Rust ekibi, bellek güvenliğini sağlamanın ve eşzamanlılık
+sorunlarını önlemenin, farklı yöntemlerle çözülmesi gereken iki ayrı zorluk
+olduğunu düşünüyordu. Zamanla ekip, sahiplik ve tür sistemlerinin bellek
+güvenliğini _ve_ eşzamanlılık sorunlarını yönetmeye yardımcı olacak güçlü bir
+araç kümesi olduğunu keşfetti! Sahiplik ve tür denetiminden yararlanarak,
+birçok eşzamanlılık hatası Rust'ta çalışma zamanı hataları yerine derleme
+zamanı hatalarıdır. Bu nedenle, bir çalışma zamanı eşzamanlılık hatasının
+oluştuğu tam koşulları yeniden üretmeye çalışarak çok zaman harcamanızı
+sağlamak yerine, hatalı kod derlenmeyi reddeder ve sorunu açıklayan bir hata
+sunar. Sonuç olarak, kodunuzu potansiyel olarak production'a gönderildikten
+sonra değil, üzerinde çalışırken düzeltebilirsiniz. Rust'ın bu yönüne _korkusuz
+eşzamanlılık_ adını taktık. Korkusuz eşzamanlılık, ince hatalardan arınmış kod
+yazmanıza ve yeni hatalar eklemeden refactor yapmanıza olanak tanır.
 
-> Note: For simplicity’s sake, we’ll refer to many of the problems as
-> _concurrent_ rather than being more precise by saying _concurrent and/or
-> parallel_. For this chapter, please mentally substitute _concurrent and/or
-> parallel_ whenever we use _concurrent_. In the next chapter, where the
-> distinction matters more, we’ll be more specific.
+> Not: Basitlik adına, birçok sorunu daha kesin bir şekilde _eşzamanlı
+> ve/veya paralel_ demek yerine _eşzamanlı_ olarak adlandıracağız. Bu bölüm
+> boyunca _eşzamanlı_ kullandığımız her yerde lütfen zihninizde _eşzamanlı
+> ve/veya paralel_ yazın. Ayrımın daha çok önem taşıdığı bir sonraki bölümde,
+> daha kesin olacağız.
 
-Many languages are dogmatic about the solutions they offer for handling
-concurrent problems. For example, Erlang has elegant functionality for
-message-passing concurrency but has only obscure ways to share state between
-threads. Supporting only a subset of possible solutions is a reasonable
-strategy for higher-level languages because a higher-level language promises
-benefits from giving up some control to gain abstractions. However, lower-level
-languages are expected to provide the solution with the best performance in any
-given situation and have fewer abstractions over the hardware. Therefore, Rust
-offers a variety of tools for modeling problems in whatever way is appropriate
-for your situation and requirements.
+Birçok dil, eşzamanlı sorunları ele almak için sundukları çözümler konusunda
+dogmatiktir. Örneğin Erlang, mesaj geçirme eşzamanlılığı için zarif işlevselliğe
+sahiptir ancak thread'ler arasında durum paylaşmanın yalnızca belirsiz yolları
+vardır. Olası çözümlerin yalnızca bir alt kümesini desteklemek, yüksek seviyeli
+diller için makul bir stratejidir; çünkü yüksek seviyeli bir dil, soyutlamalar
+kazanmak amacıyla bir miktar denetimi elden bırakmanın getireceği faydaları
+vaat eder. Bununla birlikte, düşük seviyeli dillerden, herhangi bir durumda en
+iyi performansı sunan çözümü sağlamaları ve donanım üzerinde daha az
+soyutlamaya sahip olmaları beklenir. Bu nedenle Rust, sorunları durumunuza ve
+gereksinimlerinize uygun olan herhangi bir şekilde modellemek için çeşitli
+araçlar sunar.
 
-Here are the topics we’ll cover in this chapter:
+Bu bölümde ele alacağımız konular şunlardır:
 
-- How to create threads to run multiple pieces of code at the same time
-- _Message-passing_ concurrency, where channels send messages between threads
-- _Shared-state_ concurrency, where multiple threads have access to some piece
-  of data
-- The `Sync` and `Send` traits, which extend Rust’s concurrency guarantees to
-  user-defined types as well as types provided by the standard library
+- Aynı anda birden çok kod parçasını çalıştırmak için thread'ler nasıl oluşturulur
+- Kanalların thread'ler arasında mesaj gönderdiği _mesaj geçirme_ eşzamanlılığı
+- Birden çok thread'in bir veri parçasına erişebildiği _paylaşılan durum_
+  eşzamanlılığı
+- Rust'ın eşzamanlılık garantilerini, standart kütüphanenin sağladığı türlerin
+  yanı sıra kullanıcı tanımlı türlere de genişleten `Sync` ve `Send` trait'leri

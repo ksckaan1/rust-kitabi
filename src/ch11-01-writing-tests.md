@@ -1,42 +1,26 @@
-## How to Write Tests
+## Test Nasıl Yazılır {#how-to-write-tests}
 
-_Tests_ are Rust functions that verify that the non-test code is functioning in
-the expected manner. The bodies of test functions typically perform these three
-actions:
+_Testler_, test kodu olmayan kodun beklenen şekilde çalıştığını doğrulayan Rust fonksiyonlarıdır. Test fonksiyonlarının gövdeleri tipik olarak şu üç eylemi gerçekleştirir:
 
-- Set up any needed data or state.
-- Run the code you want to test.
-- Assert that the results are what you expect.
+- Gerekli verileri veya durumu hazırlar.
+- Test etmek istediğiniz kodu çalıştırır.
+- Sonuçların beklediğiniz gibi olduğunu doğrular.
 
-Let’s look at the features Rust provides specifically for writing tests that
-take these actions, which include the `test` attribute, a few macros, and the
-`should_panic` attribute.
+Bu eylemleri gerçekleştiren testler yazmak için Rust'ın özellikle sunduğu özelliklere bakalım; bunlar arasında `test` attribute'u, birkaç macro ve `should_panic` attribute'u bulunur.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="the-anatomy-of-a-test-function"></a>
 
-### Structuring Test Functions
+### Test Fonksiyonlarını Yapılandırmak {#structuring-test-functions}
 
-At its simplest, a test in Rust is a function that’s annotated with the `test`
-attribute. Attributes are metadata about pieces of Rust code; one example is
-the `derive` attribute we used with structs in Chapter 5. To change a function
-into a test function, add `#[test]` on the line before `fn`. When you run your
-tests with the `cargo test` command, Rust builds a test runner binary that runs
-the annotated functions and reports on whether each test function passes or
-fails.
+En basit haliyle Rust'ta bir test, `test` attribute'u ile işaretlenmiş bir fonksiyondur. Attribute'lar, Rust kodunun parçaları hakkındaki üst verilerdir; örneklerden biri, 5. Bölümde struct'larla kullandığımız `derive` attribute'udur. Bir fonksiyonu test fonksiyonuna dönüştürmek için `fn` satırının öncesine `#[test]` ekleyin. Testlerinizi `cargo test` komutuyla çalıştırdığınızda Rust, işaretlenmiş fonksiyonları çalıştıran ve her test fonksiyonunun geçip geçmediğini veya başarısız olup olmadığını bildiren bir test runner binary'si derler.
 
-Whenever we make a new library project with Cargo, a test module with a test
-function in it is automatically generated for us. This module gives you a
-template for writing your tests so that you don’t have to look up the exact
-structure and syntax every time you start a new project. You can add as many
-additional test functions and as many test modules as you want!
+Cargo ile yeni bir library projesi oluşturduğumuzda, içinde bir test fonksiyonu bulunan bir test modülü otomatik olarak bizim için oluşturulur. Bu modül, yeni bir projeye her başladığınızda tam yapıyı ve söz dizimini aramak zorunda kalmamanız için size testlerinizi yazabileceğiniz bir şablon sunar. İstediğiniz kadar ek test fonksiyonu ve istediğiniz kadar test modülü ekleyebilirsiniz!
 
-We’ll explore some aspects of how tests work by experimenting with the template
-test before we actually test any code. Then, we’ll write some real-world tests
-that call some code that we’ve written and assert that its behavior is correct.
+Herhangi bir kodu gerçekten test etmeden önce, şablon testi deneyerek testlerin nasıl çalıştığının bazı yönlerini inceleyeceğiz. Ardından, yazdığımız kodu çağıran ve davranışının doğru olduğunu doğrulayan gerçek dünya testleri yazacağız.
 
-Let’s create a new library project called `adder` that will add two numbers:
+İki sayıyı toplayacak `adder` adında yeni bir library projesi oluşturalım:
 
 ```console
 $ cargo new adder --lib
@@ -44,10 +28,9 @@ $ cargo new adder --lib
 $ cd adder
 ```
 
-The contents of the _src/lib.rs_ file in your `adder` library should look like
-Listing 11-1.
+`adder` library'nizdeki _src/lib.rs_ dosyasının içeriği Listing 11-1'deki gibi görünmelidir.
 
-<Listing number="11-1" file-name="src/lib.rs" caption="The code generated automatically by `cargo new`">
+<Listing number="11-1" file-name="src/lib.rs" caption="`cargo new` tarafından otomatik olarak oluşturulan kod">
 
 <!-- manual-regeneration
 cd listings/ch11-writing-automated-tests
@@ -66,24 +49,15 @@ cd ../../..
 
 </Listing>
 
-The file starts with an example `add` function so that we have something to
-test.
+Dosya, test edecek bir şeyimiz olsun diye örnek bir `add` fonksiyonuyla başlar.
 
-For now, let’s focus solely on the `it_works` function. Note the `#[test]`
-annotation: This attribute indicates this is a test function, so the test
-runner knows to treat this function as a test. We might also have non-test
-functions in the `tests` module to help set up common scenarios or perform
-common operations, so we always need to indicate which functions are tests.
+Şimdilik yalnızca `it_works` fonksiyonuna odaklanalım. `#[test]` işaretlemesine dikkat edin: Bu attribute, bunun bir test fonksiyonu olduğunu belirtir, böylece test runner bu fonksiyonu bir test olarak ele alması gerektiğini bilir. Ortak senaryoları hazırlamak veya ortak işlemleri gerçekleştirmek için `tests` modülünde test olmayan fonksiyonlar da bulundurabiliriz, bu yüzden hangi fonksiyonların test olduğunu her zaman belirtmemiz gerekir.
 
-The example function body uses the `assert_eq!` macro to assert that `result`,
-which contains the result of calling `add` with 2 and 2, equals 4. This
-assertion serves as an example of the format for a typical test. Let’s run it
-to see that this test passes.
+Örnek fonksiyon gövdesi, `add` fonksiyonunun 2 ve 2 ile çağrılmasının sonucunu içeren `result` değerinin 4'e eşit olduğunu doğrulamak için `assert_eq!` macro'sunu kullanır. Bu doğrulama, tipik bir testin biçimine örnek teşkil eder. Bu testin geçtiğini görmek için çalıştıralım.
 
-The `cargo test` command runs all tests in our project, as shown in Listing
-11-2.
+`cargo test` komutu, Listing 11-2'de gösterildiği gibi projemizdeki tüm testleri çalıştırır.
 
-<Listing number="11-2" caption="The output from running the automatically generated test">
+<Listing number="11-2" caption="Otomatik olarak oluşturulan testi çalıştırmanın çıktısı">
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/listing-11-01/output.txt}}
@@ -91,57 +65,31 @@ The `cargo test` command runs all tests in our project, as shown in Listing
 
 </Listing>
 
-Cargo compiled and ran the test. We see the line `running 1 test`. The next
-line shows the name of the generated test function, called `tests::it_works`,
-and that the result of running that test is `ok`. The overall summary `test
-result: ok.` means that all the tests passed, and the portion that reads `1
-passed; 0 failed` totals the number of tests that passed or failed.
+Cargo testi derledi ve çalıştırdı. `running 1 test` satırını görüyoruz. Sonraki satır, oluşturulan test fonksiyonunun adını, yani `tests::it_works` adını ve o testin çalıştırılmasının sonucunun `ok` olduğunu gösterir. `test result: ok.` şeklindeki genel özet, tüm testlerin geçtiği anlamına gelir; `1 passed; 0 failed` kısmı ise geçen veya başarısız olan testlerin sayısını toplar.
 
-It’s possible to mark a test as ignored so that it doesn’t run in a particular
-instance; we’ll cover that in the [“Ignoring Tests Unless Specifically
-Requested”][ignoring]<!-- ignore --> section later in this chapter. Because we
-haven’t done that here, the summary shows `0 ignored`. We can also pass an
-argument to the `cargo test` command to run only tests whose name matches a
-string; this is called _filtering_, and we’ll cover it in the [“Running a
-Subset of Tests by Name”][subset]<!-- ignore --> section. Here, we haven’t
-filtered the tests being run, so the end of the summary shows `0 filtered out`.
+Bir testi, belirli bir durumda çalışmaması için ignored olarak işaretlemek mümkündür; bunu bu bölümün ilerleyen kısmında [“Özellikle İstenmedikçe Testleri Yok Saymak”][ignoring]<!-- ignore --> bölümünde ele alacağız. Burada bunu yapmadığımız için özet `0 ignored` gösteriyor. Ayrıca, `cargo test` komutuna yalnızca adı belirli bir string ile eşleşen testleri çalıştırmasını söyleyen bir argüman da geçirebiliriz; buna _filtreleme_ denir ve bunu [“Testlerin Bir Alt Kümesini Ada Göre Çalıştırmak”][subset]<!-- ignore --> bölümünde ele alacağız. Burada çalıştırılan testleri filtrelemedik, dolayısıyla özetin sonu `0 filtered out` gösteriyor.
 
-The `0 measured` statistic is for benchmark tests that measure performance.
-Benchmark tests are, as of this writing, only available in nightly Rust. See
-[the documentation about benchmark tests][bench] to learn more.
+`0 measured` istatistiği, performansı ölçen benchmark testleri içindir. Bu yazının yazıldığı sırada benchmark testleri yalnızca nightly Rust'ta mevcuttur. Daha fazlasını öğrenmek için [benchmark testleri hakkındaki belgelere][bench] bakın.
 
-The next part of the test output starting at `Doc-tests adder` is for the
-results of any documentation tests. We don’t have any documentation tests yet,
-but Rust can compile any code examples that appear in our API documentation.
-This feature helps keep your docs and your code in sync! We’ll discuss how to
-write documentation tests in the [“Documentation Comments as
-Tests”][doc-comments]<!-- ignore --> section of Chapter 14. For now, we’ll
-ignore the `Doc-tests` output.
+`Doc-tests adder` ile başlayan test çıktısının sonraki kısmı, varsa documentation testlerinin sonuçları içindir. Henüz hiç documentation testi yok, ancak Rust, API belgelerimizde görünen herhangi bir kod örneğini derleyebilir. Bu özellik, belgeleriniz ile kodunuzu uyumlu tutmaya yardımcı olur! Documentation testlerinin nasıl yazılacağını 14. Bölümün [“Test Olarak Documentation Yorumları”][doc-comments]<!-- ignore --> bölümünde ele alacağız. Şimdilik `Doc-tests` çıktısını yok sayacağız.
 
-Let’s start to customize the test to our own needs. First, change the name of
-the `it_works` function to a different name, such as `exploration`, like so:
+Testi kendi ihtiyaçlarımıza göre özelleştirmeye başlayalım. Önce, `it_works` fonksiyonunun adını `exploration` gibi farklı bir adla değiştirin:
 
-<span class="filename">Filename: src/lib.rs</span>
+<span class="filename">Dosya adı: src/lib.rs</span>
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-01-changing-test-name/src/lib.rs}}
 ```
 
-Then, run `cargo test` again. The output now shows `exploration` instead of
-`it_works`:
+Ardından `cargo test` komutunu yeniden çalıştırın. Çıktı artık `it_works` yerine `exploration` gösteriyor:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-01-changing-test-name/output.txt}}
 ```
 
-Now we’ll add another test, but this time we’ll make a test that fails! Tests
-fail when something in the test function panics. Each test is run in a new
-thread, and when the main thread sees that a test thread has died, the test is
-marked as failed. In Chapter 9, we talked about how the simplest way to panic
-is to call the `panic!` macro. Enter the new test as a function named
-`another`, so your _src/lib.rs_ file looks like Listing 11-3.
+Şimdi bir test daha ekleyeceğiz, ancak bu sefer başarısız olan bir test yapacağız! Test fonksiyonundaki bir şey panic yaptığında testler başarısız olur. Her test yeni bir thread içinde çalıştırılır ve main thread bir test thread'inin öldüğünü gördüğünde, test başarısız olarak işaretlenir. 9. Bölüm'de, panic yapmanın en basit yolunun `panic!` macro'sunu çağırmak olduğundan bahsetmiştik. Yeni testi `another` adlı bir fonksiyon olarak girin, böylece _src/lib.rs_ dosyanız Listing 11-3 gibi görünür.
 
-<Listing number="11-3" file-name="src/lib.rs" caption="Adding a second test that will fail because we call the `panic!` macro">
+<Listing number="11-3" file-name="src/lib.rs" caption="`panic!` macro'sunu çağırdığımız için başarısız olacak ikinci bir test ekleme">
 
 ```rust,panics,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-03/src/lib.rs}}
@@ -149,10 +97,9 @@ is to call the `panic!` macro. Enter the new test as a function named
 
 </Listing>
 
-Run the tests again using `cargo test`. The output should look like Listing
-11-4, which shows that our `exploration` test passed and `another` failed.
+Testleri `cargo test` kullanarak tekrar çalıştırın. Çıktı, `exploration` testimizin geçtiğini ve `another` testinin başarısız olduğunu gösteren Listing 11-4 gibi görünmelidir.
 
-<Listing number="11-4" caption="Test results when one test passes and one test fails">
+<Listing number="11-4" caption="Bir test geçtiğinde ve bir test başarısız olduğunda test sonuçları">
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/listing-11-03/output.txt}}
@@ -165,41 +112,23 @@ rg panicked listings/ch11-writing-automated-tests/listing-11-03/output.txt
 check the line number of the panic matches the line number in the following paragraph
  -->
 
-Instead of `ok`, the line `test tests::another` shows `FAILED`. Two new
-sections appear between the individual results and the summary: The first
-displays the detailed reason for each test failure. In this case, we get the
-details that `tests::another` failed because it panicked with the message `Make
-this test fail` on line 17 in the _src/lib.rs_ file. The next section lists
-just the names of all the failing tests, which is useful when there are lots of
-tests and lots of detailed failing test output. We can use the name of a
-failing test to run just that test to debug it more easily; we’ll talk more
-about ways to run tests in the [“Controlling How Tests Are
-Run”][controlling-how-tests-are-run]<!-- ignore --> section.
+`ok` yerine, `test tests::another` satırı `FAILED` gösterir. Bireysel sonuçlar ile özet arasında iki yeni bölüm belirir: İlki her test başarısızlığının ayrıntılı nedenini görüntüler. Bu durumda, `tests::another` testinin _src/lib.rs_ dosyasındaki 17. satırda `Make this test fail` mesajıyla panic yaptığı için başarısız olduğu ayrıntılarını alırız. Sonraki bölüm yalnızca tüm başarısız testlerin adlarını listeler; bu, çok sayıda test ve çok sayıda ayrıntılı başarısız test çıktısı olduğunda kullanışlıdır. Daha kolay debug yapmak için yalnızca o testi çalıştırmak üzere başarısız bir testin adını kullanabiliriz; testleri çalıştırma yolları hakkında daha fazlasını [“Testlerin Nasıl Çalıştırılacağının Kontrolü”][controlling-how-tests-are-run]<!-- ignore --> bölümünde konuşacağız.
 
-The summary line displays at the end: Overall, our test result is `FAILED`. We
-had one test pass and one test fail.
+Özet satırı sonda görüntülenir: Genel olarak test sonucumuz `FAILED` şeklindedir. Bir testimiz geçti ve bir testimiz başarısız oldu.
 
-Now that you’ve seen what the test results look like in different scenarios,
-let’s look at some macros other than `panic!` that are useful in tests.
+Farklı senaryolarda test sonuçlarının nasıl göründüğünü gördüğünüze göre, şimdi testlerde faydalı olan `panic!` dışındaki bazı macro'lara bakalım.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="checking-results-with-the-assert-macro"></a>
 
-### Checking Results with `assert!`
+### Sonuçları `assert!` ile Kontrol Etme {#checking-results-with-assert}
 
-The `assert!` macro, provided by the standard library, is useful when you want
-to ensure that some condition in a test evaluates to `true`. We give the
-`assert!` macro an argument that evaluates to a Boolean. If the value is
-`true`, nothing happens and the test passes. If the value is `false`, the
-`assert!` macro calls `panic!` to cause the test to fail. Using the `assert!`
-macro helps us check that our code is functioning in the way we intend.
+Standart kütüphane tarafından sağlanan `assert!` macro'su, bir testteki bir koşulun `true` olarak değerlendirildiğinden emin olmak istediğinizde kullanışlıdır. `assert!` macro'suna Boolean olarak değerlendirilen bir argüman veririz. Değer `true` ise hiçbir şey olmaz ve test geçer. Değer `false` ise `assert!` macro'su `panic!` çağırarak testin başarısız olmasına neden olur. `assert!` macro'sunu kullanmak, kodumuzun amaçladığımız şekilde çalıştığını kontrol etmemize yardımcı olur.
 
-In Chapter 5, Listing 5-15, we used a `Rectangle` struct and a `can_hold`
-method, which are repeated here in Listing 11-5. Let’s put this code in the
-_src/lib.rs_ file, then write some tests for it using the `assert!` macro.
+Bölüm 5'te, Listing 5-15'te bir `Rectangle` struct'ı ve bir `can_hold` metodu kullanmıştık; bunlar burada Listing 11-5'te tekrarlanmaktadır. Bu kodu _src/lib.rs_ dosyasına koyalım, ardından `assert!` macro'sunu kullanarak onun için birkaç test yazalım.
 
-<Listing number="11-5" file-name="src/lib.rs" caption="The `Rectangle` struct and its `can_hold` method from Chapter 5">
+<Listing number="11-5" file-name="src/lib.rs" caption="Bölüm 5'teki `Rectangle` struct'ı ve `can_hold` metodu">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-05/src/lib.rs}}
@@ -207,13 +136,9 @@ _src/lib.rs_ file, then write some tests for it using the `assert!` macro.
 
 </Listing>
 
-The `can_hold` method returns a Boolean, which means it’s a perfect use case
-for the `assert!` macro. In Listing 11-6, we write a test that exercises the
-`can_hold` method by creating a `Rectangle` instance that has a width of 8 and
-a height of 7 and asserting that it can hold another `Rectangle` instance that
-has a width of 5 and a height of 1.
+`can_hold` metodu bir Boolean döndürür; bu da onun `assert!` macro'su için mükemmel bir kullanım durumu olduğu anlamına gelir. Listing 11-6'da, genişliği 8 ve yüksekliği 7 olan bir `Rectangle` örneği oluşturup bunun genişliği 5 ve yüksekliği 1 olan başka bir `Rectangle` örneğini tutabildiğini assert ederek `can_hold` metodunu sınayan bir test yazarız.
 
-<Listing number="11-6" file-name="src/lib.rs" caption="A test for `can_hold` that checks whether a larger rectangle can indeed hold a smaller rectangle">
+<Listing number="11-6" file-name="src/lib.rs" caption="Daha büyük bir dikdörtgenin gerçekten daha küçük bir dikdörtgeni tutup tutamadığını kontrol eden bir `can_hold` testi">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-06/src/lib.rs:here}}
@@ -221,81 +146,53 @@ has a width of 5 and a height of 1.
 
 </Listing>
 
-Note the `use super::*;` line inside the `tests` module. The `tests` module is
-a regular module that follows the usual visibility rules we covered in Chapter
-7 in the [“Paths for Referring to an Item in the Module
-Tree”][paths-for-referring-to-an-item-in-the-module-tree]<!-- ignore -->
-section. Because the `tests` module is an inner module, we need to bring the
-code under test in the outer module into the scope of the inner module. We use
-a glob here, so anything we define in the outer module is available to this
-`tests` module.
+`tests` modülü içindeki `use super::*;` satırına dikkat edin. `tests` modülü, Bölüm 7'de [“Modül Ağacındaki Bir Öğeye Referans Verme Yolları”][paths-for-referring-to-an-item-in-the-module-tree]<!-- ignore --> bölümünde ele aldığımız olağan görünürlük kurallarını izleyen sıradan bir modüldür. `tests` modülü bir iç modül olduğundan, dış modüldeki test edilen kodu iç modülün kapsamına getirmemiz gerekir. Burada bir glob kullanırız; böylece dış modülde tanımladığımız her şey bu `tests` modülü için kullanılabilir olur.
 
-We’ve named our test `larger_can_hold_smaller`, and we’ve created the two
-`Rectangle` instances that we need. Then, we called the `assert!` macro and
-passed it the result of calling `larger.can_hold(&smaller)`. This expression is
-supposed to return `true`, so our test should pass. Let’s find out!
+Testimize `larger_can_hold_smaller` adını verdik ve ihtiyacımız olan iki `Rectangle` örneğini oluşturduk. Ardından `assert!` macro'sunu çağırdık ve ona `larger.can_hold(&smaller)` çağrısının sonucunu verdik. Bu ifadenin `true` döndürmesi beklenir, dolayısıyla testimiz geçmelidir. Bakalım!
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/listing-11-06/output.txt}}
 ```
 
-It does pass! Let’s add another test, this time asserting that a smaller
-rectangle cannot hold a larger rectangle:
+Gerçekten de geçti! Bu kez daha küçük bir dikdörtgenin daha büyük bir dikdörtgeni tutamayacağını assert eden başka bir test daha ekleyelim:
 
-<span class="filename">Filename: src/lib.rs</span>
+<span class="filename">Dosya adı: src/lib.rs</span>
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-02-adding-another-rectangle-test/src/lib.rs:here}}
 ```
 
-Because the correct result of the `can_hold` function in this case is `false`,
-we need to negate that result before we pass it to the `assert!` macro. As a
-result, our test will pass if `can_hold` returns `false`:
+Bu durumda `can_hold` fonksiyonunun doğru sonucu `false` olduğundan, bu sonucu `assert!` macro'suna geçirmeden önce olumsuzlamamız gerekir. Sonuç olarak, `can_hold` `false` döndürürse testimiz geçecektir:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-02-adding-another-rectangle-test/output.txt}}
 ```
 
-Two tests that pass! Now let’s see what happens to our test results when we
-introduce a bug in our code. We’ll change the implementation of the `can_hold`
-method by replacing the greater-than sign (`>`) with a less-than sign (`<`)
-when it compares the widths:
+İki test de geçti! Şimdi kodumuza bir hata eklediğimizde test sonuçlarımızın ne olacağını görelim. Genişlikleri karşılaştırırken büyüktür işaretini (`>`) küçüktür işaretiyle (`<`) değiştirerek `can_hold` metodunun implementasyonunu değiştireceğiz:
 
 ```rust,not_desired_behavior,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-03-introducing-a-bug/src/lib.rs:here}}
 ```
 
-Running the tests now produces the following:
+Testleri şimdi çalıştırmak aşağıdaki sonucu üretir:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-03-introducing-a-bug/output.txt}}
 ```
 
-Our tests caught the bug! Because `larger.width` is `8` and `smaller.width` is
-`5`, the comparison of the widths in `can_hold` now returns `false`: 8 is not
-less than 5.
+Testlerimiz hatayı yakaladı! `larger.width` `8` ve `smaller.width` `5` olduğundan, `can_hold` içindeki genişlik karşılaştırması artık `false` döndürür: 8, 5'ten küçük değildir.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="testing-equality-with-the-assert_eq-and-assert_ne-macros"></a>
 
-### Testing Equality with `assert_eq!` and `assert_ne!`
+### `assert_eq!` ve `assert_ne!` ile Eşitliği Test Etmek {#testing-equality-with-assert_eq-and-assert_ne}
 
-A common way to verify functionality is to test for equality between the result
-of the code under test and the value you expect the code to return. You could
-do this by using the `assert!` macro and passing it an expression using the
-`==` operator. However, this is such a common test that the standard library
-provides a pair of macros—`assert_eq!` and `assert_ne!`—to perform this test
-more conveniently. These macros compare two arguments for equality or
-inequality, respectively. They’ll also print the two values if the assertion
-fails, which makes it easier to see _why_ the test failed; conversely, the
-`assert!` macro only indicates that it got a `false` value for the `==`
-expression, without printing the values that led to the `false` value.
+Bir işlevselliği doğrulamanın yaygın bir yolu, test edilen kodun sonucu ile kodun döndürmesini beklediğiniz değer arasındaki eşitliği test etmektir. Bunu, `assert!` macro'sunu kullanarak ve ona `==` operatörünü içeren bir ifade geçirerek yapabilirsiniz. Ancak bu o kadar yaygın bir testtir ki standart kütüphane, bu testi daha kolay gerçekleştirmek için bir çift macro sağlar: `assert_eq!` ve `assert_ne!`. Bu macro'lar sırasıyla iki argümanı eşitlik veya eşitsizlik açısından karşılaştırır. Ayrıca assertion başarısız olursa iki değeri de yazdırırlar; bu da testin _neden_ başarısız olduğunu görmeyi kolaylaştırır. Buna karşılık `assert!` macro'su yalnızca `==` ifadesi için `false` değeri aldığını belirtir, `false` değerine yol açan değerleri yazdırmaz.
 
-In Listing 11-7, we write a function named `add_two` that adds `2` to its
-parameter, and then we test this function using the `assert_eq!` macro.
+Listing 11-7'de, parametresine `2` ekleyen `add_two` adlı bir fonksiyon yazıyoruz ve ardından bu fonksiyonu `assert_eq!` macro'sunu kullanarak test ediyoruz.
 
-<Listing number="11-7" file-name="src/lib.rs" caption="Testing the function `add_two` using the `assert_eq!` macro">
+<Listing number="11-7" file-name="src/lib.rs" caption="`add_two` fonksiyonunu `assert_eq!` macro'sunu kullanarak test etme">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-07/src/lib.rs}}
@@ -303,143 +200,84 @@ parameter, and then we test this function using the `assert_eq!` macro.
 
 </Listing>
 
-Let’s check that it passes!
+Geçtiğini kontrol edelim!
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/listing-11-07/output.txt}}
 ```
 
-We create a variable named `result` that holds the result of calling
-`add_two(2)`. Then, we pass `result` and `4` as the arguments to the
-`assert_eq!` macro. The output line for this test is `test tests::it_adds_two
-... ok`, and the `ok` text indicates that our test passed!
+`add_two(2)` çağrısının sonucunu tutan `result` adlı bir değişken oluşturuyoruz. Ardından `result` ve `4`'ü `assert_eq!` macro'suna argüman olarak geçiriyoruz. Bu testin çıktı satırı `test tests::it_adds_two ... ok` şeklindedir ve `ok` metni testimizin geçtiğini gösterir!
 
-Let’s introduce a bug into our code to see what `assert_eq!` looks like when it
-fails. Change the implementation of the `add_two` function to instead add `3`:
+`assert_eq!` başarısız olduğunda nasıl göründüğünü görmek için kodumuza bir hata sokalım. `add_two` fonksiyonunun uygulamasını bunun yerine `3` ekleyecek şekilde değiştirin:
 
 ```rust,not_desired_behavior,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-04-bug-in-add-two/src/lib.rs:here}}
 ```
 
-Run the tests again:
+Testleri yeniden çalıştırın:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-04-bug-in-add-two/output.txt}}
 ```
 
-Our test caught the bug! The `tests::it_adds_two` test failed, and the message
-tells us that the assertion that failed was `left == right` and what the `left`
-and `right` values are. This message helps us start debugging: The `left`
-argument, where we had the result of calling `add_two(2)`, was `5`, but the
-`right` argument was `4`. You can imagine that this would be especially helpful
-when we have a lot of tests going on.
+Testimiz hatayı yakaladı! `tests::it_adds_two` testi başarısız oldu ve mesaj, başarısız olan assertion'ın `left == right` olduğunu ve `left` ile `right` değerlerinin ne olduğunu bize söylüyor. Bu mesaj hata ayıklamaya başlamamıza yardımcı olur: `add_two(2)` çağrısının sonucunu tuttuğumuz `left` argümanı `5` idi, ancak `right` argümanı `4` idi. Çok sayıda testin çalıştığı durumlarda bunun özellikle yararlı olacağını hayal edebilirsiniz.
 
-Note that in some languages and test frameworks, the parameters to equality
-assertion functions are called `expected` and `actual`, and the order in which
-we specify the arguments matters. However, in Rust, they’re called `left` and
-`right`, and the order in which we specify the value we expect and the value
-the code produces doesn’t matter. We could write the assertion in this test as
-`assert_eq!(4, result)`, which would result in the same failure message that
-displays `` assertion `left == right` failed ``.
+Bazı dillerde ve test framework'lerinde eşitlik assertion fonksiyonlarının parametrelerine `expected` ve `actual` denir ve argümanları belirtme sırası önemlidir. Ancak Rust'ta bunlara `left` ve `right` denir ve beklediğimiz değer ile kodun ürettiği değeri belirtme sırası önemli değildir. Bu testteki assertion'ı `assert_eq!(4, result)` olarak yazabilirdik; bu da `` assertion `left == right` failed `` şeklinde aynı başarısızlık mesajını üretirdi.
 
-The `assert_ne!` macro will pass if the two values we give it are not equal and
-will fail if they are equal. This macro is most useful for cases when we’re not
-sure what a value _will_ be, but we know what the value definitely _shouldn’t_
-be. For example, if we’re testing a function that is guaranteed to change its
-input in some way, but the way in which the input is changed depends on the day
-of the week that we run our tests, the best thing to assert might be that the
-output of the function is not equal to the input.
+`assert_ne!` macro'su, ona verdiğimiz iki değer eşit değilse geçer ve eşitse başarısız olur. Bu macro, bir değerin _ne olacağından_ emin olmadığımız ancak değerin kesinlikle _ne olmaması gerektiğini_ bildiğimiz durumlarda en yararlıdır. Örneğin, girdisini bir şekilde değiştireceği garanti edilen bir fonksiyonu test ediyorsak ancak girdinin değiştirilme şekli testlerimizi çalıştırdığımız haftanın gününe bağlıysa, assert etmek için en iyi şey fonksiyonun çıktısının girdiye eşit olmadığı olabilir.
 
-Under the surface, the `assert_eq!` and `assert_ne!` macros use the operators
-`==` and `!=`, respectively. When the assertions fail, these macros print their
-arguments using debug formatting, which means the values being compared must
-implement the `PartialEq` and `Debug` traits. All primitive types and most of
-the standard library types implement these traits. For structs and enums that
-you define yourself, you’ll need to implement `PartialEq` to assert equality of
-those types. You’ll also need to implement `Debug` to print the values when the
-assertion fails. Because both traits are derivable traits, as mentioned in
-Listing 5-12 in Chapter 5, this is usually as straightforward as adding the
-`#[derive(PartialEq, Debug)]` annotation to your struct or enum definition. See
-Appendix C, [“Derivable Traits,”][derivable-traits]<!-- ignore --> for more
-details about these and other derivable traits.
+Arka planda `assert_eq!` ve `assert_ne!` macro'ları sırasıyla `==` ve `!=` operatörlerini kullanır. Assertion'lar başarısız olduğunda bu macro'lar argümanlarını debug formatlaması kullanarak yazdırır; bu da karşılaştırılan değerlerin `PartialEq` ve `Debug` trait'lerini implement etmesi gerektiği anlamına gelir. Tüm primitive türler ve standart kütüphane türlerinin çoğu bu trait'leri implement eder. Kendi tanımladığınız struct ve enum'lar için bu türlerin eşitliğini assert etmek üzere `PartialEq` implement etmeniz gerekecektir. Assertion başarısız olduğunda değerleri yazdırmak için `Debug`'ı da implement etmeniz gerekecektir. Her iki trait de Bölüm 5'teki Listing 5-12'de bahsedildiği gibi türetilebilir trait'ler olduğundan, bu genellikle struct veya enum tanımınıza `#[derive(PartialEq, Debug)]` annotation'ını eklemek kadar basittir. Bu ve diğer türetilebilir trait'ler hakkında daha fazla ayrıntı için Ek C, [“Türetilebilir Trait'ler,”][derivable-traits]<!-- ignore --> bölümüne bakın.
 
-### Adding Custom Failure Messages
+### Özel Hata Mesajları Ekleme {#adding-custom-failure-messages}
 
-You can also add a custom message to be printed with the failure message as
-optional arguments to the `assert!`, `assert_eq!`, and `assert_ne!` macros. Any
-arguments specified after the required arguments are passed along to the
-`format!` macro (discussed in [“Concatenating with `+` or
-`format!`”][concatenating]<!--
-ignore --> in Chapter 8), so you can pass a format string that contains `{}`
-placeholders and values to go in those placeholders. Custom messages are useful
-for documenting what an assertion means; when a test fails, you’ll have a better
-idea of what the problem is with the code.
+`assert!`, `assert_eq!` ve `assert_ne!` macro'larına isteğe bağlı argümanlar olarak hata mesajıyla birlikte yazdırılacak özel bir mesaj da ekleyebilirsiniz. Zorunlu argümanlardan sonra belirtilen her argüman `format!` macro'suna (8. Bölüm'deki [“`+` ile Birleştirme ya da `format!`”][concatenating]<!--
+ignore --> kısmında ele alınmıştır) aktarılır; dolayısıyla `{}` yer tutucuları içeren bir format string ve bu yer tutuculara konacak değerleri geçirebilirsiniz. Özel mesajlar, bir assertion'ın ne anlama geldiğini belgelemek için faydalıdır; bir test başarısız olduğunda, kodda sorunun ne olduğuna dair daha iyi bir fikre sahip olursunuz.
 
-For example, let’s say we have a function that greets people by name and we
-want to test that the name we pass into the function appears in the output:
+Örneğin, insanları adlarıyla selamlayan bir fonksiyonumuz olduğunu ve fonksiyona geçirdiğimiz adın çıktıda göründüğünü test etmek istediğimizi varsayalım:
 
-<span class="filename">Filename: src/lib.rs</span>
+<span class="filename">Dosya adı: src/lib.rs</span>
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-05-greeter/src/lib.rs}}
 ```
 
-The requirements for this program haven’t been agreed upon yet, and we’re
-pretty sure the `Hello` text at the beginning of the greeting will change. We
-decided we don’t want to have to update the test when the requirements change,
-so instead of checking for exact equality to the value returned from the
-`greeting` function, we’ll just assert that the output contains the text of the
-input parameter.
+Bu programın gereksinimleri henüz üzerinde anlaşmaya varılmamıştır ve selamlamanın başındaki `Hello` metninin değişeceğinden oldukça eminiz. Gereksinimler değiştiğinde testi güncellemek zorunda kalmamaya karar verdik; bu yüzden `greeting` fonksiyonundan dönen değerle tam eşitliği kontrol etmek yerine, yalnızca çıktının girdi parametresinin metnini içerdiğini doğrulayacağız.
 
-Now let’s introduce a bug into this code by changing `greeting` to exclude
-`name` to see what the default test failure looks like:
+Şimdi varsayılan test hatasının nasıl göründüğünü görmek için `greeting` fonksiyonunu `name`'i hariç tutacak şekilde değiştirerek bu koda bir hata ekleyelim:
 
 ```rust,not_desired_behavior,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-06-greeter-with-bug/src/lib.rs:here}}
 ```
 
-Running this test produces the following:
+Bu testi çalıştırmak aşağıdaki sonucu üretir:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-06-greeter-with-bug/output.txt}}
 ```
 
-This result just indicates that the assertion failed and which line the
-assertion is on. A more useful failure message would print the value from the
-`greeting` function. Let’s add a custom failure message composed of a format
-string with a placeholder filled in with the actual value we got from the
-`greeting` function:
+Bu sonuç yalnızca assertion'ın başarısız olduğunu ve assertion'ın hangi satırda olduğunu gösterir. Daha faydalı bir hata mesajı, `greeting` fonksiyonundan gelen değeri yazdırırdı. `greeting` fonksiyonundan aldığımız gerçek değerle doldurulmuş bir yer tutucu içeren bir format string'ten oluşan özel bir hata mesajı ekleyelim:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-07-custom-failure-message/src/lib.rs:here}}
 ```
 
-Now when we run the test, we’ll get a more informative error message:
+Şimdi testi çalıştırdığımızda daha bilgilendirici bir hata mesajı elde ederiz:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-07-custom-failure-message/output.txt}}
 ```
 
-We can see the value we actually got in the test output, which would help us
-debug what happened instead of what we were expecting to happen.
+Test çıktısında gerçekte elde ettiğimiz değeri görebiliriz; bu da beklediğimiz şeyin yerine ne olduğunu ayıklamamıza yardımcı olur.
 
-### Checking for Panics with `should_panic`
+### `should_panic` ile Panic Kontrolü {#checking-for-panics-with-should_panic}
 
-In addition to checking return values, it’s important to check that our code
-handles error conditions as we expect. For example, consider the `Guess` type
-that we created in Chapter 9, Listing 9-13. Other code that uses `Guess`
-depends on the guarantee that `Guess` instances will contain only values
-between 1 and 100. We can write a test that ensures that attempting to create a
-`Guess` instance with a value outside that range panics.
+Dönüş değerlerini kontrol etmeye ek olarak, kodumuzun hata durumlarını beklediğimiz gibi ele aldığını kontrol etmek de önemlidir. Örneğin, Bölüm 9'da, Listing 9-13'te oluşturduğumuz `Guess` türünü ele alalım. `Guess` kullanan diğer kodlar, `Guess` örneklerinin yalnızca 1 ile 100 arasındaki değerleri içereceği garantisine dayanır. Bu aralığın dışındaki bir değerle bir `Guess` örneği oluşturmaya çalışmanın panic'e yol açmasını sağlayan bir test yazabiliriz.
 
-We do this by adding the attribute `should_panic` to our test function. The
-test passes if the code inside the function panics; the test fails if the code
-inside the function doesn’t panic.
+Bunu, test fonksiyonumuza `should_panic` attribute'unu ekleyerek yaparız. Fonksiyon içindeki kod panic'e yol açarsa test geçer; fonksiyon içindeki kod panic'e yol açmazsa test başarısız olur.
 
-Listing 11-8 shows a test that checks that the error conditions of `Guess::new`
-happen when we expect them to.
+Listing 11-8, `Guess::new` fonksiyonunun hata durumlarının beklediğimizde gerçekleştiğini kontrol eden bir testi gösterir.
 
-<Listing number="11-8" file-name="src/lib.rs" caption="Testing that a condition will cause a `panic!`">
+<Listing number="11-8" file-name="src/lib.rs" caption="Bir koşulun `panic!` tetikleyeceğini test etme">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-08/src/lib.rs}}
@@ -447,41 +285,29 @@ happen when we expect them to.
 
 </Listing>
 
-We place the `#[should_panic]` attribute after the `#[test]` attribute and
-before the test function it applies to. Let’s look at the result when this test
-passes:
+`#[should_panic]` attribute'unu `#[test]` attribute'undan sonra ve uygulandığı test fonksiyonundan önce yerleştiririz. Bu test geçtiğinde sonuca bakalım:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/listing-11-08/output.txt}}
 ```
 
-Looks good! Now let’s introduce a bug in our code by removing the condition
-that the `new` function will panic if the value is greater than 100:
+Güzel görünüyor! Şimdi kodumuza bir hata yerleştirelim; `new` fonksiyonunun değer 100'den büyük olduğunda panic'e yol açacağı koşulu kaldıralım:
 
 ```rust,not_desired_behavior,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-08-guess-with-bug/src/lib.rs:here}}
 ```
 
-When we run the test in Listing 11-8, it will fail:
+Listing 11-8'deki testi çalıştırdığımızda başarısız olacaktır:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-08-guess-with-bug/output.txt}}
 ```
 
-We don’t get a very helpful message in this case, but when we look at the test
-function, we see that it’s annotated with `#[should_panic]`. The failure we got
-means that the code in the test function did not cause a panic.
+Bu durumda çok da yardımcı bir mesaj almıyoruz, ancak test fonksiyonuna baktığımızda `#[should_panic]` ile işaretlendiğini görüyoruz. Aldığımız başarısızlık, test fonksiyonundaki kodun bir panic'e yol açmadığı anlamına gelir.
 
-Tests that use `should_panic` can be imprecise. A `should_panic` test would
-pass even if the test panics for a different reason from the one we were
-expecting. To make `should_panic` tests more precise, we can add an optional
-`expected` parameter to the `should_panic` attribute. The test harness will
-make sure that the failure message contains the provided text. For example,
-consider the modified code for `Guess` in Listing 11-9 where the `new` function
-panics with different messages depending on whether the value is too small or
-too large.
+`should_panic` kullanan testler kesin olmayabilir. Bir `should_panic` testi, beklediğimizden farklı bir nedenle panic'e yol açsa bile geçer. `should_panic` testlerini daha kesin hale getirmek için `should_panic` attribute'una isteğe bağlı bir `expected` parametresi ekleyebiliriz. Test harness, hata mesajının sağlanan metni içerdiğinden emin olacaktır. Örneğin, Listing 11-9'da `Guess` için değiştirilmiş kodu ele alalım; burada `new` fonksiyonu, değerin çok küçük ya da çok büyük olmasına bağlı olarak farklı mesajlarla panic'e yol açar.
 
-<Listing number="11-9" file-name="src/lib.rs" caption="Testing for a `panic!` with a panic message containing a specified substring">
+<Listing number="11-9" file-name="src/lib.rs" caption="Belirli bir alt dizeyi içeren bir panic mesajıyla `panic!` test etme">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-09/src/lib.rs:here}}
@@ -489,63 +315,37 @@ too large.
 
 </Listing>
 
-This test will pass because the value we put in the `should_panic` attribute’s
-`expected` parameter is a substring of the message that the `Guess::new`
-function panics with. We could have specified the entire panic message that we
-expect, which in this case would be `Guess value must be less than or equal to
-100, got 200`. What you choose to specify depends on how much of the panic
-message is unique or dynamic and how precise you want your test to be. In this
-case, a substring of the panic message is enough to ensure that the code in the
-test function executes the `else if value > 100` case.
+Bu test geçecektir çünkü `should_panic` attribute'unun `expected` parametresine koyduğumuz değer, `Guess::new` fonksiyonunun panic'e yol açtığı mesajın bir alt dizesidir. Beklediğimiz panic mesajının tamamını da belirtebilirdik; bu durumda bu mesaj `Guess value must be less than or equal to 100, got 200` olurdu. Neyi belirteceğiniz, panic mesajının ne kadarının benzersiz ya da dinamik olduğuna ve testinizin ne kadar kesin olmasını istediğinize bağlıdır. Bu durumda, panic mesajının bir alt dizesi, test fonksiyonundaki kodun `else if value > 100` durumunu çalıştırdığından emin olmak için yeterlidir.
 
-To see what happens when a `should_panic` test with an `expected` message
-fails, let’s again introduce a bug into our code by swapping the bodies of the
-`if value < 1` and the `else if value > 100` blocks:
+`expected` mesajlı bir `should_panic` testi başarısız olduğunda ne olacağını görmek için, bu kez `if value < 1` ve `else if value > 100` bloklarının gövdelerini değiştirerek kodumuza tekrar bir hata yerleştirelim:
 
 ```rust,ignore,not_desired_behavior
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-09-guess-with-panic-msg-bug/src/lib.rs:here}}
 ```
 
-This time when we run the `should_panic` test, it will fail:
+Bu kez `should_panic` testini çalıştırdığımızda başarısız olacaktır:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-09-guess-with-panic-msg-bug/output.txt}}
 ```
 
-The failure message indicates that this test did indeed panic as we expected,
-but the panic message did not include the expected string `less than or equal
-to 100`. The panic message that we did get in this case was `Guess value must
-be greater than or equal to 1, got 200`. Now we can start figuring out where
-our bug is!
+Başarısızlık mesajı, bu testin gerçekten de beklediğimiz gibi panic'e yol açtığını, ancak panic mesajının beklenen `less than or equal to 100` dizesini içermediğini belirtir. Bu durumda aldığımız panic mesajı `Guess value must be greater than or equal to 1, got 200` idi. Şimdi hatamızın nerede olduğunu bulmaya başlayabiliriz!
 
-### Using `Result<T, E>` in Tests
+### Testlerde `Result<T, E>` Kullanmak {#using-resultt-e-in-tests}
 
-All of our tests so far panic when they fail. We can also write tests that use
-`Result<T, E>`! Here’s the test from Listing 11-1, rewritten to use `Result<T,
-E>` and return an `Err` instead of panicking:
+Şimdiye kadarki tüm testlerimiz başarısız olduklarında panic'liyor. Ayrıca `Result<T, E>` kullanan testler de yazabiliriz! İşte Listing 11-1'deki testin `Result<T, E>` kullanacak ve panic'lemek yerine bir `Err` döndürecek şekilde yeniden yazılmış hali:
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-10-result-in-tests/src/lib.rs:here}}
 ```
 
-The `it_works` function now has the `Result<(), String>` return type. In the
-body of the function, rather than calling the `assert_eq!` macro, we return
-`Ok(())` when the test passes and an `Err` with a `String` inside when the test
-fails.
+`it_works` fonksiyonu artık `Result<(), String>` dönüş türüne sahip. Fonksiyonun gövdesinde `assert_eq!` macro'sunu çağırmak yerine, test geçtiğinde `Ok(())`, test başarısız olduğunda ise içinde bir `String` bulunan bir `Err` döndürüyoruz.
 
-Writing tests so that they return a `Result<T, E>` enables you to use the
-question mark operator in the body of tests, which can be a convenient way to
-write tests that should fail if any operation within them returns an `Err`
-variant.
+Testleri `Result<T, E>` döndürecek şekilde yazmak, testlerin gövdesinde soru işareti operatörünü kullanmanıza olanak tanır; bu da içlerindeki herhangi bir işlem bir `Err` varyantı döndürürse başarısız olması gereken testler yazmanın kullanışlı bir yolu olabilir.
 
-You can’t use the `#[should_panic]` annotation on tests that use `Result<T,
-E>`. To assert that an operation returns an `Err` variant, _don’t_ use the
-question mark operator on the `Result<T, E>` value. Instead, use
-`assert!(value.is_err())`.
+`Result<T, E>` kullanan testlerde `#[should_panic]` annotation'ını kullanamazsınız. Bir işlemin `Err` varyantı döndürdüğünü doğrulamak için `Result<T, E>` değeri üzerinde soru işareti operatörünü _kullanmayın_. Bunun yerine `assert!(value.is_err())` kullanın.
 
-Now that you know several ways to write tests, let’s look at what is happening
-when we run our tests and explore the different options we can use with `cargo
-test`.
+Artık test yazmanın birkaç yolunu bildiğinize göre, testlerimizi çalıştırdığımızda neler olup bittiğine bakalım ve `cargo test` ile kullanabileceğimiz farklı seçenekleri keşfedelim.
 
 [concatenating]: ch08-02-strings.html#concatenating-with--or-format
 [bench]: ../unstable-book/library-features/test.html

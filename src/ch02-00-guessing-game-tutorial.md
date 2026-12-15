@@ -1,33 +1,21 @@
-# Programming a Guessing Game
+# Bir Tahmin Oyunu Programlama {#programming-a-guessing-game}
 
-Let’s jump into Rust by working through a hands-on project together! This
-chapter introduces you to a few common Rust concepts by showing you how to use
-them in a real program. You’ll learn about `let`, `match`, methods, associated
-functions, external crates, and more! In the following chapters, we’ll explore
-these ideas in more detail. In this chapter, you’ll just practice the
-fundamentals.
+Birlikte uygulamalı bir proje üzerinden çalışarak Rust'a hızlı bir giriş yapalım! Bu bölüm, size birkaç yaygın Rust kavramını gerçek bir programda nasıl kullanacağınızı göstererek tanıtır. `let`, `match`, method'lar, ilişkili fonksiyonlar, harici crate'ler ve daha fazlasını öğreneceksiniz! İlerleyen bölümlerde bu fikirleri daha ayrıntılı olarak inceleyeceğiz. Bu bölümde ise yalnızca temelleri pratik edeceksiniz.
 
-We’ll implement a classic beginner programming problem: a guessing game. Here’s
-how it works: The program will generate a random integer between 1 and 100. It
-will then prompt the player to enter a guess. After a guess is entered, the
-program will indicate whether the guess is too low or too high. If the guess is
-correct, the game will print a congratulatory message and exit.
+Klasik bir başlangıç seviyesi programlama problemini uygulayacağız: bir tahmin oyunu. İşleyişi şöyle: Program 1 ile 100 arasında rastgele bir tam sayı üretecek. Ardından oyuncudan bir tahmin girmesini isteyecek. Tahmin girildikten sonra program, tahminin çok düşük mü yoksa çok yüksek mi olduğunu belirtecek. Tahmin doğruysa oyun bir tebrik mesajı yazdırıp çıkacak.
 
-## Setting Up a New Project
+## Yeni Bir Proje Kurma {#setting-up-a-new-project}
 
-To set up a new project, go to the _projects_ directory that you created in
-Chapter 1 and make a new project using Cargo, like so:
+Yeni bir proje kurmak için 1. Bölüm'de oluşturduğunuz _projects_ dizinine gidin ve Cargo ile şu şekilde yeni bir proje oluşturun:
 
 ```console
 $ cargo new guessing_game
 $ cd guessing_game
 ```
 
-The first command, `cargo new`, takes the name of the project (`guessing_game`)
-as the first argument. The second command changes to the new project’s
-directory.
+İlk komut olan `cargo new`, ilk argüman olarak projenin adını (`guessing_game`) alır. İkinci komut yeni projenin dizinine geçer.
 
-Look at the generated _Cargo.toml_ file:
+Oluşturulan _Cargo.toml_ dosyasına bakın:
 
 <!-- manual-regeneration
 cd listings/ch02-guessing-game-tutorial
@@ -38,42 +26,35 @@ cargo run > output.txt 2>&1
 cd ../../..
 -->
 
-<span class="filename">Filename: Cargo.toml</span>
+<span class="filename">Dosya adı: Cargo.toml</span>
 
 ```toml
 {{#include ../listings/ch02-guessing-game-tutorial/no-listing-01-cargo-new/Cargo.toml}}
 ```
 
-As you saw in Chapter 1, `cargo new` generates a “Hello, world!” program for
-you. Check out the _src/main.rs_ file:
+1. Bölüm'de gördüğünüz gibi, `cargo new` sizin için bir “Hello, world!” programı oluşturur. _src/main.rs_ dosyasına göz atın:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/no-listing-01-cargo-new/src/main.rs}}
 ```
 
-Now let’s compile this “Hello, world!” program and run it in the same step
-using the `cargo run` command:
+Şimdi bu “Hello, world!” programını `cargo run` komutunu kullanarak derleyelim ve aynı adımda çalıştıralım:
 
 ```console
 {{#include ../listings/ch02-guessing-game-tutorial/no-listing-01-cargo-new/output.txt}}
 ```
 
-The `run` command comes in handy when you need to rapidly iterate on a project,
-as we’ll do in this game, quickly testing each iteration before moving on to
-the next one.
+`run` komutu, bir proje üzerinde hızlıca iterasyon yapmanız gerektiğinde — bu oyunda yapacağımız gibi, bir sonraki iterasyona geçmeden önce her iterasyonu hızlıca test ederken — oldukça kullanışlıdır.
 
-Reopen the _src/main.rs_ file. You’ll be writing all the code in this file.
+_src/main.rs_ dosyasını yeniden açın. Bu dosyadaki tüm kodu siz yazacaksınız.
 
-## Processing a Guess
+## Bir Tahminin İşlenmesi {#processing-a-guess}
 
-The first part of the guessing game program will ask for user input, process
-that input, and check that the input is in the expected form. To start, we’ll
-allow the player to input a guess. Enter the code in Listing 2-1 into
-_src/main.rs_.
+Tahmin oyunu programının ilk bölümü kullanıcıdan girdi isteyecek, bu girdiyi işleyecek ve girdinin beklenen biçimde olup olmadığını kontrol edecek. Başlamak için, oyuncunun bir tahmin girmesine izin vereceğiz. Listing 2-1'deki kodu _src/main.rs_ dosyasına girin.
 
-<Listing number="2-1" file-name="src/main.rs" caption="Code that gets a guess from the user and prints it">
+<Listing number="2-1" file-name="src/main.rs" caption="Kullanıcıdan bir tahmin alan ve onu yazdıran kod">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-01/src/main.rs:all}}
@@ -81,208 +62,126 @@ _src/main.rs_.
 
 </Listing>
 
-This code contains a lot of information, so let’s go over it line by line. To
-obtain user input and then print the result as output, we need to bring the
-`io` input/output library into scope. The `io` library comes from the standard
-library, known as `std`:
+Bu kod çok fazla bilgi içeriyor, bu yüzden satır satır inceleyelim. Kullanıcı girdisini almak ve ardından sonucu çıktı olarak yazdırmak için `io` girdi/çıktı kütüphanesini kapsama almamız gerekir. `io` kütüphanesi, `std` olarak bilinen standart kütüphaneden gelir:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-01/src/main.rs:io}}
 ```
 
-By default, Rust has a set of items defined in the standard library that it
-brings into the scope of every program. This set is called the _prelude_, and
-you can see everything in it [in the standard library documentation][prelude].
+Varsayılan olarak Rust, her programın kapsamına taşıdığı standart kütüphanede tanımlı bir dizi öğeye sahiptir. Bu kümeye _prelude_ denir ve içindeki her şeyi [standart kütüphane belgelerinde][prelude] görebilirsiniz.
 
-If a type you want to use isn’t in the prelude, you have to bring that type
-into scope explicitly with a `use` statement. Using the `std::io` library
-provides you with a number of useful features, including the ability to accept
-user input.
+Kullanmak istediğiniz bir tür prelude içinde değilse, bu türü `use` ifadesiyle açıkça kapsama almanız gerekir. `std::io` kütüphanesini kullanmak, kullanıcı girdisini kabul etme yeteneği dahil olmak üzere size bir dizi kullanışlı özellik sağlar.
 
-As you saw in Chapter 1, the `main` function is the entry point into the
-program:
+1. Bölüm'de gördüğünüz gibi, `main` fonksiyonu programa giriş noktasıdır:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-01/src/main.rs:main}}
 ```
 
-The `fn` syntax declares a new function; the parentheses, `()`, indicate there
-are no parameters; and the curly bracket, `{`, starts the body of the function.
+`fn` sözdizimi yeni bir fonksiyon tanımlar; parantezler, `()`, parametre olmadığını belirtir; ve süslü parantez, `{`, fonksiyonun gövdesini başlatır.
 
-As you also learned in Chapter 1, `println!` is a macro that prints a string to
-the screen:
+Yine 1. Bölüm'de öğrendiğiniz gibi, `println!` ekrana bir string yazdıran bir macro'dır:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-01/src/main.rs:print}}
 ```
 
-This code is printing a prompt stating what the game is and requesting input
-from the user.
+Bu kod, oyunun ne olduğunu belirten ve kullanıcıdan girdi isteyen bir istem yazdırıyor.
 
-### Storing Values with Variables
+### Değerleri Değişkenlerle Saklamak {#storing-values-with-variables}
 
-Next, we’ll create a _variable_ to store the user input, like this:
+Şimdi, kullanıcı girdisini saklamak için bir _değişken_ oluşturacağız, şöyle:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-01/src/main.rs:string}}
 ```
 
-Now the program is getting interesting! There’s a lot going on in this little
-line. We use the `let` statement to create the variable. Here’s another example:
+Artık program ilginçleşmeye başlıyor! Bu küçük satırda olup biten çok şey var. Değişkeni oluşturmak için `let` ifadesini kullanırız. İşte başka bir örnek:
 
 ```rust,ignore
 let apples = 5;
 ```
 
-This line creates a new variable named `apples` and binds it to the value `5`.
-In Rust, variables are immutable by default, meaning once we give the variable
-a value, the value won’t change. We’ll be discussing this concept in detail in
-the [“Variables and Mutability”][variables-and-mutability]<!-- ignore -->
-section in Chapter 3. To make a variable mutable, we add `mut` before the
-variable name:
+Bu satır, `apples` adında yeni bir değişken oluşturur ve onu `5` değerine bağlar. Rust'ta değişkenler varsayılan olarak değiştirilemezdir; yani bir değişkene bir değer verdiğimizde, bu değer artık değişmez. Bu kavramı 3. Bölüm'deki [“Değişkenler ve Değiştirilebilirlik”][variables-and-mutability]<!-- ignore --> bölümünde ayrıntılı olarak ele alacağız. Bir değişkeni değiştirilebilir yapmak için değişken adının önüne `mut` ekleriz:
 
 ```rust,ignore
-let apples = 5; // immutable
-let mut bananas = 5; // mutable
+let apples = 5; // değiştirilemez
+let mut bananas = 5; // değiştirilebilir
 ```
 
-> Note: The `//` syntax starts a comment that continues until the end of the
-> line. Rust ignores everything in comments. We’ll discuss comments in more
-> detail in [Chapter 3][comments]<!-- ignore -->.
+> Not: `//` sözdizimi, satır sonuna kadar devam eden bir yorum başlatır.
+> Rust yorumlardaki her şeyi yok sayar. Yorumları [Bölüm 3][comments]<!-- ignore --> içinde daha
+> ayrıntılı olarak ele alacağız.
 
-Returning to the guessing game program, you now know that `let mut guess` will
-introduce a mutable variable named `guess`. The equal sign (`=`) tells Rust we
-want to bind something to the variable now. On the right of the equal sign is
-the value that `guess` is bound to, which is the result of calling
-`String::new`, a function that returns a new instance of a `String`.
-[`String`][string]<!-- ignore --> is a string type provided by the standard
-library that is a growable, UTF-8 encoded bit of text.
+Tahmin oyunu programına dönersek, artık `let mut guess` ifadesinin `guess` adında değiştirilebilir bir değişken tanıtacağını biliyorsunuz. Eşittir işareti (`=`) Rust'a şu anda değişkene bir şey bağlamak istediğimizi söyler. Eşittir işaretinin sağında, `guess` öğesinin bağlandığı değer bulunur; bu da, bir `String` türünün yeni bir örneğini döndüren bir fonksiyon olan `String::new` çağrısının sonucudur. [`String`][string]<!-- ignore -->, standart kütüphane tarafından sağlanan, büyüyebilen, UTF-8 kodlamalı bir metin parçası olan bir string türüdür.
 
-The `::` syntax in the `::new` line indicates that `new` is an associated
-function of the `String` type. An _associated function_ is a function that’s
-implemented on a type, in this case `String`. This `new` function creates a
-new, empty string. You’ll find a `new` function on many types because it’s a
-common name for a function that makes a new value of some kind.
+`::new` satırındaki `::` sözdizimi, `new` öğesinin `String` türünün bir associated function'ı olduğunu gösterir. Bir _associated function_, bir tür üzerinde uygulanan bir fonksiyondur; bu durumda `String`. Bu `new` fonksiyonu yeni ve boş bir string oluşturur. Birçok tür üzerinde `new` fonksiyonuna rastlarsınız; çünkü bu, bir türden yeni bir değer oluşturan fonksiyonlar için yaygın bir addır.
 
-In full, the `let mut guess = String::new();` line has created a mutable
-variable that is currently bound to a new, empty instance of a `String`. Whew!
+Tümüyle ele alındığında, `let mut guess = String::new();` satırı, şu anda bir `String` türünün yeni ve boş bir örneğine bağlı olan değiştirilebilir bir değişken oluşturmuştur. Vay canına!
 
-### Receiving User Input
+### Kullanıcı Girdisi Alma {#receiving-user-input}
 
-Recall that we included the input/output functionality from the standard
-library with `use std::io;` on the first line of the program. Now we’ll call
-the `stdin` function from the `io` module, which will allow us to handle user
-input:
+Programın ilk satırında `use std::io;` ile standart kütüphanedeki girdi/çıktı işlevselliğini dahil ettiğimizi hatırlayın. Şimdi, kullanıcı girdisini işlememize olanak tanıyacak olan `io` modülünden `stdin` fonksiyonunu çağıracağız:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-01/src/main.rs:read}}
 ```
 
-If we hadn’t imported the `io` module with `use std::io;` at the beginning of
-the program, we could still use the function by writing this function call as
-`std::io::stdin`. The `stdin` function returns an instance of
-[`std::io::Stdin`][iostdin]<!-- ignore -->, which is a type that represents a
-handle to the standard input for your terminal.
+Programın başında `use std::io;` ile `io` modülünü içe aktarmamış olsaydık, fonksiyonu yine de bu fonksiyon çağrısını `std::io::stdin` şeklinde yazarak kullanabilirdik. `stdin` fonksiyonu, [`std::io::Stdin`][iostdin]<!-- ignore --> örneğini döndürür; bu, terminaliniz için standart girdiye bir handle temsil eden bir türdür.
 
-Next, the line `.read_line(&mut guess)` calls the [`read_line`][read_line]<!--
-ignore --> method on the standard input handle to get input from the user.
-We’re also passing `&mut guess` as the argument to `read_line` to tell it what
-string to store the user input in. The full job of `read_line` is to take
-whatever the user types into standard input and append that into a string
-(without overwriting its contents), so we therefore pass that string as an
-argument. The string argument needs to be mutable so that the method can change
-the string’s content.
+Sırada, `.read_line(&mut guess)` satırı, kullanıcıdan girdi almak için standart girdi handle'ı üzerinde [`read_line`][read_line]<!--
+ignore --> metodunu çağırır. Ayrıca `&mut guess` ifadesini `read_line` metoduna argüman olarak geçiriyoruz; bu da ona kullanıcı girdisinin hangi string'de saklanacağını söyler. `read_line` metodunun tüm görevi, kullanıcının standart girdiye yazdığı her şeyi alıp (içeriğinin üzerine yazmadan) bir string'e eklemektir; bu nedenle söz konusu string'i argüman olarak geçiriyoruz. String argümanının mutable olması gerekir, böylece metot string'in içeriğini değiştirebilir.
 
-The `&` indicates that this argument is a _reference_, which gives you a way to
-let multiple parts of your code access one piece of data without needing to
-copy that data into memory multiple times. References are a complex feature,
-and one of Rust’s major advantages is how safe and easy it is to use
-references. You don’t need to know a lot of those details to finish this
-program. For now, all you need to know is that, like variables, references are
-immutable by default. Hence, you need to write `&mut guess` rather than
-`&guess` to make it mutable. (Chapter 4 will explain references more
-thoroughly.)
+`&`, bu argümanın bir _reference_ olduğunu gösterir; bu da size, kodunuzun birden çok bölümünün o veriyi belleğe birden çok kez kopyalamaya gerek kalmadan tek bir veri parçasına erişmesine izin vermenin bir yolunu sunar. Reference'lar karmaşık bir özelliktir ve Rust'ın en büyük avantajlarından biri, reference'ları kullanmanın ne kadar güvenli ve kolay olmasıdır. Bu programı bitirmek için bu ayrıntıların çoğunu bilmenize gerek yok. Şimdilik bilmeniz gereken tek şey, değişkenler gibi reference'ların da varsayılan olarak immutable olduğudur. Dolayısıyla onu mutable yapmak için `&guess` yerine `&mut guess` yazmanız gerekir. (Bölüm 4, reference'ları daha ayrıntılı olarak açıklayacaktır.)
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="handling-potential-failure-with-the-result-type"></a>
 
-### Handling Potential Failure with `Result`
+### Olası Hatayı `Result` ile Ele Almak {#handling-potential-failure-with-result}
 
-We’re still working on this line of code. We’re now discussing a third line of
-text, but note that it’s still part of a single logical line of code. The next
-part is this method:
+Hâlâ bu kod satırı üzerinde çalışıyoruz. Şimdi metnin üçüncü satırını ele alıyoruz, ancak bunun hâlâ tek bir mantıksal kod satırının parçası olduğunu unutmayın. Sıradaki kısım şu metottur:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-01/src/main.rs:expect}}
 ```
 
-We could have written this code as:
+Bu kodu şu şekilde de yazabilirdik:
 
 ```rust,ignore
 io::stdin().read_line(&mut guess).expect("Failed to read line");
 ```
 
-However, one long line is difficult to read, so it’s best to divide it. It’s
-often wise to introduce a newline and other whitespace to help break up long
-lines when you call a method with the `.method_name()` syntax. Now let’s
-discuss what this line does.
+Ancak tek bir uzun satır okumayı zorlaştırır, bu yüzden onu bölmek en iyisidir. `.method_name()` sözdizimiyle bir metot çağırdığınızda uzun satırları bölmeye yardımcı olmak için yeni satır ve diğer boşlukları eklemek çoğu zaman akıllıca olur. Şimdi bu satırın ne yaptığını tartışalım.
 
-As mentioned earlier, `read_line` puts whatever the user enters into the string
-we pass to it, but it also returns a `Result` value. [`Result`][result]<!--
-ignore --> is an [_enumeration_][enums]<!-- ignore -->, often called an _enum_,
-which is a type that can be in one of multiple possible states. We call each
-possible state a _variant_.
+Daha önce belirtildiği gibi, `read_line` kullanıcının girdiği her şeyi kendisine ilettiğimiz string'e yerleştirir, ancak aynı zamanda bir `Result` değeri döndürür. [`Result`][result]<!--
+ignore --> bir [_enumeration_][enums]<!-- ignore --> olup genellikle _enum_ olarak adlandırılır; bu, birden fazla olası durumdan birinde olabilen bir türdür. Her olası duruma _variant_ deriz.
 
-[Chapter 6][enums]<!-- ignore --> will cover enums in more detail. The purpose
-of these `Result` types is to encode error-handling information.
+[6. Bölüm][enums]<!-- ignore -->, enum'ları daha ayrıntılı ele alacaktır. Bu `Result` türlerinin amacı hata işleme bilgisini kodlamaktır.
 
-`Result`’s variants are `Ok` and `Err`. The `Ok` variant indicates the
-operation was successful, and it contains the successfully generated value.
-The `Err` variant means the operation failed, and it contains information
-about how or why the operation failed.
+`Result` değerinin variant'ları `Ok` ve `Err` şeklindedir. `Ok` variant'ı işlemin başarılı olduğunu belirtir ve başarıyla oluşturulan değeri içerir. `Err` variant'ı ise işlemin başarısız olduğu anlamına gelir ve işlemin nasıl ya da neden başarısız olduğuna dair bilgi içerir.
 
-Values of the `Result` type, like values of any type, have methods defined on
-them. An instance of `Result` has an [`expect` method][expect]<!-- ignore -->
-that you can call. If this instance of `Result` is an `Err` value, `expect`
-will cause the program to crash and display the message that you passed as an
-argument to `expect`. If the `read_line` method returns an `Err`, it would
-likely be the result of an error coming from the underlying operating system.
-If this instance of `Result` is an `Ok` value, `expect` will take the return
-value that `Ok` is holding and return just that value to you so that you can
-use it. In this case, that value is the number of bytes in the user’s input.
+`Result` türünün değerleri, herhangi bir türün değerleri gibi, üzerlerinde tanımlanmış metotlara sahiptir. Bir `Result` örneğinin, çağırabileceğiniz bir [`expect` metodu][expect]<!-- ignore --> vardır. Bu `Result` örneği bir `Err` değeriyse, `expect` programın çökmesine ve `expect` metoduna argüman olarak ilettiğiniz mesajı görüntülemesine neden olur. `read_line` metodu bir `Err` döndürürse, bu büyük olasılıkla alttaki işletim sisteminden gelen bir hatanın sonucu olur. Bu `Result` örneği bir `Ok` değeriyse, `expect`, `Ok` değerinin tuttuğu dönüş değerini alır ve yalnızca o değeri kullanabilmeniz için size döndürür. Bu durumda bu değer, kullanıcının girdisindeki bayt sayısıdır.
 
-If you don’t call `expect`, the program will compile, but you’ll get a warning:
+Eğer `expect` çağırmazsanız, program derlenecek, ancak bir uyarı alacaksınız:
 
 ```console
 {{#include ../listings/ch02-guessing-game-tutorial/no-listing-02-without-expect/output.txt}}
 ```
 
-Rust warns that you haven’t used the `Result` value returned from `read_line`,
-indicating that the program hasn’t handled a possible error.
+Rust, `read_line` tarafından döndürülen `Result` değerini kullanmadığınız konusunda uyarır; bu da programın olası bir hatayı ele almadığını gösterir.
 
-The right way to suppress the warning is to actually write error-handling code,
-but in our case we just want to crash this program when a problem occurs, so we
-can use `expect`. You’ll learn about recovering from errors in [Chapter
-9][recover]<!-- ignore -->.
+Uyarıyı bastırmanın doğru yolu gerçekten hata işleme kodu yazmaktır, ancak bizim durumumuzda bir sorun oluştuğunda bu programı yalnızca çökertmek istiyoruz, bu yüzden `expect` kullanabiliriz. Hatalardan kurtulmayı [9. Bölüm][recover]<!-- ignore -->’de öğreneceksiniz.
 
-### Printing Values with `println!` Placeholders
+### `println!` Yer Tutucularıyla Değer Yazdırma {#printing-values-with-println-placeholders}
 
-Aside from the closing curly bracket, there’s only one more line to discuss in
-the code so far:
+Kapanış süslü parantezi dışında, şimdiye kadarki kodda tartışılacak yalnızca bir satır daha var:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-01/src/main.rs:print_guess}}
 ```
 
-This line prints the string that now contains the user’s input. The `{}` set of
-curly brackets is a placeholder: Think of `{}` as little crab pincers that hold
-a value in place. When printing the value of a variable, the variable name can
-go inside the curly brackets. When printing the result of evaluating an
-expression, place empty curly brackets in the format string, then follow the
-format string with a comma-separated list of expressions to print in each empty
-curly bracket placeholder in the same order. Printing a variable and the result
-of an expression in one call to `println!` would look like this:
+Bu satır, artık kullanıcının girdisini içeren string'i yazdırır. `{}` süslü parantez çifti bir yer tutucudur: `{}` ifadesini, bir değeri yerinde tutan küçük yengeç kıskaçları gibi düşünün. Bir değişkenin değerini yazdırırken değişken adı süslü parantezlerin içine girebilir. Bir ifadenin değerlendirilmesinin sonucunu yazdırırken format string'ine boş süslü parantezler yerleştirin, ardından format string'ini, her boş süslü parantez yer tutucusuna aynı sırayla yazdırılacak virgülle ayrılmış ifadeler listesiyle takip edin. Bir değişkeni ve bir ifadenin sonucunu tek bir `println!` çağrısında yazdırmak şöyle görünür:
 
 ```rust
 let x = 5;
@@ -291,11 +190,11 @@ let y = 10;
 println!("x = {x} and y + 2 = {}", y + 2);
 ```
 
-This code would print `x = 5 and y + 2 = 12`.
+Bu kod `x = 5 and y + 2 = 12` yazdırır.
 
-### Testing the First Part
+### İlk Bölümü Test Etme {#testing-the-first-part}
 
-Let’s test the first part of the guessing game. Run it using `cargo run`:
+Tahmin oyununun ilk bölümünü test edelim. `cargo run` kullanarak çalıştırın:
 
 <!-- manual-regeneration
 cd listings/ch02-guessing-game-tutorial/listing-02-01/
@@ -314,34 +213,20 @@ Please input your guess.
 You guessed: 6
 ```
 
-At this point, the first part of the game is done: We’re getting input from the
-keyboard and then printing it.
+Bu noktada oyunun ilk bölümü tamamlanmış oldu: Klavyeden girdi alıyoruz ve ardından bunu yazdırıyoruz.
 
-## Generating a Secret Number
+## Gizli Bir Sayı Oluşturma {#generating-a-secret-number}
 
-Next, we need to generate a secret number that the user will try to guess. The
-secret number should be different every time so that the game is fun to play
-more than once. We’ll use a random number between 1 and 100 so that the game
-isn’t too difficult. Rust doesn’t yet include random number functionality in
-its standard library. However, the Rust team does provide a [`rand`
-crate][randcrate] with said functionality.
+Sonraki adımda, kullanıcının tahmin etmeye çalışacağı bir gizli sayı oluşturmamız gerekiyor. Gizli sayı her seferinde farklı olmalı ki oyunu bir defadan fazla oynamak keyifli olsun. Oyunun çok zor olmaması için 1 ile 100 arasında rastgele bir sayı kullanacağız. Rust henüz standart kütüphanesinde rastgele sayı işlevselliği içermiyor. Ancak Rust ekibi, söz konusu işlevselliğe sahip bir [`rand` crate][randcrate] sunuyor.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="using-a-crate-to-get-more-functionality"></a>
 
-### Increasing Functionality with a Crate
+### Bir Crate ile İşlevselliği Artırma {#increasing-functionality-with-a-crate}
 
-Remember that a crate is a collection of Rust source code files. The project
-we’ve been building is a binary crate, which is an executable. The `rand` crate
-is a library crate, which contains code that is intended to be used in other
-programs and can’t be executed on its own.
+Bir crate'in Rust kaynak kodu dosyalarından oluşan bir koleksiyon olduğunu hatırlayın. Şu ana kadar oluşturduğumuz proje, çalıştırılabilir bir dosya olan bir binary crate'tir. `rand` crate'i ise, diğer programlarda kullanılmak üzere tasarlanmış kodu içeren ve tek başına çalıştırılamayan bir library crate'tir.
 
-Cargo’s coordination of external crates is where Cargo really shines. Before we
-can write code that uses `rand`, we need to modify the _Cargo.toml_ file to
-include the `rand` crate as a dependency. Open that file now and add the
-following line to the bottom, beneath the `[dependencies]` section header that
-Cargo created for you. Be sure to specify `rand` exactly as we have here, with
-this version number, or the code examples in this tutorial may not work:
+Cargo'nun dış crate'leri koordine etmesi, Cargo'nun gerçekten parladığı yerdir. `rand` kullanan kod yazmadan önce, `rand` crate'ini bağımlılık olarak eklemek için _Cargo.toml_ dosyasını değiştirmemiz gerekir. Şimdi o dosyayı açın ve aşağıdaki satırı, Cargo'nun sizin için oluşturduğu `[dependencies]` bölüm başlığının altına, dosyanın en altına ekleyin. `rand` değerini tam olarak burada gösterdiğimiz gibi, bu sürüm numarasıyla belirttiğinizden emin olun; aksi takdirde bu eğitimdeki kod örnekleri çalışmayabilir:
 
 <!-- When updating the version of `rand` used, also update the version of
 `rand` used in these files so they all match:
@@ -351,30 +236,17 @@ this version number, or the code examples in this tutorial may not work:
 * ch14-03-cargo-workspaces.md
 -->
 
-<span class="filename">Filename: Cargo.toml</span>
+<span class="filename">Dosya adı: Cargo.toml</span>
 
 ```toml
 {{#include ../listings/ch02-guessing-game-tutorial/listing-02-02/Cargo.toml:8:}}
 ```
 
-In the _Cargo.toml_ file, everything that follows a header is part of that
-section that continues until another section starts. In `[dependencies]`, you
-tell Cargo which external crates your project depends on and which versions of
-those crates you require. In this case, we specify the `rand` crate with the
-semantic version specifier `0.10.1`. Cargo understands [Semantic
-Versioning][semver]<!-- ignore --> (sometimes called _SemVer_), which is a
-standard for writing version numbers. The specifier `0.10.1` is actually
-shorthand for `^0.10.1`, which means any version that is at least 0.10.1 but
-below 0.11.0.
+_Cargo.toml_ dosyasında, bir başlıktan sonra gelen her şey, başka bir bölüm başlayana kadar devam eden o bölümün parçasıdır. `[dependencies]` içinde Cargo'ya, projenizin hangi dış crate'lere bağımlı olduğunu ve bu crate'lerin hangi sürümlerine ihtiyaç duyduğunuzu belirtirsiniz. Bu durumda, `rand` crate'ini semantik sürüm belirteci `0.10.1` ile belirtiriz. Cargo, sürüm numaralarını yazmak için bir standart olan [Semantic Versioning][semver]<!-- ignore --> (bazen _SemVer_ olarak adlandırılır) anlayışına sahiptir. `0.10.1` belirteci aslında `^0.10.1` için kısaltmadır; bu da en az 0.10.1 olan ancak 0.11.0'ın altında kalan herhangi bir sürüm anlamına gelir.
 
-Cargo considers these versions to have public APIs compatible with version
-0.10.1, and this specification ensures that you’ll get the latest patch release
-that will still compile with the code in this chapter. Any version 0.11.0 or
-greater is not guaranteed to have the same API as what the following examples
-use.
+Cargo bu sürümleri 0.10.1 sürümüyle uyumlu genel API'lere sahip olarak değerlendirir ve bu belirtim, bu bölümdeki kodla hâlâ derlenecek en son yama sürümünü almanızı sağlar. 0.11.0 veya daha yüksek herhangi bir sürümün, aşağıdaki örneklerin kullandığı API ile aynı API'ye sahip olacağı garanti edilmez.
 
-Now, without changing any of the code, let’s build the project, as shown in
-Listing 2-2.
+Şimdi, kodun hiçbirini değiştirmeden, Listing 2-2'de gösterildiği gibi projeyi derleyelim.
 
 <!-- manual-regeneration
 cd listings/ch02-guessing-game-tutorial/listing-02-02/
@@ -382,7 +254,7 @@ rm Cargo.lock
 cargo clean
 cargo build -->
 
-<Listing number="2-2" caption="The output from running `cargo build` after adding the `rand` crate as a dependency">
+<Listing number="2-2" caption="`rand` crate'ini bağımlılık olarak ekledikten sonra `cargo build` çalıştırmanın çıktısı">
 
 ```console
 $ cargo build
@@ -404,30 +276,15 @@ $ cargo build
 
 </Listing>
 
-You may see different version numbers (but they will all be compatible with the
-code, thanks to SemVer!) and different lines (depending on the operating
-system), and the lines may be in a different order.
+Farklı sürüm numaraları (ancak SemVer sayesinde hepsi kodla uyumlu olacaktır!) ve farklı satırlar (işletim sistemine bağlı olarak) görebilirsiniz; satırlar farklı bir sırada da olabilir.
 
-When we include an external dependency, Cargo fetches the latest versions of
-everything that dependency needs from the _registry_, which is a copy of data
-from [Crates.io][cratesio]. Crates.io is where people in the Rust ecosystem
-post their open source Rust projects for others to use.
+Bir dış bağımlılık eklediğimizde Cargo, o bağımlılığın ihtiyaç duyduğu her şeyin en son sürümlerini, [Crates.io][cratesio] verilerinin bir kopyası olan _registry_'den alır. Crates.io, Rust ekosistemindeki insanların açık kaynak Rust projelerini başkalarının kullanımına sunduğu yerdir.
 
-After updating the registry, Cargo checks the `[dependencies]` section and
-downloads any crates listed that aren’t already downloaded. In this case,
-although we only listed `rand` as a dependency, Cargo also grabbed other crates
-that `rand` depends on to work. After downloading the crates, Rust compiles
-them and then compiles the project with the dependencies available.
+Registry'yi güncelledikten sonra Cargo, `[dependencies]` bölümünü kontrol eder ve listelenen crate'lerden henüz indirilmemiş olanları indirir. Bu durumda, yalnızca `rand` bağımlılığını listelemiş olsak da Cargo, `rand` çalışması için bağımlı olduğu diğer crate'leri de aldı. Crate'leri indirdikten sonra Rust bunları derler ve ardından bağımlılıklar kullanılabilir durumdayken projeyi derler.
 
-If you immediately run `cargo build` again without making any changes, you
-won’t get any output aside from the `Finished` line. Cargo knows it has already
-downloaded and compiled the dependencies, and you haven’t changed anything
-about them in your _Cargo.toml_ file. Cargo also knows that you haven’t changed
-anything about your code, so it doesn’t recompile that either. With nothing to
-do, it simply exits.
+Hiçbir değişiklik yapmadan hemen `cargo build` komutunu tekrar çalıştırırsanız, `Finished` satırı dışında herhangi bir çıktı almazsınız. Cargo bağımlılıkları zaten indirdiğini ve derlediğini bilir; siz de _Cargo.toml_ dosyanızda bunlarla ilgili hiçbir şeyi değiştirmediniz. Cargo ayrıca kodunuzda da hiçbir şeyi değiştirmediğinizi bilir, bu yüzden onu da yeniden derlemez. Yapacak bir şey olmadığında basitçe çıkar.
 
-If you open the _src/main.rs_ file, make a trivial change, and then save it and
-build again, you’ll only see two lines of output:
+Eğer _src/main.rs_ dosyasını açıp önemsiz bir değişiklik yapar, sonra kaydedip yeniden derlerseniz, yalnızca iki satırlık çıktı görürsünüz:
 
 <!-- manual-regeneration
 cd listings/ch02-guessing-game-tutorial/listing-02-02/
@@ -440,43 +297,20 @@ $ cargo build
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
 ```
 
-These lines show that Cargo only updates the build with your tiny change to the
-_src/main.rs_ file. Your dependencies haven’t changed, so Cargo knows it can
-reuse what it has already downloaded and compiled for those.
+Bu satırlar, Cargo'nun derlemeyi yalnızca _src/main.rs_ dosyanızdaki küçük değişikliğinizle güncellediğini gösterir. Bağımlılıklarınız değişmedi, bu yüzden Cargo bunlar için zaten indirip derlediklerini yeniden kullanabileceğini bilir.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="ensuring-reproducible-builds-with-the-cargo-lock-file"></a>
 
-#### Ensuring Reproducible Builds
+#### Yeniden Üretilebilir Derlemeleri Sağlamak {#ensuring-reproducible-builds}
 
-Cargo has a mechanism that ensures that you can rebuild the same artifact every
-time you or anyone else builds your code: Cargo will use only the versions of
-the dependencies you specified until you indicate otherwise. For example, say
-that next week version 0.10.2 of the `rand` crate comes out, and that version
-contains an important bug fix, but it also contains a regression that will
-break your code. To handle this, Rust creates the _Cargo.lock_ file the first
-time you run `cargo build`, so we now have this in the _guessing_game_
-directory.
+Cargo, siz ya da bir başkası kodunuzu her derlediğinde aynı artefaktı yeniden oluşturabilmenizi sağlayan bir mekanizmaya sahiptir: Cargo, siz aksini belirtmedikçe yalnızca belirttiğiniz bağımlılık sürümlerini kullanır. Örneğin, gelecek hafta `rand` crate'inin 0.10.2 sürümünün yayımlandığını ve bu sürümün önemli bir hata düzeltmesi içerdiğini, ancak aynı zamanda kodunuzu bozacak bir regresyon da içerdiğini varsayalım. Bununla başa çıkmak için Rust, `cargo build` komutunu ilk kez çalıştırdığınızda _Cargo.lock_ dosyasını oluşturur; dolayısıyla artık _guessing_game_ dizininde bu dosya bulunmaktadır.
 
-When you build a project for the first time, Cargo figures out all the versions
-of the dependencies that fit the criteria and then writes them to the
-_Cargo.lock_ file. When you build your project in the future, Cargo will see
-that the _Cargo.lock_ file exists and will use the versions specified there
-rather than doing all the work of figuring out versions again. This lets you
-have a reproducible build automatically. In other words, your project will
-remain at 0.10.1 until you explicitly upgrade, thanks to the _Cargo.lock_ file.
-Because the _Cargo.lock_ file is important for reproducible builds, it’s often
-checked into source control with the rest of the code in your project.
+Bir projeyi ilk kez derlediğinizde Cargo, ölçütlere uyan tüm bağımlılık sürümlerini belirler ve bunları _Cargo.lock_ dosyasına yazar. Projenizi gelecekte derlediğinizde Cargo, _Cargo.lock_ dosyasının var olduğunu görür ve sürümleri yeniden belirleme işinin tamamını yapmak yerine orada belirtilen sürümleri kullanır. Bu, otomatik olarak yeniden üretilebilir bir derlemeye sahip olmanızı sağlar. Başka bir deyişle, _Cargo.lock_ dosyası sayesinde açıkça yükseltme yapmadığınız sürece projeniz 0.10.1'de kalır. _Cargo.lock_ dosyası yeniden üretilebilir derlemeler için önemli olduğundan, genellikle projenizdeki kodun geri kalanıyla birlikte sürüm kontrolüne kaydedilir.
 
-#### Updating a Crate to Get a New Version
+#### Yeni Bir Sürüm Almak İçin Bir Crate'i Güncellemek {#updating-a-crate-to-get-a-new-version}
 
-When you _do_ want to update a crate, Cargo provides the command `update`,
-which will ignore the _Cargo.lock_ file and figure out all the latest versions
-that fit your specifications in _Cargo.toml_. Cargo will then write those
-versions to the _Cargo.lock_ file. Otherwise, by default, Cargo will only look
-for versions greater than 0.10.1 and less than 0.11.0. If the `rand` crate has
-released the two new versions 0.10.2 and 0.999.0, you would see the following if
-you ran `cargo update`:
+Bir crate'i güncellemeyi _gerçekten_ istediğinizde, Cargo `update` komutunu sağlar; bu komut _Cargo.lock_ dosyasını yok sayar ve _Cargo.toml_ içindeki belirtimlerinize uyan tüm en son sürümleri bulur. Cargo ardından bu sürümleri _Cargo.lock_ dosyasına yazar. Aksi halde, varsayılan olarak Cargo yalnızca 0.10.1'den büyük ve 0.11.0'dan küçük sürümleri arar. `rand` crate'i 0.10.2 ve 0.999.0 olmak üzere iki yeni sürüm yayımlamış olsaydı, `cargo update` komutunu çalıştırdığınızda aşağıdakini görürdünüz:
 
 <!-- manual-regeneration
 cd listings/ch02-guessing-game-tutorial/listing-02-02/
@@ -491,34 +325,22 @@ $ cargo update
     Updating rand v0.10.1 -> v0.10.2 (available: v0.999.0)
 ```
 
-Cargo ignores the 0.999.0 release. At this point, you would also notice a
-change in your _Cargo.lock_ file noting that the version of the `rand` crate
-you are now using is 0.10.2. To use `rand` version 0.999.0 or any version in the
-0.999._x_ series, you’d have to update the _Cargo.toml_ file to look like this
-instead (don’t actually make this change because the following examples assume
-you’re using `rand` 0.10):
+Cargo 0.999.0 sürümünü yok sayar. Bu noktada, _Cargo.lock_ dosyanızda artık kullanmakta olduğunuz `rand` crate'inin sürümünün 0.10.2 olduğunu belirten bir değişiklik de fark edeceksiniz. `rand` sürümü 0.999.0'ı veya 0.999._x_ serisindeki herhangi bir sürümü kullanmak için _Cargo.toml_ dosyasını bunun yerine aşağıdaki gibi görünecek şekilde güncellemeniz gerekir (bu değişikliği gerçekte yapmayın, çünkü aşağıdaki örnekler `rand` 0.10 kullandığınızı varsayar):
 
 ```toml
 [dependencies]
 rand = "0.999.0"
 ```
 
-The next time you run `cargo build`, Cargo will update the registry of crates
-available and reevaluate your `rand` requirements according to the new version
-you have specified.
+`cargo build` komutunu bir sonraki çalıştırışınızda, Cargo kullanılabilir crate'lerin kayıt dizinini güncelleyecek ve `rand` gereksinimlerinizi belirttiğiniz yeni sürüme göre yeniden değerlendirecektir.
 
-There’s a lot more to say about [Cargo][doccargo]<!-- ignore --> and [its
-ecosystem][doccratesio]<!-- ignore -->, which we’ll discuss in Chapter 14, but
-for now, that’s all you need to know. Cargo makes it very easy to reuse
-libraries, so Rustaceans are able to write smaller projects that are assembled
-from a number of packages.
+[Cargo][doccargo]<!-- ignore --> ve [ekosistemi][doccratesio]<!-- ignore --> hakkında söylenecek çok daha fazla şey var; bunları 14. Bölüm'de ele alacağız, ancak şimdilik bilmeniz gereken her şey bu kadar. Cargo, kütüphaneleri yeniden kullanmayı çok kolaylaştırır; bu sayede Rustacean'lar bir dizi paketten bir araya getirilmiş daha küçük projeler yazabilir.
 
-### Generating a Random Number
+### Rastgele Bir Sayı Üretme {#generating-a-random-number}
 
-Let’s start using `rand` to generate a number to guess. The next step is to
-update _src/main.rs_, as shown in Listing 2-3.
+Tahmin etmek için bir sayı üretmek amacıyla `rand` kullanmaya başlayalım. Sonraki adım, Listing 2-3'te gösterildiği gibi _src/main.rs_ dosyasını güncellemektir.
 
-<Listing number="2-3" file-name="src/main.rs" caption="Adding code to generate a random number">
+<Listing number="2-3" file-name="src/main.rs" caption="Rastgele bir sayı üretmek için kod ekleme">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-03/src/main.rs:all}}
@@ -526,36 +348,16 @@ update _src/main.rs_, as shown in Listing 2-3.
 
 </Listing>
 
-First, we add the line `use rand::prelude::*;`. The `prelude` module contains
-the most commonly used parts of the `rand` crate, and `use` makes those items
-available in our program's scope.
+İlk olarak `use rand::prelude::*;` satırını ekliyoruz. `prelude` modülü, `rand` crate'inin en yaygın kullanılan kısımlarını içerir ve `use` bu öğeleri programımızın kapsamında kullanılabilir hale getirir.
 
-Next, we’re adding two lines in the middle. In the first line, we call the
-`rand::rng` function that gives us the particular random number generator we’re
-going to use: one that is local to the current thread of execution and is
-seeded by the operating system. Then, we call the `random_range` method on the
-random number generator. This method is defined by the `RngExt` trait that is
-part of the `rand::prelude` module that we brought into scope with the `use
-rand::prelude::*;` statement. The `random_range` method takes a range
-expression as an argument and generates a random number in the range. The kind
-of range expression we’re using here takes the form `start..=end` and is
-inclusive on the lower and upper bounds, so we need to specify `1..=100` to
-request a number between 1 and 100.
+Ardından ortaya iki satır ekliyoruz. İlk satırda, kullanacağımız belirli rastgele sayı üreticisini bize veren `rand::rng` fonksiyonunu çağırıyoruz: bu üretici, çalıştırmanın geçerli thread'ine yereldir ve işletim sistemi tarafından seed edilir. Sonra, rastgele sayı üreticisi üzerinde `random_range` metodunu çağırıyoruz. Bu metot, `use
+rand::prelude::*;` ifadesiyle kapsamımıza getirdiğimiz `rand::prelude` modülünün bir parçası olan `RngExt` trait'i tarafından tanımlanır. `random_range` metodu bir argüman olarak aralık ifadesi alır ve bu aralıkta rastgele bir sayı üretir. Burada kullandığımız aralık ifadesi `start..=end` biçimindedir ve alt ve üst sınırları dahil eder; bu nedenle 1 ile 100 arasında bir sayı istemek için `1..=100` belirtmemiz gerekir.
 
-> Note: You won’t just know what to bring into scope and which methods and
-> functions to call from a crate, so each crate has documentation with
-> instructions for using it. Another neat feature of Cargo is that running the
-> `cargo doc --open` command will build documentation provided by all your
-> dependencies locally and open it in your browser. If you’re interested in
-> other functionality in the `rand` crate, for example, run `cargo doc --open`
-> and click `rand` in the sidebar on the left.
+> Not: Bir crate'ten kapsamınıza neleri getireceğinizi ve hangi metotları ve fonksiyonları çağıracağınızı kendiliğinizden bilemezsiniz; bu yüzden her crate, kullanımına ilişkin talimatlar içeren bir dokümantasyona sahiptir. Cargo'nun bir başka güzel özelliği de `cargo doc --open` komutunu çalıştırmanın, tüm bağımlılıklarınızın sağladığı dokümantasyonu yerel olarak oluşturup tarayıcınızda açmasıdır. Örneğin `rand` crate'indeki diğer işlevlerle ilgileniyorsanız `cargo doc --open` komutunu çalıştırın ve soldaki kenar çubuğunda `rand` seçeneğine tıklayın.
 
-The second new line prints the secret number. This is useful while we’re
-developing the program to be able to test it, but we’ll delete it from the
-final version. It’s not much of a game if the program prints the answer as soon
-as it starts!
+İkinci yeni satır gizli sayıyı yazdırır. Programı geliştirirken test edebilmek için bu yararlıdır, ancak bunu son sürümden sileceğiz. Program başlar başlamaz yanıtı yazdırırsa bu pek de bir oyun sayılmaz!
 
-Try running the program a few times:
+Programı birkaç kez çalıştırmayı deneyin:
 
 <!-- manual-regeneration
 cd listings/ch02-guessing-game-tutorial/listing-02-03/
@@ -586,19 +388,13 @@ Please input your guess.
 You guessed: 5
 ```
 
-You should get different random numbers, and they should all be numbers between
-1 and 100. If you get warnings, they are safe to ignore. If you get errors,
-please check that you have `rand = "0.10.1"` in your *Cargo.toml* as future
-versions of `rand` may have a different API, but any version in the `0.10`
-series should work with the code in this chapter.
+Farklı rastgele sayılar almalısınız ve bunların hepsi 1 ile 100 arasında sayılar olmalıdır. Uyarılar alırsanız bunları yok sayabilirsiniz. Hatalar alırsanız lütfen *Cargo.toml* dosyanızda `rand = "0.10.1"` bulunduğundan emin olun; çünkü `rand` öğesinin gelecekteki sürümleri farklı bir API'ye sahip olabilir, ancak `0.10` serisindeki herhangi bir sürüm bu bölümdeki kodla çalışmalıdır.
 
-## Comparing the Guess to the Secret Number
+## Tahmini Gizli Sayı ile Karşılaştırma {#comparing-the-guess-to-the-secret-number}
 
-Now that we have user input and a random number, we can compare them. That step
-is shown in Listing 2-4. Note that this code won’t compile just yet, as we will
-explain.
+Artık kullanıcı girdisine ve rastgele bir sayıya sahip olduğumuza göre bunları karşılaştırabiliriz. Bu adım Listing 2-4'te gösterilmektedir. Açıklayacağımız gibi, bu kodun henüz derlenmeyeceğini unutmayın.
 
-<Listing number="2-4" file-name="src/main.rs" caption="Handling the possible return values of comparing two numbers">
+<Listing number="2-4" file-name="src/main.rs" caption="İki sayıyı karşılaştırmanın olası dönüş değerlerini ele alma">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-04/src/main.rs:here}}
@@ -606,44 +402,17 @@ explain.
 
 </Listing>
 
-First, we add another `use` statement, bringing a type called
-`std::cmp::Ordering` into scope from the standard library. The `Ordering` type
-is another enum and has the variants `Less`, `Greater`, and `Equal`. These are
-the three outcomes that are possible when you compare two values.
+Önce, standart kütüphaneden `std::cmp::Ordering` adlı bir türü kapsama getiren bir `use` ifadesi daha ekliyoruz. `Ordering` türü başka bir enum'dır ve `Less`, `Greater` ve `Equal` varyantlarına sahiptir. Bunlar, iki değeri karşılaştırdığınızda mümkün olan üç sonuçtur.
 
-Then, we add five new lines at the bottom that use the `Ordering` type. The
-`cmp` method compares two values and can be called on anything that can be
-compared. It takes a reference to whatever you want to compare with: Here, it’s
-comparing `guess` to `secret_number`. Then, it returns a variant of the
-`Ordering` enum we brought into scope with the `use` statement. We use a
-[`match`][match]<!-- ignore --> expression to decide what to do next based on
-which variant of `Ordering` was returned from the call to `cmp` with the values
-in `guess` and `secret_number`.
+Ardından, en alta `Ordering` türünü kullanan beş yeni satır ekliyoruz. `cmp` metodu iki değeri karşılaştırır ve karşılaştırılabilen her şey üzerinde çağrılabilir. Karşılaştırmak istediğiniz şeye bir reference alır: Burada `guess` değerini `secret_number` ile karşılaştırıyor. Ardından, `use` ifadesiyle kapsama getirdiğimiz `Ordering` enum'unun bir varyantını döndürür. Hangi `Ordering` varyantının, `guess` ve `secret_number` değerleriyle `cmp` çağrısından döndüğüne bağlı olarak sırada ne yapacağımıza karar vermek için bir [`match`][match]<!-- ignore --> ifadesi kullanıyoruz.
 
-A `match` expression is made up of _arms_. An arm consists of a _pattern_ to
-match against, and the code that should be run if the value given to `match`
-fits that arm’s pattern. Rust takes the value given to `match` and looks
-through each arm’s pattern in turn. Patterns and the `match` construct are
-powerful Rust features: They let you express a variety of situations your code
-might encounter, and they make sure you handle them all. These features will be
-covered in detail in Chapter 6 and Chapter 19, respectively.
+Bir `match` ifadesi _kollardan_ oluşur. Bir kol, eşleştirilecek bir _pattern_ ile `match` ifadesine verilen değer o kolun pattern'ine uyuyorsa çalıştırılması gereken koddan oluşur. Rust, `match` ifadesine verilen değeri alır ve sırayla her kolun pattern'ine bakar. Pattern'ler ve `match` yapısı güçlü Rust özellikleridir: Kodunuzun karşılaşabileceği çeşitli durumları ifade etmenize olanak tanır ve hepsini ele aldığınızdan emin olurlar. Bu özellikler sırasıyla Bölüm 6 ve Bölüm 19'da ayrıntılı olarak ele alınacaktır.
 
-Let’s walk through an example with the `match` expression we use here. Say that
-the user has guessed 50 and the randomly generated secret number this time is
-38.
+Burada kullandığımız `match` ifadesiyle bir örneği adım adım inceleyelim. Diyelim ki kullanıcı 50 tahmin etti ve bu sefer rastgele oluşturulan gizli sayı 38.
 
-When the code compares 50 to 38, the `cmp` method will return
-`Ordering::Greater` because 50 is greater than 38. The `match` expression gets
-the `Ordering::Greater` value and starts checking each arm’s pattern. It looks
-at the first arm’s pattern, `Ordering::Less`, and sees that the value
-`Ordering::Greater` does not match `Ordering::Less`, so it ignores the code in
-that arm and moves to the next arm. The next arm’s pattern is
-`Ordering::Greater`, which _does_ match `Ordering::Greater`! The associated
-code in that arm will execute and print `Too big!` to the screen. The `match`
-expression ends after the first successful match, so it won’t look at the last
-arm in this scenario.
+Kod 50 ile 38'i karşılaştırdığında, `cmp` metodu `Ordering::Greater` döndürecektir çünkü 50, 38'den büyüktür. `match` ifadesi `Ordering::Greater` değerini alır ve her kolun pattern'ini kontrol etmeye başlar. İlk kolun pattern'ine, yani `Ordering::Less` ifadesine bakar ve `Ordering::Greater` değerinin `Ordering::Less` ile eşleşmediğini görür; bu nedenle o koldaki kodu yok sayar ve bir sonraki kola geçer. Bir sonraki kolun pattern'i `Ordering::Greater` olur ve `Ordering::Greater` ile _eşleşir_! O koldaki ilişkili kod çalışacak ve ekrana `Too big!` yazdıracaktır. `match` ifadesi ilk başarılı eşleşmeden sonra sona erer, dolayısıyla bu senaryoda son kola bakmaz.
 
-However, the code in Listing 2-4 won’t compile yet. Let’s try it:
+Ancak Listing 2-4'teki kod henüz derlenmeyecektir. Deneyelim:
 
 <!--
 The error numbers in this output should be that of the code **WITHOUT** the
@@ -654,80 +423,33 @@ anchor or snip comments
 {{#include ../listings/ch02-guessing-game-tutorial/listing-02-04/output.txt}}
 ```
 
-The core of the error states that there are _mismatched types_. Rust has a
-strong, static type system. However, it also has type inference. When we wrote
-`let mut guess = String::new()`, Rust was able to infer that `guess` should be
-a `String` and didn’t make us write the type. The `secret_number`, on the other
-hand, is a number type. A few of Rust’s number types can have a value between 1
-and 100: `i32`, a 32-bit number; `u32`, an unsigned 32-bit number; `i64`, a
-64-bit number; as well as others. Unless otherwise specified, Rust defaults to
-an `i32`, which is the type of `secret_number` unless you add type information
-elsewhere that would cause Rust to infer a different numerical type. The reason
-for the error is that Rust cannot compare a string and a number type.
+Hatanın özü, _mismatched types_ olduğunu belirtir. Rust güçlü, statik bir tür sistemine sahiptir. Ancak aynı zamanda tür çıkarımına da sahiptir. `let mut guess = String::new()` yazdığımızda Rust, `guess` değerinin bir `String` olması gerektiğini çıkarabildi ve bize türü yazdırmadı. `secret_number` ise bir sayı türüdür. Rust'ın sayı türlerinden birkaçı 1 ile 100 arasında bir değere sahip olabilir: `i32`, 32 bitlik bir sayı; `u32`, işaretsiz 32 bitlik bir sayı; `i64`, 64 bitlik bir sayı; ve diğerleri. Aksi belirtilmedikçe Rust varsayılan olarak bir `i32` kullanır; bu, Rust'ın farklı bir sayısal tür çıkarmasına neden olacak tür bilgisini başka bir yerde eklemediğiniz sürece `secret_number` değerinin türüdür. Hatanın nedeni, Rust'ın bir string ile bir sayı türünü karşılaştıramamasıdır.
 
-Ultimately, we want to convert the `String` the program reads as input into a
-number type so that we can compare it numerically to the secret number. We do
-so by adding this line to the `main` function body:
+Sonuç olarak, programın girdi olarak okuduğu `String` değerini, gizli sayıyla sayısal olarak karşılaştırabilmek için bir sayı türüne dönüştürmek istiyoruz. Bunu, `main` fonksiyonunun gövdesine bu satırı ekleyerek yapıyoruz:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/no-listing-03-convert-string-to-number/src/main.rs:here}}
 ```
 
-The line is:
+Satır şudur:
 
 ```rust,ignore
 let guess: u32 = guess.trim().parse().expect("Please type a number!");
 ```
 
-We create a variable named `guess`. But wait, doesn’t the program already have
-a variable named `guess`? It does, but helpfully Rust allows us to shadow the
-previous value of `guess` with a new one. _Shadowing_ lets us reuse the `guess`
-variable name rather than forcing us to create two unique variables, such as
-`guess_str` and `guess`, for example. We’ll cover this in more detail in
-[Chapter 3][shadowing]<!-- ignore -->, but for now, know that this feature is
-often used when you want to convert a value from one type to another type.
+`guess` adlı bir değişken oluşturuyoruz. Ama durun, programın zaten `guess` adlı bir değişkeni yok muydu? Var, ancak Rust yardımcı olacak şekilde `guess` değişkeninin önceki değerini yeni bir değerle gölgelememize izin verir. _Gölgeleme_, örneğin `guess_str` ve `guess` gibi iki benzersiz değişken oluşturmaya zorlamak yerine `guess` değişken adını yeniden kullanmamıza izin verir. Bunu [Bölüm 3][shadowing]<!-- ignore --> bölümünde daha ayrıntılı ele alacağız, ancak şimdilik bu özelliğin, bir değeri bir türden başka bir türe dönüştürmek istediğinizde sıklıkla kullanıldığını bilin.
 
-We bind this new variable to the expression `guess.trim().parse()`. The `guess`
-in the expression refers to the original `guess` variable that contained the
-input as a string. The `trim` method on a `String` instance will eliminate any
-whitespace at the beginning and end, which we must do before we can convert the
-string to a `u32`, which can only contain numerical data. The user must press
-<kbd>enter</kbd> to satisfy `read_line` and input their guess, which adds a
-newline character to the string. For example, if the user types <kbd>5</kbd> and
-presses <kbd>enter</kbd>, `guess` looks like this: `5\n`. The `\n` represents
-“newline.” (On Windows, pressing <kbd>enter</kbd> results in a carriage return
-and a newline, `\r\n`.) The `trim` method eliminates `\n` or `\r\n`, resulting
-in just `5`.
+Bu yeni değişkeni `guess.trim().parse()` ifadesine bağlıyoruz. İfadedeki `guess`, girdiyi string olarak içeren özgün `guess` değişkenine başvurur. Bir `String` örneği üzerindeki `trim` metodu, baştaki ve sondaki tüm boşlukları kaldırır; string'i yalnızca sayısal veri içerebilen bir `u32` türüne dönüştürebilmemiz için bunu yapmamız gerekir. Kullanıcı, `read_line` koşulunu sağlamak ve tahminini girmek için <kbd>enter</kbd> tuşuna basmalıdır; bu da string'e bir newline karakteri ekler. Örneğin, kullanıcı <kbd>5</kbd> yazıp <kbd>enter</kbd> tuşuna basarsa, `guess` şöyle görünür: `5\n`. `\n` “newline” karakterini temsil eder. (Windows'ta <kbd>enter</kbd> tuşuna basmak bir carriage return ve newline ile sonuçlanır, `\r\n`.) `trim` metodu `\n` veya `\r\n` karakterini kaldırır ve yalnızca `5` kalır.
 
-The [`parse` method on strings][parse]<!-- ignore --> converts a string to
-another type. Here, we use it to convert from a string to a number. We need to
-tell Rust the exact number type we want by using `let guess: u32`. The colon
-(`:`) after `guess` tells Rust we’ll annotate the variable’s type. Rust has a
-few built-in number types; the `u32` seen here is an unsigned, 32-bit integer.
-It’s a good default choice for a small positive number. You’ll learn about
-other number types in [Chapter 3][integers]<!-- ignore -->.
+[String'ler üzerindeki `parse` metodu][parse]<!-- ignore --> bir string'i başka bir türe dönüştürür. Burada onu bir string'den bir sayıya dönüştürmek için kullanıyoruz. İstediğimiz sayı türünü tam olarak `let guess: u32` kullanarak Rust'a söylememiz gerekir. `guess` sonrasındaki iki nokta üst üste (`:`), Rust'a değişkenin türünü belirteceğimizi söyler. Rust'ın birkaç yerleşik sayı türü vardır; burada görülen `u32`, işaretsiz 32 bitlik bir tam sayıdır. Küçük bir pozitif sayı için iyi bir varsayılan seçimdir. Diğer sayı türlerini [Bölüm 3][integers]<!-- ignore --> bölümünde öğreneceksiniz.
 
-Additionally, the `u32` annotation in this example program and the comparison
-with `secret_number` means Rust will infer that `secret_number` should be a
-`u32` as well. So, now the comparison will be between two values of the same
-type!
+Ek olarak, bu örnek programdaki `u32` tür belirtimi ve `secret_number` ile karşılaştırma, Rust'ın `secret_number` değerinin de bir `u32` olması gerektiğini çıkarması anlamına gelir. Böylece artık karşılaştırma aynı türden iki değer arasında olacak!
 
-The `parse` method will only work on characters that can logically be converted
-into numbers and so can easily cause errors. If, for example, the string
-contained `A👍%`, there would be no way to convert that to a number. Because it
-might fail, the `parse` method returns a `Result` type, much as the `read_line`
-method does (discussed earlier in [“Handling Potential Failure with
-`Result`”](#handling-potential-failure-with-result)<!-- ignore -->). We’ll treat
-this `Result` the same way by using the `expect` method again. If `parse`
-returns an `Err` `Result` variant because it couldn’t create a number from the
-string, the `expect` call will crash the game and print the message we give it.
-If `parse` can successfully convert the string to a number, it will return the
-`Ok` variant of `Result`, and `expect` will return the number that we want from
-the `Ok` value.
+`parse` metodu yalnızca mantıksal olarak sayılara dönüştürülebilen karakterler üzerinde çalışır ve bu nedenle kolayca hatalara yol açabilir. Örneğin, string `A👍%` içerseydi, bunu bir sayıya dönüştürmenin hiçbir yolu olmazdı. Başarısız olabileceği için `parse` metodu, tıpkı `read_line` metodunun yaptığı gibi (daha önce [“`Result` ile Olası Başarısızlığı Ele Alma”](#handling-potential-failure-with-result)<!-- ignore --> bölümünde ele alınmıştı), bir `Result` türü döndürür. Bu `Result` değerini de aynı şekilde, tekrar `expect` metodunu kullanarak ele alacağız. Eğer `parse`, string'den bir sayı oluşturamadığı için bir `Err` `Result` varyantı döndürürse, `expect` çağrısı oyunu çökertir ve ona verdiğimiz mesajı yazdırır. Eğer `parse` string'i başarıyla bir sayıya dönüştürebilirse, `Result` türünün `Ok` varyantını döndürür ve `expect`, `Ok` değerinden istediğimiz sayıyı döndürür.
 
-Let’s run the program now:
+Şimdi programı çalıştıralım:
 
 <!-- manual-regeneration
 cd listings/ch02-guessing-game-tutorial/no-listing-03-convert-string-to-number/
@@ -749,36 +471,23 @@ You guessed: 76
 Too big!
 ```
 
-Nice! Even though spaces were added before the guess, the program still figured
-out that the user guessed 76. Run the program a few times to verify the
-different behavior with different kinds of input: Guess the number correctly,
-guess a number that is too high, and guess a number that is too low.
+Harika! Tahminin önüne boşluklar eklenmiş olsa da program, kullanıcının 76 tahmin ettiğini yine de anladı. Farklı türde girdilerle farklı davranışı doğrulamak için programı birkaç kez çalıştırın: Sayıyı doğru tahmin edin, çok yüksek bir sayı tahmin edin ve çok düşük bir sayı tahmin edin.
 
-We have most of the game working now, but the user can make only one guess.
-Let’s change that by adding a loop!
+Artık oyunun büyük kısmı çalışıyor, ancak kullanıcı yalnızca bir tahmin yapabiliyor. Bir döngü ekleyerek bunu değiştirelim!
 
-## Allowing Multiple Guesses with Looping
+## Döngü Kullanarak Birden Fazla Tahmine İzin Vermek {#allowing-multiple-guesses-with-looping}
 
-The `loop` keyword creates an infinite loop. We’ll add a loop to give users
-more chances at guessing the number:
+`loop` anahtar kelimesi sonsuz bir döngü oluşturur. Kullanıcılara sayıyı tahmin etme konusunda daha fazla şans tanımak için bir döngü ekleyeceğiz:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/no-listing-04-looping/src/main.rs:here}}
 ```
 
-As you can see, we’ve moved everything from the guess input prompt onward into
-a loop. Be sure to indent the lines inside the loop another four spaces each
-and run the program again. The program will now ask for another guess forever,
-which actually introduces a new problem. It doesn’t seem like the user can quit!
+Gördüğünüz gibi, tahmin girdisi isteminden itibaren her şeyi bir döngünün içine taşıdık. Döngü içindeki satırların her birini dört boşluk daha girintileyip programı yeniden çalıştırdığınızdan emin olun. Program artık sonsuza dek yeni bir tahmin isteyecek; bu da aslında yeni bir soruna yol açıyor. Görünüşe göre kullanıcı programdan çıkamıyor!
 
-The user could always interrupt the program by using the keyboard shortcut
-<kbd>ctrl</kbd>-<kbd>C</kbd>. But there’s another way to escape this insatiable
-monster, as mentioned in the `parse` discussion in [“Comparing the Guess to the
-Secret Number”](#comparing-the-guess-to-the-secret-number)<!-- ignore -->: If
-the user enters a non-number answer, the program will crash. We can take
-advantage of that to allow the user to quit, as shown here:
+Kullanıcı her zaman <kbd>ctrl</kbd>-<kbd>C</kbd> klavye kısayolunu kullanarak programı kesintiye uğratabilir. Ancak bu doymak bilmez canavardan kaçmanın bir yolu daha var; [“Tahmini Gizli Sayıyla Karşılaştırma”](#comparing-the-guess-to-the-secret-number)<!-- ignore --> bölümündeki `parse` tartışmasında belirtildiği gibi: kullanıcı sayı olmayan bir yanıt girerse program çökecektir. Aşağıda gösterildiği gibi, kullanıcının çıkmasına izin vermek için bundan yararlanabiliriz:
 
 <!-- manual-regeneration
 cd listings/ch02-guessing-game-tutorial/no-listing-04-looping/
@@ -817,32 +526,25 @@ Please type a number!: ParseIntError { kind: InvalidDigit }
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
 
-Typing `quit` will quit the game, but as you’ll notice, so will entering any
-other non-number input. This is suboptimal, to say the least; we want the game
-to also stop when the correct number is guessed.
+`quit` yazmak oyunu sonlandıracaktır; ancak fark edeceğiniz gibi, sayı olmayan herhangi bir girdi girmek de aynı şeyi yapar. Bu, en hafif tabirle yetersizdir; oyunun doğru sayı tahmin edildiğinde de durmasını istiyoruz.
 
-### Quitting After a Correct Guess
+### Doğru Tahminden Sonra Çıkış {#quitting-after-a-correct-guess}
 
-Let’s program the game to quit when the user wins by adding a `break` statement:
+Kullanıcı kazandığında oyunun çıkmasını sağlamak için `break` ifadesini ekleyerek oyunu programlayalım:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/no-listing-05-quitting/src/main.rs:here}}
 ```
 
-Adding the `break` line after `You win!` makes the program exit the loop when
-the user guesses the secret number correctly. Exiting the loop also means
-exiting the program, because the loop is the last part of `main`.
+`You win!` satırından sonra `break` satırını eklemek, kullanıcı gizli sayıyı doğru tahmin ettiğinde programın döngüden çıkmasını sağlar. Döngüden çıkmak aynı zamanda programdan çıkmak anlamına da gelir, çünkü döngü `main`'ün son parçasıdır.
 
-### Handling Invalid Input
+### Geçersiz Girdiyi İşleme {#handling-invalid-input}
 
-To further refine the game’s behavior, rather than crashing the program when
-the user inputs a non-number, let’s make the game ignore a non-number so that
-the user can continue guessing. We can do that by altering the line where
-`guess` is converted from a `String` to a `u32`, as shown in Listing 2-5.
+Oyunun davranışını daha da iyileştirmek için, kullanıcı sayı olmayan bir girdi verdiğinde programı çökertmek yerine, oyunun sayı olmayanı yok saymasını ve kullanıcının tahmin yapmaya devam edebilmesini sağlayalım. Bunu, `guess` ifadesinin `String`'ten `u32`'e dönüştürüldüğü satırı değiştirerek yapabiliriz; Listing 2-5'te gösterildiği gibi.
 
-<Listing number="2-5" file-name="src/main.rs" caption="Ignoring a non-number guess and asking for another guess instead of crashing the program">
+<Listing number="2-5" file-name="src/main.rs" caption="Sayı olmayan bir tahmini yok sayma ve programı çökertmek yerine yeni bir tahmin isteme">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-05/src/main.rs:here}}
@@ -850,29 +552,13 @@ the user can continue guessing. We can do that by altering the line where
 
 </Listing>
 
-We switch from an `expect` call to a `match` expression to move from crashing
-on an error to handling the error. Remember that `parse` returns a `Result`
-type and `Result` is an enum that has the variants `Ok` and `Err`. We’re using
-a `match` expression here, as we did with the `Ordering` result of the `cmp`
-method.
+Bir hatada çökmekten hatayı işlemeye geçmek için bir `expect` çağrısından `match` ifadesine geçiyoruz. `parse`'nin bir `Result` türü döndürdüğünü ve `Result`'nin `Ok` ve `Err` variants'larına sahip bir enum olduğunu unutmayın. Burada, `cmp` metodunun `Ordering` sonucuyla yaptığımız gibi, bir `match` ifadesi kullanıyoruz.
 
-If `parse` is able to successfully turn the string into a number, it will
-return an `Ok` value that contains the resultant number. That `Ok` value will
-match the first arm’s pattern, and the `match` expression will just return the
-`num` value that `parse` produced and put inside the `Ok` value. That number
-will end up right where we want it in the new `guess` variable we’re creating.
+`parse` string'i başarıyla bir sayıya dönüştürebilirse, ortaya çıkan sayıyı içeren bir `Ok` değeri döndürür. Bu `Ok` değeri ilk kolun pattern'ine uyacak ve `match` ifadesi yalnızca `parse`'nin ürettiği ve `Ok` değerinin içine koyduğu `num` değerini döndürecektir. Bu sayı, oluşturduğumuz yeni `guess` değişkeninde tam istediğimiz yere yerleşecektir.
 
-If `parse` is _not_ able to turn the string into a number, it will return an
-`Err` value that contains more information about the error. The `Err` value
-does not match the `Ok(num)` pattern in the first `match` arm, but it does
-match the `Err(_)` pattern in the second arm. The underscore, `_`, is a
-catch-all value; in this example, we’re saying we want to match all `Err`
-values, no matter what information they have inside them. So, the program will
-execute the second arm’s code, `continue`, which tells the program to go to the
-next iteration of the `loop` and ask for another guess. So, effectively, the
-program ignores all errors that `parse` might encounter!
+`parse` string'i bir sayıya dönüştüremiyorsa (_not_ able to), hata hakkında daha fazla bilgi içeren bir `Err` değeri döndürür. `Err` değeri ilk `match` kolundaki `Ok(num)` pattern'iyle eşleşmez, ancak ikinci koldaki `Err(_)` pattern'iyle eşleşir. Alt çizgi, `_`, her şeyi yakalayan bir değerdir; bu örnekte, içlerinde hangi bilgi olursa olsun tüm `Err` değerlerini eşleştirmek istediğimizi söylüyoruz. Böylece program, ikinci kolun kodunu, yani `continue`'ü çalıştıracak ve bu da programa `loop` döngüsünün bir sonraki yinelemesine gitmesini ve yeni bir tahmin istemesini söyler. Yani pratikte program, `parse`'nın karşılaşabileceği tüm hataları yok sayar!
 
-Now everything in the program should work as expected. Let’s try it:
+Artık programdaki her şey beklendiği gibi çalışmalı. Deneyelim:
 
 <!-- manual-regeneration
 cd listings/ch02-guessing-game-tutorial/listing-02-05/
@@ -906,12 +592,9 @@ You guessed: 61
 You win!
 ```
 
-Awesome! With one tiny final tweak, we will finish the guessing game. Recall
-that the program is still printing the secret number. That worked well for
-testing, but it ruins the game. Let’s delete the `println!` that outputs the
-secret number. Listing 2-6 shows the final code.
+Harika! Tek bir küçük son dokunuşla tahmin oyununu tamamlayacağız. Programın hâlâ gizli sayıyı yazdırdığını hatırlayın. Bu, test etmek için iyi çalışıyordu, ancak oyunu bozuyor. Gizli sayıyı yazdıran `println!`'ü silelim. Listing 2-6 son kodu gösteriyor.
 
-<Listing number="2-6" file-name="src/main.rs" caption="Complete guessing game code">
+<Listing number="2-6" file-name="src/main.rs" caption="Tam tahmin oyunu kodu">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-06/src/main.rs}}
@@ -919,17 +602,18 @@ secret number. Listing 2-6 shows the final code.
 
 </Listing>
 
-At this point, you’ve successfully built the guessing game. Congratulations!
+Bu noktada tahmin oyununu başarıyla oluşturdunuz. Tebrikler!
 
-## Summary
+## Özet {#summary}
 
-This project was a hands-on way to introduce you to many new Rust concepts:
-`let`, `match`, functions, the use of external crates, and more. In the next
-few chapters, you’ll learn about these concepts in more detail. Chapter 3
-covers concepts that most programming languages have, such as variables, data
-types, and functions, and shows how to use them in Rust. Chapter 4 explores
-ownership, a feature that makes Rust different from other languages. Chapter 5
-discusses structs and method syntax, and Chapter 6 explains how enums work.
+Bu proje, size birçok yeni Rust kavramını tanıtan uygulamalı bir yoldu:
+`let`, `match`, functions, harici crate'lerin kullanımı ve daha fazlası. Önümüzdeki
+birkaç bölümde bu kavramları daha ayrıntılı olarak öğreneceksiniz. 3. Bölüm,
+çoğu programlama dilinde bulunan değişkenler, veri türleri ve functions gibi
+kavramları ele alır ve bunların Rust'ta nasıl kullanılacağını gösterir. 4. Bölüm
+ise Rust'ı diğer dillerden farklı kılan bir özellik olan ownership kavramını
+inceler. 5. Bölüm struct'ları ve method sözdizimini tartışır, 6. Bölüm ise
+enum'ların nasıl çalıştığını açıklar.
 
 [prelude]: ../std/prelude/index.html
 [variables-and-mutability]: ch03-01-variables-and-mutability.html#variables-and-mutability

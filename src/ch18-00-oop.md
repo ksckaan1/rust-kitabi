@@ -1,17 +1,7 @@
-# Object-Oriented Programming Features
+# Nesne Yönelimli Programlama Özellikleri {#object-oriented-programming-features}
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="object-oriented-programming-features-of-rust"></a>
 
-Object-oriented programming (OOP) is a way of modeling programs. Objects as a
-programmatic concept were introduced in the programming language Simula in the
-1960s. Those objects influenced Alan Kay’s programming architecture in which
-objects pass messages to each other. To describe this architecture, he coined
-the term _object-oriented programming_ in 1967. Many competing definitions
-describe what OOP is, and by some of these definitions Rust is object oriented
-but by others it is not. In this chapter, we’ll explore certain characteristics
-that are commonly considered object oriented and how those characteristics
-translate to idiomatic Rust. We’ll then show you how to implement an
-object-oriented design pattern in Rust and discuss the trade-offs of doing so
-versus implementing a solution using some of Rust’s strengths instead.
+Nesne yönelimli programlama (OOP), programları modelleme biçimidir. Programatik bir kavram olarak nesneler, 1960'larda Simula programlama dilinde tanıtıldı. Bu nesneler, nesnelerin birbirine mesaj ilettiği Alan Kay'in programlama mimarisini etkiledi. Bu mimariyi tanımlamak için 1967'de _nesne yönelimli programlama_ terimini ortaya attı. OOP'nin ne olduğunu tanımlayan birçok rakip tanım vardır ve bu tanımların bazılarına göre Rust nesne yönelimlidir, bazılarına göreyse değildir. Bu bölümde, yaygın olarak nesne yönelimli sayılan belirli özellikleri ve bu özelliklerin idiomatik Rust'a nasıl çevrildiğini inceleyeceğiz. Ardından, Rust'ta bir nesne yönelimli tasarım desenini nasıl uygulayacağınızı gösterecek ve bunu yapmanın, bunun yerine Rust'ın bazı güçlü yanlarını kullanan bir çözüm uygulamaya kıyasla getirdiği ödünleşimleri tartışacağız.

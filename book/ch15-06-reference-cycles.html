@@ -1,0 +1,560 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Reference Döngüleri Bellek Sızıntısına Yol Açabilir - The Rust Programming Language</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-b73713ca.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-4daf6f15.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Rust Programming Language</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="reference-cycles-can-leak-memory"><a class="header" href="#reference-cycles-can-leak-memory">Reference Cycle’lar Bellek Sızıntısına Yol Açabilir</a></h2>
+<p>Rust’ın bellek güvenliği garantileri, hiç temizlenmeyen belleği yanlışlıkla oluşturmayı zorlaştırır, ancak imkânsız kılmaz (buna <em>bellek sızıntısı</em> denir). Bellek sızıntılarını tamamen önlemek Rust’ın garantilerinden biri değildir; yani Rust’ta bellek sızıntıları bellek güvenlidir. <code>Rc&lt;T&gt;</code> ve <code>RefCell&lt;T&gt;</code> kullanarak Rust’ın bellek sızıntılarına izin verdiğini görebiliriz: öğelerin birbirine bir döngü içinde referans verdiği reference’lar oluşturmak mümkündür. Bu, bellek sızıntıları oluşturur çünkü döngüdeki her öğenin reference count’u asla 0’a ulaşmaz ve değerler asla drop edilmez.</p>
+<h3 id="creating-a-reference-cycle"><a class="header" href="#creating-a-reference-cycle">Reference Cycle Oluşturma</a></h3>
+<p>Bir reference cycle’ın nasıl oluşabileceğine ve nasıl önleneceğine, Listing 15-25’teki <code>List</code> enum tanımı ve bir <code>tail</code> method’uyla başlayarak bakalım.</p>
+<figure class="listing" id="listing-15-25">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">use crate::List::{Cons, Nil};
+use std::cell::RefCell;
+use std::rc::Rc;
+
+#[derive(Debug)]
+enum List {
+    Cons(i32, RefCell&lt;Rc&lt;List&gt;&gt;),
+    Nil,
+}
+
+impl List {
+    fn tail(&amp;self) -&gt; Option&lt;&amp;RefCell&lt;Rc&lt;List&gt;&gt;&gt; {
+        match self {
+            Cons(_, item) =&gt; Some(item),
+            Nil =&gt; None,
+        }
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<figcaption><a href="#listing-15-25">Listing 15-25</a>: <code>RefCell&lt;T&gt;</code> tutan bir cons list tanımı; böylece bir <code>Cons</code> variant’ının neye referans verdiğini değiştirebiliriz</figcaption>
+</figure>
+<p>Listing 15-5’teki <code>List</code> tanımının başka bir varyasyonunu kullanıyoruz. <code>Cons</code> variant’ındaki ikinci öğe artık <code>RefCell&lt;Rc&lt;List&gt;&gt;</code>; bu, Listing 15-24’te yaptığımız gibi <code>i32</code> değerini değiştirme yeteneğine sahip olmak yerine, bir <code>Cons</code> variant’ının işaret ettiği <code>List</code> değerini değiştirmek istediğimiz anlamına gelir. Ayrıca, bir <code>Cons</code> variant’ımız varsa ikinci öğeye erişmeyi kolaylaştırmak için bir <code>tail</code> method’u ekliyoruz.</p>
+<p>Listing 15-26’da, Listing 15-25’teki tanımları kullanan bir <code>main</code> fonksiyonu ekliyoruz. Bu kod, <code>a</code> içinde bir list ve <code>a</code> içindeki list’e işaret eden <code>b</code> içinde bir list oluşturur. Ardından, bir reference cycle oluşturarak <code>a</code> içindeki list’i <code>b</code>’a işaret edecek şekilde değiştirir. Bu süreçte çeşitli noktalarda reference count’ların ne olduğunu göstermek için yol boyunca <code>println!</code> statement vardır.</p>
+<figure class="listing" id="listing-15-26">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">use crate::List::{Cons, Nil};
+</span><span class="boring">use std::cell::RefCell;
+</span><span class="boring">use std::rc::Rc;
+</span><span class="boring">
+</span><span class="boring">#[derive(Debug)]
+</span><span class="boring">enum List {
+</span><span class="boring">    Cons(i32, RefCell&lt;Rc&lt;List&gt;&gt;),
+</span><span class="boring">    Nil,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl List {
+</span><span class="boring">    fn tail(&amp;self) -&gt; Option&lt;&amp;RefCell&lt;Rc&lt;List&gt;&gt;&gt; {
+</span><span class="boring">        match self {
+</span><span class="boring">            Cons(_, item) =&gt; Some(item),
+</span><span class="boring">            Nil =&gt; None,
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    let a = Rc::new(Cons(5, RefCell::new(Rc::new(Nil))));
+
+    println!("a initial rc count = {}", Rc::strong_count(&amp;a));
+    println!("a next item = {:?}", a.tail());
+
+    let b = Rc::new(Cons(10, RefCell::new(Rc::clone(&amp;a))));
+
+    println!("a rc count after b creation = {}", Rc::strong_count(&amp;a));
+    println!("b initial rc count = {}", Rc::strong_count(&amp;b));
+    println!("b next item = {:?}", b.tail());
+
+    if let Some(link) = a.tail() {
+        *link.borrow_mut() = Rc::clone(&amp;b);
+    }
+
+    println!("b rc count after changing a = {}", Rc::strong_count(&amp;b));
+    println!("a rc count after changing a = {}", Rc::strong_count(&amp;a));
+
+    // Uncomment the next line to see that we have a cycle;
+    // it will overflow the stack.
+    // println!("a next item = {:?}", a.tail());
+}</code></pre>
+<figcaption><a href="#listing-15-26">Listing 15-26</a>: Birbirine işaret eden iki <code>List</code> değerinden oluşan bir reference cycle oluşturma</figcaption>
+</figure>
+<p><code>5, Nil</code> başlangıç listesiyle, <code>a</code> değişkeninde bir <code>List</code> değeri tutan bir <code>Rc&lt;List&gt;</code> instance’ı oluşturuyoruz. Ardından, <code>10</code> değerini içeren ve <code>a</code> içindeki list’e işaret eden <code>b</code> değişkeninde başka bir <code>List</code> değeri tutan bir <code>Rc&lt;List&gt;</code> instance’ı oluşturuyoruz.</p>
+<p><code>Nil</code> yerine <code>b</code>’a işaret etmesi için <code>a</code>’i değiştiriyoruz ve böylece bir döngü oluşturuyoruz. Bunu, <code>a</code> içindeki <code>RefCell&lt;Rc&lt;List&gt;&gt;</code>’e bir reference almak için <code>tail</code> method’unu kullanarak yapıyoruz; bu reference’ı <code>link</code> değişkenine koyuyoruz. Ardından, içindeki değeri bir <code>Nil</code> değeri tutan <code>Rc&lt;List&gt;</code>’tan <code>b</code> içindeki <code>Rc&lt;List&gt;</code>’a değiştirmek için <code>RefCell&lt;Rc&lt;List&gt;&gt;</code> üzerinde <code>borrow_mut</code> method’unu kullanıyoruz.</p>
+<p>Bu kodu çalıştırdığımızda, son <code>println!</code>’ü şimdilik yorum satırı halinde bırakırsak şu çıktıyı alırız:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling cons-list v0.1.0 (file:///projects/cons-list)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.53s
+     Running `target/debug/cons-list`
+a initial rc count = 1
+a next item = Some(RefCell { value: Nil })
+a rc count after b creation = 2
+b initial rc count = 1
+b next item = Some(RefCell { value: Cons(5, RefCell { value: Nil }) })
+b rc count after changing a = 2
+a rc count after changing a = 2
+</code></pre>
+<p><code>a</code> içindeki list’i <code>b</code>’a işaret edecek şekilde değiştirdikten sonra hem <code>a</code> hem de <code>b</code> içindeki <code>Rc&lt;List&gt;</code> instance’larının reference count’u 2’dir. <code>main</code> sonunda Rust, <code>b</code> değişkenini drop eder; bu da <code>b</code> <code>Rc&lt;List&gt;</code> instance’ının reference count’unu 2’den 1’e düşürür. <code>Rc&lt;List&gt;</code> tarafından heap’te tutulan bellek bu noktada drop edilmez çünkü reference count’u 0 değil 1’dir. Ardından Rust, <code>a</code> değişkenini drop eder; bu da <code>a</code> <code>Rc&lt;List&gt;</code> instance’ının reference count’unu yine 2’den 1’e düşürür. Bu instance’ın belleği de drop edilemez çünkü diğer <code>Rc&lt;List&gt;</code> instance’ı hâlâ ona referans veriyor. List’e ayrılan bellek sonsuza dek toplanmadan kalacaktır. Bu reference cycle’ı görselleştirmek için Şekil 15-4’teki diyagramı oluşturduk.</p>
+<img alt="İçinde 5 tamsayısını barındıran bir dikdörtgene işaret eden &#39;a&#39; etiketli bir dikdörtgen. İçinde 10 tamsayısını barındıran bir dikdörtgene işaret eden &#39;b&#39; etiketli bir dikdörtgen. 5&#39;i içeren dikdörtgen 10&#39;u içeren dikdörtgene işaret eder ve 10&#39;u içeren dikdörtgen de 5&#39;i içeren dikdörtgene geri işaret ederek bir döngü oluşturur." src="img/trpl15-04.svg" class="center" />
+<p><span class="caption">Şekil 15-4: Birbirine işaret eden <code>a</code> ve <code>b</code> list’lerinden oluşan bir reference cycle</span></p>
+<p>Son <code>println!</code> ifadesini yorumdan çıkarıp programı çalıştırırsanız Rust, bu döngüyü <code>a</code>’ün <code>b</code>’e, onun da <code>a</code>’ya işaret etmesi ve bu şekilde devam etmesiyle stack taşana kadar yazdırmaya çalışacaktır.</p>
+<p>Gerçek dünyadaki bir programla karşılaştırıldığında, bu örnekte bir reference cycle oluşturmanın sonuçları çok da vahim değildir: Reference cycle’ı oluşturduktan hemen sonra program sona erer. Ancak daha karmaşık bir program bir döngü içinde çok fazla bellek ayırır ve bunu uzun süre elinde tutarsa, program ihtiyaç duyduğundan daha fazla bellek kullanır ve sistemi zorlayarak kullanılabilir belleğin tükenmesine neden olabilir.</p>
+<p>Reference cycle oluşturmak kolay değildir, ancak imkânsız da değildir. <code>Rc&lt;T&gt;</code> değerleri veya interior mutability ve reference counting içeren türlerin benzer iç içe kombinasyonlarını içeren <code>RefCell&lt;T&gt;</code> değerleriniz varsa, döngüler oluşturmadığınızdan emin olmalısınız; bunları yakalaması için Rust’a güvenemezsiniz. Bir reference cycle oluşturmak, otomatik testler, code review’lar ve diğer yazılım geliştirme uygulamalarıyla en aza indirmeniz gereken bir mantık hatası olur.</p>
+<p>Reference cycle’lardan kaçınmak için başka bir çözüm, bazı reference’ların sahipliği ifade etmesi ve bazılarının etmemesi için veri yapılarınızı yeniden düzenlemektir. Sonuç olarak, bazı sahiplik ilişkileri ve bazı sahiplik dışı ilişkilerden oluşan döngüleriniz olabilir ve bir değerin drop edilip edilemeyeceğini yalnızca sahiplik ilişkileri etkiler. Listing 15-25’te, <code>Cons</code> variant’larının her zaman kendi list’lerine sahip olmasını istiyoruz, bu nedenle veri yapısını yeniden düzenlemek mümkün değildir. Sahiplik dışı ilişkilerin reference cycle’ları önlemek için ne zaman uygun bir yol olduğunu görmek üzere, parent node’lar ve child node’lardan oluşan graph’lar kullanan bir örneğe bakalım.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="preventing-reference-cycles-turning-an-rct-into-a-weakt"></a></p>
+<h3 id="preventing-reference-cycles-using-weakt"><a class="header" href="#preventing-reference-cycles-using-weakt"><code>Weak&lt;T&gt;</code> Kullanarak Reference Cycle’ları Önleme</a></h3>
+<p>Şimdiye kadar, <code>Rc::clone</code> çağrısının bir <code>Rc&lt;T&gt;</code> örneğinin <code>strong_count</code> değerini artırdığını ve bir <code>Rc&lt;T&gt;</code> örneğinin yalnızca <code>strong_count</code> değeri 0 olduğunda temizlendiğini göstermiştik. Ayrıca <code>Rc::downgrade</code> çağırarak ve <code>Rc&lt;T&gt;</code> değerine bir reference geçirerek bir <code>Rc&lt;T&gt;</code> örneği içindeki değere weak reference oluşturabilirsiniz. <em>Strong reference</em>’lar, bir <code>Rc&lt;T&gt;</code> örneğinin sahipliğini paylaşmanın yoludur. <em>Weak reference</em>’lar bir sahiplik ilişkisi ifade etmez ve sayıları bir <code>Rc&lt;T&gt;</code> örneğinin ne zaman temizleneceğini etkilemez. Bir reference cycle’a neden olmazlar; çünkü bazı weak reference’ları içeren herhangi bir döngü, ilgili değerlerin strong reference sayısı 0 olduğunda kırılır.</p>
+<p><code>Rc::downgrade</code> çağırdığınızda <code>Weak&lt;T&gt;</code> türünde bir smart pointer elde edersiniz. <code>Rc&lt;T&gt;</code> örneğindeki <code>strong_count</code> değerini 1 artırmak yerine, <code>Rc::downgrade</code> çağrısı <code>weak_count</code> değerini 1 artırır. <code>Rc&lt;T&gt;</code> türü, <code>strong_count</code> türüne benzer şekilde kaç tane <code>Weak&lt;T&gt;</code> reference bulunduğunu izlemek için <code>weak_count</code> kullanır. Fark, <code>Rc&lt;T&gt;</code> örneğinin temizlenmesi için <code>weak_count</code> değerinin 0 olması gerekmediğidir.</p>
+<p><code>Weak&lt;T&gt;</code> değerinin reference ettiği değer drop edilmiş olabileceğinden, bir <code>Weak&lt;T&gt;</code> değerinin işaret ettiği değerle herhangi bir şey yapmak için değerin hâlâ var olduğundan emin olmalısınız. Bunu, bir <code>Weak&lt;T&gt;</code> örneği üzerinde <code>Option&lt;Rc&lt;T&gt;&gt;</code> döndürecek olan <code>upgrade</code> metodunu çağırarak yapın. <code>Rc&lt;T&gt;</code> değeri henüz drop edilmediyse <code>Some</code> sonucunu, <code>Rc&lt;T&gt;</code> değeri drop edildiyse <code>None</code> sonucunu alırsınız. <code>upgrade</code> bir <code>Option&lt;Rc&lt;T&gt;&gt;</code> döndürdüğü için Rust, <code>Some</code> durumunun ve <code>None</code> durumunun ele alınmasını sağlar ve geçersiz bir pointer oluşmaz.</p>
+<p>Örnek olarak, öğeleri yalnızca bir sonraki öğeyi bilen bir liste kullanmak yerine, öğeleri hem alt öğelerini <em>hem de</em> üst öğelerini bilen bir ağaç oluşturacağız.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="creating-a-tree-data-structure-a-node-with-child-nodes"></a></p>
+<h4 id="creating-a-tree-data-structure"><a class="header" href="#creating-a-tree-data-structure">Ağaç Veri Yapısı Oluşturma</a></h4>
+<p>Başlamak için, alt düğümlerinden haberdar olan düğümlerden oluşan bir ağaç kuracağız.
+Kendi <code>i32</code> değerinin yanı sıra alt <code>Node</code> değerlerine reference’lar da tutan
+<code>Node</code> adlı bir struct oluşturacağız:</p>
+<p><span class="filename">Dosya adı: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">use std::cell::RefCell;
+use std::rc::Rc;
+
+#[derive(Debug)]
+struct Node {
+    value: i32,
+    children: RefCell&lt;Vec&lt;Rc&lt;Node&gt;&gt;&gt;,
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let leaf = Rc::new(Node {
+</span><span class="boring">        value: 3,
+</span><span class="boring">        children: RefCell::new(vec![]),
+</span><span class="boring">    });
+</span><span class="boring">
+</span><span class="boring">    let branch = Rc::new(Node {
+</span><span class="boring">        value: 5,
+</span><span class="boring">        children: RefCell::new(vec![Rc::clone(&amp;leaf)]),
+</span><span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<p>Bir <code>Node</code>’ün alt düğümlerine sahip olmasını ve bu sahipliği
+değişkenlerle paylaşarak ağaçtaki her <code>Node</code>’e doğrudan erişebilmeyi istiyoruz. Bunu yapmak için
+<code>Vec&lt;T&gt;</code> öğelerini <code>Rc&lt;Node&gt;</code> türünde değerler olarak tanımlıyoruz. Ayrıca
+hangi düğümlerin başka bir düğümün alt düğümü olduğunu değiştirebilmek istiyoruz, bu yüzden
+<code>children</code> içinde <code>Vec&lt;Rc&lt;Node&gt;&gt;</code> etrafında bir <code>RefCell&lt;T&gt;</code> bulunduruyoruz.</p>
+<p>Ardından struct tanımımızı kullanarak <code>3</code> değerine sahip ve hiç alt düğümü
+olmayan <code>leaf</code> adlı bir <code>Node</code> örneği ile <code>5</code> değerine sahip ve
+alt düğümlerinden biri <code>leaf</code> olan <code>branch</code> adlı başka bir örnek oluşturacağız;
+Listing 15-27’de gösterildiği gibi.</p>
+<figure class="listing" id="listing-15-27">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">use std::cell::RefCell;
+</span><span class="boring">use std::rc::Rc;
+</span><span class="boring">
+</span><span class="boring">#[derive(Debug)]
+</span><span class="boring">struct Node {
+</span><span class="boring">    value: i32,
+</span><span class="boring">    children: RefCell&lt;Vec&lt;Rc&lt;Node&gt;&gt;&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    let leaf = Rc::new(Node {
+        value: 3,
+        children: RefCell::new(vec![]),
+    });
+
+    let branch = Rc::new(Node {
+        value: 5,
+        children: RefCell::new(vec![Rc::clone(&amp;leaf)]),
+    });
+}</code></pre>
+<figcaption><a href="#listing-15-27">Listing 15-27</a>: Alt düğümü olmayan bir <code>leaf</code> düğümü ile alt düğümlerinden biri <code>leaf</code> olan bir <code>branch</code> düğümü oluşturma</figcaption>
+</figure>
+<p><code>leaf</code> içindeki <code>Rc&lt;Node&gt;</code>’ü klonluyor ve bunu <code>branch</code> içinde saklıyoruz;
+bu, <code>leaf</code> içindeki <code>Node</code>’nin artık iki sahibi olduğu anlamına gelir:
+<code>leaf</code> ve <code>branch</code>. <code>branch.children</code> üzerinden <code>branch</code>’dan <code>leaf</code>’ye ulaşabiliriz,
+ancak <code>leaf</code>’dan <code>branch</code>’a ulaşmanın bir yolu yoktur. Bunun nedeni
+<code>leaf</code>’ün <code>branch</code>’a dair bir reference’ı olmaması ve aralarında bir ilişki
+olduğunu bilmemesidir. <code>leaf</code>’ün <code>branch</code>’ün kendi üst düğümü olduğunu
+bilmesini istiyoruz. Bunu sırada yapacağız.</p>
+<h4 id="adding-a-reference-from-a-child-to-its-parent"><a class="header" href="#adding-a-reference-from-a-child-to-its-parent">Bir Çocuktan Ebeveyne Referans Ekleme</a></h4>
+<p>Çocuk düğümün ebeveyninden haberdar olmasını sağlamak için <code>Node</code> struct tanımımıza bir <code>parent</code> alanı eklememiz gerekir. Sorun, <code>parent</code>’nin türünün ne olması gerektiğine karar vermekte. Bir <code>Rc&lt;T&gt;</code> içeremeyeceğini biliyoruz, çünkü bu, <code>leaf.parent</code>’ün <code>branch</code>’i işaret ettiği ve <code>branch.children</code>’nın <code>leaf</code>’yi işaret ettiği bir referans döngüsü yaratır ve bu da onların <code>strong_count</code> değerlerinin asla 0 olmamasına neden olur.</p>
+<p>İlişkileri başka bir açıdan düşündüğümüzde, bir ebeveyn düğüm çocuklarına sahip olmalıdır: Bir ebeveyn düğüm drop edilirse çocuk düğümleri de drop edilmelidir. Ancak bir çocuk ebeveynine sahip olmamalıdır: Bir çocuk düğümü drop edersek ebeveyn hâlâ var olmalıdır. Bu durum weak reference’lar için biçilmiş kaftandır!</p>
+<p>Dolayısıyla <code>Rc&lt;T&gt;</code> yerine, <code>parent</code>’nin türünün <code>Weak&lt;T&gt;</code> kullanmasını sağlayacağız, özellikle de bir <code>RefCell&lt;Weak&lt;Node&gt;&gt;</code>. Artık <code>Node</code> struct tanımımız şöyle görünüyor:</p>
+<p><span class="filename">Dosya adı: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">use std::cell::RefCell;
+use std::rc::{Rc, Weak};
+
+#[derive(Debug)]
+struct Node {
+    value: i32,
+    parent: RefCell&lt;Weak&lt;Node&gt;&gt;,
+    children: RefCell&lt;Vec&lt;Rc&lt;Node&gt;&gt;&gt;,
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let leaf = Rc::new(Node {
+</span><span class="boring">        value: 3,
+</span><span class="boring">        parent: RefCell::new(Weak::new()),
+</span><span class="boring">        children: RefCell::new(vec![]),
+</span><span class="boring">    });
+</span><span class="boring">
+</span><span class="boring">    println!("leaf parent = {:?}", leaf.parent.borrow().upgrade());
+</span><span class="boring">
+</span><span class="boring">    let branch = Rc::new(Node {
+</span><span class="boring">        value: 5,
+</span><span class="boring">        parent: RefCell::new(Weak::new()),
+</span><span class="boring">        children: RefCell::new(vec![Rc::clone(&amp;leaf)]),
+</span><span class="boring">    });
+</span><span class="boring">
+</span><span class="boring">    *leaf.parent.borrow_mut() = Rc::downgrade(&amp;branch);
+</span><span class="boring">
+</span><span class="boring">    println!("leaf parent = {:?}", leaf.parent.borrow().upgrade());
+</span><span class="boring">}</span></code></pre>
+<p>Bir düğüm ebeveyn düğümüne başvurabilecek ama ebeveynine sahip olmayacaktır. Listing 15-28’de, <code>leaf</code> düğümünün ebeveyni <code>branch</code>’ya başvurabilmesi için <code>main</code>’ü bu yeni tanımı kullanacak şekilde güncelliyoruz.</p>
+<figure class="listing" id="listing-15-28">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">use std::cell::RefCell;
+</span><span class="boring">use std::rc::{Rc, Weak};
+</span><span class="boring">
+</span><span class="boring">#[derive(Debug)]
+</span><span class="boring">struct Node {
+</span><span class="boring">    value: i32,
+</span><span class="boring">    parent: RefCell&lt;Weak&lt;Node&gt;&gt;,
+</span><span class="boring">    children: RefCell&lt;Vec&lt;Rc&lt;Node&gt;&gt;&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    let leaf = Rc::new(Node {
+        value: 3,
+        parent: RefCell::new(Weak::new()),
+        children: RefCell::new(vec![]),
+    });
+
+    println!("leaf parent = {:?}", leaf.parent.borrow().upgrade());
+
+    let branch = Rc::new(Node {
+        value: 5,
+        parent: RefCell::new(Weak::new()),
+        children: RefCell::new(vec![Rc::clone(&amp;leaf)]),
+    });
+
+    *leaf.parent.borrow_mut() = Rc::downgrade(&amp;branch);
+
+    println!("leaf parent = {:?}", leaf.parent.borrow().upgrade());
+}</code></pre>
+<figcaption><a href="#listing-15-28">Listing 15-28</a>: Ebeveyn düğümü <code>branch</code>’ye weak reference içeren bir <code>leaf</code> düğümü</figcaption>
+</figure>
+<p><code>leaf</code> düğümünü oluşturmak, <code>parent</code> alanı hariç Listing 15-27’ye benzer: <code>leaf</code> bir ebeveyn olmadan başlar, bu yüzden yeni ve boş bir <code>Weak&lt;Node&gt;</code> referans örneği oluştururuz.</p>
+<p>Bu noktada, <code>upgrade</code> metodunu kullanarak <code>leaf</code>’nin ebeveynine bir referans almaya çalıştığımızda, bir <code>None</code> değeri elde ederiz. Bunu ilk <code>println!</code> ifadesinin çıktısında görüyoruz:</p>
+<pre><code class="language-text">leaf parent = None
+</code></pre>
+<p><code>branch</code> düğümünü oluşturduğumuzda, <code>branch</code>’nun bir ebeveyn düğümü olmadığı için <code>parent</code> alanında yeni bir <code>Weak&lt;Node&gt;</code> referansı da olacaktır. Hâlâ <code>branch</code>’nin çocuklarından biri olarak <code>leaf</code>’e sahibiz. <code>branch</code> içinde <code>Node</code> örneğine sahip olduğumuzda, <code>leaf</code>’i değiştirerek ona ebeveynine bir <code>Weak&lt;Node&gt;</code> referansı verebiliriz. <code>leaf</code>’ın <code>parent</code> alanındaki <code>RefCell&lt;Weak&lt;Node&gt;&gt;</code> üzerinde <code>borrow_mut</code> metodunu kullanırız ve ardından <code>branch</code> içindeki <code>Rc&lt;Node&gt;</code>’ten <code>branch</code>’e bir <code>Weak&lt;Node&gt;</code> referansı oluşturmak için <code>Rc::downgrade</code> fonksiyonunu kullanırız.</p>
+<p><code>leaf</code>’nın ebeveynini tekrar yazdırdığımızda, bu sefer <code>branch</code>’i tutan bir <code>Some</code> varyantı elde ederiz: Artık <code>leaf</code> ebeveynine erişebilir! <code>leaf</code>’yi yazdırdığımızda, Listing 15-26’daki gibi sonunda stack overflow’a yol açan döngüden de kaçınırız; <code>Weak&lt;Node&gt;</code> referansları <code>(Weak)</code> olarak yazdırılır:</p>
+<pre><code class="language-text">leaf parent = Some(Node { value: 5, parent: RefCell { value: (Weak) },
+children: RefCell { value: [Node { value: 3, parent: RefCell { value: (Weak) },
+children: RefCell { value: [] } }] } })
+</code></pre>
+<p>Sonsuz çıktının olmaması, bu kodun bir referans döngüsü oluşturmadığını gösterir. Bunu, <code>Rc::strong_count</code> ve <code>Rc::weak_count</code> çağırarak elde ettiğimiz değerlere bakarak da anlayabiliriz.</p>
+<h4 id="visualizing-changes-to-strong_count-and-weak_count"><a class="header" href="#visualizing-changes-to-strong_count-and-weak_count"><code>strong_count</code> ve <code>weak_count</code> Değişimlerini Görselleştirme</a></h4>
+<p>Yeni bir iç kapsam oluşturup <code>branch</code> oluşturmayı bu kapsama taşıyarak <code>Rc&lt;Node&gt;</code> örneklerinin <code>strong_count</code> ve <code>weak_count</code> değerlerinin nasıl değiştiğine bakalım. Böylece <code>branch</code> oluşturulduğunda ve ardından kapsam dışına çıktığında drop edildiğinde neler olduğunu görebiliriz. Değişiklikler Listing 15-29’da gösterilmiştir.</p>
+<figure class="listing" id="listing-15-29">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">use std::cell::RefCell;
+</span><span class="boring">use std::rc::{Rc, Weak};
+</span><span class="boring">
+</span><span class="boring">#[derive(Debug)]
+</span><span class="boring">struct Node {
+</span><span class="boring">    value: i32,
+</span><span class="boring">    parent: RefCell&lt;Weak&lt;Node&gt;&gt;,
+</span><span class="boring">    children: RefCell&lt;Vec&lt;Rc&lt;Node&gt;&gt;&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    let leaf = Rc::new(Node {
+        value: 3,
+        parent: RefCell::new(Weak::new()),
+        children: RefCell::new(vec![]),
+    });
+
+    println!(
+        "leaf strong = {}, weak = {}",
+        Rc::strong_count(&amp;leaf),
+        Rc::weak_count(&amp;leaf),
+    );
+
+    {
+        let branch = Rc::new(Node {
+            value: 5,
+            parent: RefCell::new(Weak::new()),
+            children: RefCell::new(vec![Rc::clone(&amp;leaf)]),
+        });
+
+        *leaf.parent.borrow_mut() = Rc::downgrade(&amp;branch);
+
+        println!(
+            "branch strong = {}, weak = {}",
+            Rc::strong_count(&amp;branch),
+            Rc::weak_count(&amp;branch),
+        );
+
+        println!(
+            "leaf strong = {}, weak = {}",
+            Rc::strong_count(&amp;leaf),
+            Rc::weak_count(&amp;leaf),
+        );
+    }
+
+    println!("leaf parent = {:?}", leaf.parent.borrow().upgrade());
+    println!(
+        "leaf strong = {}, weak = {}",
+        Rc::strong_count(&amp;leaf),
+        Rc::weak_count(&amp;leaf),
+    );
+}</code></pre>
+<figcaption><a href="#listing-15-29">Listing 15-29</a>: İç bir kapsamda <code>branch</code> oluşturma ve strong ile weak reference sayımlarını inceleme</figcaption>
+</figure>
+<p><code>leaf</code> oluşturulduktan sonra, onun <code>Rc&lt;Node&gt;</code> değerinin strong sayımı 1 ve weak sayımı 0’dır. İç kapsamda <code>branch</code> oluşturup bunu <code>leaf</code> ile ilişkilendiririz; bu noktada sayımları yazdırdığımızda <code>branch</code> içindeki <code>Rc&lt;Node&gt;</code> değerinin strong sayımı 1 ve weak sayımı 1 olur (<code>leaf.parent</code>, bir <code>Weak&lt;Node&gt;</code> ile <code>branch</code> değerine işaret ettiği için). <code>leaf</code> içindeki sayımları yazdırdığımızda ise strong sayımının 2 olduğunu görürüz, çünkü <code>branch</code> artık <code>branch.children</code> içinde saklanan <code>leaf</code> <code>Rc&lt;Node&gt;</code> değerinin bir clone’una sahiptir, ancak weak sayımı hâlâ 0’dır.</p>
+<p>İç kapsam sona erdiğinde <code>branch</code> kapsam dışına çıkar ve <code>Rc&lt;Node&gt;</code> değerinin strong sayımı 0’a düşer, dolayısıyla onun <code>Node</code> drop edilir. <code>leaf.parent</code> değerinden gelen 1’lik weak sayımın, <code>Node</code> değerinin drop edilip edilmemesi üzerinde hiçbir etkisi yoktur; bu yüzden herhangi bir memory leak yaşamayız!</p>
+<p>Kapsam sona erdikten sonra <code>leaf</code> değerinin parent’ına erişmeye çalışırsak, yine <code>None</code> alırız. Programın sonunda, <code>leaf</code> içindeki <code>Rc&lt;Node&gt;</code> değerinin strong sayımı 1 ve weak sayımı 0’dır, çünkü <code>leaf</code> değişkeni artık yine <code>Rc&lt;Node&gt;</code> değerine tek referanstır.</p>
+<p>Sayımları ve değerlerin drop edilmesini yöneten tüm mantık, <code>Rc&lt;T&gt;</code> ve <code>Weak&lt;T&gt;</code> ile bunların <code>Drop</code> trait implementasyonlarına gömülüdür. <code>Node</code> tanımında child’dan parent’a olan ilişkinin bir <code>Weak&lt;T&gt;</code> reference olması gerektiğini belirterek, parent node’ların child node’lara ve bunun tersinin de bir reference cycle ve memory leak’ler oluşturmadan işaret etmesini sağlayabilirsiniz.</p>
+<h2 id="summary"><a class="header" href="#summary">Özet</a></h2>
+<p>Bu bölümde, normal reference’ların Rust’ın varsayılan olarak sağladığından farklı garantiler ve ödünleşimler sunmak için smart pointer’ların nasıl kullanılacağını ele aldık. <code>Box&lt;T&gt;</code> türü, boyutu bilinen ve heap üzerinde tahsis edilmiş veriye işaret eden bir türdür. <code>Rc&lt;T&gt;</code> türü, heap üzerindeki veriye yönelik reference sayısını takip eder; böylece verinin birden fazla sahibi olabilir. İç mutability özelliğine sahip <code>RefCell&lt;T&gt;</code> türü, değiştirilemez bir türe ihtiyaç duyduğumuz ama bu türün içindeki bir değeri değiştirmemiz gerektiğinde kullanabileceğimiz bir tür sunar; ayrıca ödünç alma kurallarını derleme zamanı yerine çalışma zamanında uygular.</p>
+<p>Ayrıca smart pointer’ların işlevselliğinin büyük kısmını olanaklı kılan <code>Deref</code> ve <code>Drop</code> trait’lerini de tartıştık. Bellek sızıntılarına yol açabilen reference cycle’ları ve bunları <code>Weak&lt;T&gt;</code> kullanarak nasıl önleyebileceğinizi inceledik.</p>
+<p>Bu bölüm ilginizi çektiyse ve kendi smart pointer’larınızı geliştirmek istiyorsanız, daha fazla yararlı bilgi için <a href="../nomicon/index.html">“The Rustonomicon”</a> dokümanına göz atabilirsiniz.</p>
+<p>Sırada Rust’ta eşzamanlılık var. Hatta birkaç yeni smart pointer da öğreneceksiniz.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch15-05-interior-mutability.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch16-00-concurrency.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch15-05-interior-mutability.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch16-00-concurrency.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

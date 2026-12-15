@@ -1,0 +1,492 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Smart Pointer&#x27;ları Normal Reference&#x27;lar Gibi Ele Almak - The Rust Programming Language</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-b73713ca.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-4daf6f15.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Rust Programming Language</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <!-- Old headings. Do not remove or links may break. -->
+<p><a id="treating-smart-pointers-like-regular-references-with-the-deref-trait"></a>
+<a id="treating-smart-pointers-like-regular-references-with-deref"></a></p>
+<h2 id="treating-smart-pointers-like-regular-references"><a class="header" href="#treating-smart-pointers-like-regular-references">Smart Pointer’ları Normal Reference’lar Gibi Ele Alma</a></h2>
+<p><code>Deref</code> trait’ini implement etmek, <em>dereference operator</em> <code>*</code> operatörünün davranışını özelleştirmenize olanak tanır (çarpma ya da glob operatörüyle karıştırılmamalıdır). <code>Deref</code>’i, bir smart pointer normal bir reference gibi ele alınabilecek şekilde implement ederek, reference’lar üzerinde çalışan kod yazabilir ve bu kodu smart pointer’larla da kullanabilirsiniz.</p>
+<p>Önce dereference operator’ün normal reference’larla nasıl çalıştığına bakalım. Ardından <code>Box&lt;T&gt;</code> gibi davranan özel bir tür tanımlamayı deneyecek ve dereference operator’ün neden yeni tanımladığımız türde bir reference gibi çalışmadığını göreceğiz. <code>Deref</code> trait’ini implement etmenin, smart pointer’ların reference’lara benzer şekillerde çalışmasını nasıl mümkün kıldığını inceleyeceğiz. Sonra Rust’ın deref coercion özelliğine ve bunun reference’larla ya da smart pointer’larla çalışmamıza nasıl imkân verdiğine bakacağız.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="following-the-pointer-to-the-value-with-the-dereference-operator"></a>
+<a id="following-the-pointer-to-the-value"></a></p>
+<h3 id="following-the-reference-to-the-value"><a class="header" href="#following-the-reference-to-the-value">Referansı Değere Kadar Takip Etmek</a></h3>
+<p>Normal bir referans bir tür pointer’dır ve pointer’ı, başka bir yerde saklanan bir değere işaret eden bir ok olarak düşünmenin bir yolu vardır. Listing 15-6’da bir <code>i32</code> değerine bir referans oluştururuz ve ardından referansı değere kadar takip etmek için dereference operatörünü kullanırız.</p>
+<figure class="listing" id="listing-15-6">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let x = 5;
+    let y = &amp;x;
+
+    assert_eq!(5, x);
+    assert_eq!(5, *y);
+}</code></pre>
+<figcaption><a href="#listing-15-6">Listing 15-6</a>: Bir <code>i32</code> değerine referansı takip etmek için dereference operatörünü kullanma</figcaption>
+</figure>
+<p><code>x</code> değişkeni <code>5</code> <code>i32</code> değerini tutar. <code>y</code>’yi <code>x</code>’e bir referansa eşitleriz. <code>x</code>’in <code>5</code>’e eşit olduğunu doğrulayabiliriz. Ancak <code>y</code>’deki değer hakkında bir doğrulama yapmak istersek, derleyicinin gerçek değeri karşılaştırabilmesi için <code>*y</code> kullanarak referansı işaret ettiği değere kadar takip etmemiz gerekir (bu nedenle <em>dereference</em>) . <code>y</code>’nin dereference’ını yaptığımızda, <code>y</code>’nin işaret ettiği ve <code>5</code> ile karşılaştırabileceğimiz tam sayı değerine erişimimiz olur.</p>
+<p>Bunun yerine <code>assert_eq!(5, y);</code> yazmayı deneseydik şu derleme hatasını alırdık:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling deref-example v0.1.0 (file:///projects/deref-example)
+error[E0277]: can't compare `{integer}` with `&amp;{integer}`
+ --&gt; src/main.rs:6:5
+  |
+6 |     assert_eq!(5, y);
+  |     ^^^^^^^^^^^^^^^^ no implementation for `{integer} == &amp;{integer}`
+  |
+  = help: the trait `PartialEq&lt;&amp;{integer}&gt;` is not implemented for `{integer}`
+  = help: the following other types implement trait `PartialEq&lt;Rhs&gt;`:
+            f128
+            f16
+            f32
+            f64
+            i128
+            i16
+            i32
+            i64
+          and 8 others
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `deref-example` (bin "deref-example") due to 1 previous error
+</code></pre>
+<p>Bir sayı ile sayıya referansı karşılaştırmak farklı türler oldukları için izin verilmez. İşaret ettiği değere referansı takip etmek için dereference operatörünü kullanmalıyız.</p>
+<h3 id="using-boxt-like-a-reference"><a class="header" href="#using-boxt-like-a-reference"><code>Box&lt;T&gt;</code>’yi Bir Reference Gibi Kullanma</a></h3>
+<p>Listing 15-6’daki kodu, bir reference yerine <code>Box&lt;T&gt;</code> kullanacak şekilde yeniden yazabiliriz; Listing 15-7’de <code>Box&lt;T&gt;</code> üzerinde kullanılan dereference operatörü, Listing 15-6’daki reference üzerinde kullanılan dereference operatörüyle aynı şekilde çalışır.</p>
+<figure class="listing" id="listing-15-7">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let x = 5;
+    let y = Box::new(x);
+
+    assert_eq!(5, x);
+    assert_eq!(5, *y);
+}</code></pre>
+<figcaption><a href="#listing-15-7">Listing 15-7</a>: Bir <code>Box&lt;i32&gt;</code> üzerinde dereference operatörünü kullanma</figcaption>
+</figure>
+<p>Listing 15-7 ile Listing 15-6 arasındaki temel fark, burada <code>y</code>’yi <code>x</code>’in değerine işaret eden bir reference yerine, <code>x</code>’in kopyalanmış değerine işaret eden bir box örneği olarak ayarlamamızdır. Son assertion’da, <code>y</code> bir reference olduğunda yaptığımız gibi, box’ın pointer’ını takip etmek için dereference operatörünü kullanabiliriz. Sonraki adımda, kendi box türümüzü tanımlayarak <code>Box&lt;T&gt;</code>’yi özel kılan ve dereference operatörünü kullanmamızı sağlayan şeyi inceleyeceğiz.</p>
+<h3 id="defining-our-own-smart-pointer"><a class="header" href="#defining-our-own-smart-pointer">Kendi Smart Pointer’ımızı Tanımlama</a></h3>
+<p>Standart kütüphane tarafından sağlanan <code>Box&lt;T&gt;</code> türüne benzer bir sarmalayıcı tür oluşturalım ve smart pointer türlerinin varsayılan olarak reference’lardan nasıl farklı davrandığını deneyimleyelim. Ardından dereference operatörünü kullanma yeteneğini nasıl ekleyeceğimize bakacağız.</p>
+<blockquote>
+<p>Not: Oluşturmak üzere olduğumuz <code>MyBox&lt;T&gt;</code> türü ile gerçek <code>Box&lt;T&gt;</code> arasında büyük bir fark vardır: Bizim sürümümüz verisini heap’te saklamayacaktır. Bu örneği <code>Deref</code> üzerine odaklıyoruz; dolayısıyla verinin gerçekte nerede saklandığı, pointer benzeri davranıştan daha az önemlidir.</p>
+</blockquote>
+<p><code>Box&lt;T&gt;</code> türü sonuçta tek öğeli bir tuple struct olarak tanımlanır; bu nedenle Listeleme 15-8 de aynı şekilde bir <code>MyBox&lt;T&gt;</code> türü tanımlar. Ayrıca <code>Box&lt;T&gt;</code> üzerinde tanımlı <code>new</code> fonksiyonuyla eşleşen bir <code>new</code> fonksiyonu tanımlayacağız.</p>
+<figure class="listing" id="listing-15-8">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">struct MyBox&lt;T&gt;(T);
+
+impl&lt;T&gt; MyBox&lt;T&gt; {
+    fn new(x: T) -&gt; MyBox&lt;T&gt; {
+        MyBox(x)
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<figcaption><a href="#listing-15-8">Listing 15-8</a>: Bir <code>MyBox&lt;T&gt;</code> türü tanımlama</figcaption>
+</figure>
+<p><code>MyBox</code> adında bir struct tanımlıyor ve herhangi bir türdeki değerleri tutmasını istediğimiz için <code>T</code> adında bir generic parametre bildiriyoruz. <code>MyBox</code> türü, <code>T</code> türünde tek öğeye sahip bir tuple struct’tır. <code>MyBox::new</code> fonksiyonu <code>T</code> türünde bir parametre alır ve kendisine geçirilen değeri tutan bir <code>MyBox</code> örneği döndürür.</p>
+<p>Listeleme 15-7’deki <code>main</code> fonksiyonunu Listeleme 15-8’e eklemeyi ve <code>Box&lt;T&gt;</code> yerine tanımladığımız <code>MyBox&lt;T&gt;</code> türünü kullanacak şekilde değiştirmeyi deneyelim. Listeleme 15-9’daki kod derlenmeyecektir çünkü Rust, <code>MyBox</code> üzerinde dereference işleminin nasıl yapılacağını bilmez.</p>
+<figure class="listing" id="listing-15-9">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">struct MyBox&lt;T&gt;(T);
+</span><span class="boring">
+</span><span class="boring">impl&lt;T&gt; MyBox&lt;T&gt; {
+</span><span class="boring">    fn new(x: T) -&gt; MyBox&lt;T&gt; {
+</span><span class="boring">        MyBox(x)
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    let x = 5;
+    let y = MyBox::new(x);
+
+    assert_eq!(5, x);
+    assert_eq!(5, *y);
+}</code></pre>
+<figcaption><a href="#listing-15-9">Listing 15-9</a>: <code>MyBox&lt;T&gt;</code> türünü, reference’ları ve <code>Box&lt;T&gt;</code>’yi kullandığımız şekilde kullanmaya çalışma</figcaption>
+</figure>
+<p>Ortaya çıkan derleme hatası şöyledir:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling deref-example v0.1.0 (file:///projects/deref-example)
+error[E0614]: type `MyBox&lt;{integer}&gt;` cannot be dereferenced
+  --&gt; src/main.rs:14:19
+   |
+14 |     assert_eq!(5, *y);
+   |                   ^^ can't be dereferenced
+
+For more information about this error, try `rustc --explain E0614`.
+error: could not compile `deref-example` (bin "deref-example") due to 1 previous error
+</code></pre>
+<p><code>MyBox&lt;T&gt;</code> türümüz üzerinde bu yeteneği implement etmediğimiz için dereference edilemez. <code>*</code> operatörüyle dereference’ı etkinleştirmek için <code>Deref</code> trait’ini implement ederiz.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="treating-a-type-like-a-reference-by-implementing-the-deref-trait"></a></p>
+<h3 id="implementing-the-deref-trait"><a class="header" href="#implementing-the-deref-trait"><code>Deref</code> Trait’ini Uygulamak</a></h3>
+<p>Bölüm 10’da <a href="ch10-02-traits.html#implementing-a-trait-on-a-type">“Bir Türe Trait Uygulamak”</a><!-- ignore --> kısmında tartıştığımız gibi, bir trait’i uygulamak için trait’in gerektirdiği metotların implementasyonlarını sağlamamız gerekir. Standart kütüphane tarafından sağlanan <code>Deref</code> trait’i, <code>self</code>’i ödünç alan ve iç veriye bir reference döndüren <code>deref</code> adlı tek bir metodu uygulamamızı gerektirir. Listing 15-10, <code>MyBox&lt;T&gt;</code> tanımına ekleyeceğiniz <code>Deref</code> implementasyonunu içermektedir.</p>
+<figure class="listing" id="listing-15-10">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">use std::ops::Deref;
+
+impl&lt;T&gt; Deref for MyBox&lt;T&gt; {
+    type Target = T;
+
+    fn deref(&amp;self) -&gt; &amp;Self::Target {
+        &amp;self.0
+    }
+}
+<span class="boring">
+</span><span class="boring">struct MyBox&lt;T&gt;(T);
+</span><span class="boring">
+</span><span class="boring">impl&lt;T&gt; MyBox&lt;T&gt; {
+</span><span class="boring">    fn new(x: T) -&gt; MyBox&lt;T&gt; {
+</span><span class="boring">        MyBox(x)
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let x = 5;
+</span><span class="boring">    let y = MyBox::new(x);
+</span><span class="boring">
+</span><span class="boring">    assert_eq!(5, x);
+</span><span class="boring">    assert_eq!(5, *y);
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-15-10">Listing 15-10</a>: <code>MyBox&lt;T&gt;</code> Üzerinde <code>Deref</code> Uygulamak</figcaption>
+</figure>
+<p><code>type Target = T;</code> sözdizimi, <code>Deref</code> trait’inin kullanacağı bir associated type tanımlar. Associated type’lar, generic parametre bildirmenin biraz farklı bir yoludur, ancak şimdilik bunlar için endişelenmenize gerek yok; 20. Bölüm’de bunları daha ayrıntılı ele alacağız.</p>
+<p><code>deref</code> metodunun gövdesini <code>&amp;self.0</code> ile dolduruyoruz; böylece <code>deref</code>, <code>*</code> operatörüyle erişmek istediğimiz değere bir reference döndürür. Bölüm 5’teki <a href="ch05-01-defining-structs.html#creating-different-types-with-tuple-structs">“Tuple Struct’lar ile Farklı Türler Oluşturmak”</a><!--
+ignore --> kısmından hatırlayacağınız gibi <code>.0</code>, bir tuple struct içindeki ilk değere erişir. Listing 15-9’daki, <code>MyBox&lt;T&gt;</code> değeri üzerinde <code>*</code> çağıran <code>main</code> fonksiyonu artık derleniyor ve assertion’lar geçiyor!</p>
+<p><code>Deref</code> trait’i olmadan derleyici yalnızca <code>&amp;</code> reference’larını dereference edebilir. <code>deref</code> metodu, derleyiciye <code>Deref</code> implement eden herhangi bir türden bir değer alıp <code>deref</code> metodunu çağırarak nasıl dereference edeceğini bildiği bir reference elde etme yeteneği verir.</p>
+<p>Listing 15-9’da <code>*y</code> yazdığımızda, Rust kapalı kapılar ardında aslında şu kodu çalıştırdı:</p>
+<pre><code class="language-rust ignore">*(y.deref())</code></pre>
+<p>Rust, <code>*</code> operatörünü <code>deref</code> metoduna yapılan bir çağrı ve ardından düz bir dereference ile değiştirir; böylece <code>deref</code> metodunu çağırmamız gerekip gerekmediğini düşünmek zorunda kalmayız. Rust’ın bu özelliği, ister sıradan bir reference’a ister <code>Deref</code> implement eden bir türe sahip olalım, aynı şekilde çalışan kod yazmamıza olanak tanır.</p>
+<p><code>deref</code> metodunun bir değere reference döndürmesinin ve <code>*(y.deref())</code> içindeki parantezlerin dışında kalan düz dereference’ın hâlâ gerekli olmasının nedeni sahiplik sistemiyle ilgilidir. Eğer <code>deref</code> metodu, değere bir reference yerine doğrudan değerin kendisini döndürseydi, değer <code>self</code>’ten move edilmiş olurdu. Bu durumda ya da dereference operatörünü kullandığımız çoğu durumda <code>MyBox&lt;T&gt;</code> içindeki iç değerin sahipliğini almak istemeyiz.</p>
+<p>Kodumuzda her <code>*</code> kullandığımızda, <code>*</code> operatörünün yerine yalnızca bir kez <code>deref</code> metoduna bir çağrı ve ardından <code>*</code> operatörüne bir çağrı konur. <code>*</code> operatörünün yerine koyma işlemi sonsuz biçimde öz yinelemeli olmadığından, elimizde Listing 15-9’daki <code>assert_eq!</code> içindeki <code>5</code> ile eşleşen <code>i32</code> türünde veri kalır.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="implicit-deref-coercions-with-functions-and-methods"></a>
+<a id="using-deref-coercions-in-functions-and-methods"></a></p>
+<h3 id="using-deref-coercion-in-functions-and-methods"><a class="header" href="#using-deref-coercion-in-functions-and-methods">Fonksiyonlarda ve Metotlarda Deref Coercion Kullanma</a></h3>
+<p><em>Deref coercion</em>, <code>Deref</code> trait’ini implemente eden bir türe ait reference’ı başka bir türe ait reference’a dönüştürür. Örneğin, deref coercion <code>&amp;String</code>’i <code>&amp;str</code>’e dönüştürebilir; çünkü <code>String</code>, <code>&amp;str</code> döndürecek şekilde <code>Deref</code> trait’ini implemente eder. Deref coercion, Rust’ın fonksiyon ve metot argümanları üzerinde gerçekleştirdiği bir kolaylıktır ve yalnızca <code>Deref</code> trait’ini implemente eden türlerde çalışır. Belirli bir türün değerine ait bir reference’ı, fonksiyon veya metot tanımındaki parametre türüyle eşleşmeyen bir fonksiyona ya da metoda argüman olarak geçirdiğimizde otomatik olarak gerçekleşir. Bir dizi <code>deref</code> metodu çağrısı, sağladığımız türü parametrenin ihtiyaç duyduğu türe dönüştürür.</p>
+<p>Deref coercion, fonksiyon ve metot çağrıları yazan programcıların <code>&amp;</code> ve <code>*</code> ile o kadar çok açık reference ve dereference eklemesine gerek kalmaması için Rust’a eklenmiştir. Deref coercion özelliği ayrıca hem reference’lar hem de smart pointer’lar için çalışabilecek daha fazla kod yazmamıza olanak tanır.</p>
+<p>Deref coercion’ı iş başında görmek için Listing 15-8’de tanımladığımız <code>MyBox&lt;T&gt;</code> türünü ve Listing 15-10’da eklediğimiz <code>Deref</code> implementasyonunu kullanalım. Listing 15-11, string slice parametresine sahip bir fonksiyonun tanımını gösterir.</p>
+<figure class="listing" id="listing-15-11">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn hello(name: &amp;str) {
+    println!("Hello, {name}!");
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<figcaption><a href="#listing-15-11">Listing 15-11</a>: <code>&amp;str</code> türünde <code>name</code> parametresine sahip bir <code>hello</code> fonksiyonu</figcaption>
+</figure>
+<p>Örneğin <code>hello("Rust");</code> gibi bir string slice’ı argüman olarak <code>hello</code> fonksiyonuna geçirebiliriz. Deref coercion, Listing 15-12’de gösterildiği gibi, <code>hello</code> fonksiyonunu <code>MyBox&lt;String&gt;</code> türündeki bir değere reference ile çağırmayı mümkün kılar.</p>
+<figure class="listing" id="listing-15-12">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">use std::ops::Deref;
+</span><span class="boring">
+</span><span class="boring">impl&lt;T&gt; Deref for MyBox&lt;T&gt; {
+</span><span class="boring">    type Target = T;
+</span><span class="boring">
+</span><span class="boring">    fn deref(&amp;self) -&gt; &amp;T {
+</span><span class="boring">        &amp;self.0
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct MyBox&lt;T&gt;(T);
+</span><span class="boring">
+</span><span class="boring">impl&lt;T&gt; MyBox&lt;T&gt; {
+</span><span class="boring">    fn new(x: T) -&gt; MyBox&lt;T&gt; {
+</span><span class="boring">        MyBox(x)
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn hello(name: &amp;str) {
+</span><span class="boring">    println!("Hello, {name}!");
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    let m = MyBox::new(String::from("Rust"));
+    hello(&amp;m);
+}</code></pre>
+<figcaption><a href="#listing-15-12">Listing 15-12</a>: <code>MyBox&lt;String&gt;</code> değerine bir reference ile <code>hello</code> çağırma; bu, deref coercion sayesinde çalışır</figcaption>
+</figure>
+<p>Burada <code>hello</code> fonksiyonunu <code>&amp;m</code> argümanıyla çağırıyoruz; bu, bir <code>MyBox&lt;String&gt;</code> değerine reference’tır. Listing 15-10’da <code>MyBox&lt;T&gt;</code> üzerinde <code>Deref</code> trait’ini implemente ettiğimiz için Rust, <code>deref</code>’i çağırarak <code>&amp;MyBox&lt;String&gt;</code>’i <code>&amp;String</code>’e dönüştürebilir. Standart kütüphane, <code>String</code> üzerinde string slice döndüren bir <code>Deref</code> implementasyonu sağlar ve bu, <code>Deref</code> için API belgelerinde yer alır. Rust, <code>&amp;String</code>’i <code>hello</code> fonksiyonunun tanımıyla eşleşen <code>&amp;str</code>’e dönüştürmek için <code>deref</code>’i tekrar çağırır.</p>
+<p>Rust deref coercion’ı implemente etmeseydi, <code>&amp;MyBox&lt;String&gt;</code> türünde bir değerle <code>hello</code>’yu çağırmak için Listing 15-12’deki kod yerine Listing 15-13’teki kodu yazmamız gerekirdi.</p>
+<figure class="listing" id="listing-15-13">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">use std::ops::Deref;
+</span><span class="boring">
+</span><span class="boring">impl&lt;T&gt; Deref for MyBox&lt;T&gt; {
+</span><span class="boring">    type Target = T;
+</span><span class="boring">
+</span><span class="boring">    fn deref(&amp;self) -&gt; &amp;T {
+</span><span class="boring">        &amp;self.0
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct MyBox&lt;T&gt;(T);
+</span><span class="boring">
+</span><span class="boring">impl&lt;T&gt; MyBox&lt;T&gt; {
+</span><span class="boring">    fn new(x: T) -&gt; MyBox&lt;T&gt; {
+</span><span class="boring">        MyBox(x)
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn hello(name: &amp;str) {
+</span><span class="boring">    println!("Hello, {name}!");
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    let m = MyBox::new(String::from("Rust"));
+    hello(&amp;(*m)[..]);
+}</code></pre>
+<figcaption><a href="#listing-15-13">Listing 15-13</a>: Rust’ta deref coercion olmasaydı yazmamız gerekecek kod</figcaption>
+</figure>
+<p><code>(*m)</code>, <code>MyBox&lt;String&gt;</code>’i <code>String</code>’e dereference eder. Ardından <code>&amp;</code> ve <code>[..]</code>, <code>hello</code>’nun imzasıyla eşleşmek için tüm string’e eşit olan <code>String</code>’in bir string slice’ını alır. Deref coercion’lar olmadan bu kod, tüm bu sembollerle birlikte okumak, yazmak ve anlamak daha zordur. Deref coercion, Rust’ın bu dönüşümleri bizim için otomatik olarak ele almasını sağlar.</p>
+<p>İlgili türler için <code>Deref</code> trait’i tanımlandığında Rust, türleri analiz eder ve parametrenin türüyle eşleşen bir reference elde etmek için gerektiği kadar çok kez <code>Deref::deref</code> kullanır. <code>Deref::deref</code>’in kaç kez eklenmesi gerektiği derleme zamanında çözülür, bu nedenle deref coercion’dan yararlanmanın çalışma zamanı cezası yoktur!</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="how-deref-coercion-interacts-with-mutability"></a></p>
+<h3 id="handling-deref-coercion-with-mutable-references"><a class="header" href="#handling-deref-coercion-with-mutable-references">Değiştirilebilir Referanslarla Deref Coercion’ı Ele Almak</a></h3>
+<p>Değiştirilemez referanslarda <code>*</code> operatörünü geçersiz kılmak için <code>Deref</code> trait’ini kullandığınıza benzer şekilde, değiştirilebilir referanslarda <code>*</code> operatörünü geçersiz kılmak için <code>DerefMut</code> trait’ini kullanabilirsiniz.</p>
+<p>Rust, aşağıdaki üç durumda türleri ve trait implementasyonlarını bulduğunda deref coercion uygular:</p>
+<ol>
+<li><code>T: Deref&lt;Target=U&gt;</code> olduğunda <code>&amp;T</code>’den <code>&amp;U</code>’ya</li>
+<li><code>T: DerefMut&lt;Target=U&gt;</code> olduğunda <code>&amp;mut T</code>’den <code>&amp;mut U</code>’ya</li>
+<li><code>T: Deref&lt;Target=U&gt;</code> olduğunda <code>&amp;mut T</code>’den <code>&amp;U</code>’ya</li>
+</ol>
+<p>İlk iki durum, ikincisi değiştirilebilirliği uygulaması dışında aynıdır. İlk durum, bir <code>&amp;T</code>’niz varsa ve <code>T</code>, <code>Deref</code>’i bir <code>U</code> türüne implement ediyorsa şeffaf biçimde bir <code>&amp;U</code> elde edebileceğinizi belirtir. İkinci durum ise aynı deref coercion’ın değiştirilebilir referanslar için de gerçekleştiğini belirtir.</p>
+<p>Üçüncü durum daha çetrefillidir: Rust ayrıca değiştirilebilir bir referansı değiştirilemez bir referansa da zorlayacaktır (coerce). Ancak bunun tersi <em>mümkün değildir</em>: Değiştirilemez referanslar asla değiştirilebilir referanslara zorlanmaz. Ödünç alma kuralları nedeniyle, bir değiştirilebilir referansınız varsa bu değiştirilebilir referans o veriye yönelik tek referans olmalıdır (aksi halde program derlenmez). Bir değiştirilebilir referansı bir değiştirilemez referansa dönüştürmek ödünç alma kurallarını asla ihlal etmeyecektir. Bir değiştirilemez referansı değiştirilebilir bir referansa dönüştürmek ise başlangıçtaki değiştirilemez referansın o veriye yönelik tek değiştirilemez referans olmasını gerektirir, ancak ödünç alma kuralları bunu garanti etmez. Dolayısıyla Rust, bir değiştirilemez referansı değiştirilebilir bir referansa dönüştürmenin mümkün olduğu varsayımında bulunamaz.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch15-01-box.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch15-03-drop.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch15-01-box.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch15-03-drop.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,44 +1,26 @@
-## Using `Box<T>` to Point to Data on the Heap
+## Heap'teki Verilere İşaret Etmek için `Box<T>` Kullanma {#using-boxt-to-point-to-data-on-the-heap}
 
-The most straightforward smart pointer is a box, whose type is written
-`Box<T>`. _Boxes_ allow you to store data on the heap rather than the stack.
-What remains on the stack is the pointer to the heap data. Refer to Chapter 4
-to review the difference between the stack and the heap.
+En basit smart pointer bir box'tır; türü `Box<T>` olarak yazılır. _Box'lar_, verileri stack yerine heap'te saklamanıza olanak tanır. Stack'te kalan şey, heap verisine işaret eden pointer'dır. Stack ile heap arasındaki farkı gözden geçirmek için Bölüm 4'e bakabilirsiniz.
 
-Boxes don’t have performance overhead, other than storing their data on the
-heap instead of on the stack. But they don’t have many extra capabilities
-either. You’ll use them most often in these situations:
+Box'ların, verilerini stack yerine heap'te saklaması dışında performans ek yükü yoktur. Ancak pek fazla ek yetenekleri de yoktur. Bunları en sık şu durumlarda kullanırsınız:
 
-- When you have a type whose size can’t be known at compile time, and you want
-  to use a value of that type in a context that requires an exact size
-- When you have a large amount of data, and you want to transfer ownership but
-  ensure that the data won’t be copied when you do so
-- When you want to own a value, and you care only that it’s a type that
-  implements a particular trait rather than being of a specific type
+- Boyutu derleme zamanında bilinemeyen bir türünüz olduğunda ve bu türden bir değeri tam bir boyut gerektiren bir bağlamda kullanmak istediğinizde
+- Büyük miktarda veriniz olduğunda ve sahipliği devretmek ancak bunu yaparken verinin kopyalanmamasını sağlamak istediğinizde
+- Bir değere sahip olmak istediğinizde ve onun belirli bir türden olmasından çok, belirli bir trait'i implement eden bir tür olmasıyla ilgilendiğinizde
 
-We’ll demonstrate the first situation in [“Enabling Recursive Types with
-Boxes”](#enabling-recursive-types-with-boxes)<!-- ignore -->. In the second
-case, transferring ownership of a large amount of data can take a long time
-because the data is copied around on the stack. To improve performance in this
-situation, we can store the large amount of data on the heap in a box. Then,
-only the small amount of pointer data is copied around on the stack, while the
-data it references stays in one place on the heap. The third case is known as a
-_trait object_, and [“Using Trait Objects to Abstract over Shared
-Behavior”][trait-objects]<!-- ignore --> in Chapter 18 is devoted to that
-topic. So, what you learn here you’ll apply again in that section!
+İlk durumu [“Box'larla Özyinelemeli Türleri Etkinleştirme”](#enabling-recursive-types-with-boxes)<!-- ignore --> bölümünde göstereceğiz. İkinci durumda, büyük miktarda verinin sahipliğini devretmek uzun zaman alabilir çünkü veri stack üzerinde kopyalanır. Bu durumda performansı iyileştirmek için büyük miktarda veriyi heap'te bir box içinde saklayabiliriz. Böylece stack üzerinde yalnızca küçük miktardaki pointer verisi kopyalanırken, işaret ettiği veri heap'te tek bir yerde kalır. Üçüncü durum _trait object_ olarak bilinir ve Bölüm 18'deki [“Trait Object'leri Paylaşılan Davranışı Soyutlamak için Kullanma”][trait-objects]<!-- ignore --> bu konuya ayrılmıştır. Dolayısıyla burada öğrendiklerinizi o bölümde yeniden uygulayacaksınız!
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="using-boxt-to-store-data-on-the-heap"></a>
 
-### Storing Data on the Heap
+### Verileri Heap'te Saklamak {#storing-data-on-the-heap}
 
-Before we discuss the heap storage use case for `Box<T>`, we’ll cover the
-syntax and how to interact with values stored within a `Box<T>`.
+`Box<T>` için heap'te depolama kullanım durumunu tartışmadan önce, sözdizimini ve bir `Box<T>` içinde saklanan değerlerle nasıl etkileşime geçileceğini ele alacağız.
 
-Listing 15-1 shows how to use a box to store an `i32` value on the heap.
+Listing 15-1, bir box kullanarak bir `i32` değerinin heap'te nasıl saklanacağını gösterir.
 
-<Listing number="15-1" file-name="src/main.rs" caption="Storing an `i32` value on the heap using a box">
+<Listing number="15-1" file-name="src/main.rs" caption="Bir box kullanarak bir `i32` değerini heap'te saklamak">
 
 ```rust
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-01/src/main.rs}}
@@ -46,73 +28,37 @@ Listing 15-1 shows how to use a box to store an `i32` value on the heap.
 
 </Listing>
 
-We define the variable `b` to have the value of a `Box` that points to the
-value `5`, which is allocated on the heap. This program will print `b = 5`; in
-this case, we can access the data in the box similarly to how we would if this
-data were on the stack. Just like any owned value, when a box goes out of
-scope, as `b` does at the end of `main`, it will be deallocated. The
-deallocation happens both for the box (stored on the stack) and the data it
-points to (stored on the heap).
+`b` değişkenini, heap'te tahsis edilmiş `5` değerini işaret eden bir `Box` değerine sahip olacak şekilde tanımlıyoruz. Bu program `b = 5` yazdıracaktır; bu durumda box içindeki veriye, bu veri stack'teymiş gibi benzer şekilde erişebiliriz. Sahiplenilmiş her değerde olduğu gibi, tıpkı `b`'nin `main` sonunda yaptığı gibi bir box kapsam dışına çıktığında, tahsisi geri alınır. Bu tahsis geri alma işlemi hem box için (stack'te saklanan) hem de işaret ettiği veri için (heap'te saklanan) gerçekleşir.
 
-Putting a single value on the heap isn’t very useful, so you won’t use boxes by
-themselves in this way very often. Having values like a single `i32` on the
-stack, where they’re stored by default, is more appropriate in the majority of
-situations. Let’s look at a case where boxes allow us to define types that we
-wouldn’t be allowed to define if we didn’t have boxes.
+Tek bir değeri heap'e koymak pek kullanışlı değildir, bu yüzden box'ları bu şekilde tek başlarına çok sık kullanmazsınız. Tek bir `i32` gibi değerlerin varsayılan olarak saklandıkları stack'te bulunması çoğu durumda daha uygundur. Şimdi, box'lar olmasaydı tanımlamamıza izin verilmeyecek türleri box'lar sayesinde tanımlayabildiğimiz bir duruma bakalım.
 
-### Enabling Recursive Types with Boxes
+### Box'lar ile Özyinelemeli Türleri Etkinleştirme {#enabling-recursive-types-with-boxes}
 
-A value of a _recursive type_ can have another value of the same type as part of
-itself. Recursive types pose an issue because Rust needs to know at compile time
-how much space a type takes up. However, the nesting of values of recursive
-types could theoretically continue infinitely, so Rust can’t know how much space
-the value needs. Because boxes have a known size, we can enable recursive types
-by inserting a box in the recursive type definition.
+Bir _özyinelemeli tür_ değeri, kendisinin bir parçası olarak aynı türden başka bir değer barındırabilir. Özyinelemeli türler bir sorun oluşturur, çünkü Rust'ın derleme zamanında bir türün ne kadar yer kapladığını bilmesi gerekir. Ancak özyinelemeli türlerin değerlerinin iç içe geçmesi teorik olarak sonsuza kadar sürebilir, dolayısıyla Rust değerin ne kadar yere ihtiyaç duyduğunu bilemez. Box'ların boyutu bilindiğinden, özyinelemeli tür tanımına bir box ekleyerek özyinelemeli türleri etkinleştirebiliriz.
 
-As an example of a recursive type, let’s explore the cons list. This is a data
-type commonly found in functional programming languages. The cons list type
-we’ll define is straightforward except for the recursion; therefore, the
-concepts in the example we’ll work with will be useful anytime you get into
-more complex situations involving recursive types.
+Özyinelemeli bir türe örnek olarak cons list'i inceleyelim. Bu, fonksiyonel programlama dillerinde sıkça karşılaşılan bir veri türüdür. Tanımlayacağımız cons list türü, özyineleme dışında oldukça basittir; bu nedenle üzerinde çalışacağımız örnekteki kavramlar, özyinelemeli türleri içeren daha karmaşık durumlarla karşılaştığınızda her zaman işinize yarayacaktır.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="more-information-about-the-cons-list"></a>
 
-#### Understanding the Cons List
+#### Cons List'i Anlamak {#understanding-the-cons-list}
 
-A _cons list_ is a data structure that comes from the Lisp programming language
-and its dialects, is made up of nested pairs, and is the Lisp version of a
-linked list. Its name comes from the `cons` function (short for _construct
-function_) in Lisp that constructs a new pair from its two arguments. By
-calling `cons` on a pair consisting of a value and another pair, we can
-construct cons lists made up of recursive pairs.
+Bir _cons list_, Lisp programlama dilinden ve lehçelerinden gelen, iç içe geçmiş çiftlerden oluşan ve Lisp'teki bağlı liste (linked list) sürümü olan bir veri yapısıdır. Adını, Lisp'te iki argümanından yeni bir çift oluşturan `cons` fonksiyonundan (kısaltması _construct function_, yani oluşturma fonksiyonu) alır. Bir değer ve başka bir çiftten oluşan bir çift üzerinde `cons` çağırarak, özyinelemeli çiftlerden oluşan cons list'ler oluşturabiliriz.
 
-For example, here’s a pseudocode representation of a cons list containing the
-list `1, 2, 3` with each pair in parentheses:
+Örneğin, `1, 2, 3` listesini içeren ve her çifti parantez içinde gösterilen bir cons list'in sözde kod gösterimi şöyledir:
 
 ```text
 (1, (2, (3, Nil)))
 ```
 
-Each item in a cons list contains two elements: the value of the current item
-and of the next item. The last item in the list contains only a value called
-`Nil` without a next item. A cons list is produced by recursively calling the
-`cons` function. The canonical name to denote the base case of the recursion is
-`Nil`. Note that this is not the same as the “null” or “nil” concept discussed
-in Chapter 6, which is an invalid or absent value.
+Bir cons list'teki her öğe iki unsur içerir: geçerli öğenin değeri ve bir sonraki öğenin değeri. Listedeki son öğe, bir sonraki öğe olmaksızın yalnızca `Nil` adlı bir değer içerir. Bir cons list, `cons` fonksiyonunun özyinelemeli olarak çağrılmasıyla üretilir. Özyinelemenin temel durumunu belirtmek için kullanılan geleneksel ad `Nil`'dir. Bunun, Bölüm 6'da tartışılan ve geçersiz ya da eksik bir değeri ifade eden "null" veya "nil" kavramıyla aynı olmadığını unutmayın.
 
-The cons list isn’t a commonly used data structure in Rust. Most of the time
-when you have a list of items in Rust, `Vec<T>` is a better choice to use.
-Other, more complex recursive data types _are_ useful in various situations,
-but by starting with the cons list in this chapter, we can explore how boxes
-let us define a recursive data type without much distraction.
+Cons list, Rust'ta yaygın olarak kullanılan bir veri yapısı değildir. Rust'ta bir öğe listeniz olduğunda çoğu zaman `Vec<T>` kullanmak daha iyi bir seçimdir. Diğer, daha karmaşık özyinelemeli veri türleri _de_ çeşitli durumlarda faydalıdır, ancak bu bölümde cons list ile başlayarak, box'ların dikkatimizi fazla dağıtmadan özyinelemeli bir veri türünü nasıl tanımlamamıza izin verdiğini inceleyebiliriz.
 
-Listing 15-2 contains an enum definition for a cons list. Note that this code
-won’t compile yet, because the `List` type doesn’t have a known size, which
-we’ll demonstrate.
+Listing 15-2, bir cons list için enum tanımı içerir. Bu kodun henüz derlenmeyeceğini unutmayın; çünkü `List` türünün bilinen bir boyutu yoktur, bunu göstereceğiz.
 
-<Listing number="15-2" file-name="src/main.rs" caption="The first attempt at defining an enum to represent a cons list data structure of `i32` values">
+<Listing number="15-2" file-name="src/main.rs" caption="`i32` değerlerinden oluşan bir cons list veri yapısını temsil etmek üzere bir enum tanımlamaya yönelik ilk deneme">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-02/src/main.rs:here}}
@@ -120,15 +66,11 @@ we’ll demonstrate.
 
 </Listing>
 
-> Note: We’re implementing a cons list that holds only `i32` values for the
-> purposes of this example. We could have implemented it using generics, as we
-> discussed in Chapter 10, to define a cons list type that could store values of
-> any type.
+> Not: Bu örnek kapsamında yalnızca `i32` değerleri tutan bir cons list uyguluyoruz. Bölüm 10'da tartıştığımız gibi, herhangi bir türden değer saklayabilecek bir cons list türü tanımlamak için generic'leri kullanabilirdik.
 
-Using the `List` type to store the list `1, 2, 3` would look like the code in
-Listing 15-3.
+`1, 2, 3` listesini saklamak için `List` türünü kullanmak, Listing 15-3'teki koda benzeyecektir.
 
-<Listing number="15-3" file-name="src/main.rs" caption="Using the `List` enum to store the list `1, 2, 3`">
+<Listing number="15-3" file-name="src/main.rs" caption="`1, 2, 3` listesini saklamak için `List` enum'unu kullanma">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-03/src/main.rs:here}}
@@ -136,15 +78,11 @@ Listing 15-3.
 
 </Listing>
 
-The first `Cons` value holds `1` and another `List` value. This `List` value is
-another `Cons` value that holds `2` and another `List` value. This `List` value
-is one more `Cons` value that holds `3` and a `List` value, which is finally
-`Nil`, the non-recursive variant that signals the end of the list.
+İlk `Cons` değeri `1` ve başka bir `List` değeri içerir. Bu `List` değeri, `2` ve başka bir `List` değeri içeren başka bir `Cons` değeridir. Bu `List` değeri, `3` ve bir `List` değeri içeren bir `Cons` değeri daha olup, bu da sonunda listenin sonunu bildiren özyinelemeli olmayan varyant olan `Nil`'dir.
 
-If we try to compile the code in Listing 15-3, we get the error shown in
-Listing 15-4.
+Listing 15-3'teki kodu derlemeye çalışırsak, Listing 15-4'te gösterilen hatayı alırız.
 
-<Listing number="15-4" caption="The error we get when attempting to define a recursive enum">
+<Listing number="15-4" caption="Özyinelemeli bir enum tanımlamaya çalıştığımızda aldığımız hata">
 
 ```console
 {{#include ../listings/ch15-smart-pointers/listing-15-03/output.txt}}
@@ -152,50 +90,31 @@ Listing 15-4.
 
 </Listing>
 
-The error shows this type “has infinite size.” The reason is that we’ve defined
-`List` with a variant that is recursive: It holds another value of itself
-directly. As a result, Rust can’t figure out how much space it needs to store a
-`List` value. Let’s break down why we get this error. First, we’ll look at how
-Rust decides how much space it needs to store a value of a non-recursive type.
+Hata, bu türün "sonsuz boyuta sahip olduğunu" gösterir. Bunun nedeni, `List`'i özyinelemeli bir varyantla tanımlamış olmamızdır: Kendisinden başka bir değeri doğrudan içerir. Sonuç olarak Rust, bir `List` değerini saklamak için ne kadar yere ihtiyaç duyduğunu hesaplayamaz. Bu hatayı neden aldığımızı adım adım inceleyelim. Önce, Rust'ın özyinelemeli olmayan bir türden değeri saklamak için ne kadar yere ihtiyaç duyduğuna nasıl karar verdiğine bakacağız.
 
-#### Computing the Size of a Non-Recursive Type
+#### Özyinelemesiz Bir Türün Boyutunu Hesaplama {#computing-the-size-of-a-non-recursive-type}
 
-Recall the `Message` enum we defined in Listing 6-2 when we discussed enum
-definitions in Chapter 6:
+6. Bölüm'de enum tanımlarını ele aldığımızda Listing 6-2'de tanımladığımız `Message` enum'unu hatırlayın:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/listing-06-02/src/main.rs:here}}
 ```
 
-To determine how much space to allocate for a `Message` value, Rust goes
-through each of the variants to see which variant needs the most space. Rust
-sees that `Message::Quit` doesn’t need any space, `Message::Move` needs enough
-space to store two `i32` values, and so forth. Because only one variant will be
-used, the most space a `Message` value will need is the space it would take to
-store the largest of its variants.
+Bir `Message` değeri için ne kadar alan ayıracağını belirlemek amacıyla Rust her bir varyantı gözden geçirir ve hangi varyantın en fazla alana ihtiyaç duyduğunu görür. Rust, `Message::Quit`'in hiç alana ihtiyaç duymadığını, `Message::Move`'un iki `i32` değerini depolayacak kadar alana ihtiyaç duyduğunu ve böyle devam ettiğini görür. Yalnızca bir varyant kullanılacağından, bir `Message` değerinin ihtiyaç duyacağı en fazla alan, varyantlarının en büyüğünü depolamak için gereken alan kadardır.
 
-Contrast this with what happens when Rust tries to determine how much space a
-recursive type like the `List` enum in Listing 15-2 needs. The compiler starts
-by looking at the `Cons` variant, which holds a value of type `i32` and a value
-of type `List`. Therefore, `Cons` needs an amount of space equal to the size of
-an `i32` plus the size of a `List`. To figure out how much memory the `List`
-type needs, the compiler looks at the variants, starting with the `Cons`
-variant. The `Cons` variant holds a value of type `i32` and a value of type
-`List`, and this process continues infinitely, as shown in Figure 15-1.
+Bunu, Rust'ın Listing 15-2'deki `List` enum'u gibi özyinelemeli bir türün ne kadar alana ihtiyaç duyduğunu belirlemeye çalışırken neler olduğuyla karşılaştırın. Derleyici, `i32` türünde bir değer ile `List` türünde bir değer tutan `Cons` varyantına bakarak başlar. Dolayısıyla `Cons`, bir `i32`'nin boyutu artı bir `List`'in boyutuna eşit miktarda alana ihtiyaç duyar. Derleyici, `List` türünün ne kadar belleğe ihtiyaç duyduğunu bulmak için varyantlara bakar ve `Cons` varyantıyla başlar. `Cons` varyantı `i32` türünde bir değer ve `List` türünde bir değer tutar ve bu süreç, Figure 15-1'de gösterildiği gibi sonsuza dek devam eder.
 
-<img alt="An infinite Cons list: a rectangle labeled 'Cons' split into two smaller rectangles. The first smaller rectangle holds the label 'i32', and the second smaller rectangle holds the label 'Cons' and a smaller version of the outer 'Cons' rectangle. The 'Cons' rectangles continue to hold smaller and smaller versions of themselves until the smallest comfortably sized rectangle holds an infinity symbol, indicating that this repetition goes on forever." src="img/trpl15-01.svg" class="center" style="width: 50%;" />
+<img alt="Sonsuz bir Cons listesi: 'Cons' etiketli bir dikdörtgen, iki daha küçük dikdörtgene bölünmüştür. İlk küçük dikdörtgen 'i32' etiketini, ikinci küçük dikdörtgen ise 'Cons' etiketini ve dıştaki 'Cons' dikdörtgeninin daha küçük bir sürümünü tutar. 'Cons' dikdörtgenleri, en küçük ve rahatça sığabilecek boyuttaki dikdörtgen bir sonsuzluk simgesi tutana değin kendilerinin giderek daha küçük sürümlerini tutmaya devam eder; bu da bu tekrarın sonsuza dek sürdüğünü gösterir." src="img/trpl15-01.svg" class="center" style="width: 50%;" />
 
-<span class="caption">Figure 15-1: An infinite `List` consisting of infinite
-`Cons` variants</span>
+<span class="caption">Figure 15-1: Sonsuz sayıda `Cons` varyantından oluşan sonsuz bir `List`</span>
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="using-boxt-to-get-a-recursive-type-with-a-known-size"></a>
 
-#### Getting a Recursive Type with a Known Size
+#### Bilinen Boyuta Sahip Özyinelemeli Bir Tür Elde Etmek {#getting-a-recursive-type-with-a-known-size}
 
-Because Rust can’t figure out how much space to allocate for recursively
-defined types, the compiler gives an error with this helpful suggestion:
+Rust, özyinelemeli olarak tanımlanmış türler için ne kadar alan ayıracağını hesaplayamadığından, derleyici şu yardımcı öneriyle birlikte bir hata verir:
 
 <!-- manual-regeneration
 after doing automatic regeneration, look at listings/ch15-smart-pointers/listing-15-03/output.txt and copy the relevant line
@@ -208,23 +127,13 @@ help: insert some indirection (e.g., a `Box`, `Rc`, or `&`) to break the cycle
   |               ++++    +
 ```
 
-In this suggestion, _indirection_ means that instead of storing a value
-directly, we should change the data structure to store the value indirectly by
-storing a pointer to the value instead.
+Bu öneride _indirection_ (dolaylılık), bir değeri doğrudan depolamak yerine, değere işaret eden bir pointer depolayarak veri yapısını değeri dolaylı olarak depolayacak biçimde değiştirmemiz gerektiği anlamına gelir.
 
-Because a `Box<T>` is a pointer, Rust always knows how much space a `Box<T>`
-needs: A pointer’s size doesn’t change based on the amount of data it’s
-pointing to. This means we can put a `Box<T>` inside the `Cons` variant instead
-of another `List` value directly. The `Box<T>` will point to the next `List`
-value that will be on the heap rather than inside the `Cons` variant.
-Conceptually, we still have a list, created with lists holding other lists, but
-this implementation is now more like placing the items next to one another
-rather than inside one another.
+`Box<T>` bir pointer olduğu için Rust, bir `Box<T>`'in ne kadar alana ihtiyaç duyduğunu her zaman bilir: Bir pointer'ın boyutu, işaret ettiği veri miktarına göre değişmez. Bu da demektir ki `Cons` variant'ının içine doğrudan başka bir `List` değeri koymak yerine bir `Box<T>` koyabiliriz. `Box<T>`, `Cons` variant'ının içinde değil de heap üzerinde bulunacak bir sonraki `List` değerine işaret edecektir. Kavramsal olarak hâlâ başka listeleri tutan listelerle oluşturulmuş bir listemiz vardır, ancak bu implementasyon artık öğeleri birbirinin içine yerleştirmekten çok yan yana dizmeye benzer.
 
-We can change the definition of the `List` enum in Listing 15-2 and the usage
-of the `List` in Listing 15-3 to the code in Listing 15-5, which will compile.
+Liste 15-2'deki `List` enum tanımını ve Liste 15-3'teki `List` kullanımını, derlenecek olan Liste 15-5'teki kodla değiştirebiliriz.
 
-<Listing number="15-5" file-name="src/main.rs" caption="The definition of `List` that uses `Box<T>` in order to have a known size">
+<Listing number="15-5" file-name="src/main.rs" caption="Bilinen bir boyuta sahip olması için `Box<T>` kullanan `List` tanımı">
 
 ```rust
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-05/src/main.rs}}
@@ -232,32 +141,14 @@ of the `List` in Listing 15-3 to the code in Listing 15-5, which will compile.
 
 </Listing>
 
-The `Cons` variant needs the size of an `i32` plus the space to store the box’s
-pointer data. The `Nil` variant stores no values, so it needs less space on the
-stack than the `Cons` variant. We now know that any `List` value will take up
-the size of an `i32` plus the size of a box’s pointer data. By using a box,
-we’ve broken the infinite, recursive chain, so the compiler can figure out the
-size it needs to store a `List` value. Figure 15-2 shows what the `Cons`
-variant looks like now.
+`Cons` variant'ı bir `i32`'nin boyutuna ek olarak box'ın pointer verisini depolayacak alana ihtiyaç duyar. `Nil` variant'ı hiçbir değer depolamaz, dolayısıyla stack üzerinde `Cons` variant'ından daha az yer kaplar. Artık herhangi bir `List` değerinin bir `i32`'nin boyutu artı bir box'ın pointer verisinin boyutu kadar yer kaplayacağını biliyoruz. Bir box kullanarak sonsuz, özyinelemeli zinciri kırdık; böylece derleyici bir `List` değerini depolamak için gereken boyutu hesaplayabilir. Şekil 15-2, `Cons` variant'ının artık nasıl göründüğünü gösterir.
 
-<img alt="A rectangle labeled 'Cons' split into two smaller rectangles. The first smaller rectangle holds the label 'i32', and the second smaller rectangle holds the label 'Box' with one inner rectangle that contains the label 'usize', representing the finite size of the box's pointer." src="img/trpl15-02.svg" class="center" />
+<img alt="'Cons' etiketli bir dikdörtgenin iki küçük dikdörtgene bölünmüş hali. İlk küçük dikdörtgen 'i32' etiketini, ikinci küçük dikdörtgen ise 'Box' etiketini ve box'ın pointer'ının sonlu boyutunu temsil eden 'usize' etiketini içeren bir iç dikdörtgeni barındırıyor." src="img/trpl15-02.svg" class="center" />
 
-<span class="caption">Figure 15-2: A `List` that is not infinitely sized,
-because `Cons` holds a `Box`</span>
+<span class="caption">Şekil 15-2: `Cons` bir `Box` tuttuğu için sonsuz boyutlu olmayan bir `List`</span>
 
-Boxes provide only the indirection and heap allocation; they don’t have any
-other special capabilities, like those we’ll see with the other smart pointer
-types. They also don’t have the performance overhead that these special
-capabilities incur, so they can be useful in cases like the cons list where the
-indirection is the only feature we need. We’ll look at more use cases for boxes
-in Chapter 18.
+Box'lar yalnızca dolaylılık ve heap tahsisi sağlar; diğer smart pointer türlerinde göreceğimiz gibi başka özel yeteneklere sahip değillerdir. Ayrıca bu özel yeteneklerin getirdiği performans ek yüküne de sahip değildirler; bu nedenle dolaylılığın ihtiyaç duyduğumuz tek özellik olduğu cons list gibi durumlarda faydalı olabilirler. Box'lar için daha fazla kullanım durumuna Bölüm 18'de bakacağız.
 
-The `Box<T>` type is a smart pointer because it implements the `Deref` trait,
-which allows `Box<T>` values to be treated like references. When a `Box<T>`
-value goes out of scope, the heap data that the box is pointing to is cleaned
-up as well because of the `Drop` trait implementation. These two traits will be
-even more important to the functionality provided by the other smart pointer
-types we’ll discuss in the rest of this chapter. Let’s explore these two traits
-in more detail.
+`Box<T>` türü bir smart pointer'dır, çünkü `Deref` trait'ini implemente eder; bu da `Box<T>` değerlerinin reference'lar gibi ele alınmasına olanak tanır. Bir `Box<T>` değeri kapsam dışına çıktığında, `Drop` trait implementasyonu sayesinde box'ın işaret ettiği heap verisi de temizlenir. Bu iki trait, bu bölümün geri kalanında ele alacağımız diğer smart pointer türlerinin sunduğu işlevsellik açısından daha da önemli olacaktır. Gelin bu iki trait'i daha ayrıntılı inceleyelim.
 
 [trait-objects]: ch18-02-trait-objects.html#using-trait-objects-to-abstract-over-shared-behavior

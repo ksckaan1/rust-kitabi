@@ -1,0 +1,528 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Future&#x27;lar ve Async Sözdizimi - The Rust Programming Language</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-b73713ca.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-4daf6f15.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Rust Programming Language</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="futures-and-the-async-syntax"><a class="header" href="#futures-and-the-async-syntax">Futures ve Async Sözdizimi</a></h2>
+<p>Rust’ta asenkron programlamanın temel unsurları <em>future</em>’lar ve Rust’ın
+<code>async</code> ve <code>await</code> anahtar kelimeleridir.</p>
+<p>Bir <em>future</em>, şu anda hazır olmayan ancak gelecekte bir noktada hazır hale
+gelecek bir değerdir. (Bu aynı kavram birçok dilde, bazen <em>task</em> veya <em>promise</em>
+gibi başka adlarla karşımıza çıkar.) Rust, farklı async işlemlerin farklı veri
+yapılarıyla ancak ortak bir arayüzle uygulanabilmesi için yapı taşı olarak bir
+<code>Future</code> trait’i sağlar. Rust’ta future’lar, <code>Future</code> trait’ini implement eden
+türlerdir. Her future, kendi ilerleme durumu ve “hazır” olmanın ne anlama
+geldiğine dair bilgiyi kendi içinde tutar.</p>
+<p><code>async</code> anahtar kelimesini bloklara ve fonksiyonlara uygulayarak kesintiye
+uğratılıp kaldığı yerden devam ettirilebileceklerini belirtebilirsiniz. Bir
+async blok veya async fonksiyon içinde, bir future’ı <em>await etmek</em> (yani hazır
+hale gelmesini beklemek) için <code>await</code> anahtar kelimesini kullanabilirsiniz. Bir
+async blok veya fonksiyon içinde bir future’ı await ettiğiniz her nokta, o
+bloğun veya fonksiyonun duraklayıp devam edebileceği potansiyel bir noktadır.
+Bir future’a değerinin henüz kullanılabilir olup olmadığını görmek için bakma
+sürecine <em>polling</em> denir.</p>
+<p>C# ve JavaScript gibi bazı diğer diller de async programlama için <code>async</code> ve
+<code>await</code> anahtar kelimelerini kullanır. Bu dillere aşinaysanız, Rust’ın
+sözdizimini nasıl ele aldığında bazı önemli farklılıklar fark edebilirsiniz.
+Bunun iyi bir nedeni var, göreceğiz!</p>
+<p>Async Rust yazarken çoğu zaman <code>async</code> ve <code>await</code> anahtar kelimelerini
+kullanırız. Rust, <code>for</code> döngülerini <code>Iterator</code> trait’ini kullanan eşdeğer
+koda derlediği gibi, bunları da <code>Future</code> trait’ini kullanan eşdeğer koda
+derler. Ancak Rust <code>Future</code> trait’ini sağladığı için, gerektiğinde kendi veri
+türleriniz için de bunu implement edebilirsiniz. Bu bölüm boyunca göreceğimiz
+fonksiyonların birçoğu, kendi <code>Future</code> implementasyonlarına sahip türler
+döndürür. Bölümün sonunda trait’in tanımına geri dönecek ve nasıl çalıştığını
+daha ayrıntılı inceleyeceğiz; ancak ilerlememiz için bu kadarı yeterli.</p>
+<p>Bunların hepsi biraz soyut gelebilir, bu yüzden ilk async programımızı yazalım:
+küçük bir web scraper. Komut satırından iki URL alacağız, ikisini eşzamanlı
+olarak fetch edeceğiz ve hangisi önce biterse onun sonucunu döndüreceğiz. Bu
+örnekte epeyce yeni sözdizimi olacak, ancak endişelenmeyin—ihtiyacınız olan her
+şeyi ilerledikçe açıklayacağız.</p>
+<h2 id="our-first-async-program"><a class="header" href="#our-first-async-program">İlk Async Programımız</a></h2>
+<p>Bu bölümün odağını ekosistemin parçalarıyla uğraşmak yerine async öğrenmeye yoğunlaştırmak için <code>trpl</code> crate’ini oluşturduk (<code>trpl</code>, “The Rust Programming Language”ın kısaltmasıdır). İhtiyaç duyacağınız tüm türleri, trait’leri ve fonksiyonları, ağırlıklı olarak <a href="https://crates.io/crates/futures"><code>futures</code></a><!-- ignore --> ve <a href="https://tokio.rs"><code>tokio</code></a><!-- ignore --> crate’lerinden yeniden dışa aktarır. <code>futures</code> crate’i, Rust’ta async kod denemeleri için resmi bir yuvadır ve aslında <code>Future</code> trait’inin özgün olarak tasarlandığı yerdir. Tokio, bugün Rust’ta, özellikle web uygulamaları için en yaygın kullanılan async runtime’dır. Başka harika runtime’lar da vardır ve bunlar amaçlarınıza daha uygun olabilir. <code>trpl</code> için kaputun altında <code>tokio</code> crate’ini kullanıyoruz çünkü iyi test edilmiş ve yaygın olarak kullanılmaktadır.</p>
+<p>Bazı durumlarda <code>trpl</code>, sizi bu bölümle ilgili ayrıntılara odaklanmış tutmak için özgün API’leri yeniden adlandırır veya sarar. Crate’in ne yaptığını anlamak isterseniz, <a href="https://github.com/rust-lang/book/tree/main/packages/trpl">kaynak koduna</a> göz atmanızı öneririz. Her yeniden dışa aktarmanın hangi crate’ten geldiğini görebilecek ve crate’in ne yaptığını açıklayan kapsamlı yorumlar bıraktık.</p>
+<p><code>hello-async</code> adında yeni bir binary proje oluşturun ve <code>trpl</code> crate’ini bağımlılık olarak ekleyin:</p>
+<pre><code class="language-console">$ cargo new hello-async
+$ cd hello-async
+$ cargo add trpl
+</code></pre>
+<p>Artık ilk async programımızı yazmak için <code>trpl</code> tarafından sağlanan çeşitli parçaları kullanabiliriz. İki web sayfası getiren, her birinden <code>&lt;title&gt;</code> öğesini çeken ve bu sürecin tamamını ilk bitiren sayfanın başlığını yazdıran küçük bir komut satırı aracı oluşturacağız.</p>
+<h3 id="defining-the-page_title-function"><a class="header" href="#defining-the-page_title-function">page_title Fonksiyonunu Tanımlama</a></h3>
+<p>Bir sayfa URL’sini parametre olarak alan, ona bir istek gönderen ve <code>&lt;title&gt;</code> öğesinin metnini döndüren bir fonksiyon yazarak başlayalım (bkz. Liste 17-1).</p>
+<figure class="listing" id="listing-17-1">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    // TODO: we'll add this next!
+</span><span class="boring">}
+</span><span class="boring">
+</span>use trpl::Html;
+
+async fn page_title(url: &amp;str) -&gt; Option&lt;String&gt; {
+    let response = trpl::get(url).await;
+    let response_text = response.text().await;
+    Html::parse(&amp;response_text)
+        .select_first("title")
+        .map(|title| title.inner_html())
+}</code></pre>
+<figcaption><a href="#listing-17-1">Listing 17-1</a>: Bir HTML sayfasından title öğesini almak için async bir fonksiyon tanımlama</figcaption>
+</figure>
+<p>İlk olarak <code>page_title</code> adında bir fonksiyon tanımlar ve onu <code>async</code> anahtar sözcüğüyle işaretleriz. Ardından, kendisine verilen URL’yi almak için <code>trpl::get</code> fonksiyonunu kullanır ve yanıtı await etmek için <code>await</code> anahtar sözcüğünü ekleriz. <code>response</code> öğesinin metnini almak için onun <code>text</code> yöntemini çağırır ve bir kez daha <code>await</code> anahtar sözcüğüyle await ederiz. Bu adımların ikisi de asenkron. <code>get</code> fonksiyonu için sunucunun yanıtının ilk kısmını geri göndermesini beklememiz gerekir; bu kısım HTTP başlıklarını, çerezleri vb. içerir ve yanıt gövdesinden ayrı olarak iletilebilir. Özellikle gövde çok büyükse, tamamının gelmesi biraz zaman alabilir. Yanıtın <em>tamamını</em> almayı beklememiz gerektiğinden, <code>text</code> yöntemi de async’tir.</p>
+<p>Rust’taki future’lar <em>lazy</em> olduğundan, bu future’ların ikisini de açıkça await etmemiz gerekir: <code>await</code> anahtar sözcüğüyle siz istemedikçe hiçbir şey yapmazlar. (Aslında bir future kullanmazsanız Rust bir derleyici uyarısı gösterir.) Bu, size 13. bölümdeki <a href="ch13-02-iterators.html">“Iterator’lerle Bir Dizi Öğeyi İşleme”</a><!-- ignore --> bölümünde iterator’lerle ilgili tartışmayı hatırlatabilir. Iterator’ler, <code>next</code> yöntemlerini doğrudan çağırmadığınız ya da <code>for</code> döngüleri veya kaputun altında <code>next</code> kullanan <code>map</code> gibi yöntemler aracılığıyla çağırmadığınız sürece hiçbir şey yapmaz. Aynı şekilde future’lar da açıkça istemedikçe hiçbir şey yapmaz. Bu laziness, Rust’ın async kodu yalnızca gerçekten ihtiyaç duyulana kadar çalıştırmaktan kaçınmasını sağlar.</p>
+<blockquote>
+<p>Not: Bu, 16. bölümdeki <a href="ch16-01-threads.html#creating-a-new-thread-with-spawn">“spawn ile Yeni Bir Thread Oluşturma”</a><!-- ignore -->
+bölümünde <code>thread::spawn</code> kullanırken gördüğümüz davranıştan farklıdır; orada başka bir
+thread’e geçirdiğimiz closure hemen çalışmaya başlıyordu. Bu aynı zamanda birçok
+başka dilin async’e yaklaşımından da farklıdır. Ancak Rust’ın, tıpkı iterator’lerde
+olduğu gibi performans garantilerini sağlayabilmesi önemlidir.</p>
+</blockquote>
+<p><code>response_text</code> elimizde olduğunda, onu <code>Html::parse</code> kullanarak <code>Html</code> türünün bir örneğine ayrıştırabiliriz. Artık ham bir string yerine, HTML ile daha zengin bir veri yapısı olarak çalışmamıza olanak tanıyan bir veri türümüz var. Özellikle, belirli bir CSS seçicisinin ilk eşleşmesini bulmak için <code>select_first</code> yöntemini kullanabiliriz. <code>"title"</code> string’ini geçerek, varsa belgedeki ilk <code>&lt;title&gt;</code> öğesini elde ederiz. Eşleşen hiçbir öğe olmayabileceğinden, <code>select_first</code> bir <code>Option&lt;ElementRef&gt;</code> döndürür. Son olarak, <code>Option::map</code> yöntemini kullanırız; bu yöntem, <code>Option</code> içindeki öğe mevcutsa onunla çalışmamıza, değilse hiçbir şey yapmamamıza olanak tanır. (Burada bir <code>match</code> ifadesi de kullanabilirdik, ancak <code>map</code> daha idiomatiktir.) <code>map</code>’a verdiğimiz fonksiyonun gövdesinde, içeriğini almak için <code>title</code> üzerinde <code>inner_html</code> çağırırız; bu içerik bir <code>String</code>’tür. Sonuçta elimizde bir <code>Option&lt;String&gt;</code> olur.</p>
+<p>Rust’ın <code>await</code> anahtar sözcüğünün, await ettiğiniz ifadenin <em>öncesine</em> değil, <em>sonrasına</em> geldiğine dikkat edin. Yani bu bir <em>postfix</em> anahtar sözcüktür. Başka dillerde <code>async</code> kullandıysanız bu, alışkın olduğunuzdan farklı olabilir; ancak Rust’ta yöntem zincirleriyle çalışmayı çok daha hoş hale getirir. Sonuç olarak, Liste 17-2’de gösterildiği gibi <code>page_title</code> fonksiyonunun gövdesini, <code>trpl::get</code> ve <code>text</code> fonksiyon çağrılarını aralarında <code>await</code> ile zincirleyecek şekilde değiştirebiliriz.</p>
+<figure class="listing" id="listing-17-2">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use trpl::Html;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    // TODO: we'll add this next!
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">async fn page_title(url: &amp;str) -&gt; Option&lt;String&gt; {
+</span>    let response_text = trpl::get(url).await.text().await;
+<span class="boring">    Html::parse(&amp;response_text)
+</span><span class="boring">        .select_first("title")
+</span><span class="boring">        .map(|title| title.inner_html())
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-2">Listing 17-2</a>: <code>await</code> anahtar sözcüğüyle zincirleme</figcaption>
+</figure>
+<p>Böylece ilk async fonksiyonumuzu başarıyla yazmış olduk! Onu çağırmak için <code>main</code> içine biraz kod eklemeden önce, yazdıklarımız ve bunların ne anlama geldiği hakkında biraz daha konuşalım.</p>
+<p>Rust, <code>async</code> anahtar sözcüğüyle işaretlenmiş bir <em>blok</em> gördüğünde, onu <code>Future</code> trait’ini uygulayan benzersiz, anonim bir veri türüne derler. Rust, <code>async</code> ile işaretlenmiş bir <em>fonksiyon</em> gördüğünde, onu gövdesi bir async blok olan async olmayan bir fonksiyona derler. Bir async fonksiyonun dönüş türü, derleyicinin o async blok için oluşturduğu anonim veri türünün türüdür.</p>
+<p>Dolayısıyla, <code>async fn</code> yazmak, dönüş türünde bir <em>future</em> döndüren bir fonksiyon yazmakla eşdeğerdir. Derleyici için, Liste 17-1’deki <code>async fn page_title</code> gibi bir fonksiyon tanımı, aşağıdaki gibi tanımlanmış async olmayan bir fonksiyonla kabaca eşdeğerdir:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span><span class="boring">extern crate trpl; // mdbook test için gerekli
+</span>use std::future::Future;
+use trpl::Html;
+
+fn page_title(url: &amp;str) -&gt; impl Future&lt;Output = Option&lt;String&gt;&gt; {
+    async move {
+        let text = trpl::get(url).await.text().await;
+        Html::parse(&amp;text)
+            .select_first("title")
+            .map(|title| title.inner_html())
+    }
+}
+<span class="boring">}</span></code></pre>
+<p>Dönüştürülmüş sürümün her bir parçasını ele alalım:</p>
+<ul>
+<li>
+<ol start="10">
+<li>bölümdeki <a href="ch10-02-traits.html#traits-as-parameters">“Parametre Olarak Trait’ler”</a><!-- ignore --> bölümünde ele aldığımız <code>impl Trait</code> sözdizimini kullanır.</li>
+</ol>
+</li>
+<li>Döndürülen değer, ilişkili türü <code>Output</code> olan <code>Future</code> trait’ini uygular. <code>Output</code> türünün <code>Option&lt;String&gt;</code> olduğuna dikkat edin; bu, <code>page_title</code>’nın <code>async fn</code> sürümündeki özgün dönüş türüyle aynıdır.</li>
+<li>Özgün fonksiyonun gövdesinde çağrılan tüm kod, bir <code>async move</code> bloğu içine sarılır. Blokların ifade olduğunu unutmayın. Bu bloğun tamamı, fonksiyondan döndürülen ifadedir.</li>
+<li>Bu async blok, az önce açıklandığı gibi <code>Option&lt;String&gt;</code> türünde bir değer üretir. Bu değer, dönüş türündeki <code>Output</code> türüyle eşleşir. Bu, gördüğünüz diğer bloklarla aynıdır.</li>
+<li>Yeni fonksiyon gövdesi, <code>url</code> parametresini kullanma biçimi nedeniyle bir <code>async move</code> bloğudur. (<code>async</code> ile <code>async move</code> arasındaki farktan bölümün ilerleyen kısımlarında çok daha fazla söz edeceğiz.)</li>
+</ul>
+<p>Artık <code>main</code> içinde <code>page_title</code> çağrısını yapabiliriz.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="determining-a-single-pages-title"></a></p>
+<h3 id="executing-an-async-function-with-a-runtime"><a class="header" href="#executing-an-async-function-with-a-runtime">Bir Runtime ile Async Fonksiyon Çalıştırma</a></h3>
+<p>Başlamak için, Listing 17-3’te gösterildiği gibi tek bir sayfanın başlığını alacağız.
+Ne yazık ki bu kod henüz derlenmiyor.</p>
+<figure class="listing" id="listing-17-3">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use trpl::Html;
+</span><span class="boring">
+</span>async fn main() {
+    let args: Vec&lt;String&gt; = std::env::args().collect();
+    let url = &amp;args[1];
+    match page_title(url).await {
+        Some(title) =&gt; println!("The title for {url} was {title}"),
+        None =&gt; println!("{url} had no title"),
+    }
+}
+<span class="boring">
+</span><span class="boring">async fn page_title(url: &amp;str) -&gt; Option&lt;String&gt; {
+</span><span class="boring">    let response_text = trpl::get(url).await.text().await;
+</span><span class="boring">    Html::parse(&amp;response_text)
+</span><span class="boring">        .select_first("title")
+</span><span class="boring">        .map(|title| title.inner_html())
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-3">Listing 17-3</a>: Kullanıcı tarafından sağlanan bir argümanla <code>main</code> içinden <code>page_title</code> fonksiyonunu çağırma</figcaption>
+</figure>
+<p>Bölüm 12’deki <a href="ch12-01-accepting-command-line-arguments.html">“Komut Satırı Argümanlarını Kabul Etme”</a><!-- ignore --> bölümünde komut satırı argümanlarını almak için kullandığımız kalıbın aynısını izliyoruz. Ardından URL argümanını <code>page_title</code>’e geçirir ve sonucu await ederiz. Future’ın ürettiği değer bir <code>Option&lt;String&gt;</code> olduğundan, sayfanın bir <code>&lt;title&gt;</code> olup olmadığını hesaba katarak farklı mesajlar yazdırmak için bir <code>match</code> ifadesi kullanırız.</p>
+<p><code>await</code> anahtar kelimesini kullanabileceğimiz tek yer async fonksiyonlar ya da bloklardır ve Rust, özel <code>main</code> fonksiyonunu <code>async</code> olarak işaretlememize izin vermez.</p>
+<!-- manual-regeneration
+cd listings/ch17-async-await/listing-17-03
+cargo build
+copy just the compiler error
+-->
+<pre><code class="language-text">error[E0752]: `main` function is not allowed to be `async`
+ --&gt; src/main.rs:6:1
+  |
+6 | async fn main() {
+  | ^^^^^^^^^^^^^^^ `main` function is not allowed to be `async`
+</code></pre>
+<p><code>main</code>’nin <code>async</code> olarak işaretlenememesinin nedeni, async kodun bir <em>runtime</em>’a ihtiyaç duymasıdır: asynchronous kodu çalıştırmanın ayrıntılarını yöneten bir Rust crate. Bir programın <code>main</code> fonksiyonu bir runtime’ı <em>başlatabilir</em>, ancak kendisi bir runtime <em>değildir</em>. (Bunun neden böyle olduğunu birazdan daha ayrıntılı göreceğiz.) Async kod çalıştıran her Rust programının, future’ları çalıştıran bir runtime kurduğu en az bir yeri vardır.</p>
+<p>Async’i destekleyen dillerin çoğu bir runtime’ı beraberinde getirir, ancak Rust getirmez. Bunun yerine, her biri hedeflediği kullanım durumuna uygun farklı ödünleşimler yapan birçok farklı async runtime mevcuttur. Örneğin, çok sayıda CPU çekirdeği ve büyük miktarda RAM’e sahip yüksek verimli bir web sunucusunun ihtiyaçları, tek çekirdekli, az miktarda RAM’i olan ve heap allocation yeteneği bulunmayan bir mikrodenetleyicininkinden çok farklıdır. Bu runtime’ları sağlayan crate’ler ayrıca dosya ya da ağ I/O gibi yaygın işlevselliğin async sürümlerini de sıklıkla sunar.</p>
+<p>Burada ve bu bölümün geri kalanı boyunca, <code>trpl</code> crate’inden gelen <code>block_on</code> fonksiyonunu kullanacağız; bu fonksiyon bir future’ı argüman olarak alır ve bu future tamamlanana kadar geçerli thread’i bloklar. Arka planda, <code>block_on</code> çağrısı, kendisine geçirilen future’ı çalıştırmak için kullanılan <code>tokio</code> crate’ini kullanan bir runtime kurar (<code>trpl</code> crate’inin <code>block_on</code> davranışı, diğer runtime crate’lerinin <code>block_on</code> fonksiyonlarına benzer). Future tamamlandığında <code>block_on</code>, future’ın ürettiği değeri döndürür.</p>
+<p><code>page_title</code> tarafından döndürülen future’ı doğrudan <code>block_on</code>’e geçirebilir ve tamamlandığında, Listing 17-3’te yapmaya çalıştığımız gibi, ortaya çıkan <code>Option&lt;String&gt;</code> üzerinde match yapabilirdik. Ancak bölümdeki örneklerin çoğunda (ve gerçek dünyadaki async kodun çoğunda) tek bir async fonksiyon çağrısından fazlasını yapacağız; bu nedenle Listing 17-4’te olduğu gibi bunun yerine bir <code>async</code> bloğu geçirip <code>page_title</code> çağrısının sonucunu açıkça await edeceğiz.</p>
+<figure class="listing" id="listing-17-4">
+<span class="file-name">Filename: src/main.rs</span>
+<!-- should_panic,noplayground because mdbook test does not pass args -->
+<pre><code class="language-rust should_panic noplayground"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use trpl::Html;
+</span><span class="boring">
+</span>fn main() {
+    let args: Vec&lt;String&gt; = std::env::args().collect();
+
+    trpl::block_on(async {
+        let url = &amp;args[1];
+        match page_title(url).await {
+            Some(title) =&gt; println!("The title for {url} was {title}"),
+            None =&gt; println!("{url} had no title"),
+        }
+    })
+}
+<span class="boring">
+</span><span class="boring">async fn page_title(url: &amp;str) -&gt; Option&lt;String&gt; {
+</span><span class="boring">    let response_text = trpl::get(url).await.text().await;
+</span><span class="boring">    Html::parse(&amp;response_text)
+</span><span class="boring">        .select_first("title")
+</span><span class="boring">        .map(|title| title.inner_html())
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-4">Listing 17-4</a>: <code>trpl::block_on</code> ile bir async bloğu await etme</figcaption>
+</figure>
+<p>Bu kodu çalıştırdığımızda, başlangıçta beklediğimiz davranışı elde ederiz:</p>
+<!-- manual-regeneration
+cd listings/ch17-async-await/listing-17-04
+cargo build # skip all the build noise
+cargo run -- "https://www.rust-lang.org"
+# copy the output here
+-->
+<pre><code class="language-console">$ cargo run -- "https://www.rust-lang.org"
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running `target/debug/async_await 'https://www.rust-lang.org'`
+The title for https://www.rust-lang.org was
+            Rust Programming Language
+</code></pre>
+<p>Oh be—sonunda çalışan bir async kodumuz oldu! Ancak iki siteyi birbirine karşı yarıştıracak kodu eklemeden önce, dikkatimizi kısaca future’ların nasıl çalıştığına geri çevirelim.</p>
+<p>Her <em>await noktası</em>—yani kodun <code>await</code> anahtar kelimesini kullandığı her yer—kontrolün runtime’a geri verildiği bir yeri temsil eder. Bunun çalışması için Rust’ın, async bloğun içerdiği durumu takip etmesi gerekir; öyle ki runtime başka bir işi başlatabilsin ve sonra ilkini ilerletmeyi denemeye hazır olduğunda geri dönebilsin. Bu, her await noktasında geçerli durumu kaydetmek için aşağıdaki gibi bir enum yazmışsınız gibi işleyen görünmez bir durum makinesidir:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span>enum PageTitleFuture&lt;'a&gt; {
+    Initial { url: &amp;'a str },
+    GetAwaitPoint { url: &amp;'a str },
+    TextAwaitPoint { response: trpl::Response },
+}
+<span class="boring">}</span></code></pre>
+<p>Ancak her durum arasında geçiş yapan kodu elle yazmak, özellikle koda sonradan daha fazla işlevsellik ve daha fazla durum eklemeniz gerektiğinde, sıkıcı ve hataya açık olurdu. Neyse ki Rust derleyicisi, async kod için durum makinesi veri yapılarını otomatik olarak oluşturur ve yönetir. Veri yapılarıyla ilgili olağan ödünç alma ve sahiplik kuralları yine de geçerlidir ve sevindirici biçimde derleyici bunları bizim için denetlemeyi de üstlenir ve faydalı hata mesajları sunar. Bunlardan birkaçını bölümün ilerleyen kısımlarında ele alacağız.</p>
+<p>Sonuçta bu durum makinesini çalıştıracak bir şey gerekir ve o şey bir runtime’dır. (Bu nedenle runtime’lara bakarken <em>executor</em> kavramına rastlayabilirsiniz: bir executor, bir runtime’ın async kodu çalıştırmaktan sorumlu parçasıdır.)</p>
+<p>Artık Listing 17-3’te derleyicinin <code>main</code> fonksiyonunun kendisini async bir fonksiyon yapmamızı neden engellediğini görebilirsiniz. <code>main</code> async bir fonksiyon olsaydı, <code>main</code> fonksiyonunun döndürdüğü future için durum makinesini yönetecek başka bir şey gerekirdi, ama <code>main</code> programın başlangıç noktasıdır! Bunun yerine, <code>main</code> içinde <code>trpl::block_on</code> fonksiyonunu çağırarak bir runtime kurduk ve <code>async</code> bloğunun döndürdüğü future’ı tamamlanana kadar çalıştırdık.</p>
+<blockquote>
+<p>Not: Bazı runtime’lar macro’lar sağlar, böylece async bir <code>main</code> fonksiyonu <em>yazabilirsiniz</em>. Bu macro’lar <code>async fn main() { ... }</code>’i normal bir <code>fn main</code> olacak şekilde yeniden yazar; bu da Listing 17-4’te elle yaptığımız şeyin aynısını yapar: <code>trpl::block_on</code>’ün yaptığı gibi bir future’ı tamamlanana kadar çalıştıran bir fonksiyonu çağırır.</p>
+</blockquote>
+<p>Şimdi bu parçaları bir araya getirelim ve eşzamanlı kodun nasıl yazılacağını görelim.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="racing-our-two-urls-against-each-other"></a></p>
+<h3 id="racing-two-urls-against-each-other-concurrently"><a class="header" href="#racing-two-urls-against-each-other-concurrently">İki URL’yi Eşzamanlı Olarak Birbirleriyle Yarıştırma</a></h3>
+<p>Listing 17-5’te, komut satırından iletilen iki farklı URL ile <code>page_title</code> öğesini çağırıyor ve hangi future önce tamamlanırsa onu seçerek bunları yarıştırıyoruz.</p>
+<figure class="listing" id="listing-17-5">
+<span class="file-name">Filename: src/main.rs</span>
+<!-- should_panic,noplayground because mdbook does not pass args -->
+<pre><code class="language-rust should_panic noplayground"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span>use trpl::{Either, Html};
+
+fn main() {
+    let args: Vec&lt;String&gt; = std::env::args().collect();
+
+    trpl::block_on(async {
+        let title_fut_1 = page_title(&amp;args[1]);
+        let title_fut_2 = page_title(&amp;args[2]);
+
+        let (url, maybe_title) =
+            match trpl::select(title_fut_1, title_fut_2).await {
+                Either::Left(left) =&gt; left,
+                Either::Right(right) =&gt; right,
+            };
+
+        println!("{url} returned first");
+        match maybe_title {
+            Some(title) =&gt; println!("Its page title was: '{title}'"),
+            None =&gt; println!("It had no title."),
+        }
+    })
+}
+
+async fn page_title(url: &amp;str) -&gt; (&amp;str, Option&lt;String&gt;) {
+    let response_text = trpl::get(url).await.text().await;
+    let title = Html::parse(&amp;response_text)
+        .select_first("title")
+        .map(|title| title.inner_html());
+    (url, title)
+}</code></pre>
+<figcaption><a href="#listing-17-5">Listing 17-5</a>: Hangisinin önce döndüğünü görmek için iki URL için <code>page_title</code> öğesini çağırma</figcaption>
+</figure>
+<p>Kullanıcının sağladığı URL’lerin her biri için <code>page_title</code> öğesini çağırarak başlıyoruz. Elde edilen future’ları <code>title_fut_1</code> ve <code>title_fut_2</code> olarak kaydediyoruz. Unutmayın, bunlar henüz hiçbir şey yapmaz; çünkü future’lar tembeldir ve biz onları henüz await etmedik. Ardından future’ları <code>trpl::select</code> öğesine aktarıyoruz; bu da kendisine iletilen future’lardan hangisinin önce tamamlandığını belirten bir değer döndürür.</p>
+<blockquote>
+<p>Not: Kaputun altında, <code>trpl::select</code> öğesi <code>futures</code> crate’inde tanımlanan daha genel bir <code>select</code> fonksiyonu üzerine kuruludur. <code>futures</code> crate’inin <code>select</code> fonksiyonu, <code>trpl::select</code> fonksiyonunun yapamadığı pek çok şeyi yapabilir; ancak şimdilik atlayabileceğimiz bazı ek karmaşıklıkları da vardır.</p>
+</blockquote>
+<p>Her iki future da meşru biçimde “kazanabilir,” dolayısıyla bir <code>Result</code> döndürmek mantıklı değildir. Bunun yerine <code>trpl::select</code>, daha önce görmediğimiz bir tür olan <code>trpl::Either</code> türünü döndürür. <code>Either</code> türü, iki durumu olması bakımından bir <code>Result</code> türüne biraz benzer. Ancak <code>Result</code> türünden farklı olarak <code>Either</code> içine başarı ya da başarısızlık kavramı işlenmemiştir. Bunun yerine “biri ya da diğeri”ni belirtmek için <code>Left</code> ve <code>Right</code> kullanır:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>enum Either&lt;A, B&gt; {
+    Left(A),
+    Right(B),
+}
+<span class="boring">}</span></code></pre>
+<p><code>select</code> fonksiyonu, ilk argüman kazanırsa o future’ın çıktısıyla birlikte <code>Left</code> döndürür; ikinci future argümanı kazanırsa <em>onun</em> çıktısıyla birlikte <code>Right</code> döndürür. Bu, fonksiyon çağrılırken argümanların göründüğü sırayla eşleşir: ilk argüman ikinci argümanın solundadır.</p>
+<p>Ayrıca <code>page_title</code> fonksiyonunu, kendisine iletilen aynı URL’yi döndürecek şekilde güncelliyoruz. Böylece, önce dönen sayfada çözümleyebileceğimiz bir <code>&lt;title&gt;</code> yoksa bile anlamlı bir mesaj yazdırabiliriz. Bu bilgi elimizde olduğunda, <code>println!</code> çıktımızı hem hangi URL’nin önce tamamlandığını hem de o URL’deki web sayfası için varsa <code>&lt;title&gt;</code> değerinin ne olduğunu belirtecek şekilde güncelleyerek işi bitiriyoruz.</p>
+<p>Artık küçük ama çalışan bir web kazıyıcı (web scraper) oluşturdunuz! Birkaç URL seçin ve komut satırı aracını çalıştırın. Bazı sitelerin diğerlerinden tutarlı biçimde daha hızlı olduğunu, bazı durumlarda ise hangi sitenin daha hızlı olduğunun çalıştırmadan çalıştırmaya değiştiğini görebilirsiniz. Daha da önemlisi, future’larla çalışmanın temellerini öğrendiniz; artık async ile neler yapabileceğimize daha derinlemesine inebiliriz.</p>
+<!-- TODO: map source link version to version of Rust? -->
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch17-00-async-await.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch17-02-concurrency-with-async.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch17-00-async-await.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch17-02-concurrency-with-async.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

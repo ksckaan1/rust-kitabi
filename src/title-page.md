@@ -1,30 +1,19 @@
-# The Rust Programming Language
+# Rust Programlama Dili {#the-rust-programming-language}
 
-_by Steve Klabnik, Carol Nichols, and Chris Krycho, with contributions from the
-Rust Community_
+_Steve Klabnik, Carol Nichols ve Chris Krycho tarafından, Rust Topluluğu'nun katkılarıyla_
 
-This version of the text assumes you’re using Rust 1.99.1 (released 2026-10-15)
-or later with `edition = "2024"` in the *Cargo.toml* file of all projects to
-configure them to use Rust 2024 Edition idioms. See the [“Installation” section
-of Chapter 1][install]<!-- ignore --> for instructions on installing or
-updating Rust, and see [Appendix E][appendix-e]<!-- ignore --> for information
-on editions.
+Metnin bu sürümü, tüm projelerin Rust 2024 Edition idiomlarını kullanacak şekilde yapılandırılması için *Cargo.toml* dosyasında `edition = "2024"` bulunan Rust 1.99.1 (2026-10-15 tarihinde yayımlanmıştır) veya daha yeni bir sürümü kullandığınızı varsayar. Rust'ı kurma veya güncelleme talimatları için 1. Bölüm'ün [“Kurulum” bölümüne][install]<!-- ignore -->, edition'lar hakkında bilgi için ise [Ek E][appendix-e]<!-- ignore --> bölümüne bakın.
 
-The HTML format is available online at
-[https://doc.rust-lang.org/stable/book/](https://doc.rust-lang.org/stable/book/)
-and offline with installations of Rust made with `rustup`; run `rustup doc
---book` to open.
+HTML biçimi çevrimiçi olarak [https://doc.rust-lang.org/stable/book/](https://doc.rust-lang.org/stable/book/) adresinde ve `rustup` ile yapılmış Rust kurulumlarında çevrimdışı olarak mevcuttur; açmak için `rustup doc
+--book` komutunu çalıştırın.
 
-Several community [translations] are also available.
+Birçok topluluk [çevirisi][translations] de mevcuttur.
 
-This text is available in [paperback and ebook format from No Starch
-Press][nsprust].
+Bu metin [No Starch Press'ten paperback ve ebook biçiminde][nsprust] de mevcuttur.
 
 [install]: ch01-01-installation.html
 [appendix-e]: appendix-05-editions.html
 [nsprust]: https://nostarch.com/rust-programming-language-3rd-edition
 [translations]: appendix-06-translation.html
 
-> **🚨 Want a more interactive learning experience? Try out a different version
-> of the Rust Book, featuring: quizzes, highlighting, visualizations, and
-> more**: <https://rust-book.cs.brown.edu>
+> **🚨 Daha etkileşimli bir öğrenme deneyimi mi istiyorsunuz? Quizler, vurgulama, görselleştirmeler ve daha fazlasını içeren Rust Book'un farklı bir sürümünü deneyin**: <https://rust-book.cs.brown.edu>

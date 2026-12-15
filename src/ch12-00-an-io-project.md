@@ -1,43 +1,22 @@
-# An I/O Project: Building a Command Line Program
+# Bir G/Ç Projesi: Komut Satırı Programı Oluşturma {#an-io-project-building-a-command-line-program}
 
-This chapter is a recap of the many skills you’ve learned so far and an
-exploration of a few more standard library features. We’ll build a command line
-tool that interacts with file and command line input/output to practice some of
-the Rust concepts you now have under your belt.
+Bu bölüm, şimdiye kadar öğrendiğiniz birçok becerinin bir özeti ve standart kütüphanenin birkaç özelliğinin daha keşfidir. Artık cebinizde olan bazı Rust kavramlarını pratik etmek için dosya ve komut satırı girdisi/çıktısıyla etkileşime giren bir komut satırı aracı oluşturacağız.
 
-Rust’s speed, safety, single binary output, and cross-platform support make it
-an ideal language for creating command line tools, so for our project, we’ll
-make our own version of the classic command line search tool `grep`
-(**g**lobally search a **r**egular **e**xpression and **p**rint). In the
-simplest use case, `grep` searches a specified file for a specified string. To
-do so, `grep` takes as its arguments a file path and a string. Then, it reads
-the file, finds lines in that file that contain the string argument, and prints
-those lines.
+Rust'ın hızı, güvenliği, tek ikili çıktısı ve platformlar arası desteği, onu komut satırı araçları oluşturmak için ideal bir dil yapar; bu nedenle projemizde klasik komut satırı arama aracı `grep`'in (**g**lobally search a **r**egular **e**xpression and **p**rint) kendi sürümümüzü yapacağız. En basit kullanım durumunda `grep`, belirtilen bir dosyada belirtilen bir string'i arar. Bunu yapmak için `grep`, argüman olarak bir dosya yolu ve bir string alır. Ardından dosyayı okur, o dosyada string argümanını içeren satırları bulur ve bu satırları yazdırır.
 
-Along the way, we’ll show how to make our command line tool use the terminal
-features that many other command line tools use. We’ll read the value of an
-environment variable to allow the user to configure the behavior of our tool.
-We’ll also print error messages to the standard error console stream (`stderr`)
-instead of standard output (`stdout`) so that, for example, the user can
-redirect successful output to a file while still seeing error messages onscreen.
+Bu süreçte, komut satırı aracımızın birçok başka komut satırı aracının kullandığı terminal özelliklerini nasıl kullanacağını göstereceğiz. Kullanıcının aracımızın davranışını yapılandırabilmesi için bir ortam değişkeninin değerini okuyacağız. Ayrıca hata mesajlarını standart çıktı (`stdout`) yerine standart hata konsol akışına (`stderr`) yazdıracağız; böylece örneğin kullanıcı başarılı çıktıyı bir dosyaya yönlendirebilirken hata mesajlarını ekranda görmeye devam edebilir.
 
-One Rust community member, Andrew Gallant, has already created a fully
-featured, very fast version of `grep`, called `ripgrep`. By comparison, our
-version will be fairly simple, but this chapter will give you some of the
-background knowledge you need to understand a real-world project such as
-`ripgrep`.
+Rust topluluğunun bir üyesi olan Andrew Gallant, `ripgrep` adında tam özellikli, çok hızlı bir `grep` sürümü zaten oluşturdu. Karşılaştırıldığında bizim sürümümüz oldukça basit olacak, ancak bu bölüm, `ripgrep` gibi gerçek dünyadan bir projeyi anlamak için ihtiyaç duyduğunuz bazı arka plan bilgilerini size verecektir.
 
-Our `grep` project will combine a number of concepts you’ve learned so far:
+`grep` projemiz şimdiye kadar öğrendiğiniz bir dizi kavramı birleştirecek:
 
-- Organizing code ([Chapter 7][ch7]<!-- ignore -->)
-- Using vectors and strings ([Chapter 8][ch8]<!-- ignore -->)
-- Handling errors ([Chapter 9][ch9]<!-- ignore -->)
-- Using traits and lifetimes where appropriate ([Chapter 10][ch10]<!-- ignore -->)
-- Writing tests ([Chapter 11][ch11]<!-- ignore -->)
+- Kodu organize etme ([Bölüm 7][ch7]<!-- ignore -->)
+- Vektörleri ve string'leri kullanma ([Bölüm 8][ch8]<!-- ignore -->)
+- Hataları ele alma ([Bölüm 9][ch9]<!-- ignore -->)
+- Uygun yerlerde trait'leri ve lifetime'ları kullanma ([Bölüm 10][ch10]<!-- ignore -->)
+- Test yazma ([Bölüm 11][ch11]<!-- ignore -->)
 
-We’ll also briefly introduce closures, iterators, and trait objects, which
-[Chapter 13][ch13]<!-- ignore --> and [Chapter 18][ch18]<!-- ignore --> will
-cover in detail.
+Ayrıca [Bölüm 13][ch13]<!-- ignore --> ve [Bölüm 18][ch18]<!-- ignore -->'in ayrıntılı olarak ele alacağı closure'lar, iterator'lar ve trait nesnelerine de kısaca değineceğiz.
 
 [ch7]: ch07-00-managing-growing-projects-with-packages-crates-and-modules.html
 [ch8]: ch08-00-common-collections.html

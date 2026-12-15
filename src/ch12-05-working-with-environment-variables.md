@@ -1,25 +1,15 @@
-## Working with Environment Variables
+## Ortam Değişkenleriyle Çalışmak {#working-with-environment-variables}
 
-We’ll improve the `minigrep` binary by adding an extra feature: an option for
-case-insensitive searching that the user can turn on via an environment
-variable. We could make this feature a command line option and require that
-users enter it each time they want it to apply, but by instead making it an
-environment variable, we allow our users to set the environment variable once
-and have all their searches be case insensitive in that terminal session.
+`minigrep` binary'sini ekstra bir özellik ekleyerek geliştireceğiz: kullanıcının bir ortam değişkeni aracılığıyla açabileceği büyük/küçük harfe duyarsız arama seçeneği. Bu özelliği bir komut satırı seçeneği yapabilir ve kullanıcıların her uygulamak istediklerinde onu girmesini zorunlu kılabilirdik; ancak bunun yerine onu bir ortam değişkeni yaparak kullanıcılarımızın ortam değişkenini bir kez ayarlamasına ve o terminal oturumundaki tüm aramalarının büyük/küçük harfe duyarsız olmasına olanak tanıyoruz.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="writing-a-failing-test-for-the-case-insensitive-search-function"></a>
 
-### Writing a Failing Test for Case-Insensitive Search
+### Büyük/Küçük Harfe Duyarsız Arama İçin Başarısız Bir Test Yazmak {#writing-a-failing-test-for-case-insensitive-search}
 
-We first add a new `search_case_insensitive` function to the `minigrep` library
-that will be called when the environment variable has a value. We’ll continue
-to follow the TDD process, so the first step is again to write a failing test.
-We’ll add a new test for the new `search_case_insensitive` function and rename
-our old test from `one_result` to `case_sensitive` to clarify the differences
-between the two tests, as shown in Listing 12-20.
+Önce `minigrep` kütüphanesine, ortam değişkeninin bir değeri olduğunda çağrılacak yeni bir `search_case_insensitive` fonksiyonu ekliyoruz. TDD sürecini izlemeye devam edeceğiz, dolayısıyla ilk adım yine başarısız olan bir test yazmak. Listing 12-20'de gösterildiği gibi, yeni `search_case_insensitive` fonksiyonu için yeni bir test ekleyeceğiz ve iki test arasındaki farkları netleştirmek için eski testimizin adını `one_result` yerine `case_sensitive` olarak değiştireceğiz.
 
-<Listing number="12-20" file-name="src/lib.rs" caption="Adding a new failing test for the case-insensitive function we’re about to add">
+<Listing number="12-20" file-name="src/lib.rs" caption="Eklemek üzere olduğumuz büyük/küçük harfe duyarsız fonksiyon için yeni bir başarısız test ekleme">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-20/src/lib.rs:here}}
@@ -27,30 +17,15 @@ between the two tests, as shown in Listing 12-20.
 
 </Listing>
 
-Note that we’ve edited the old test’s `contents` too. We’ve added a new line
-with the text `"Duct tape."` using a capital _D_ that shouldn’t match the query
-`"duct"` when we’re searching in a case-sensitive manner. Changing the old test
-in this way helps ensure that we don’t accidentally break the case-sensitive
-search functionality that we’ve already implemented. This test should pass now
-and should continue to pass as we work on the case-insensitive search.
+Eski testin `contents` değerini de düzenlediğimizi unutmayın. `"Duct tape."` metnini içeren yeni bir satır ekledik; burada büyük _D_ harfi, büyük/küçük harfe duyarlı biçimde arama yaparken `"duct"` sorgusuyla eşleşmemelidir. Eski testi bu şekilde değiştirmek, halihazırda implemente ettiğimiz büyük/küçük harfe duyarlı arama işlevselliğini yanlışlıkla bozmadığımızdan emin olmamıza yardımcı olur. Bu test artık geçmeli ve büyük/küçük harfe duyarsız arama üzerinde çalışırken de geçmeye devam etmelidir.
 
-The new test for the case-_insensitive_ search uses `"rUsT"` as its query. In
-the `search_case_insensitive` function we’re about to add, the query `"rUsT"`
-should match the line containing `"Rust:"` with a capital _R_ and match the
-line `"Trust me."` even though both have different casing from the query. This
-is our failing test, and it will fail to compile because we haven’t yet defined
-the `search_case_insensitive` function. Feel free to add a skeleton
-implementation that always returns an empty vector, similar to the way we did
-for the `search` function in Listing 12-16 to see the test compile and fail.
+Büyük/küçük harfe _duyarsız_ arama için yeni test, sorgusu olarak `"rUsT"` değerini kullanır. Eklemek üzere olduğumuz `search_case_insensitive` fonksiyonunda `"rUsT"` sorgusu, büyük _R_ içeren `"Rust:"` satırıyla eşleşmeli ve her ikisi de sorgudan farklı büyük/küçük harf kullanımına sahip olsa bile `"Trust me."` satırıyla da eşleşmelidir. Bu bizim başarısız testimizdir ve `search_case_insensitive` fonksiyonunu henüz tanımlamadığımız için derlenemeyecektir. Testin derlendiğini ve başarısız olduğunu görmek için Listing 12-16'da `search` fonksiyonu için yaptığımıza benzer şekilde, her zaman boş bir vector döndüren bir iskelet implementasyon eklemekten çekinmeyin.
 
-### Implementing the `search_case_insensitive` Function
+### `search_case_insensitive` Fonksiyonunu Uygulamak {#implementing-the-search_case_insensitive-function}
 
-The `search_case_insensitive` function, shown in Listing 12-21, will be almost
-the same as the `search` function. The only difference is that we’ll lowercase
-the `query` and each `line` so that whatever the case of the input arguments,
-they’ll be the same case when we check whether the line contains the query.
+Listing 12-21'de gösterilen `search_case_insensitive` fonksiyonu, `search` fonksiyonuyla neredeyse aynı olacak. Tek fark, `query` ve her bir `line` için küçük harfe dönüştürme yapmamız; böylece girdi argümanlarının harf durumu ne olursa olsun, satırın query'yi içerip içermediğini kontrol ettiğimizde aynı harf durumunda olacaklar.
 
-<Listing number="12-21" file-name="src/lib.rs" caption="Defining the `search_case_insensitive` function to lowercase the query and the line before comparing them">
+<Listing number="12-21" file-name="src/lib.rs" caption="Karşılaştırmadan önce query'yi ve line'ı küçük harfe dönüştürmek için `search_case_insensitive` fonksiyonunu tanımlama">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-21/src/lib.rs:here}}
@@ -58,51 +33,29 @@ they’ll be the same case when we check whether the line contains the query.
 
 </Listing>
 
-First, we lowercase the `query` string and store it in a new variable with the
-same name, shadowing the original `query`. Calling `to_lowercase` on the query
-is necessary so that no matter whether the user’s query is `"rust"`, `"RUST"`,
-`"Rust"`, or `"rUsT"`, we’ll treat the query as if it were `"rust"` and be
-insensitive to the case. While `to_lowercase` will handle basic Unicode, it
-won’t be 100 percent accurate. If we were writing a real application, we’d want
-to do a bit more work here, but this section is about environment variables,
-not Unicode, so we’ll leave it at that here.
+İlk olarak, `query` string'ini küçük harfe dönüştürür ve aynı adlı yeni bir değişkende saklarız; bu, orijinal `query`'yi gölgeler. Kullanıcının query'si `"rust"`, `"RUST"`, `"Rust"` ya da `"rUsT"` olsun, query'yi `"rust"` gibi ele alıp harf durumuna duyarsız olmamız için query üzerinde `to_lowercase` çağırmak gereklidir. `to_lowercase` temel Unicode'u işleyecek olsa da yüzde 100 doğru olmayacaktır. Gerçek bir uygulama yazıyor olsaydık burada biraz daha fazla iş yapmak isterdik, ancak bu bölüm ortam değişkenleriyle ilgili, Unicode ile değil, bu yüzden burada bununla yetineceğiz.
 
-Note that `query` is now a `String` rather than a string slice because calling
-`to_lowercase` creates new data rather than referencing existing data. Say the
-query is `"rUsT"`, as an example: That string slice doesn’t contain a lowercase
-`u` or `t` for us to use, so we have to allocate a new `String` containing
-`"rust"`. When we pass `query` as an argument to the `contains` method now, we
-need to add an ampersand because the signature of `contains` is defined to take
-a string slice.
+Artık `query`'nin bir string slice değil, bir `String` olduğuna dikkat edin; çünkü `to_lowercase` çağırmak mevcut veriye referans vermek yerine yeni veri oluşturur. Örneğin query `"rUsT"` olsun: Bu string slice, kullanabileceğimiz küçük harfli bir `u` ya da `t` içermez; bu yüzden `"rust"` içeren yeni bir `String` ayırmamız gerekir. Artık `query`'yi `contains` metoduna argüman olarak geçirdiğimizde bir ampersand eklememiz gerekir; çünkü `contains`'in imzası bir string slice alacak şekilde tanımlanmıştır.
 
-Next, we add a call to `to_lowercase` on each `line` to lowercase all
-characters. Now that we’ve converted `line` and `query` to lowercase, we’ll
-find matches no matter what the case of the query is.
+Ardından, tüm karakterleri küçük harfe dönüştürmek için her bir `line` üzerinde `to_lowercase` çağrısı ekleriz. Artık `line` ve `query`'yi küçük harfe dönüştürdüğümüze göre, query'nin harf durumu ne olursa olsun eşleşmeleri bulacağız.
 
-Let’s see if this implementation passes the tests:
+Bu uygulamanın testleri geçip geçmediğine bakalım:
 
 ```console
 {{#include ../listings/ch12-an-io-project/listing-12-21/output.txt}}
 ```
 
-Great! They passed. Now let’s call the new `search_case_insensitive` function
-from the `run` function. First, we’ll add a configuration option to the `Config`
-struct to switch between case-sensitive and case-insensitive search. Adding
-this field will cause compiler errors because we aren’t initializing this field
-anywhere yet:
+Harika! Geçtiler. Şimdi yeni `search_case_insensitive` fonksiyonunu `run` fonksiyonundan çağıralım. Önce, büyük/küçük harfe duyarlı ve duyarsız arama arasında geçiş yapmak için `Config` struct'ına bir yapılandırma seçeneği ekleriz. Bu alanı eklemek derleyici hatalarına yol açacaktır; çünkü bu alanı henüz hiçbir yerde başlatmıyoruz:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-22/src/main.rs:here}}
 ```
 
-We added the `ignore_case` field that holds a Boolean. Next, we need the `run`
-function to check the `ignore_case` field’s value and use that to decide
-whether to call the `search` function or the `search_case_insensitive`
-function, as shown in Listing 12-22. This still won’t compile yet.
+Boolean tutan `ignore_case` alanını ekledik. Ardından, Listing 12-22'de gösterildiği gibi, `run` fonksiyonunun `ignore_case` alanının değerini kontrol etmesine ve buna dayanarak `search` fonksiyonunu mu yoksa `search_case_insensitive` fonksiyonunu mu çağıracağına karar vermesine ihtiyacımız var. Bu hâlâ derlenmeyecektir.
 
-<Listing number="12-22" file-name="src/main.rs" caption="Calling either `search` or `search_case_insensitive` based on the value in `config.ignore_case`">
+<Listing number="12-22" file-name="src/main.rs" caption="`config.ignore_case` içindeki değere göre ya `search` ya da `search_case_insensitive` çağırma">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-22/src/main.rs:there}}
@@ -110,13 +63,9 @@ function, as shown in Listing 12-22. This still won’t compile yet.
 
 </Listing>
 
-Finally, we need to check for the environment variable. The functions for
-working with environment variables are in the `env` module in the standard
-library, which is already in scope at the top of _src/main.rs_. We’ll use the
-`var` function from the `env` module to check to see if any value has been set
-for an environment variable named `IGNORE_CASE`, as shown in Listing 12-23.
+Son olarak, ortam değişkenini kontrol etmemiz gerekir. Ortam değişkenleriyle çalışma fonksiyonları, standart kütüphanedeki `env` modülündedir ve _src/main.rs_ dosyasının en üstünde zaten kapsam içindedir. Listing 12-23'te gösterildiği gibi, `IGNORE_CASE` adlı bir ortam değişkeni için herhangi bir değerin ayarlanıp ayarlanmadığını kontrol etmek üzere `env` modülündeki `var` fonksiyonunu kullanacağız.
 
-<Listing number="12-23" file-name="src/main.rs" caption="Checking for any value in an environment variable named `IGNORE_CASE`">
+<Listing number="12-23" file-name="src/main.rs" caption="`IGNORE_CASE` adlı bir ortam değişkeninde herhangi bir değer olup olmadığını kontrol etme">
 
 ```rust,ignore,noplayground
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-23/src/main.rs:here}}
@@ -124,55 +73,37 @@ for an environment variable named `IGNORE_CASE`, as shown in Listing 12-23.
 
 </Listing>
 
-Here, we create a new variable, `ignore_case`. To set its value, we call the
-`env::var` function and pass it the name of the `IGNORE_CASE` environment
-variable. The `env::var` function returns a `Result` that will be the
-successful `Ok` variant that contains the value of the environment variable if
-the environment variable is set to any value. It will return the `Err` variant
-if the environment variable is not set.
+Burada yeni bir değişken olan `ignore_case`'i oluştururuz. Değerini ayarlamak için `env::var` fonksiyonunu çağırır ve ona `IGNORE_CASE` ortam değişkeninin adını geçiririz. `env::var` fonksiyonu bir `Result` döndürür; ortam değişkeni herhangi bir değere ayarlanmışsa, ortam değişkeninin değerini içeren başarılı `Ok` varyantı olur. Ortam değişkeni ayarlanmamışsa `Err` varyantını döndürür.
 
-We’re using the `is_ok` method on the `Result` to check whether the environment
-variable is set, which means the program should do a case-insensitive search.
-If the `IGNORE_CASE` environment variable isn’t set to anything, `is_ok` will
-return `false` and the program will perform a case-sensitive search. We don’t
-care about the _value_ of the environment variable, just whether it’s set or
-unset, so we’re checking `is_ok` rather than using `unwrap`, `expect`, or any
-of the other methods we’ve seen on `Result`.
+Ortam değişkeninin ayarlanıp ayarlanmadığını kontrol etmek için `Result` üzerindeki `is_ok` metodunu kullanıyoruz; bu, programın büyük/küçük harfe duyarsız bir arama yapması gerektiği anlamına gelir. `IGNORE_CASE` ortam değişkeni hiçbir şeye ayarlanmamışsa, `is_ok` `false` döndürür ve program büyük/küçük harfe duyarlı bir arama yapar. Ortam değişkeninin _değeri_ umurumuzda değil, yalnızca ayarlanmış mı yoksa ayarlanmamış mı olduğu önemli; bu yüzden `unwrap`, `expect` ya da `Result` üzerinde gördüğümüz diğer metodlardan herhangi birini kullanmak yerine `is_ok`'u kontrol ediyoruz.
 
-We pass the value in the `ignore_case` variable to the `Config` instance so
-that the `run` function can read that value and decide whether to call
-`search_case_insensitive` or `search`, as we implemented in Listing 12-22.
+`ignore_case` değişkenindeki değeri `Config` örneğine geçiririz; böylece `run` fonksiyonu bu değeri okuyabilir ve Listing 12-22'de uyguladığımız gibi `search_case_insensitive` mi yoksa `search` mi çağıracağına karar verebilir.
 
-Let’s give it a try! First, we’ll run our program without the environment
-variable set and with the query `to`, which should match any line that contains
-the word _to_ in all lowercase:
+Hadi deneyelim! Önce, ortam değişkeni ayarlanmadan ve `to` query'siyle programımızı çalıştıracağız; bu, _to_ kelimesini tamamen küçük harfle içeren her satırla eşleşmelidir:
 
 ```console
 {{#include ../listings/ch12-an-io-project/listing-12-23/output.txt}}
 ```
 
-Looks like that still works! Now let’s run the program with `IGNORE_CASE` set
-to `1` but with the same query `to`:
+Görünüşe göre bu hâlâ çalışıyor! Şimdi, `IGNORE_CASE` `1`'e ayarlanmış hâlde ama aynı `to` query'siyle programı çalıştıralım:
 
 ```console
 $ IGNORE_CASE=1 cargo run -- to poem.txt
 ```
 
-If you’re using PowerShell, you will need to set the environment variable and
-run the program as separate commands:
+PowerShell kullanıyorsanız, ortam değişkenini ayarlamayı ve programı çalıştırmayı ayrı komutlar olarak yapmanız gerekir:
 
 ```console
 PS> $Env:IGNORE_CASE=1; cargo run -- to poem.txt
 ```
 
-This will make `IGNORE_CASE` persist for the remainder of your shell session.
-It can be unset with the `Remove-Item` cmdlet:
+Bu, `IGNORE_CASE`'in kabuk oturumunuzun geri kalanı boyunca kalıcı olmasını sağlar. `Remove-Item` cmdlet'i ile ayarı kaldırılabilir:
 
 ```console
 PS> Remove-Item Env:IGNORE_CASE
 ```
 
-We should get lines that contain _to_ that might have uppercase letters:
+_to_ içeren ve büyük harf içerebilecek satırları almalıyız:
 
 <!-- manual-regeneration
 cd listings/ch12-an-io-project/listing-12-23
@@ -187,18 +118,8 @@ To tell your name the livelong day
 To an admiring bog!
 ```
 
-Excellent, we also got lines containing _To_! Our `minigrep` program can now do
-case-insensitive searching controlled by an environment variable. Now you know
-how to manage options set using either command line arguments or environment
-variables.
+Harika, _To_ içeren satırları da elde ettik! `minigrep` programımız artık bir ortam değişkeniyle denetlenen büyük/küçük harf duyarsız arama yapabiliyor. Artık komut satırı argümanları ya da ortam değişkenleri kullanılarak ayarlanan seçeneklerin nasıl yönetileceğini biliyorsunuz.
 
-Some programs allow arguments _and_ environment variables for the same
-configuration. In those cases, the programs decide that one or the other takes
-precedence. For another exercise on your own, try controlling case sensitivity
-through either a command line argument or an environment variable. Decide
-whether the command line argument or the environment variable should take
-precedence if the program is run with one set to case sensitive and one set to
-ignore case.
+Bazı programlar aynı yapılandırma için hem argümanlara _hem de_ ortam değişkenlerine izin verir. Bu durumlarda programlar hangisinin öncelikli olacağına karar verir. Kendi başınıza yapabileceğiniz bir başka alıştırma için büyük/küçük harf duyarlılığını ya bir komut satırı argümanı ya da bir ortam değişkeni aracılığıyla denetlemeyi deneyin. Program biri büyük/küçük harf duyarlı diğeri büyük/küçük harf duyarsız olacak şekilde ayarlanmış iki değerle çalıştırıldığında komut satırı argümanının mı yoksa ortam değişkeninin mi öncelikli olması gerektiğine karar verin.
 
-The `std::env` module contains many more useful features for dealing with
-environment variables: Check out its documentation to see what is available.
+`std::env` modülü ortam değişkenleriyle ilgilenmek için çok daha fazla kullanışlı özellik içerir: Neler sunulduğunu görmek için belgelerine göz atın.

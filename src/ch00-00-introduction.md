@@ -1,201 +1,103 @@
-# Introduction
+# Giriş {#introduction}
 
-> Note: This edition of the book is the same as [The Rust Programming
-> Language][nsprust] available in print and ebook format from [No Starch
-> Press][nsp].
+> Not: Kitabın bu edition'ı, [No Starch Press][nsp] tarafından basılı ve e-kitap biçiminde sunulan [The Rust Programming Language][nsprust] ile aynıdır.
 
 [nsprust]: https://nostarch.com/rust-programming-language-3rd-edition
 [nsp]: https://nostarch.com/
 
-Welcome to _The Rust Programming Language_, an introductory book about Rust.
-The Rust programming language helps you write faster, more reliable software.
-High-level ergonomics and low-level control are often at odds in programming
-language design; Rust challenges that conflict. Through balancing powerful
-technical capacity and a great developer experience, Rust gives you the option
-to control low-level details (such as memory usage) without all the hassle
-traditionally associated with such control.
+Rust hakkında giriş niteliğinde bir kitap olan _The Rust Programming Language_'a hoş geldiniz. Rust programlama dili, daha hızlı ve daha güvenilir yazılımlar yazmanıza yardımcı olur. Üst düzey ergonomi ile alt düzey kontrol, programlama dili tasarımında sıklıkla birbiriyle çatışır; Rust bu çatışmaya meydan okur. Güçlü teknik kapasiteyi harika bir geliştirici deneyimiyle dengeleyerek Rust, bu tür bir kontrolle geleneksel olarak ilişkilendirilen tüm zorluklara katlanmadan düşük düzeyli ayrıntıları (bellek kullanımı gibi) kontrol etme seçeneği sunar.
 
-## Who Rust Is For
+## Rust Kimin İçin {#who-rust-is-for}
 
-Rust is ideal for many people for a variety of reasons. Let’s look at a few of
-the most important groups.
+Rust, çeşitli nedenlerle birçok insan için idealdir. En önemli gruplardan birkaçına bakalım.
 
-### Teams of Developers
+### Ekipler Halinde Geliştiriciler {#teams-of-developers}
 
-Rust is proving to be a productive tool for collaborating among large teams of
-developers with varying levels of systems programming knowledge. Low-level code
-is prone to various subtle bugs, which in most other languages can only be
-caught through extensive testing and careful code review by experienced
-developers. In Rust, the compiler plays a gatekeeper role by refusing to
-compile code with these elusive bugs, including concurrency bugs. By working
-alongside the compiler, the team can spend its time focusing on the program’s
-logic rather than chasing down bugs.
+Rust, sistem programlama bilgi düzeyleri farklı olan büyük geliştirici ekipleri
+arasında işbirliği yapmak için verimli bir araç olduğunu kanıtlıyor. Düşük
+seviyeli kod, çoğu diğer dilde ancak kapsamlı testler ve deneyimli
+geliştiriciler tarafından yapılan dikkatli kod incelemeleriyle yakalanabilen,
+çeşitli ince hatalara açıktır. Rust'ta derleyici, eşzamanlılık hataları dahil
+olmak üzere bu zor yakalanan hataları içeren kodu derlemeyi reddederek bir
+kapı bekçisi rolü oynar. Ekip, derleyiciyle birlikte çalışarak zamanını hataların
+peşinden koşmak yerine programın mantığına odaklanmaya ayırabilir.
 
-Rust also brings contemporary developer tools to the systems programming world:
+Rust ayrıca sistem programlama dünyasına çağdaş geliştirici araçları da getirir:
 
-- Cargo, the included dependency manager and build tool, makes adding,
-  compiling, and managing dependencies painless and consistent across the Rust
-  ecosystem.
-- The `rustfmt` formatting tool ensures a consistent coding style across
-  developers.
-- The Rust Language Server powers integrated development environment (IDE)
-  integration for code completion and inline error messages.
+- Dahili bağımlılık yöneticisi ve derleme aracı olan Cargo, bağımlılık
+  eklemeyi, derlemeyi ve yönetmeyi Rust ekosistemi genelinde zahmetsiz ve
+  tutarlı hale getirir.
+- `rustfmt` biçimlendirme aracı, geliştiriciler arasında tutarlı bir kodlama
+  stili sağlar.
+- Rust Language Server, kod tamamlama ve satır içi hata mesajları için tümleşik
+  geliştirme ortamı (IDE) entegrasyonunu destekler.
 
-By using these and other tools in the Rust ecosystem, developers can be
-productive while writing systems-level code.
+Rust ekosistemindeki bu ve diğer araçları kullanarak geliştiriciler, sistem
+düzeyinde kod yazarken verimli olabilirler.
 
-### Students
+### Öğrenciler {#students}
 
-Rust is for students and those who are interested in learning about systems
-concepts. Using Rust, many people have learned about topics like operating
-systems development. The community is very welcoming and happy to answer
-students’ questions. Through efforts such as this book, the Rust teams want to
-make systems concepts more accessible to more people, especially those new to
-programming.
+Rust, öğrenciler ve sistem kavramları hakkında bilgi edinmek isteyenler içindir. Pek çok kişi Rust kullanarak işletim sistemi geliştirme gibi konuları öğrenmiştir. Topluluk son derece misafirperverdir ve öğrencilerin sorularını yanıtlamaktan mutluluk duyar. Bu kitap gibi çabalar sayesinde Rust ekipleri, sistem kavramlarını daha fazla kişi için, özellikle de programlamaya yeni başlayanlar için daha erişilebilir hale getirmek istemektedir.
 
-### Companies
+### Şirketler {#companies}
 
-Hundreds of companies, large and small, use Rust in production for a variety of
-tasks, including command line tools, web services, DevOps tooling, embedded
-devices, audio and video analysis and transcoding, cryptocurrencies,
-bioinformatics, search engines, Internet of Things applications, machine
-learning, and even major parts of the Firefox web browser.
+Büyüklü küçüklü yüzlerce şirket, Rust'ı üretim ortamında komut satırı araçları, web servisleri, DevOps araçları, gömülü cihazlar, ses ve video analizi ve transkodlama, kripto para birimleri, biyoinformatik, arama motorları, Nesnelerin İnterneti uygulamaları, makine öğrenmesi ve hatta Firefox web tarayıcısının önemli bölümleri dahil olmak üzere çeşitli görevler için kullanmaktadır.
 
-### Open Source Developers
+### Açık Kaynak Geliştiricileri {#open-source-developers}
 
-Rust is for people who want to build the Rust programming language, community,
-developer tools, and libraries. We’d love to have you contribute to the Rust
-language.
+Rust, Rust programlama dilini, topluluğu, geliştirici araçlarını ve kütüphaneleri geliştirmek isteyen kişiler içindir. Rust diline katkıda bulunmanızı çok isteriz.
 
-### People Who Value Speed and Stability
+### Hızı ve Kararlılığı Önemseyenler {#people-who-value-speed-and-stability}
 
-Rust is for people who crave speed and stability in a language. By speed, we
-mean both how quickly Rust code can run and the speed at which Rust lets you
-write programs. The Rust compiler’s checks ensure stability through feature
-additions and refactoring. This is in contrast to the brittle legacy code in
-languages without these checks, which developers are often afraid to modify. By
-striving for zero-cost abstractions—higher-level features that compile to
-lower-level code as fast as code written manually—Rust endeavors to make safe
-code be fast code as well.
+Rust, bir dilde hız ve kararlılık arayanlar içindir. Hız derken hem Rust kodunun ne kadar hızlı çalışabildiğini hem de Rust'ın program yazmanıza ne kadar hızlı izin verdiğini kastediyoruz. Rust derleyicisinin kontrolleri, özellik eklemeleri ve refactoring süreçleri boyunca kararlılığı güvence altına alır. Bu, bu tür kontrollere sahip olmayan dillerdeki geliştiricilerin sıklıkla değiştirmekten çekindiği kırılgan eski kodun tam tersidir. Rust, sıfır maliyetli soyutlamalar—elle yazılmış kod kadar hızlı şekilde düşük seviyeli koda derlenen üst seviye özellikler—için çabalayarak güvenli kodun aynı zamanda hızlı kod olmasını da sağlamaya çalışır.
 
-The Rust language hopes to support many other users as well; those mentioned
-here are merely some of the biggest stakeholders. Overall, Rust’s greatest
-ambition is to eliminate the trade-offs that programmers have accepted for
-decades by providing safety _and_ productivity, speed _and_ ergonomics. Give
-Rust a try, and see if its choices work for you.
+Rust dili, pek çok başka kullanıcıyı da desteklemeyi umuyor; burada adı geçenler yalnızca en büyük paydaşlardan bazılarıdır. Genel olarak Rust'ın en büyük hedefi, güvenlik _ve_ üretkenliği, hız _ve_ ergonomiyi bir arada sunarak programcıların onlarca yıldır kabul ettiği ödünleri ortadan kaldırmaktır. Rust'ı bir deneyin ve tercihlerinin sizin için işe yarayıp yaramadığına bakın.
 
-## Who This Book Is For
+## Bu Kitap Kimin İçin {#who-this-book-is-for}
 
-This book assumes that you’ve written code in another programming language, but
-it doesn’t make any assumptions about which one. We’ve tried to make the
-material broadly accessible to those from a wide variety of programming
-backgrounds. We don’t spend a lot of time talking about what programming _is_
-or how to think about it. If you’re entirely new to programming, you would be
-better served by reading a book that specifically provides an introduction to
-programming.
+Bu kitap, başka bir programlama dilinde kod yazmış olduğunuzu varsayar, ancak bunun hangi dil olduğuna dair hiçbir varsayımda bulunmaz. Materyali çok çeşitli programlama geçmişlerinden gelen kişiler için geniş ölçüde erişilebilir hale getirmeye çalıştık. Programlamanın _ne_ olduğu ya da nasıl düşünüleceği hakkında çok fazla zaman harcamıyoruz. Programlamaya tamamen yeniyseniz, programlamaya özel bir giriş sunan bir kitap okumanız sizin için daha faydalı olacaktır.
 
-## How to Use This Book
+## Bu Kitap Nasıl Kullanılır {#how-to-use-this-book}
 
-In general, this book assumes that you’re reading it in sequence from front to
-back. Later chapters build on concepts in earlier chapters, and earlier
-chapters might not delve into details on a particular topic but will revisit
-the topic in a later chapter.
+Genel olarak bu kitap, onu baştan sona sırayla okuduğunuzu varsayar. Sonraki bölümler önceki bölümlerdeki kavramların üzerine inşa edilir ve önceki bölümler belirli bir konunun ayrıntılarına inmeyebilir, ancak o konuya sonraki bir bölümde yeniden değinir.
 
-You’ll find two kinds of chapters in this book: concept chapters and project
-chapters. In concept chapters, you’ll learn about an aspect of Rust. In project
-chapters, we’ll build small programs together, applying what you’ve learned so
-far. Chapter 2, Chapter 12, and Chapter 21 are project chapters; the rest are
-concept chapters.
+Bu kitapta iki tür bölüm bulacaksınız: kavram bölümleri ve proje bölümleri. Kavram bölümlerinde Rust'ın bir yönünü öğreneceksiniz. Proje bölümlerinde ise o ana kadar öğrendiklerinizi uygulayarak birlikte küçük programlar oluşturacağız. Bölüm 2, Bölüm 12 ve Bölüm 21 proje bölümleridir; geri kalanı kavram bölümleridir.
 
-**Chapter 1** explains how to install Rust, how to write a “Hello, world!”
-program, and how to use Cargo, Rust’s package manager and build tool. **Chapter
-2** is a hands-on introduction to writing a program in Rust, having you build
-up a number-guessing game. Here, we cover concepts at a high level, and later
-chapters will provide additional detail. If you want to get your hands dirty
-right away, Chapter 2 is the place for that. If you’re a particularly
-meticulous learner who prefers to learn every detail before moving on to the
-next, you might want to skip Chapter 2 and go straight to **Chapter 3**, which
-covers Rust features that are similar to those of other programming languages;
-then, you can return to Chapter 2 when you’d like to work on a project applying
-the details you’ve learned.
+**Bölüm 1**, Rust'ın nasıl kurulacağını, bir "Hello, world!" programının nasıl yazılacağını ve Rust'ın paket yöneticisi ve derleme aracı olan Cargo'nun nasıl kullanılacağını açıklar. **Bölüm 2**, Rust ile program yazmaya uygulamalı bir giriştir ve size bir sayı tahmin etme oyunu yaptırır. Burada kavramları üst düzeyde ele alıyoruz; sonraki bölümler ek ayrıntı sağlayacaktır. Hemen pratiğe geçmek istiyorsanız bunun yeri Bölüm 2'dir. Her ayrıntıyı bir sonrakine geçmeden önce öğrenmeyi tercih eden özellikle titiz bir öğrenciyseniz, Bölüm 2'yi atlayıp doğrudan diğer programlama dillerininkine benzer Rust özelliklerini ele alan **Bölüm 3**'e geçmek isteyebilirsiniz; ardından öğrendiğiniz ayrıntıları uygulayacağınız bir proje üzerinde çalışmak istediğinizde Bölüm 2'ye geri dönebilirsiniz.
 
-In **Chapter 4**, you’ll learn about Rust’s ownership system. **Chapter 5**
-discusses structs and methods. **Chapter 6** covers enums, `match` expressions,
-and the `if let` and `let...else` control flow constructs. You’ll use structs
-and enums to make custom types.
+**Bölüm 4**'te Rust'ın sahiplik sistemini öğreneceksiniz. **Bölüm 5** struct'ları ve metotları ele alır. **Bölüm 6** enum'ları, `match` ifadelerini ve `if let` ile `let...else` kontrol akışı yapılarını ele alır. Özel türler oluşturmak için struct'ları ve enum'ları kullanacaksınız.
 
-In **Chapter 7**, you’ll learn about Rust’s module system and about privacy
-rules for organizing your code and its public application programming interface
-(API). **Chapter 8** discusses some common collection data structures that the
-standard library provides: vectors, strings, and hash maps. **Chapter 9**
-explores Rust’s error-handling philosophy and techniques.
+**Bölüm 7**'de Rust'ın modül sistemini ve kodunuzu düzenlemeye yönelik gizlilik kuralları ile genel uygulama programlama arayüzünü (API) öğreneceksiniz. **Bölüm 8**, standart kütüphanenin sağladığı bazı yaygın koleksiyon veri yapılarını ele alır: vector'ler, string'ler ve hash map'ler. **Bölüm 9**, Rust'ın hata işleme felsefesini ve tekniklerini inceler.
 
-**Chapter 10** digs into generics, traits, and lifetimes, which give you the
-power to define code that applies to multiple types. **Chapter 11** is all
-about testing, which even with Rust’s safety guarantees is necessary to ensure
-that your program’s logic is correct. In **Chapter 12**, we’ll build our own
-implementation of a subset of functionality from the `grep` command line tool
-that searches for text within files. For this, we’ll use many of the concepts
-we discussed in the previous chapters.
+**Bölüm 10**, birden fazla türe uygulanan kod tanımlamanıza olanak tanıyan generics, trait'ler ve lifetime'ları derinlemesine inceler. **Bölüm 11** tamamen test etmeye ayrılmıştır; Rust'ın güvenlik garantilerine rağmen, programınızın mantığının doğru olduğundan emin olmak için test etmek gereklidir. **Bölüm 12**'de, dosyalar içinde metin arayan `grep` komut satırı aracının işlevlerinin bir alt kümesine yönelik kendi uygulamamızı oluşturacağız. Bunun için önceki bölümlerde ele aldığımız kavramların çoğunu kullanacağız.
 
-**Chapter 13** explores closures and iterators: features of Rust that come from
-functional programming languages. In **Chapter 14**, we’ll examine Cargo in
-more depth and talk about best practices for sharing your libraries with
-others. **Chapter 15** discusses smart pointers that the standard library
-provides and the traits that enable their functionality.
+**Bölüm 13**, fonksiyonel programlama dillerinden gelen Rust özellikleri olan closure'ları ve iterator'ları inceler. **Bölüm 14**'te Cargo'yu daha derinlemesine inceleyip kütüphanelerinizi başkalarıyla paylaşmak için en iyi uygulamalardan söz edeceğiz. **Bölüm 15**, standart kütüphanenin sağladığı smart pointer'ları ve bunların işlevselliğini mümkün kılan trait'leri ele alır.
 
-In **Chapter 16**, we’ll walk through different models of concurrent
-programming and talk about how Rust helps you program in multiple threads
-fearlessly. In **Chapter 17**, we build on that by exploring Rust’s async and
-await syntax, along with tasks, futures, and streams, and the lightweight
-concurrency model they enable.
+**Bölüm 16**'da eşzamanlı programlamanın farklı modellerini adım adım inceleyip Rust'ın birden fazla thread ile korkusuzca program yazmanıza nasıl yardımcı olduğundan söz edeceğiz. **Bölüm 17**'de bunun üzerine inşa ederek Rust'ın async ve await sözdizimini, ayrıca task'ları, future'ları ve stream'leri ve bunların mümkün kıldığı hafif eşzamanlılık modelini inceliyoruz.
 
-**Chapter 18** looks at how Rust idioms compare to object-oriented programming
-principles you might be familiar with. **Chapter 19** is a reference on
-patterns and pattern matching, which are powerful ways of expressing ideas
-throughout Rust programs. **Chapter 20** contains a smorgasbord of advanced
-topics of interest, including unsafe Rust, macros, and more about lifetimes,
-traits, types, functions, and closures.
+**Bölüm 18**, Rust deyimlerinin aşina olabileceğiniz nesne yönelimli programlama ilkeleriyle nasıl karşılaştırıldığına bakar. **Bölüm 19**, Rust programlarının genelinde fikirleri ifade etmenin güçlü yolları olan pattern'ler ve pattern matching konusunda bir başvuru kaynağıdır. **Bölüm 20**, unsafe Rust, macro'lar ve lifetime'lar, trait'ler, türler, fonksiyonlar ve closure'lar hakkında daha fazlası dahil olmak üzere ilgi çekici ileri düzey konulardan oluşan bir karışım içerir.
 
-In **Chapter 21**, we’ll complete a project in which we’ll implement a
-low-level multithreaded web server!
+**Bölüm 21**'de düşük seviyeli, çok thread'li bir web sunucusu uygulayacağımız bir projeyi tamamlayacağız!
 
-Finally, some appendixes contain useful information about the language in a
-more reference-like format. **Appendix A** covers Rust’s keywords, **Appendix
-B** covers Rust’s operators and symbols, **Appendix C** covers derivable traits
-provided by the standard library, **Appendix D** covers some useful development
-tools, and **Appendix E** explains Rust editions. In **Appendix F**, you can
-find translations of the book, and in **Appendix G** we’ll cover how Rust is
-made and what nightly Rust is.
+Son olarak, bazı ekler dil hakkında daha çok başvuru kaynağı biçiminde yararlı bilgiler içerir. **Ek A** Rust'ın anahtar kelimelerini, **Ek B** Rust'ın operatörlerini ve sembollerini, **Ek C** standart kütüphanenin sağladığı türetilebilir trait'leri, **Ek D** bazı yararlı geliştirme araçlarını ele alır ve **Ek E** Rust edition'larını açıklar. **Ek F**'de kitabın çevirilerini bulabilirsiniz; **Ek G**'de ise Rust'ın nasıl yapıldığını ve nightly Rust'ın ne olduğunu ele alacağız.
 
-There is no wrong way to read this book: If you want to skip ahead, go for it!
-You might have to jump back to earlier chapters if you experience any
-confusion. But do whatever works for you.
+Bu kitabı okumanın yanlış bir yolu yoktur: İleri atlamak istiyorsanız, çekinmeyin! Kafanız karışırsa önceki bölümlere geri dönmeniz gerekebilir. Ama size ne uyuyorsa onu yapın.
 
 <span id="ferris"></span>
 
-An important part of the process of learning Rust is learning how to read the
-error messages the compiler displays: These will guide you toward working code.
-As such, we’ll provide many examples that don’t compile along with the error
-message the compiler will show you in each situation. Know that if you enter
-and run a random example, it may not compile! Make sure you read the
-surrounding text to see whether the example you’re trying to run is meant to
-error. In most situations, we’ll lead you to the correct version of any code
-that doesn’t compile. Ferris will also help you distinguish code that isn’t
-meant to work:
+Rust öğrenme sürecinin önemli bir parçası, derleyicinin gösterdiği hata mesajlarını okumayı öğrenmektir: Bunlar sizi çalışan koda yönlendirecektir. Bu nedenle, derlenmeyen birçok örneği her durumda derleyicinin size göstereceği hata mesajıyla birlikte sunacağız. Rastgele bir örneği girip çalıştırırsanız derlenmeyebileceğini bilin! Çalıştırmaya çalıştığınız örneğin hata vermek üzere olup olmadığını görmek için çevresindeki metni okuduğunuzdan emin olun. Çoğu durumda, derlenmeyen herhangi bir kodun doğru sürümüne sizi yönlendireceğiz. Ferris ayrıca çalışmamak üzere olan kodu ayırt etmenize yardımcı olacaktır:
 
-| Ferris                                                                                                           | Meaning                                          |
+| Ferris                                                                                                           | Anlamı                                           |
 | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| <img src="img/ferris/does_not_compile.svg" class="ferris-explain" alt="Ferris with a question mark"/>            | This code does not compile!                      |
-| <img src="img/ferris/panics.svg" class="ferris-explain" alt="Ferris throwing up their hands"/>                   | This code panics!                                |
-| <img src="img/ferris/not_desired_behavior.svg" class="ferris-explain" alt="Ferris with one claw up, shrugging"/> | This code does not produce the desired behavior. |
+| <img src="img/ferris/does_not_compile.svg" class="ferris-explain" alt="Soru işaretli Ferris"/>                   | Bu kod derlenmez!                                |
+| <img src="img/ferris/panics.svg" class="ferris-explain" alt="Ellerini havaya kaldıran Ferris"/>                  | Bu kod panic'liyor!                              |
+| <img src="img/ferris/not_desired_behavior.svg" class="ferris-explain" alt="Bir pençesini kaldırıp omuz silken Ferris"/> | Bu kod istenen davranışı üretmez.                |
 
-In most situations, we’ll lead you to the correct version of any code that
-doesn’t compile.
+Çoğu durumda, derlenmeyen herhangi bir kodun doğru sürümüne sizi yönlendireceğiz.
 
-## Source Code
+## Kaynak Kodu {#source-code}
 
-The source files from which this book is generated can be found on
-[GitHub][book].
+Bu kitabın oluşturulduğu kaynak dosyalar
+[GitHub][book] üzerinde bulunabilir.
 
 [book]: https://github.com/rust-lang/book/tree/main/src

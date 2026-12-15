@@ -2,29 +2,29 @@
 
 <a id="the-match-control-flow-operator"></a>
 
-## The `match` Control Flow Construct
+## `match` Kontrol Akışı Yapısı {#the-match-control-flow-construct}
 
-Rust has an extremely powerful control flow construct called `match` that
-allows you to compare a value against a series of patterns and then execute
-code based on which pattern matches. Patterns can be made up of literal values,
-variable names, wildcards, and many other things; [Chapter
-19][ch19-00-patterns]<!-- ignore --> covers all the different kinds of patterns
-and what they do. The power of `match` comes from the expressiveness of the
-patterns and the fact that the compiler confirms that all possible cases are
-handled.
+Rust, `match` adında son derece güçlü bir kontrol akışı yapısına sahiptir; bu yapı
+bir değeri bir dizi pattern ile karşılaştırmanıza ve ardından hangi patternin
+eşleştiğine bağlı olarak kod çalıştırmanıza olanak tanır. Patternler literal
+değerlerden, değişken adlarından, joker karakterlerden ve daha birçok şeyden
+oluşturulabilir; [19. Bölüm][ch19-00-patterns]<!-- ignore --> tüm farklı pattern
+türlerini ve ne yaptıklarını ele alır. `match`in gücü, patternlerin ifade
+gücünden ve derleyicinin tüm olası durumların ele alındığını doğrulamasından
+gelir.
 
-Think of a `match` expression as being like a coin-sorting machine: Coins slide
-down a track with variously sized holes along it, and each coin falls through
-the first hole it encounters that it fits into. In the same way, values go
-through each pattern in a `match`, and at the first pattern the value “fits,”
-the value falls into the associated code block to be used during execution.
+Bir `match` ifadesini bozuk para ayırma makinesi gibi düşünün: Paralar, üzerinde
+farklı boyutlarda delikler bulunan bir ray boyunca kayar ve her para, içine
+sığdığı ilk delikten aşağı düşer. Aynı şekilde, değerler bir `match` içindeki her
+patternin içinden geçer ve değerin "sığdığı" ilk patternde, değer çalıştırma
+sırasında kullanılmak üzere ilgili kod bloğuna düşer.
 
-Speaking of coins, let’s use them as an example using `match`! We can write a
-function that takes an unknown US coin and, in a similar way as the counting
-machine, determines which coin it is and returns its value in cents, as shown
-in Listing 6-3.
+Paralardan söz açılmışken, gelin bunları `match` kullanarak bir örnek olarak ele
+alalım! Bilinmeyen bir ABD madeni parasını alan ve sayma makinesine benzer bir
+şekilde hangi para olduğunu belirleyip değerini sent cinsinden döndüren bir
+fonksiyon yazabiliriz; bu, Listeleme 6-3'te gösterilmektedir.
 
-<Listing number="6-3" caption="An enum and a `match` expression that has the variants of the enum as its patterns">
+<Listing number="6-3" caption="Bir enum ve varyantlarını pattern olarak kullanan bir `match` ifadesi">
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/listing-06-03/src/main.rs:here}}
@@ -32,53 +32,45 @@ in Listing 6-3.
 
 </Listing>
 
-Let’s break down the `match` in the `value_in_cents` function. First, we list
-the `match` keyword followed by an expression, which in this case is the value
-`coin`. This seems very similar to a conditional expression used with `if`, but
-there’s a big difference: With `if`, the condition needs to evaluate to a
-Boolean value, but here it can be any type. The type of `coin` in this example
-is the `Coin` enum that we defined on the first line.
+`value_in_cents` fonksiyonundaki `match`i parçalarına ayıralım. Önce `match`
+anahtar kelimesini, ardından bu durumda `coin` değeri olan bir ifadeyi
+listeleriz. Bu, `if` ile kullanılan koşullu bir ifadeye oldukça benzer görünür,
+ancak büyük bir fark vardır: `if` ile koşulun bir Boolean değerine
+değerlendirilmesi gerekirken burada herhangi bir tür olabilir. Bu örnekte
+`coin`in türü, ilk satırda tanımladığımız `Coin` enumudur.
 
-Next are the `match` arms. An arm has two parts: a pattern and some code. The
-first arm here has a pattern that is the value `Coin::Penny` and then the `=>`
-operator that separates the pattern and the code to run. The code in this case
-is just the value `1`. Each arm is separated from the next with a comma.
+Sıradaki şey `match` kollarıdır. Bir kolun iki parçası vardır: bir pattern ve bir
+miktar kod. Buradaki ilk kol, değeri `Coin::Penny` olan bir patterne ve ardından
+patterni çalıştırılacak koddan ayıran `=>` operatörüne sahiptir. Bu durumda kod
+yalnızca `1` değeridir. Her kol bir sonrakinden virgülle ayrılır.
 
-When the `match` expression executes, it compares the resultant value against
-the pattern of each arm, in order. If a pattern matches the value, the code
-associated with that pattern is executed. If that pattern doesn’t match the
-value, execution continues to the next arm, much as in a coin-sorting machine.
-We can have as many arms as we need: In Listing 6-3, our `match` has four arms.
+`match` ifadesi çalıştırıldığında, ortaya çıkan değeri her kolun patterniyle sıraya
+göre karşılaştırır. Bir pattern değerle eşleşirse, o patternle ilişkili kod
+çalıştırılır. O pattern değerle eşleşmezse, tıpkı bir para ayırma makinesindeki
+gibi çalıştırma bir sonraki kolla devam eder. İhtiyacımız olduğu kadar kola
+sahip olabiliriz: Listeleme 6-3'te `match`imizin dört kolu vardır.
 
-The code associated with each arm is an expression, and the resultant value of
-the expression in the matching arm is the value that gets returned for the
-entire `match` expression.
+Her kolla ilişkili kod bir ifadedir ve eşleşen koldaki ifadenin ortaya çıkan
+değeri, tüm `match` ifadesi için döndürülen değerdir.
 
-We don’t typically use curly brackets if the match arm code is short, as it is
-in Listing 6-3 where each arm just returns a value. If you want to run multiple
-lines of code in a match arm, you must use curly brackets, and the comma
-following the arm is then optional. For example, the following code prints
-“Lucky penny!” every time the method is called with a `Coin::Penny`, but it
-still returns the last value of the block, `1`:
+Listeleme 6-3'teki gibi her kolun yalnızca bir değer döndürdüğü kısa match kolu
+kodlarında genellikle süslü parantez kullanmayız. Bir match kolunda birden fazla
+satır kod çalıştırmak isterseniz süslü parantez kullanmanız gerekir; bu durumda
+koldan sonra gelen virgül isteğe bağlıdır. Örneğin, aşağıdaki kod metodu
+`Coin::Penny` ile her çağrıldığında "Lucky penny!" yazdırır, ancak yine de
+bloğun son değeri olan `1`i döndürür:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-08-match-arm-multiple-lines/src/main.rs:here}}
 ```
 
-### Patterns That Bind to Values
+### Değerlere Bağlanan Pattern'ler {#patterns-that-bind-to-values}
 
-Another useful feature of match arms is that they can bind to the parts of the
-values that match the pattern. This is how we can extract values out of enum
-variants.
+match kollarının bir başka kullanışlı özelliği, pattern'e uyan değerlerin parçalarına bağlanabilmeleridir. enum varyantlarından değerleri bu şekilde çıkarabiliriz.
 
-As an example, let’s change one of our enum variants to hold data inside it.
-From 1999 through 2008, the United States minted quarters with different
-designs for each of the 50 states on one side. No other coins got state
-designs, so only quarters have this extra value. We can add this information to
-our `enum` by changing the `Quarter` variant to include a `UsState` value
-stored inside it, which we’ve done in Listing 6-4.
+Örnek olarak, enum varyantlarımızdan birini içinde veri tutacak şekilde değiştirelim. 1999'dan 2008'e kadar Amerika Birleşik Devletleri, bir yüzünde 50 eyaletin her biri için farklı tasarımlar bulunan çeyreklikler bastı. Başka hiçbir madeni para eyalet tasarımı almadı, dolayısıyla bu ekstra değere yalnızca çeyreklikler sahip. Bu bilgiyi, `Quarter` varyantını içinde saklanan bir `UsState` değeri barındıracak şekilde değiştirerek `enum`'umuza ekleyebiliriz; Listing 6-4'te bunu yaptık.
 
-<Listing number="6-4" caption="A `Coin` enum in which the `Quarter` variant also holds a `UsState` value">
+<Listing number="6-4" caption="`Quarter` varyantının içinde bir `UsState` değeri de barındırdığı `Coin` enum'u">
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/listing-06-04/src/main.rs:here}}
@@ -86,49 +78,30 @@ stored inside it, which we’ve done in Listing 6-4.
 
 </Listing>
 
-Let’s imagine that a friend is trying to collect all 50 state quarters. While
-we sort our loose change by coin type, we’ll also call out the name of the
-state associated with each quarter so that if it’s one our friend doesn’t have,
-they can add it to their collection.
+Bir arkadaşımızın 50 eyalet çeyrekliğinin tamamını toplamaya çalıştığını düşünelim. Bozuk paralarımızı madeni para türüne göre ayırırken, her bir çeyreklikle ilişkili eyaletin adını da sesli olarak söyleyeceğiz; böylece arkadaşımızda olmayan bir paraysa koleksiyonuna ekleyebilir.
 
-In the match expression for this code, we add a variable called `state` to the
-pattern that matches values of the variant `Coin::Quarter`. When a
-`Coin::Quarter` matches, the `state` variable will bind to the value of that
-quarter’s state. Then, we can use `state` in the code for that arm, like so:
+Bu kodun match ifadesinde, `Coin::Quarter` varyantının değerleriyle eşleşen pattern'e `state` adında bir değişken ekliyoruz. Bir `Coin::Quarter` eşleştiğinde, `state` değişkeni o çeyrekliğin eyalet değerine bağlanır. Ardından bu koldaki kodda `state`'i kullanabiliriz, şöyle ki:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-09-variable-in-pattern/src/main.rs:here}}
 ```
 
-If we were to call `value_in_cents(Coin::Quarter(UsState::Alaska))`, `coin`
-would be `Coin::Quarter(UsState::Alaska)`. When we compare that value with each
-of the match arms, none of them match until we reach `Coin::Quarter(state)`. At
-that point, the binding for `state` will be the value `UsState::Alaska`. We can
-then use that binding in the `println!` expression, thus getting the inner
-state value out of the `Coin` enum variant for `Quarter`.
+`value_in_cents(Coin::Quarter(UsState::Alaska))` çağrısı yaparsaydık, `coin` değeri `Coin::Quarter(UsState::Alaska)` olurdu. Bu değeri match kollarının her biriyle karşılaştırdığımızda, `Coin::Quarter(state)`'e gelene kadar hiçbiri eşleşmez. O noktada `state` için bağlama, `UsState::Alaska` değeri olur. Ardından bu bağlamayı `println!` ifadesinde kullanabilir ve böylece `Quarter` için `Coin` enum varyantının içindeki eyalet değerini çıkarabiliriz.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="matching-with-optiont"></a>
 
-### The `Option<T>` `match` Pattern
+### `Option<T>` `match` Deseni {#the-optiont-match-pattern}
 
 
-In the previous section, we wanted to get the inner `T` value out of the `Some`
-case when using `Option<T>`; we can also handle `Option<T>` using `match`, as
-we did with the `Coin` enum! Instead of comparing coins, we’ll compare the
-variants of `Option<T>`, but the way the `match` expression works remains the
-same.
+Önceki bölümde, `Option<T>` kullanırken `Some` durumundaki iç `T` değerini almak istemiştik; `Coin` enum'unda yaptığımız gibi `Option<T>`'yi de `match` ile ele alabiliriz! Bozuk paraları karşılaştırmak yerine `Option<T>`'nin varyantlarını karşılaştıracağız, ancak `match` ifadesinin çalışma biçimi aynı kalır.
 
-Let’s say we want to write a function that takes an `Option<i32>` and, if
-there’s a value inside, adds 1 to that value. If there isn’t a value inside,
-the function should return the `None` value and not attempt to perform any
-operations.
+Diyelim ki bir `Option<i32>` alan ve içinde bir değer varsa o değere 1 ekleyen bir fonksiyon yazmak istiyoruz. İçinde bir değer yoksa fonksiyon `None` değerini döndürmeli ve herhangi bir işlem yapmaya çalışmamalıdır.
 
-This function is very easy to write, thanks to `match`, and will look like
-Listing 6-5.
+Bu fonksiyonu yazmak `match` sayesinde çok kolaydır ve Listing 6-5'teki gibi görünecektir.
 
-<Listing number="6-5" caption="A function that uses a `match` expression on an `Option<i32>`">
+<Listing number="6-5" caption="Bir `Option<i32>` üzerinde `match` ifadesi kullanan bir fonksiyon">
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/listing-06-05/src/main.rs:here}}
@@ -136,130 +109,77 @@ Listing 6-5.
 
 </Listing>
 
-Let’s examine the first execution of `plus_one` in more detail. When we call
-`plus_one(five)`, the variable `x` in the body of `plus_one` will have the
-value `Some(5)`. We then compare that against each match arm:
+`plus_one` fonksiyonunun ilk çalıştırılışını daha ayrıntılı inceleyelim. `plus_one(five)` çağrısını yaptığımızda, `plus_one` gövdesindeki `x` değişkeni `Some(5)` değerine sahip olur. Ardından bunu her bir match koluyla karşılaştırırız:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/listing-06-05/src/main.rs:first_arm}}
 ```
 
-The `Some(5)` value doesn’t match the pattern `None`, so we continue to the
-next arm:
+`Some(5)` değeri `None` deseniyle eşleşmez, bu yüzden sonraki kola geçeriz:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/listing-06-05/src/main.rs:second_arm}}
 ```
 
-Does `Some(5)` match `Some(i)`? It does! We have the same variant. The `i`
-binds to the value contained in `Some`, so `i` takes the value `5`. The code in
-the match arm is then executed, so we add 1 to the value of `i` and create a
-new `Some` value with our total `6` inside.
+`Some(5)` ile `Some(i)` eşleşir mi? Evet, eşleşir! Varyantlarımız aynıdır. `i`, `Some` içinde bulunan değere bağlanır, böylece `i` `5` değerini alır. Ardından match kolundaki kod çalıştırılır; `i`'nin değerine 1 ekleriz ve içinde toplam `6` olan yeni bir `Some` değeri oluştururuz.
 
-Now let’s consider the second call of `plus_one` in Listing 6-5, where `x` is
-`None`. We enter the `match` and compare to the first arm:
+Şimdi Listing 6-5'teki, `x`in `None` olduğu ikinci `plus_one` çağrısını ele alalım. `match` ifadesine girer ve ilk kolla karşılaştırırız:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/listing-06-05/src/main.rs:first_arm}}
 ```
 
-It matches! There’s no value to add to, so the program stops and returns the
-`None` value on the right side of `=>`. Because the first arm matched, no other
-arms are compared.
+Eşleşir! Eklenecek bir değer yoktur, bu nedenle program durur ve `=>` işaretinin sağ tarafındaki `None` değerini döndürür. İlk kol eşleştiği için başka hiçbir kolla karşılaştırma yapılmaz.
 
-Combining `match` and enums is useful in many situations. You’ll see this
-pattern a lot in Rust code: `match` against an enum, bind a variable to the
-data inside, and then execute code based on it. It’s a bit tricky at first, but
-once you get used to it, you’ll wish you had it in all languages. It’s
-consistently a user favorite.
+`match` ile enum'ları birleştirmek birçok durumda faydalıdır. Bu deseni Rust kodunda çok sık görürsünüz: bir enum üzerinde `match` yapmak, içindeki veriye bir değişken bağlamak ve ardından buna dayalı olarak kod çalıştırmak. Başta biraz zorlayıcıdır, ancak alıştığınızda tüm dillerde buna sahip olmak istersiniz. Sürekli olarak kullanıcıların gözdesidir.
 
-### Matches Are Exhaustive
+### match İfadeleri Kapsayıcıdır {#matches-are-exhaustive}
 
-There’s one other aspect of `match` we need to discuss: The arms’ patterns must
-cover all possibilities. Consider this version of our `plus_one` function,
-which has a bug and won’t compile:
+`match` ile ilgili tartışmamız gereken bir başka yön daha var: Kolların pattern'leri tüm olasılıkları kapsamalıdır. Bir hatası olan ve derlenmeyecek olan `plus_one` fonksiyonumuzun şu sürümünü ele alalım:
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-10-non-exhaustive-match/src/main.rs:here}}
 ```
 
-We didn’t handle the `None` case, so this code will cause a bug. Luckily, it’s
-a bug Rust knows how to catch. If we try to compile this code, we’ll get this
-error:
+`None` durumunu ele almadık, dolayısıyla bu kod bir hataya yol açacaktır. Neyse ki bu, Rust'ın nasıl yakalayacağını bildiği bir hatadır. Bu kodu derlemeye çalışırsak şu hatayı alırız:
 
 ```console
 {{#include ../listings/ch06-enums-and-pattern-matching/no-listing-10-non-exhaustive-match/output.txt}}
 ```
 
-Rust knows that we didn’t cover every possible case and even knows which
-pattern we forgot! Matches in Rust are _exhaustive_: We must exhaust every last
-possibility in order for the code to be valid. Especially in the case of
-`Option<T>`, when Rust prevents us from forgetting to explicitly handle the
-`None` case, it protects us from assuming that we have a value when we might
-have null, thus making the billion-dollar mistake discussed earlier impossible.
+Rust, olası her durumu kapsamadığımızı bilir ve hatta hangi pattern'i unuttuğumuzu bile bilir! Rust'taki match ifadeleri _kapsayıcıdır_: Kodun geçerli olabilmesi için son olasılığa kadar her durumu kapsamalıyız. Özellikle `Option<T>` durumunda, Rust `None` durumunu açıkça ele almayı unutmamızı engellediğinde, bir değerimiz olduğunu varsaymamıza karşı bizi korur; oysa null olabilir; böylece daha önce tartışılan milyar dolarlık hatayı olanaksız hale getirir.
 
-### Catch-All Patterns and the `_` Placeholder
+### Her Şeyi Yakalayan Desenler ve `_` Yer Tutucusu {#catch-all-patterns-and-the-_-placeholder}
 
-Using enums, we can also take special actions for a few particular values, but
-for all other values take one default action. Imagine we’re implementing a game
-where, if you roll a 3 on a dice roll, your player doesn’t move but instead
-gets a fancy new hat. If you roll a 7, your player loses a fancy hat. For all
-other values, your player moves that number of spaces on the game board. Here’s
-a `match` that implements that logic, with the result of the dice roll
-hardcoded rather than a random value, and all other logic represented by
-functions without bodies because actually implementing them is out of scope for
-this example:
+Enum’ları kullanarak birkaç belirli değer için özel eylemler gerçekleştirebilir, ancak diğer tüm değerler için tek bir varsayılan eylem uygulayabiliriz. Bir zar atışında 3 atarsanız oyuncunuzun hareket etmediği, bunun yerine şık yeni bir şapka aldığı bir oyun uyguladığımızı düşünün. 7 atarsanız oyuncunuz şık bir şapkasını kaybeder. Diğer tüm değerlerde oyuncunuz oyun tahtasında o sayı kadar ilerler. İşte bu mantığı uygulayan bir `match`; zar atışının sonucu rastgele bir değer yerine sabit kodlanmış ve diğer tüm mantık, gerçekten uygulamak bu örneğin kapsamı dışında olduğundan gövdeleri olmayan fonksiyonlarla temsil edilmiştir:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-15-binding-catchall/src/main.rs:here}}
 ```
 
-For the first two arms, the patterns are the literal values `3` and `7`. For
-the last arm that covers every other possible value, the pattern is the
-variable we’ve chosen to name `other`. The code that runs for the `other` arm
-uses the variable by passing it to the `move_player` function.
+İlk iki kol için desenler `3` ve `7` sabit değerleridir. Diğer tüm olası değerleri kapsayan son kol için desen, `other` adını vermeyi seçtiğimiz değişkendir. `other` kolu için çalışan kod, bu değişkeni `move_player` fonksiyonuna geçirerek kullanır.
 
-This code compiles, even though we haven’t listed all the possible values a
-`u8` can have, because the last pattern will match all values not specifically
-listed. This catch-all pattern meets the requirement that `match` must be
-exhaustive. Note that we have to put the catch-all arm last because the
-patterns are evaluated in order. If we had put the catch-all arm earlier, the
-other arms would never run, so Rust will warn us if we add arms after a
-catch-all!
+Bu kod, bir `u8` değerinin sahip olabileceği tüm olası değerleri listelememiş olsak da derlenir; çünkü son desen, özellikle listelenmemiş tüm değerlerle eşleşecektir. Bu her şeyi yakalayan desen, `match` ifadesinin tüm durumları kapsaması gereksinimini karşılar. Desenler sırayla değerlendirildiği için her şeyi yakalayan kolu en sona koymamız gerektiğine dikkat edin. Her şeyi yakalayan kolu daha önce koysaydık diğer kollar asla çalışmazdı; dolayısıyla her şeyi yakalayan bir koldan sonra kollar eklersek Rust bizi uyarır!
 
-Rust also has a pattern we can use when we want a catch-all but don’t want to
-_use_ the value in the catch-all pattern: `_` is a special pattern that matches
-any value and does not bind to that value. This tells Rust we aren’t going to
-use the value, so Rust won’t warn us about an unused variable.
+Rust ayrıca, her şeyi yakalayan bir desen istediğimizde ancak yakaladığı değeri _kullanmak_ istemediğimizde kullanabileceğimiz bir desene de sahiptir: `_`, herhangi bir değerle eşleşen ve o değere bağlanmayan özel bir desendir. Bu, Rust’a değeri kullanmayacağımızı söyler; böylece Rust kullanılmayan bir değişken konusunda bizi uyarmaz.
 
-Let’s change the rules of the game: Now, if you roll anything other than a 3 or
-a 7, you must roll again. We no longer need to use the catch-all value, so we
-can change our code to use `_` instead of the variable named `other`:
+Oyunun kurallarını değiştirelim: Artık 3 veya 7 dışında bir şey atarsanız yeniden zar atmalısınız. Artık yakalanan değeri kullanmamıza gerek yok, bu yüzden kodu `other` adlı değişken yerine `_` kullanacak şekilde değiştirebiliriz:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-16-underscore-catchall/src/main.rs:here}}
 ```
 
-This example also meets the exhaustiveness requirement because we’re explicitly
-ignoring all other values in the last arm; we haven’t forgotten anything.
+Bu örnek de tüm durumları kapsama gereksinimini karşılar; çünkü son kolda diğer tüm değerleri açıkça yok sayıyoruz; hiçbir şeyi unutmadık.
 
-Finally, we’ll change the rules of the game one more time so that nothing else
-happens on your turn if you roll anything other than a 3 or a 7. We can express
-that by using the unit value (the empty tuple type we mentioned in [“The Tuple
-Type”][tuples]<!-- ignore --> section) as the code that goes with the `_` arm:
+Son olarak, oyunun kurallarını bir kez daha değiştirelim; öyle ki 3 veya 7 dışında bir şey atarsanız sıranızda başka hiçbir şey olmasın. Bunu, `_` koluyla birlikte gelen kod olarak unit değerini ([“Tuple Türü”][tuples]<!-- ignore --> bölümünde bahsettiğimiz boş tuple türü) kullanarak ifade edebiliriz:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-17-underscore-unit/src/main.rs:here}}
 ```
 
-Here, we’re telling Rust explicitly that we aren’t going to use any other value
-that doesn’t match a pattern in an earlier arm, and we don’t want to run any
-code in this case.
+Burada Rust’a, önceki bir koldaki desenle eşleşmeyen başka hiçbir değeri kullanmayacağımızı ve bu durumda herhangi bir kod çalıştırmak istemediğimizi açıkça söylüyoruz.
 
-There’s more about patterns and matching that we’ll cover in [Chapter
-19][ch19-00-patterns]<!-- ignore -->. For now, we’re going to move on to the
-`if let` syntax, which can be useful in situations where the `match` expression
-is a bit wordy.
+Desenler ve eşleştirme hakkında daha fazlasını [19. Bölüm][ch19-00-patterns]<!-- ignore -->de ele alacağız. Şimdilik, `match` ifadesinin biraz hantal kaldığı durumlarda yararlı olabilecek `if let` sözdizimine geçiyoruz.
 
 [tuples]: ch03-02-data-types.html#the-tuple-type
 [ch19-00-patterns]: ch19-00-patterns.html

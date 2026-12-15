@@ -1,0 +1,469 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Modül Ağacındaki Bir Öğeye Başvurmak için Path&#x27;ler - The Rust Programming Language</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-b73713ca.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-4daf6f15.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Rust Programming Language</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="paths-for-referring-to-an-item-in-the-module-tree"><a class="header" href="#paths-for-referring-to-an-item-in-the-module-tree">Modül Ağacındaki Bir Öğeye Başvurmak için Path’ler</a></h2>
+<p>Rust’a bir öğeyi modül ağacında nerede bulacağını göstermek için, bir dosya sisteminde gezinirken path kullandığımız gibi bir path kullanırız. Bir fonksiyonu çağırmak için onun path’ini bilmemiz gerekir.</p>
+<p>Bir path iki biçimde olabilir:</p>
+<ul>
+<li><em>absolute path</em>, bir crate root’tan başlayan tam path’tir; harici bir crate’ten gelen kod için absolute path crate adıyla başlar, geçerli crate’ten gelen kod için ise <code>crate</code> literal’iyle başlar.</li>
+<li><em>relative path</em>, geçerli modülden başlar ve <code>self</code>, <code>super</code> ya da geçerli modüldeki bir tanımlayıcıyı kullanır.</li>
+</ul>
+<p>Hem absolute hem de relative path’lerin ardından çift iki nokta üst üste (<code>::</code>) ile ayrılmış bir veya daha fazla tanımlayıcı gelir.</p>
+<p>Listing 7-1’e dönersek, diyelim ki <code>add_to_waitlist</code> fonksiyonunu çağırmak istiyoruz. Bu, şunu sormakla aynıdır: <code>add_to_waitlist</code> fonksiyonunun path’i nedir? Listing 7-3, Listing 7-1’in bazı modüller ve fonksiyonlar çıkarılmış halini içerir.</p>
+<p>Crate root’ta tanımlanan yeni bir <code>eat_at_restaurant</code> fonksiyonundan <code>add_to_waitlist</code> fonksiyonunu çağırmanın iki yolunu göstereceğiz. Bu path’ler doğrudur, ancak bu örneğin olduğu gibi derlenmesini engelleyecek başka bir sorun daha vardır. Nedenini birazdan açıklayacağız.</p>
+<p><code>eat_at_restaurant</code> fonksiyonu kütüphane crate’imizin public API’sinin bir parçasıdır, bu nedenle onu <code>pub</code> anahtar kelimesiyle işaretleriz. <a href="ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html#exposing-paths-with-the-pub-keyword">“<code>pub</code> Anahtar Kelimesiyle Path’leri Açığa Çıkarma”</a><!-- ignore --> bölümünde <code>pub</code> hakkında daha ayrıntılı bilgi vereceğiz.</p>
+<figure class="listing" id="listing-7-3">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust ignore does_not_compile">mod front_of_house {
+    mod hosting {
+        fn add_to_waitlist() {}
+    }
+}
+
+pub fn eat_at_restaurant() {
+    // Absolute path
+    crate::front_of_house::hosting::add_to_waitlist();
+
+    // Relative path
+    front_of_house::hosting::add_to_waitlist();
+}</code></pre>
+<figcaption><a href="#listing-7-3">Listing 7-3</a>: Absolute ve relative path’leri kullanarak <code>add_to_waitlist</code> fonksiyonunu çağırma</figcaption>
+</figure>
+<p><code>eat_at_restaurant</code> içinde <code>add_to_waitlist</code> fonksiyonunu ilk çağırdığımızda bir absolute path kullanırız. <code>add_to_waitlist</code> fonksiyonu <code>eat_at_restaurant</code> ile aynı crate’te tanımlıdır; bu da absolute path’e başlamak için <code>crate</code> anahtar kelimesini kullanabileceğimiz anlamına gelir. Ardından <code>add_to_waitlist</code>e ulaşana kadar birbirini izleyen modüllerin her birini ekleriz. Aynı yapıya sahip bir dosya sistemi düşünebilirsiniz: <code>add_to_waitlist</code> programını çalıştırmak için <code>/front_of_house/hosting/add_to_waitlist</code> path’ini belirtirdik; crate root’tan başlamak için <code>crate</code> adını kullanmak, shell’inizde dosya sistemi root’undan başlamak için <code>/</code> kullanmak gibidir.</p>
+<p><code>eat_at_restaurant</code> içinde <code>add_to_waitlist</code>i ikinci kez çağırdığımızda relative path kullanırız. Path, <code>eat_at_restaurant</code> ile modül ağacının aynı düzeyinde tanımlanan modülün adı olan <code>front_of_house</code> ile başlar. Burada dosya sistemindeki karşılığı <code>front_of_house/hosting/add_to_waitlist</code> path’ini kullanmak olurdu. Bir modül adıyla başlamak, path’in relative olduğu anlamına gelir.</p>
+<p>Relative mı absolute path mi kullanacağınızı seçmek, projenize bağlı olarak vereceğiniz bir karardır ve öğe tanımı kodunu, öğeyi kullanan koddan ayrı mı yoksa onunla birlikte mi taşımanızın daha olası olduğuna bağlıdır. Örneğin, <code>front_of_house</code> modülünü ve <code>eat_at_restaurant</code> fonksiyonunu <code>customer_experience</code> adlı bir modüle taşısaydık, <code>add_to_waitlist</code>e giden absolute path’i güncellememiz gerekirdi, ancak relative path hâlâ geçerli olurdu. Bununla birlikte, <code>eat_at_restaurant</code> fonksiyonunu ayrı olarak <code>dining</code> adlı bir modüle taşısaydık, <code>add_to_waitlist</code> çağrısına giden absolute path aynı kalırdı, ancak relative path’in güncellenmesi gerekirdi. Genel tercihimiz absolute path’leri belirtmektir, çünkü kod tanımlarını ve öğe çağrılarını birbirinden bağımsız olarak taşımak istememiz daha olasıdır.</p>
+<p>Listing 7-3’ü derlemeyi deneyelim ve neden henüz derlenmediğini görelim! Aldığımız hatalar Listing 7-4’te gösterilmektedir.</p>
+<figure class="listing" id="listing-7-4">
+<pre><code class="language-console">$ cargo build
+   Compiling restaurant v0.1.0 (file:///projects/restaurant)
+error[E0603]: module `hosting` is private
+ --&gt; src/lib.rs:9:28
+  |
+9 |     crate::front_of_house::hosting::add_to_waitlist();
+  |                            ^^^^^^^  --------------- function `add_to_waitlist` is not publicly re-exported
+  |                            |
+  |                            private module
+  |
+note: the module `hosting` is defined here
+ --&gt; src/lib.rs:2:5
+  |
+2 |     mod hosting {
+  |     ^^^^^^^^^^^
+
+error[E0603]: module `hosting` is private
+  --&gt; src/lib.rs:12:21
+   |
+12 |     front_of_house::hosting::add_to_waitlist();
+   |                     ^^^^^^^  --------------- function `add_to_waitlist` is not publicly re-exported
+   |                     |
+   |                     private module
+   |
+note: the module `hosting` is defined here
+  --&gt; src/lib.rs:2:5
+   |
+ 2 |     mod hosting {
+   |     ^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0603`.
+error: could not compile `restaurant` (lib) due to 2 previous errors
+</code></pre>
+<figcaption><a href="#listing-7-4">Listing 7-4</a>: Listing 7-3’teki kodu derlerken alınan derleyici hataları</figcaption>
+</figure>
+<p>Hata mesajları <code>hosting</code> modülünün private olduğunu söyler. Başka bir deyişle, <code>hosting</code> modülü ve <code>add_to_waitlist</code> fonksiyonu için doğru path’lere sahibiz, ancak Rust private bölümlere erişimi olmadığı için bunları kullanmamıza izin vermez. Rust’ta tüm öğeler (fonksiyonlar, metotlar, struct’lar, enum’lar, modüller ve sabitler) varsayılan olarak üst modüllere karşı private’tır. Bir fonksiyon veya struct gibi bir öğeyi private yapmak isterseniz, onu bir modülün içine koyarsınız.</p>
+<p>Üst modüldeki öğeler alt modüllerin içindeki private öğeleri kullanamaz, ancak alt modüllerin içindeki öğeler üst soylarındaki modüllerin öğelerini kullanabilir. Bunun nedeni, alt modüllerin uygulama ayrıntılarını sarması ve gizlemesi, ancak alt modüllerin tanımlandıkları bağlamı görebilmesidir. Metaforumuza devam edersek, gizlilik kurallarını bir restoranın arka ofisi gibi düşünün: Orada olup bitenler restoran müşterilerine göre private’tır, ancak ofis yöneticileri işlettikleri restoranda her şeyi görebilir ve yapabilir.</p>
+<p>Rust, iç uygulama ayrıntılarını gizlemenin varsayılan olması için modül sisteminin bu şekilde çalışmasını seçmiştir. Bu sayede iç kodun hangi bölümlerini dış kodu bozmadan değiştirebileceğinizi bilirsiniz. Ancak Rust, bir öğeyi public yapmak için <code>pub</code> anahtar kelimesini kullanarak alt modüllerin kodunun iç bölümlerini dıştaki üst modüllere açığa çıkarma seçeneği de sunar.</p>
+<h3 id="exposing-paths-with-the-pub-keyword"><a class="header" href="#exposing-paths-with-the-pub-keyword">Yolları <code>pub</code> Anahtar Kelimesiyle Dışa Açma</a></h3>
+<p><code>hosting</code> modülünün private olduğunu söyleyen Listing 7-4’teki hataya geri dönelim. Üst modüldeki <code>eat_at_restaurant</code> fonksiyonunun alt modüldeki <code>add_to_waitlist</code> fonksiyonuna erişebilmesini istiyoruz; bu nedenle Listing 7-5’te gösterildiği gibi <code>hosting</code> modülünü <code>pub</code> anahtar kelimesiyle işaretliyoruz.</p>
+<figure class="listing" id="listing-7-5">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust ignore does_not_compile">mod front_of_house {
+    pub mod hosting {
+        fn add_to_waitlist() {}
+    }
+}
+
+// -- snip --
+<span class="boring">pub fn eat_at_restaurant() {
+</span><span class="boring">    // Absolute path
+</span><span class="boring">    crate::front_of_house::hosting::add_to_waitlist();
+</span><span class="boring">
+</span><span class="boring">    // Relative path
+</span><span class="boring">    front_of_house::hosting::add_to_waitlist();
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-7-5">Listing 7-5</a>: <code>eat_at_restaurant</code> içinden kullanabilmek için <code>hosting</code> modülünü <code>pub</code> olarak bildirme</figcaption>
+</figure>
+<p>Ne yazık ki Listing 7-5’teki kod hâlâ derleyici hatalarıyla sonuçlanır; bu durum Listing 7-6’da gösterilmiştir.</p>
+<figure class="listing" id="listing-7-6">
+<pre><code class="language-console">$ cargo build
+   Compiling restaurant v0.1.0 (file:///projects/restaurant)
+error[E0603]: function `add_to_waitlist` is private
+  --&gt; src/lib.rs:10:37
+   |
+10 |     crate::front_of_house::hosting::add_to_waitlist();
+   |                                     ^^^^^^^^^^^^^^^ private function
+   |
+note: the function `add_to_waitlist` is defined here
+  --&gt; src/lib.rs:3:9
+   |
+ 3 |         fn add_to_waitlist() {}
+   |         ^^^^^^^^^^^^^^^^^^^^
+
+error[E0603]: function `add_to_waitlist` is private
+  --&gt; src/lib.rs:13:30
+   |
+13 |     front_of_house::hosting::add_to_waitlist();
+   |                              ^^^^^^^^^^^^^^^ private function
+   |
+note: the function `add_to_waitlist` is defined here
+  --&gt; src/lib.rs:3:9
+   |
+ 3 |         fn add_to_waitlist() {}
+   |         ^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0603`.
+error: could not compile `restaurant` (lib) due to 2 previous errors
+</code></pre>
+<figcaption><a href="#listing-7-6">Listing 7-6</a>: Listing 7-5’teki kodu derlerken alınan derleyici hataları</figcaption>
+</figure>
+<p>Ne oldu? <code>mod hosting</code> ifadesinin önüne <code>pub</code> anahtar kelimesini eklemek modülü public yapar. Bu değişiklikle, <code>front_of_house</code> modülüne erişebiliyorsak <code>hosting</code> modülüne de erişebiliriz. Ancak <code>hosting</code> modülünün <em>içerikleri</em> hâlâ private’tır; modülü public yapmak içeriğini public yapmaz. Bir modüldeki <code>pub</code> anahtar kelimesi, yalnızca onun üst modüllerindeki kodun modüle başvurabilmesini sağlar; modülün iç koduna erişim vermez. Modüller kapsayıcılar olduğundan, yalnızca modülü public yapmakla pek bir şey yapamayız; daha ileri gitmeli ve modül içindeki bir veya daha fazla öğeyi de public yapmayı seçmeliyiz.</p>
+<p>Listing 7-6’daki hatalar, <code>add_to_waitlist</code> fonksiyonunun private olduğunu söyler. Gizlilik kuralları modüllerin yanı sıra struct’lar, enum’lar, fonksiyonlar ve metotlar için de geçerlidir.</p>
+<p>Şimdi Listing 7-7’de olduğu gibi <code>add_to_waitlist</code> fonksiyonunun tanımının önüne de <code>pub</code> anahtar kelimesini ekleyerek onu public yapalım.</p>
+<figure class="listing" id="listing-7-7">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground test_harness">mod front_of_house {
+    pub mod hosting {
+        pub fn add_to_waitlist() {}
+    }
+}
+
+// -- snip --
+<span class="boring">pub fn eat_at_restaurant() {
+</span><span class="boring">    // Absolute path
+</span><span class="boring">    crate::front_of_house::hosting::add_to_waitlist();
+</span><span class="boring">
+</span><span class="boring">    // Relative path
+</span><span class="boring">    front_of_house::hosting::add_to_waitlist();
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-7-7">Listing 7-7</a>: <code>mod hosting</code> ve <code>fn add_to_waitlist</code> öğelerine <code>pub</code> anahtar kelimesini eklemek, fonksiyonu <code>eat_at_restaurant</code> içinden çağırmamızı sağlar.</figcaption>
+</figure>
+<p>Artık kod derlenecek! <code>pub</code> anahtar kelimesini eklemenin, gizlilik kuralları açısından <code>eat_at_restaurant</code> içinde bu yolları kullanmamıza neden izin verdiğini görmek için mutlak ve göreli yollara bakalım.</p>
+<p>Mutlak yolda, crate’ımızın modül ağacının kökü olan <code>crate</code> ile başlarız. <code>front_of_house</code> modülü crate kökünde tanımlanmıştır. <code>front_of_house</code> public olmasa da, <code>eat_at_restaurant</code> fonksiyonu <code>front_of_house</code> ile aynı modülde tanımlandığı için (yani <code>eat_at_restaurant</code> ve <code>front_of_house</code> kardeştir), <code>eat_at_restaurant</code> içinden <code>front_of_house</code> ifadesine başvurabiliriz. Sırada <code>pub</code> ile işaretlenmiş <code>hosting</code> modülü var. <code>hosting</code> modülünün üst modülüne erişebildiğimiz için <code>hosting</code> modülüne de erişebiliriz. Son olarak <code>add_to_waitlist</code> fonksiyonu <code>pub</code> ile işaretlenmiştir ve üst modülüne erişebildiğimiz için bu fonksiyon çağrısı çalışır!</p>
+<p>Göreli yolda mantık, ilk adım dışında mutlak yolla aynıdır: Yol, crate kökünden başlamak yerine <code>front_of_house</code> modülünden başlar. <code>front_of_house</code> modülü, <code>eat_at_restaurant</code> ile aynı modülde tanımlandığı için <code>eat_at_restaurant</code> fonksiyonunun tanımlandığı modülden başlayan göreli yol çalışır. Ardından <code>hosting</code> ve <code>add_to_waitlist</code> öğeleri <code>pub</code> ile işaretlendiğinden yolun geri kalanı çalışır ve bu fonksiyon çağrısı geçerlidir!</p>
+<p>Library crate’ınızı diğer projelerin kodunuzu kullanabilmesi için paylaşmayı planlıyorsanız, public API’niz crate’ınızın kullanıcılarıyla aranızdaki, kodunuzla nasıl etkileşime geçebileceklerini belirleyen sözleşmenizdir. Public API’nizdeki değişiklikleri yönetirken, insanların crate’ınıza bağımlı olmasını kolaylaştırmak için dikkate alınması gereken birçok husus vardır. Bu hususlar bu kitabın kapsamı dışındadır; bu konuyla ilgileniyorsanız <a href="https://rust-lang.github.io/api-guidelines/">Rust API Yönergeleri</a> belgesine bakın.</p>
+<section class="note" aria-role="note">
+<h4 id="best-practices-for-packages-with-a-binary-and-a-library"><a class="header" href="#best-practices-for-packages-with-a-binary-and-a-library">Hem Binary Hem de Library İçeren Paketler için En İyi Uygulamalar</a></h4>
+<p>Bir paketin hem <em>src/main.rs</em> binary crate kökünü hem de <em>src/lib.rs</em> library crate kökünü içerebileceğini ve iki crate’ın da varsayılan olarak paket adına sahip olacağını belirtmiştik. Genellikle hem bir library hem de bir binary crate içeren bu yapıdaki paketlerde, binary crate içinde yalnızca library crate’ında tanımlanan kodu çağıran bir çalıştırılabilir dosya başlatmaya yetecek kadar kod bulunur. Bu sayede diğer projeler, library crate’ının kodu paylaşılabildiği için paketin sağladığı işlevselliğin büyük kısmından yararlanabilir.</p>
+<p>Modül ağacı <em>src/lib.rs</em> içinde tanımlanmalıdır. Ardından public öğeler, yollar paket adıyla başlatılarak binary crate içinde kullanılabilir. Binary crate, library crate’ının bir kullanıcısı haline gelir; tıpkı tamamen harici bir crate’ın library crate’ını kullanması gibi: Yalnızca public API’yi kullanabilir. Bu, iyi bir API tasarlamanıza yardımcı olur; yalnızca yazar değil, aynı zamanda bir istemcisinizdir de!</p>
+<p><a href="ch12-00-an-io-project.html">12. Bölüm</a><!-- ignore --> içinde, hem bir binary crate hem de bir library crate içerecek bir komut satırı programıyla bu düzenleme uygulamasını göstereceğiz.</p>
+</section>
+<h3 id="starting-relative-paths-with-super"><a class="header" href="#starting-relative-paths-with-super"><code>super</code> ile Göreli Yollar Başlatmak</a></h3>
+<p>Geçerli modül veya crate kökü yerine üst modülde başlayan göreli yolları, yolun başında <code>super</code> kullanarak oluşturabiliriz. Bu, bir dosya sistemi yolunu üst dizine gitmek anlamına gelen <code>..</code> sözdizimiyle başlatmaya benzer. <code>super</code> kullanmak, üst modülde olduğunu bildiğimiz bir öğeye başvurmamızı sağlar; bu da modül üst modülle yakından ilişkili olduğunda ancak üst modül bir gün modül ağacında başka bir yere taşınabileceğinde modül ağacını yeniden düzenlemeyi kolaylaştırabilir.</p>
+<p>Bir şefin hatalı bir siparişi düzeltip kişisel olarak müşteriye götürdüğü durumu modelleyen Listing 7-8’deki kodu ele alalım. <code>back_of_house</code> modülünde tanımlanan <code>fix_incorrect_order</code> fonksiyonu, <code>deliver_order</code> yolunu <code>super</code> ile başlatarak üst modülde tanımlanan <code>deliver_order</code> fonksiyonunu çağırır.</p>
+<figure class="listing" id="listing-7-8">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground test_harness">fn deliver_order() {}
+
+mod back_of_house {
+    fn fix_incorrect_order() {
+        cook_order();
+        super::deliver_order();
+    }
+
+    fn cook_order() {}
+}</code></pre>
+<figcaption><a href="#listing-7-8">Listing 7-8</a>: <code>super</code> ile başlayan bir göreli yol kullanarak bir fonksiyonu çağırma</figcaption>
+</figure>
+<p><code>fix_incorrect_order</code> fonksiyonu <code>back_of_house</code> modülündedir, dolayısıyla <code>super</code> kullanarak <code>back_of_house</code>’un üst modülüne, bu durumda kök olan <code>crate</code>’e gidebiliriz. Oradan <code>deliver_order</code>’u arar ve buluruz. Başarılı! <code>back_of_house</code> modülü ile <code>deliver_order</code> fonksiyonunun birbiriyle aynı ilişki içinde kalmasının ve crate’in modül ağacını yeniden düzenlemeye karar verirsek birlikte taşınmasının muhtemel olduğunu düşünüyoruz. Bu nedenle, bu kod ileride farklı bir modüle taşınırsa güncellenecek yer sayısını azaltmak için <code>super</code> kullandık.</p>
+<h3 id="making-structs-and-enums-public"><a class="header" href="#making-structs-and-enums-public">Struct ve Enum’ları Public Yapmak</a></h3>
+<p><code>pub</code> anahtar kelimesini struct ve enum’ları public olarak işaretlemek için de kullanabiliriz; ancak <code>pub</code>’ın struct ve enum’larla kullanımına dair birkaç ek ayrıntı vardır. Bir struct tanımının önüne <code>pub</code> koyarsak struct’ı public yaparız, fakat struct’ın alanları yine de private kalır. Her bir alanı duruma göre public yapabilir ya da yapmayabiliriz. Listing 7-9’da, public bir <code>toast</code> alanına ama private bir <code>seasonal_fruit</code> alanına sahip public bir <code>back_of_house::Breakfast</code> struct’ı tanımladık. Bu, bir restoranda müşterinin yemeğin yanında gelecek ekmek türünü seçebildiği, ancak şefin mevsim ve stok durumuna göre yemeğe hangi meyvenin eşlik edeceğine karar verdiği durumu modelliyor. Mevcut meyveler hızla değiştiğinden müşteriler meyveyi seçemez, hatta hangi meyveyi alacaklarını göremezler.</p>
+<figure class="listing" id="listing-7-9">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">mod back_of_house {
+    pub struct Breakfast {
+        pub toast: String,
+        seasonal_fruit: String,
+    }
+
+    impl Breakfast {
+        pub fn summer(toast: &amp;str) -&gt; Breakfast {
+            Breakfast {
+                toast: String::from(toast),
+                seasonal_fruit: String::from("peaches"),
+            }
+        }
+    }
+}
+
+pub fn eat_at_restaurant() {
+    // Order a breakfast in the summer with Rye toast.
+    let mut meal = back_of_house::Breakfast::summer("Rye");
+    // Change our mind about what bread we'd like.
+    meal.toast = String::from("Wheat");
+    println!("I'd like {} toast please", meal.toast);
+
+    // The next line won't compile if we uncomment it; we're not allowed
+    // to see or modify the seasonal fruit that comes with the meal.
+    // meal.seasonal_fruit = String::from("blueberries");
+}</code></pre>
+<figcaption><a href="#listing-7-9">Listing 7-9</a>: Bazı alanları public, bazı alanları private olan bir struct</figcaption>
+</figure>
+<p><code>back_of_house::Breakfast</code> struct’ındaki <code>toast</code> alanı public olduğundan, <code>eat_at_restaurant</code> içinde nokta gösterimiyle <code>toast</code> alanına yazabilir ve okuyabiliriz. <code>seasonal_fruit</code> private olduğu için <code>eat_at_restaurant</code> içinde <code>seasonal_fruit</code> alanını kullanamayacağımıza dikkat edin. <code>seasonal_fruit</code> alanının değerini değiştiren satırın yorumunu kaldırıp hangi hatayı aldığınızı görmeyi deneyin!</p>
+<p>Ayrıca, <code>back_of_house::Breakfast</code> private bir alana sahip olduğundan, struct’ın <code>Breakfast</code> örneği oluşturan public bir associated function sağlaması gerekir (buna burada <code>summer</code> adını verdik). <code>Breakfast</code> böyle bir fonksiyona sahip olmasaydı, private <code>seasonal_fruit</code> alanının değerini <code>eat_at_restaurant</code> içinde ayarlayamayacağımız için <code>eat_at_restaurant</code> içinde bir <code>Breakfast</code> örneği oluşturamazdık.</p>
+<p>Buna karşılık, bir enum’ı public yaparsak tüm varyantları da public olur. Listing 7-10’da gösterildiği gibi yalnızca <code>enum</code> anahtar kelimesinin önüne <code>pub</code> koymamız yeterlidir.</p>
+<figure class="listing" id="listing-7-10">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">mod back_of_house {
+    pub enum Appetizer {
+        Soup,
+        Salad,
+    }
+}
+
+pub fn eat_at_restaurant() {
+    let order1 = back_of_house::Appetizer::Soup;
+    let order2 = back_of_house::Appetizer::Salad;
+}</code></pre>
+<figcaption><a href="#listing-7-10">Listing 7-10</a>: Bir enum’ı public olarak işaretlemek tüm varyantlarını public yapar.</figcaption>
+</figure>
+<p><code>Appetizer</code> enum’ını public yaptığımız için <code>eat_at_restaurant</code> içinde <code>Soup</code> ve <code>Salad</code> varyantlarını kullanabiliriz.</p>
+<p>Enum’lar, varyantları public olmadıkça pek kullanışlı değildir; her durumda tüm enum varyantlarını <code>pub</code> ile işaretlemek zorunda kalmak can sıkıcı olurdu, bu yüzden enum varyantları için varsayılan public olmaktır. Struct’lar ise alanları public olmadan da çoğu zaman kullanışlıdır, bu nedenle struct alanları, <code>pub</code> ile işaretlenmedikçe her şeyin varsayılan olarak private olması genel kuralını izler.</p>
+<p><code>pub</code> ile ilgili henüz değinmediğimiz bir durum daha var ve bu da son modül sistemi özelliğimiz: <code>use</code> anahtar kelimesi. Önce <code>use</code>’u tek başına ele alacağız, ardından <code>pub</code> ile <code>use</code>’u nasıl birleştireceğimizi göstereceğiz.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch07-02-defining-modules-to-control-scope-and-privacy.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch07-04-bringing-paths-into-scope-with-the-use-keyword.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch07-02-defining-modules-to-control-scope-and-privacy.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch07-04-bringing-paths-into-scope-with-the-use-keyword.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

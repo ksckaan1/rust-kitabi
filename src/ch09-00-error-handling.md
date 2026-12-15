@@ -1,24 +1,7 @@
-# Error Handling
+# Hata Yönetimi {#error-handling}
 
-Errors are a fact of life in software, so Rust has a number of features for
-handling situations in which something goes wrong. In many cases, Rust requires
-you to acknowledge the possibility of an error and take some action before your
-code will compile. This requirement makes your program more robust by ensuring
-that you’ll discover errors and handle them appropriately before deploying your
-code to production!
+Hatalar yazılımda hayatın bir gerçeğidir; bu yüzden Rust, bir şeylerin ters gittiği durumları ele almak için bir dizi özelliğe sahiptir. Çoğu durumda Rust, kodunuzun derlenmesinden önce bir hatanın olasılığını kabul etmenizi ve buna karşı bir şeyler yapmanızı ister. Bu gereksinim, kodunuzu production ortamına dağıtmadan önce hataları keşfedip uygun şekilde ele almanızı sağlayarak programınızı daha sağlam hale getirir!
 
-Rust groups errors into two major categories: recoverable and unrecoverable
-errors. For a _recoverable error_, such as a _file not found_ error, we most
-likely just want to report the problem to the user and retry the operation.
-_Unrecoverable errors_ are always symptoms of bugs, such as trying to access a
-location beyond the end of an array, and so we want to immediately stop the
-program.
+Rust, hataları iki ana kategoriye ayırır: kurtarılabilir ve kurtarılamaz hatalar. _Kurtarılabilir bir hata_ için, örneğin bir _dosya bulunamadı_ hatası, büyük ihtimalle sorunu kullanıcıya bildirmek ve işlemi yeniden denemek isteriz. _Kurtarılamaz hatalar_ ise her zaman yazılım hatalarının belirtileridir; örneğin bir dizinin sonunun ötesindeki bir konuma erişmeye çalışmak gibi. Bu yüzden programı hemen durdurmak isteriz.
 
-Most languages don’t distinguish between these two kinds of errors and handle
-both in the same way, using mechanisms such as exceptions. Rust doesn’t have
-exceptions. Instead, it has the type `Result<T, E>` for recoverable errors and
-the `panic!` macro that stops execution when the program encounters an
-unrecoverable error. This chapter covers calling `panic!` first and then talks
-about returning `Result<T, E>` values. Additionally, we’ll explore
-considerations when deciding whether to try to recover from an error or to stop
-execution.
+Çoğu dil bu iki tür hata arasında ayrım yapmaz ve her ikisini de exception'lar gibi mekanizmalar kullanarak aynı şekilde ele alır. Rust'ta exception'lar yoktur. Bunun yerine, kurtarılabilir hatalar için `Result<T, E>` türü ve program kurtarılamaz bir hatayla karşılaştığında çalışmayı durduran `panic!` macro'su vardır. Bu bölüm önce `panic!` çağırmayı ele alır, ardından `Result<T, E>` değerlerini döndürmekten bahseder. Ek olarak, bir hatadan kurtulmaya çalışıp çalışmamaya ya da çalışmayı durdurup durdurmamaya karar verirken dikkate almanız gereken hususları da inceleyeceğiz.

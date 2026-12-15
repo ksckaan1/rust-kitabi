@@ -1,61 +1,52 @@
-## Implementing an Object-Oriented Design Pattern
+## Nesne Yönelimli Bir Tasarım Desenini Uygulamak {#implementing-an-object-oriented-design-pattern}
 
-The _state pattern_ is an object-oriented design pattern. The crux of the
-pattern is that we define a set of states a value can have internally. The
-states are represented by a set of _state objects_, and the value’s behavior
-changes based on its state. We’re going to work through an example of a blog
-post struct that has a field to hold its state, which will be a state object
-from the set “draft,” “review,” or “published.”
+_state pattern_, nesne yönelimli bir tasarım desenidir. Desenin özü, bir değerin
+içsel olarak sahip olabileceği bir dizi durumu tanımlamamızdır. Durumlar bir
+dizi _state object_ ile temsil edilir ve değerin davranışı içinde bulunduğu
+duruma göre değişir. Burada, durumunu tutan bir alana sahip olan ve bu alanın
+"taslak," "inceleme" ya da "yayımlandı" kümesinden bir state object olacağı bir
+blog yazısı struct'ı örneği üzerinden ilerleyeceğiz.
 
-The state objects share functionality: In Rust, of course, we use structs and
-traits rather than objects and inheritance. Each state object is responsible
-for its own behavior and for governing when it should change into another
-state. The value that holds a state object knows nothing about the different
-behavior of the states or when to transition between states.
+State object'ler işlevselliği paylaşır: Rust'ta elbette nesneler ve kalıtım yerine
+struct'lar ve trait'ler kullanırız. Her state object kendi davranışından ve
+başka bir duruma ne zaman geçmesi gerektiğini yönetmekten sorumludur. Bir state
+object tutan değer, durumların farklı davranışlarından ya da durumlar arasında
+ne zaman geçiş yapılacağından hiçbir şey bilmez.
 
-The advantage of using the state pattern is that, when the business
-requirements of the program change, we won’t need to change the code of the
-value holding the state or the code that uses the value. We’ll only need to
-update the code inside one of the state objects to change its rules or perhaps
-add more state objects.
+State pattern'i kullanmanın avantajı, programın iş gereksinimleri değiştiğinde,
+durumu tutan değerin kodunu ya da bu değeri kullanan kodu değiştirmemize gerek
+kalmamasıdır. Yalnızca kurallarını değiştirmek için state object'lerden birinin
+içindeki kodu güncellememiz ya da belki daha fazla state object eklememiz
+yeterlidir.
 
-First, we’re going to implement the state pattern in a more traditional
-object-oriented way. Then, we’ll use an approach that’s a bit more natural in
-Rust. Let’s dig in to incrementally implement a blog post workflow using the
-state pattern.
+Önce state pattern'i daha geleneksel, nesne yönelimli bir biçimde
+uygulayacağız. Ardından Rust'ta biraz daha doğal olan bir yaklaşım kullanacağız.
+Gelin, state pattern'i kullanarak adım adım bir blog yazısı iş akışı
+uygulamaya başlayalım.
 
-The final functionality will look like this:
+Son işlevsellik şöyle görünecek:
 
-1. A blog post starts as an empty draft.
-1. When the draft is done, a review of the post is requested.
-1. When the post is approved, it gets published.
-1. Only published blog posts return content to print so that unapproved posts
-   can’t accidentally be published.
+1. Bir blog yazısı boş bir taslak olarak başlar.
+1. Taslak tamamlandığında yazının incelenmesi istenir.
+1. Yazı onaylandığında yayımlanır.
+1. Yalnızca yayımlanmış blog yazıları içeriği yazdırılmak üzere döndürür; böylece
+   onaylanmamış yazılar yanlışlıkla yayımlanamaz.
 
-Any other changes attempted on a post should have no effect. For example, if we
-try to approve a draft blog post before we’ve requested a review, the post
-should remain an unpublished draft.
+Bir yazı üzerinde denenmesi muhtemel diğer tüm değişikliklerin hiçbir etkisi
+olmamalıdır. Örneğin, inceleme istemeden önce bir taslak blog yazısını onaylamaya
+çalışırsak, yazı yayımlanmamış bir taslak olarak kalmalıdır.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="a-traditional-object-oriented-attempt"></a>
 
-### Attempting Traditional Object-Oriented Style
+### Geleneksel Nesne Yönelimli Üslubu Denemek {#attempting-traditional-object-oriented-style}
 
-There are infinite ways to structure code to solve the same problem, each with
-different trade-offs. This section’s implementation is more of a traditional
-object-oriented style, which is possible to write in Rust, but doesn’t take
-advantage of some of Rust’s strengths. Later, we’ll demonstrate a different
-solution that still uses the object-oriented design pattern but is structured
-in a way that might look less familiar to programmers with object-oriented
-experience. We’ll compare the two solutions to experience the trade-offs of
-designing Rust code differently than code in other languages.
+Aynı problemi çözmek için kodu yapılandırmanın, her biri farklı ödünleşimlere sahip sonsuz yolu vardır. Bu bölümdeki uygulama, daha çok geleneksel nesne yönelimli bir üsluptur; bu üslubu Rust'ta yazmak mümkündür ancak Rust'ın bazı güçlü yanlarından yararlanmaz. Daha sonra, hâlâ nesne yönelimli tasarım desenini kullanan ama nesne yönelimli deneyimi olan programcılara daha az tanıdık gelebilecek şekilde yapılandırılmış farklı bir çözüm göstereceğiz. Rust kodunu diğer dillerdeki koddan farklı tasarlamanın ödünleşimlerini deneyimlemek için iki çözümü karşılaştıracağız.
 
-Listing 18-11 shows this workflow in code form: This is an example usage of the
-API we’ll implement in a library crate named `blog`. This won’t compile yet
-because we haven’t implemented the `blog` crate.
+Listing 18-11 bu iş akışını kod biçiminde gösterir: Bu, `blog` adlı bir library crate'inde uygulayacağımız API'nin örnek bir kullanımıdır. `blog` crate'ini henüz uygulamadığımız için bu kod henüz derlenmeyecektir.
 
-<Listing number="18-11" file-name="src/main.rs" caption="Code that demonstrates the desired behavior we want our `blog` crate to have">
+<Listing number="18-11" file-name="src/main.rs" caption="`blog` crate'imizin sahip olmasını istediğimiz davranışı gösteren kod">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch18-oop/listing-18-11/src/main.rs:all}}
@@ -63,46 +54,23 @@ because we haven’t implemented the `blog` crate.
 
 </Listing>
 
-We want to allow the user to create a new draft blog post with `Post::new`. We
-want to allow text to be added to the blog post. If we try to get the post’s
-content immediately, before approval, we shouldn’t get any text because the
-post is still a draft. We’ve added `assert_eq!` in the code for demonstration
-purposes. An excellent unit test for this would be to assert that a draft blog
-post returns an empty string from the `content` method, but we’re not going to
-write tests for this example.
+Kullanıcının `Post::new` ile yeni bir taslak blog yazısı oluşturmasına izin vermek istiyoruz. Blog yazısına metin eklenmesine izin vermek istiyoruz. Onaydan önce yazının içeriğini hemen almaya çalışırsak, yazı hâlâ taslak olduğu için herhangi bir metin almamalıyız. Gösterme amacıyla koda `assert_eq!` ekledik. Bunun için harika bir unit test, taslak bir blog yazısının `content` metodundan boş bir string döndürdüğünü doğrulamak olurdu, ancak bu örnek için test yazmayacağız.
 
-Next, we want to enable a request for a review of the post, and we want
-`content` to return an empty string while waiting for the review. When the post
-receives approval, it should get published, meaning the text of the post will
-be returned when `content` is called.
+Ardından, yazı için bir inceleme talebini etkinleştirmek istiyoruz ve inceleme beklenirken `content` metodunun boş bir string döndürmesini istiyoruz. Yazı onay aldığında yayımlanmalıdır; yani `content` çağrıldığında yazının metni döndürülecektir.
 
-Notice that the only type we’re interacting with from the crate is the `Post`
-type. This type will use the state pattern and will hold a value that will be
-one of three state objects representing the various states a post can be
-in—draft, review, or published. Changing from one state to another will be
-managed internally within the `Post` type. The states change in response to the
-methods called by our library’s users on the `Post` instance, but they don’t
-have to manage the state changes directly. Also, users can’t make a mistake
-with the states, such as publishing a post before it’s reviewed.
+Crate'ten etkileşimde bulunduğumuz tek türün `Post` türü olduğuna dikkat edin. Bu tür, state pattern'i kullanacak ve bir yazının bulunabileceği çeşitli durumları—taslak, inceleme veya yayımlanmış—temsil eden üç state nesnesinden biri olacak bir değer tutacaktır. Bir durumdan diğerine geçiş, `Post` türü içinde dahili olarak yönetilecektir. Durumlar, kütüphanemizin kullanıcılarının `Post` örneği üzerinde çağırdığı metodlara yanıt olarak değişir, ancak kullanıcıların durum değişikliklerini doğrudan yönetmesi gerekmez. Ayrıca kullanıcılar, bir yazıyı incelenmeden önce yayımlamak gibi durumlarla ilgili hata yapamazlar.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="defining-post-and-creating-a-new-instance-in-the-draft-state"></a>
 
-#### Defining `Post` and Creating a New Instance
+#### `Post` Tanımlama ve Yeni Bir Örnek Oluşturma {#defining-post-and-creating-a-new-instance}
 
-Let’s get started on the implementation of the library! We know we need a
-public `Post` struct that holds some content, so we’ll start with the
-definition of the struct and an associated public `new` function to create an
-instance of `Post`, as shown in Listing 18-12. We’ll also make a private
-`State` trait that will define the behavior that all state objects for a `Post`
-must have.
+Kütüphanenin implementasyonuna başlayalım! Bir miktar içerik tutan bir public `Post` struct'ına ihtiyacımız olduğunu biliyoruz; bu yüzden Listing 18-12'de gösterildiği gibi struct'ın tanımıyla ve `Post` örneği oluşturan ilişkili bir public `new` fonksiyonuyla başlayacağız. Ayrıca bir `Post` için tüm durum (state) nesnelerinin sahip olması gereken davranışı tanımlayacak özel bir `State` trait'i de oluşturacağız.
 
-Then, `Post` will hold a trait object of `Box<dyn State>` inside an `Option<T>`
-in a private field named `state` to hold the state object. You’ll see why the
-`Option<T>` is necessary in a bit.
+Ardından `Post`, durum nesnesini tutmak için `state` adlı özel bir alanda bir `Option<T>` içinde `Box<dyn State>` trait object'i barındıracak. `Option<T>`'nin neden gerekli olduğunu birazdan göreceksiniz.
 
-<Listing number="18-12" file-name="src/lib.rs" caption="Definition of a `Post` struct and a `new` function that creates a new `Post` instance, a `State` trait, and a `Draft` struct">
+<Listing number="18-12" file-name="src/lib.rs" caption="Yeni bir `Post` örneği oluşturan bir `new` fonksiyonu, bir `State` trait'i ve bir `Draft` struct'ıyla birlikte `Post` struct'ının tanımı">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch18-oop/listing-18-12/src/lib.rs}}
@@ -110,30 +78,15 @@ in a private field named `state` to hold the state object. You’ll see why the
 
 </Listing>
 
-The `State` trait defines the behavior shared by different post states. The
-state objects are `Draft`, `PendingReview`, and `Published`, and they will all
-implement the `State` trait. For now, the trait doesn’t have any methods, and
-we’ll start by defining just the `Draft` state because that is the state we
-want a post to start in.
+`State` trait'i, farklı gönderi (post) durumlarının paylaştığı davranışı tanımlar. Durum nesneleri `Draft`, `PendingReview` ve `Published`'tir ve hepsi `State` trait'ini implemente edecektir. Şimdilik trait'in hiçbir metodu yok ve yalnızca `Draft` durumunu tanımlayarak başlayacağız, çünkü bir gönderinin başlangıçta bulunmasını istediğimiz durum budur.
 
-When we create a new `Post`, we set its `state` field to a `Some` value that
-holds a `Box`. This `Box` points to a new instance of the `Draft` struct. This
-ensures that whenever we create a new instance of `Post`, it will start out as
-a draft. Because the `state` field of `Post` is private, there is no way to
-create a `Post` in any other state! In the `Post::new` function, we set the
-`content` field to a new, empty `String`.
+Yeni bir `Post` oluşturduğumuzda, `state` alanını bir `Box` barındıran bir `Some` değerine ayarlarız. Bu `Box`, `Draft` struct'ının yeni bir örneğini işaret eder. Bu, ne zaman yeni bir `Post` örneği oluştursak onun bir taslak (draft) olarak başlayacağını garanti eder. `Post`'un `state` alanı özel olduğundan, bir `Post`'u başka herhangi bir durumda oluşturmanın hiçbir yolu yoktur! `Post::new` fonksiyonunda `content` alanını yeni, boş bir `String` olarak ayarlarız.
 
-#### Storing the Text of the Post Content
+#### Gönderi İçeriğinin Metnini Saklama {#storing-the-text-of-the-post-content}
 
-We saw in Listing 18-11 that we want to be able to call a method named
-`add_text` and pass it a `&str` that is then added as the text content of the
-blog post. We implement this as a method, rather than exposing the `content`
-field as `pub`, so that later we can implement a method that will control how
-the `content` field’s data is read. The `add_text` method is pretty
-straightforward, so let’s add the implementation in Listing 18-13 to the `impl
-Post` block.
+Listing 18-11'de, `add_text` adlı bir metodu çağırabilmek ve ona blog gönderisinin metin içeriği olarak eklenecek bir `&str` geçirebilmek istediğimizi görmüştük. Bunu, `content` alanını `pub` olarak açığa çıkarmak yerine bir metot olarak uyguluyoruz; böylece daha sonra `content` alanının verilerinin nasıl okunacağını kontrol edecek bir metot uygulayabiliriz. `add_text` metodu oldukça basittir, bu yüzden Listing 18-13'teki uygulamayı `impl Post` bloğuna ekleyelim.
 
-<Listing number="18-13" file-name="src/lib.rs" caption="Implementing the `add_text` method to add text to a post’s `content`">
+<Listing number="18-13" file-name="src/lib.rs" caption="Bir gönderinin `content` alanına metin eklemek için `add_text` metodunu uygulama">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch18-oop/listing-18-13/src/lib.rs:here}}
@@ -141,31 +94,17 @@ Post` block.
 
 </Listing>
 
-The `add_text` method takes a mutable reference to `self` because we’re
-changing the `Post` instance that we’re calling `add_text` on. We then call
-`push_str` on the `String` in `content` and pass the `text` argument to add to
-the saved `content`. This behavior doesn’t depend on the state the post is in,
-so it’s not part of the state pattern. The `add_text` method doesn’t interact
-with the `state` field at all, but it is part of the behavior we want to
-support.
+`add_text` metodu `self`e değiştirilebilir bir reference alır, çünkü `add_text` çağırdığımız `Post` örneğini değiştiriyoruz. Ardından `content` içindeki `String` üzerinde `push_str` çağırır ve kaydedilmiş `content`e eklemek için `text` argümanını geçiririz. Bu davranış, gönderinin içinde bulunduğu duruma bağlı değildir; dolayısıyla state pattern'in bir parçası değildir. `add_text` metodu `state` alanıyla hiç etkileşime girmez, ancak desteklemek istediğimiz davranışın bir parçasıdır.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="ensuring-the-content-of-a-draft-post-is-empty"></a>
 
-#### Ensuring That the Content of a Draft Post Is Empty
+#### Taslak Gönderinin İçeriğinin Boş Olduğundan Emin Olmak {#ensuring-that-the-content-of-a-draft-post-is-empty}
 
-Even after we’ve called `add_text` and added some content to our post, we still
-want the `content` method to return an empty string slice because the post is
-still in the draft state, as shown by the first `assert_eq!` in Listing 18-11.
-For now, let’s implement the `content` method with the simplest thing that will
-fulfill this requirement: always returning an empty string slice. We’ll change
-this later once we implement the ability to change a post’s state so that it
-can be published. So far, posts can only be in the draft state, so the post
-content should always be empty. Listing 18-14 shows this placeholder
-implementation.
+`add_text` çağrısı yapıp gönderimize bir miktar içerik ekledikten sonra bile, gönderi hâlâ taslak durumunda olduğu için `content` metodunun boş bir string slice döndürmesini istiyoruz; Listing 18-11'deki ilk `assert_eq!` bunu göstermektedir. Şimdilik `content` metodunu bu gereksinimi karşılayacak en basit biçimde uygulayalım: her zaman boş bir string slice döndürmek. Gönderinin yayımlanabilmesi için durumunu değiştirme yeteneğini uyguladığımızda bunu daha sonra değiştireceğiz. Şu ana kadar gönderiler yalnızca taslak durumunda olabildiğinden, gönderi içeriği her zaman boş olmalıdır. Listing 18-14 bu yer tutucu uygulamayı göstermektedir.
 
-<Listing number="18-14" file-name="src/lib.rs" caption="Adding a placeholder implementation for the `content` method on `Post` that always returns an empty string slice">
+<Listing number="18-14" file-name="src/lib.rs" caption="`Post` üzerindeki `content` metodu için her zaman boş bir string slice döndüren bir yer tutucu uygulama ekleme">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch18-oop/listing-18-14/src/lib.rs:here}}
@@ -173,20 +112,18 @@ implementation.
 
 </Listing>
 
-With this added `content` method, everything in Listing 18-11 through the first
-`assert_eq!` works as intended.
+Bu eklenen `content` metoduyla birlikte, Listing 18-11'deki ilk `assert_eq!` kısmına kadar olan her şey amaçlandığı gibi çalışır.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="requesting-a-review-of-the-post-changes-its-state"></a>
 <a id="requesting-a-review-changes-the-posts-state"></a>
 
-#### Requesting a Review, Which Changes the Post’s State
+#### Gönderinin Durumunu Değiştiren İnceleme Talebinde Bulunma {#requesting-a-review-which-changes-the-posts-state}
 
-Next, we need to add functionality to request a review of a post, which should
-change its state from `Draft` to `PendingReview`. Listing 18-15 shows this code.
+Sonraki adımda, bir gönderi için inceleme talep etme ve bunun durumunu `Draft` durumundan `PendingReview` durumuna değiştirmesi gereken işlevselliği eklememiz gerekiyor. Liste 18-15 bu kodu gösterir.
 
-<Listing number="18-15" file-name="src/lib.rs" caption="Implementing `request_review` methods on `Post` and the `State` trait">
+<Listing number="18-15" file-name="src/lib.rs" caption="`Post` ve `State` trait’i üzerinde `request_review` metotlarını uygulama">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch18-oop/listing-18-15/src/lib.rs:here}}
@@ -194,60 +131,30 @@ change its state from `Draft` to `PendingReview`. Listing 18-15 shows this code.
 
 </Listing>
 
-We give `Post` a public method named `request_review` that will take a mutable
-reference to `self`. Then, we call an internal `request_review` method on the
-current state of `Post`, and this second `request_review` method consumes the
-current state and returns a new state.
+`Post` türüne, `self` için mutable bir reference alacak `request_review` adında public bir metot veriyoruz. Ardından `Post`’un mevcut durumu üzerinde içsel bir `request_review` metodu çağırıyoruz; bu ikinci `request_review` metodu mevcut durumu tüketir ve yeni bir durum döndürür.
 
-We add the `request_review` method to the `State` trait; all types that
-implement the trait will now need to implement the `request_review` method.
-Note that rather than having `self`, `&self`, or `&mut self` as the first
-parameter of the method, we have `self: Box<Self>`. This syntax means the
-method is only valid when called on a `Box` holding the type. This syntax takes
-ownership of `Box<Self>`, invalidating the old state so that the state value of
-the `Post` can transform into a new state.
+`request_review` metodunu `State` trait’ine ekliyoruz; artık bu trait’i implement eden tüm türlerin `request_review` metodunu implement etmesi gerekecek. Metodun ilk parametresi olarak `self`, `&self` veya `&mut self` yerine `self: Box<Self>` kullandığımıza dikkat edin. Bu sözdizimi, metodun yalnızca türü tutan bir `Box` üzerinde çağrıldığında geçerli olduğu anlamına gelir. Bu sözdizimi `Box<Self>`’in sahipliğini alır ve eski durumu geçersiz kılar; böylece `Post`’un durum değeri yeni bir duruma dönüşebilir.
 
-To consume the old state, the `request_review` method needs to take ownership
-of the state value. This is where the `Option` in the `state` field of `Post`
-comes in: We call the `take` method to take the `Some` value out of the `state`
-field and leave a `None` in its place because Rust doesn’t let us have
-unpopulated fields in structs. This lets us move the `state` value out of
-`Post` rather than borrowing it. Then, we’ll set the post’s `state` value to
-the result of this operation.
+Eski durumu tüketmek için `request_review` metodunun durum değerinin sahipliğini alması gerekir. İşte burada `Post`’un `state` alanındaki `Option` devreye girer: `state` alanından `Some` değerini çıkarmak ve yerine `None` bırakmak için `take` metodunu çağırırız; çünkü Rust, struct’larda doldurulmamış alanlar bulundurmamıza izin vermez. Bu, `state` değerini ödünç almak yerine `Post`’un dışına taşımamızı sağlar. Ardından gönderinin `state` değerini bu işlemin sonucuna ayarlarız.
 
-We need to set `state` to `None` temporarily rather than setting it directly
-with code like `self.state = self.state.request_review();` to get ownership of
-the `state` value. This ensures that `Post` can’t use the old `state` value
-after we’ve transformed it into a new state.
+`state` değerinin sahipliğini almak için `self.state = self.state.request_review();` gibi bir kodla doğrudan ayarlamak yerine `state`’i geçici olarak `None` yapmamız gerekir. Bu, `Post`’un eski `state` değerini yeni bir duruma dönüştürdükten sonra kullanamamasını sağlar.
 
-The `request_review` method on `Draft` returns a new, boxed instance of a new
-`PendingReview` struct, which represents the state when a post is waiting for a
-review. The `PendingReview` struct also implements the `request_review` method
-but doesn’t do any transformations. Rather, it returns itself because when we
-request a review on a post already in the `PendingReview` state, it should stay
-in the `PendingReview` state.
+`Draft` üzerindeki `request_review` metodu, bir gönderi inceleme beklerken durumu temsil eden yeni bir `PendingReview` struct’ının boxed bir örneğini döndürür. `PendingReview` struct’ı da `request_review` metodunu implement eder ancak herhangi bir dönüşüm yapmaz. Bunun yerine kendisini döndürür; çünkü zaten `PendingReview` durumunda olan bir gönderi için inceleme talep ettiğimizde gönderi `PendingReview` durumunda kalmalıdır.
 
-Now we can start seeing the advantages of the state pattern: The
-`request_review` method on `Post` is the same no matter its `state` value. Each
-state is responsible for its own rules.
+Artık state pattern’in avantajlarını görmeye başlayabiliriz: `Post` üzerindeki `request_review` metodu, `state` değeri ne olursa olsun aynıdır. Her durum kendi kurallarından sorumludur.
 
-We’ll leave the `content` method on `Post` as is, returning an empty string
-slice. We can now have a `Post` in the `PendingReview` state as well as in the
-`Draft` state, but we want the same behavior in the `PendingReview` state.
-Listing 18-11 now works up to the second `assert_eq!` call!
+`Post` üzerindeki `content` metodunu olduğu gibi bırakacağız; boş bir string slice döndürecek. Artık `Draft` durumunun yanı sıra `PendingReview` durumunda da bir `Post`’a sahip olabiliriz, ancak `PendingReview` durumunda da aynı davranışı istiyoruz. Liste 18-11 artık ikinci `assert_eq!` çağrısına kadar çalışıyor!
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="adding-the-approve-method-that-changes-the-behavior-of-content"></a>
 <a id="adding-approve-to-change-the-behavior-of-content"></a>
 
-#### Adding `approve` to Change `content`'s Behavior
+#### `content` Davranışını Değiştirmek İçin `approve` Ekleme {#adding-approve-to-change-contents-behavior}
 
-The `approve` method will be similar to the `request_review` method: It will
-set `state` to the value that the current state says it should have when that
-state is approved, as shown in Listing 18-16.
+`approve` method'u `request_review` method'una benzer olacak: Mevcut durumun, onaylandığında sahip olması gerektiğini söylediği değeri `state` alanına ayarlayacak; Listing 18-16'da gösterildiği gibi.
 
-<Listing number="18-16" file-name="src/lib.rs" caption="Implementing the `approve` method on `Post` and the `State` trait">
+<Listing number="18-16" file-name="src/lib.rs" caption="`Post` üzerinde `approve` method'unu ve `State` trait'ini uygulama">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch18-oop/listing-18-16/src/lib.rs:here}}
@@ -255,23 +162,13 @@ state is approved, as shown in Listing 18-16.
 
 </Listing>
 
-We add the `approve` method to the `State` trait and add a new struct that
-implements `State`, the `Published` state.
+`State` trait'ine `approve` method'unu ekliyoruz ve `State` trait'ini uygulayan yeni bir struct, yani `Published` durumunu ekliyoruz.
 
-Similar to the way `request_review` on `PendingReview` works, if we call the
-`approve` method on a `Draft`, it will have no effect because `approve` will
-return `self`. When we call `approve` on `PendingReview`, it returns a new,
-boxed instance of the `Published` struct. The `Published` struct implements the
-`State` trait, and for both the `request_review` method and the `approve`
-method, it returns itself because the post should stay in the `Published` state
-in those cases.
+`PendingReview` üzerindeki `request_review` method'unun çalışma şekline benzer biçimde, bir `Draft` üzerinde `approve` method'unu çağırırsak hiçbir etkisi olmayacaktır çünkü `approve` `self` döndürecektir. `PendingReview` üzerinde `approve` çağırdığımızda ise yeni, boxed bir `Published` struct örneği döndürür. `Published` struct'ı `State` trait'ini uygular ve hem `request_review` method'u hem de `approve` method'u için kendini döndürür; çünkü bu durumlarda gönderi `Published` durumunda kalmalıdır.
 
-Now we need to update the `content` method on `Post`. We want the value
-returned from `content` to depend on the current state of the `Post`, so we’re
-going to have the `Post` delegate to a `content` method defined on its `state`,
-as shown in Listing 18-17.
+Şimdi `Post` üzerindeki `content` method'unu güncellememiz gerekiyor. `content`'ten döndürülen değerin `Post`'un mevcut durumuna bağlı olmasını istiyoruz; bu yüzden Listing 18-17'de gösterildiği gibi `Post`'un, `state` alanında tanımlı bir `content` method'una delege etmesini sağlayacağız.
 
-<Listing number="18-17" file-name="src/lib.rs" caption="Updating the `content` method on `Post` to delegate to a `content` method on `State`">
+<Listing number="18-17" file-name="src/lib.rs" caption="`Post` üzerindeki `content` method'unu, `State` üzerindeki bir `content` method'una delege edecek şekilde güncelleme">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch18-oop/listing-18-17/src/lib.rs:here}}
@@ -279,33 +176,15 @@ as shown in Listing 18-17.
 
 </Listing>
 
-Because the goal is to keep all of these rules inside the structs that
-implement `State`, we call a `content` method on the value in `state` and pass
-the post instance (that is, `self`) as an argument. Then, we return the value
-that’s returned from using the `content` method on the `state` value.
+Amaç bu kuralların tümünü `State` trait'ini uygulayan struct'ların içinde tutmak olduğundan, `state` içindeki değer üzerinde bir `content` method'u çağırıyoruz ve gönderi örneğini (yani `self`'i) argüman olarak geçiyoruz. Ardından, `state` değeri üzerinde `content` method'u kullanılarak döndürülen değeri döndürüyoruz.
 
-We call the `as_ref` method on the `Option` because we want a reference to the
-value inside the `Option` rather than ownership of the value. Because `state` is
-an `Option<Box<dyn State>>`, when we call `as_ref`, an `Option<&Box<dyn
-State>>` is returned. If we didn’t call `as_ref`, we would get an error because
-we can’t move `state` out of the borrowed `&self` of the function parameter.
+`Option` üzerinde `as_ref` method'unu çağırıyoruz çünkü değerin sahipliği yerine `Option` içindeki değere bir reference istiyoruz. `state` bir `Option<Box<dyn State>>` olduğundan, `as_ref` çağırdığımızda bir `Option<&Box<dyn State>>` döndürülür. `as_ref`'i çağırmasaydık hata alırdık çünkü fonksiyon parametresinin ödünç alınmış `&self`'inden `state`'i taşıyamayız.
 
-We then call the `unwrap` method, which we know will never panic because we
-know the methods on `Post` ensure that `state` will always contain a `Some`
-value when those methods are done. This is one of the cases we talked about in
-the [“When You Have More Information Than the
-Compiler”][more-info-than-rustc]<!-- ignore --> section of Chapter 9 when we
-know that a `None` value is never possible, even though the compiler isn’t able
-to understand that.
+Sonra `unwrap` method'unu çağırıyoruz; bunun asla panic vermeyeceğini biliyoruz çünkü `Post` üzerindeki method'ların, tamamlandıklarında `state`'in her zaman bir `Some` değeri içermesini sağladığını biliyoruz. Bu, 9. Bölüm'ün [“Derleyiciden Daha Fazla Bilgiye Sahip Olduğunuzda”][more-info-than-rustc]<!-- ignore --> kısmında konuştuğumuz durumlardan biridir; burada bir `None` değerinin asla mümkün olmadığını biliriz, derleyici bunu anlayamasa bile.
 
-At this point, when we call `content` on the `&Box<dyn State>`, deref coercion
-will take effect on the `&` and the `Box` so that the `content` method will
-ultimately be called on the type that implements the `State` trait. That means
-we need to add `content` to the `State` trait definition, and that is where
-we’ll put the logic for what content to return depending on which state we
-have, as shown in Listing 18-18.
+Bu noktada, `&Box<dyn State>` üzerinde `content` çağırdığımızda, deref coercion `&` ve `Box` üzerinde devreye girecek; böylece `content` method'u sonunda `State` trait'ini uygulayan tür üzerinde çağrılacaktır. Bu da `content`'i `State` trait tanımına eklememiz gerektiği anlamına gelir; hangi duruma sahip olduğumuza bağlı olarak hangi içeriğin döndürüleceğine dair mantığı da buraya koyacağız, Listing 18-18'de gösterildiği gibi.
 
-<Listing number="18-18" file-name="src/lib.rs" caption="Adding the `content` method to the `State` trait">
+<Listing number="18-18" file-name="src/lib.rs" caption="`State` trait'ine `content` method'unu ekleme">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch18-oop/listing-18-18/src/lib.rs:here}}
@@ -313,105 +192,48 @@ have, as shown in Listing 18-18.
 
 </Listing>
 
-We add a default implementation for the `content` method that returns an empty
-string slice. That means we don’t need to implement `content` on the `Draft`
-and `PendingReview` structs. The `Published` struct will override the `content`
-method and return the value in `post.content`. While convenient, having the
-`content` method on `State` determine the content of the `Post` is blurring
-the lines between the responsibility of `State` and the responsibility of
-`Post`.
+`content` method'u için boş bir string slice döndüren bir varsayılan uygulama ekliyoruz. Bu, `Draft` ve `PendingReview` struct'larında `content`'i uygulamamız gerekmediği anlamına gelir. `Published` struct'ı `content` method'unu override edecek ve `post.content` içindeki değeri döndürecektir. Kullanışlı olsa da, `State` üzerindeki `content` method'unun `Post`'un içeriğini belirlemesi, `State`'in sorumluluğu ile `Post`'un sorumluluğu arasındaki çizgileri bulanıklaştırır.
 
-Note that we need lifetime annotations on this method, as we discussed in
-Chapter 10. We’re taking a reference to a `post` as an argument and returning a
-reference to part of that `post`, so the lifetime of the returned reference is
-related to the lifetime of the `post` argument.
+Bu method üzerinde lifetime ek açıklamalarına ihtiyacımız olduğunu unutmayın; 10. Bölüm'de tartıştığımız gibi. Bir `post`'a reference'ı argüman olarak alıyoruz ve o `post`'un bir kısmına reference döndürüyoruz; dolayısıyla döndürülen reference'ın lifetime'ı, `post` argümanının lifetime'ı ile ilişkilidir.
 
-And we’re done—all of Listing 18-11 now works! We’ve implemented the state
-pattern with the rules of the blog post workflow. The logic related to the
-rules lives in the state objects rather than being scattered throughout `Post`.
+Ve tamamlandı—Listing 18-11'in tamamı artık çalışıyor! Blog gönderisi iş akışının kurallarıyla durum desenini uyguladık. Kurallarla ilgili mantık, `Post` boyunca dağılmak yerine durum nesnelerinde yaşıyor.
 
-> ### Why Not An Enum?
+> ### Neden Enum Değil? {#why-not-an-enum}
 >
-> You may have been wondering why we didn’t use an enum with the different
-> possible post states as variants. That’s certainly a possible solution; try it
-> and compare the end results to see which you prefer! One disadvantage of using
-> an enum is that every place that checks the value of the enum will need a
-> `match` expression or similar to handle every possible variant. This could get
-> more repetitive than this trait object solution.
+> Farklı olası gönderi durumlarını varyant olarak içeren bir enum'u neden kullanmadığımızı merak etmiş olabilirsiniz. Bu kesinlikle olası bir çözümdür; deneyin ve hangisini tercih ettiğinizi görmek için nihai sonuçları karşılaştırın! Enum kullanmanın bir dezavantajı, enum'un değerini kontrol eden her yerin olası her varyantı ele almak için bir `match` ifadesine veya benzerine ihtiyaç duymasıdır. Bu, bu trait object çözümünden daha tekrarlı hale gelebilir.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="trade-offs-of-the-state-pattern"></a>
 
-#### Evaluating the State Pattern
+#### State Pattern'ini Değerlendirme {#evaluating-the-state-pattern}
 
-We’ve shown that Rust is capable of implementing the object-oriented state
-pattern to encapsulate the different kinds of behavior a post should have in
-each state. The methods on `Post` know nothing about the various behaviors.
-Because of the way we organized the code, we have to look in only one place to
-know the different ways a published post can behave: the implementation of the
-`State` trait on the `Published` struct.
+Rust'ın, bir gönderinin her durumda sahip olması gereken farklı davranış türlerini kapsüllemek için nesne yönelimli state pattern'ini uygulayabildiğini gösterdik. `Post` üzerindeki metotlar çeşitli davranışlar hakkında hiçbir şey bilmez. Kodu düzenleme biçimimiz sayesinde, yayımlanmış bir gönderinin farklı nasıl davranabileceğini öğrenmek için yalnızca tek bir yere bakmamız yeterlidir: `Published` struct'ı üzerindeki `State` trait uygulaması.
 
-If we were to create an alternative implementation that didn’t use the state
-pattern, we might instead use `match` expressions in the methods on `Post` or
-even in the `main` code that checks the state of the post and changes behavior
-in those places. That would mean we would have to look in several places to
-understand all the implications of a post being in the published state.
+State pattern kullanmayan alternatif bir uygulama oluştursaydık, bunun yerine `Post` üzerindeki metotlarda, hatta gönderinin durumunu kontrol edip davranışı o yerlerde değiştiren `main` kodunda `match` ifadeleri kullanabilirdik. Bu, bir gönderinin yayımlanmış durumda olmasının tüm sonuçlarını anlamak için birkaç yere bakmamız gerekeceği anlamına gelirdi.
 
-With the state pattern, the `Post` methods and the places we use `Post` don’t
-need `match` expressions, and to add a new state, we would only need to add a
-new struct and implement the trait methods on that one struct in one location.
+State pattern ile `Post` metotları ve `Post`'u kullandığımız yerler `match` ifadelerine ihtiyaç duymaz; yeni bir durum eklemek için yalnızca yeni bir struct eklememiz ve trait metotlarını tek bir konumda o struct üzerinde implement etmemiz yeterli olur.
 
-The implementation using the state pattern is easy to extend to add more
-functionality. To see the simplicity of maintaining code that uses the state
-pattern, try a few of these suggestions:
+State pattern kullanan uygulamayı daha fazla işlevsellik ekleyecek şekilde genişletmek kolaydır. State pattern kullanan kodu sürdürmenin basitliğini görmek için bu önerilerden birkaçını deneyin:
 
-- Add a `reject` method that changes the post’s state from `PendingReview` back
-  to `Draft`.
-- Require two calls to `approve` before the state can be changed to `Published`.
-- Allow users to add text content only when a post is in the `Draft` state.
-  Hint: have the state object responsible for what might change about the
-  content but not responsible for modifying the `Post`.
+- Gönderinin durumunu `PendingReview`'dan tekrar `Draft`'a değiştiren bir `reject` metodu ekleyin.
+- Durumun `Published` olarak değiştirilebilmesi için iki `approve` çağrısı gerektirin.
+- Kullanıcıların yalnızca gönderi `Draft` durumundayken metin içeriği eklemesine izin verin.
+  İpucu: state nesnesini içerikte nelerin değişebileceğinden sorumlu yapın, ancak `Post`'u değiştirmekten sorumlu yapmayın.
 
-One downside of the state pattern is that, because the states implement the
-transitions between states, some of the states are coupled to each other. If we
-add another state between `PendingReview` and `Published`, such as `Scheduled`,
-we would have to change the code in `PendingReview` to transition to
-`Scheduled` instead. It would be less work if `PendingReview` didn’t need to
-change with the addition of a new state, but that would mean switching to
-another design pattern.
+State pattern'in bir dezavantajı, durumlar arasındaki geçişleri durumların kendisi implement ettiği için bazı durumların birbirine bağlı olmasıdır. `PendingReview` ile `Published` arasına `Scheduled` gibi başka bir durum eklersek, `PendingReview` içindeki kodu bunun yerine `Scheduled`'a geçiş yapacak şekilde değiştirmemiz gerekir. Yeni bir durum eklendiğinde `PendingReview`'un değişmesi gerekmese daha az iş olurdu, ancak bu başka bir tasarım desenine geçmek anlamına gelirdi.
 
-Another downside is that we’ve duplicated some logic. To eliminate some of the
-duplication, we might try to make default implementations for the
-`request_review` and `approve` methods on the `State` trait that return `self`.
-However, this wouldn’t work: When using `State` as a trait object, the trait
-doesn’t know what the concrete `self` will be exactly, so the return type isn’t
-known at compile time. (This is one of the dyn compatibility rules mentioned
-earlier.)
+Bir başka dezavantaj, bazı mantığı yinelemiş olmamızdır. Tekrarın bir kısmını ortadan kaldırmak için `State` trait'i üzerindeki `request_review` ve `approve` metotları için `self` döndüren varsayılan implementasyonlar yapmayı deneyebiliriz. Ancak bu işe yaramaz: `State`'i bir trait object olarak kullanırken trait, somut `self`'in tam olarak ne olacağını bilmez, dolayısıyla dönüş türü derleme zamanında bilinmez. (Bu, daha önce bahsedilen dyn compatibility kurallarından biridir.)
 
-Other duplication includes the similar implementations of the `request_review`
-and `approve` methods on `Post`. Both methods use `Option::take` with the
-`state` field of `Post`, and if `state` is `Some`, they delegate to the wrapped
-value’s implementation of the same method and set the new value of the `state`
-field to the result. If we had a lot of methods on `Post` that followed this
-pattern, we might consider defining a macro to eliminate the repetition (see
-the [“Macros”][macros]<!-- ignore --> section in Chapter 20).
+Diğer tekrar, `Post` üzerindeki `request_review` ve `approve` metotlarının benzer implementasyonlarını içerir. Her iki metot da `Post`'un `state` alanıyla `Option::take` kullanır ve `state` `Some` ise aynı metodun sarılı değer üzerindeki implementasyonuna devreder ve `state` alanının yeni değerini sonuç olarak ayarlar. `Post` üzerinde bu pattern'i izleyen çok sayıda metot olsaydı, tekrarı ortadan kaldırmak için bir macro tanımlamayı düşünebilirdik (20. Bölüm'deki [“Makrolar”][macros]<!-- ignore --> bölümüne bakın).
 
-By implementing the state pattern exactly as it’s defined for object-oriented
-languages, we’re not taking as full advantage of Rust’s strengths as we could.
-Let’s look at some changes we can make to the `blog` crate that can make
-invalid states and transitions into compile-time errors.
+State pattern'ini nesne yönelimli diller için tanımlandığı biçimde birebir uygulayarak Rust'ın güçlü yanlarından alabileceğimiz kadar tam yararlanmıyoruz. Geçersiz durumları ve geçişleri derleme zamanı hatalarına dönüştürebilecek `blog` crate'inde yapabileceğimiz bazı değişikliklere bakalım.
 
-### Encoding States and Behavior as Types
+### Durumları ve Davranışı Türler Olarak Kodlamak {#encoding-states-and-behavior-as-types}
 
-We’ll show you how to rethink the state pattern to get a different set of
-trade-offs. Rather than encapsulating the states and transitions completely so
-that outside code has no knowledge of them, we’ll encode the states into
-different types. Consequently, Rust’s type-checking system will prevent
-attempts to use draft posts where only published posts are allowed by issuing a
-compiler error.
+Durum desenini farklı bir dizi ödünleşim elde etmek için nasıl yeniden düşüneceğinizi göstereceğiz. Durumları ve geçişleri, dışarıdaki kodun bunlar hakkında hiçbir bilgisi olmayacak şekilde tamamen kapsüllemek yerine, durumları farklı türlere kodlayacağız. Sonuç olarak Rust’ın tür denetleme sistemi, yalnızca yayımlanmış gönderilere izin verilen yerlerde taslak gönderileri kullanma girişimlerini bir derleyici hatası vererek engelleyecek.
 
-Let’s consider the first part of `main` in Listing 18-11:
+Listing 18-11’deki `main` bölümünün ilk kısmını ele alalım:
 
 <Listing file-name="src/main.rs">
 
@@ -421,17 +243,9 @@ Let’s consider the first part of `main` in Listing 18-11:
 
 </Listing>
 
-We still enable the creation of new posts in the draft state using `Post::new`
-and the ability to add text to the post’s content. But instead of having a
-`content` method on a draft post that returns an empty string, we’ll make it so
-that draft posts don’t have the `content` method at all. That way, if we try to
-get a draft post’s content, we’ll get a compiler error telling us the method
-doesn’t exist. As a result, it will be impossible for us to accidentally
-display draft post content in production because that code won’t even compile.
-Listing 18-19 shows the definition of a `Post` struct and a `DraftPost` struct,
-as well as methods on each.
+Hâlâ `Post::new` kullanarak taslak durumunda yeni gönderiler oluşturmayı ve gönderinin içeriğine metin eklemeyi etkinleştiriyoruz. Ancak bir taslak gönderide boş bir string döndüren bir `content` metodu bulundurmak yerine, taslak gönderilerin `content` metoduna hiç sahip olmamasını sağlayacağız. Bu sayede bir taslak gönderinin içeriğini almaya çalışırsak, metodun var olmadığını söyleyen bir derleyici hatası alırız. Sonuç olarak, taslak gönderi içeriğini üretimde yanlışlıkla görüntülememiz imkânsız olacak çünkü bu kod derlenmeyecek bile. Listing 18-19 bir `Post` struct’ının ve bir `DraftPost` struct’ının tanımını ve her biri üzerindeki metotları gösterir.
 
-<Listing number="18-19" file-name="src/lib.rs" caption="A `Post` with a `content` method and a `DraftPost` without a `content` method">
+<Listing number="18-19" file-name="src/lib.rs" caption="`content` metodu olan bir `Post` ve `content` metodu olmayan bir `DraftPost`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch18-oop/listing-18-19/src/lib.rs}}
@@ -439,36 +253,19 @@ as well as methods on each.
 
 </Listing>
 
-Both the `Post` and `DraftPost` structs have a private `content` field that
-stores the blog post text. The structs no longer have the `state` field because
-we’re moving the encoding of the state to the types of the structs. The `Post`
-struct will represent a published post, and it has a `content` method that
-returns the `content`.
+Her iki `Post` ve `DraftPost` struct’ının da blog gönderisi metnini saklayan private bir `content` alanı vardır. Struct’lar artık `state` alanına sahip değildir çünkü durumun kodlanmasını struct’ların türlerine taşıyoruz. `Post` struct’ı yayımlanmış bir gönderiyi temsil edecek ve `content` değerini döndüren bir `content` metoduna sahip olacak.
 
-We still have a `Post::new` function, but instead of returning an instance of
-`Post`, it returns an instance of `DraftPost`. Because `content` is private and
-there aren’t any functions that return `Post`, it’s not possible to create an
-instance of `Post` right now.
+Hâlâ bir `Post::new` fonksiyonumuz var, ancak `Post` örneği döndürmek yerine bir `DraftPost` örneği döndürür. `content` private olduğundan ve `Post` döndüren hiçbir fonksiyon bulunmadığından, şu anda bir `Post` örneği oluşturmak mümkün değildir.
 
-The `DraftPost` struct has an `add_text` method, so we can add text to
-`content` as before, but note that `DraftPost` does not have a `content` method
-defined! So now the program ensures that all posts start as draft posts, and
-draft posts don’t have their content available for display. Any attempt to get
-around these constraints will result in a compiler error.
+`DraftPost` struct’ının bir `add_text` metodu vardır, dolayısıyla daha önce olduğu gibi `content` alanına metin ekleyebiliriz; ancak `DraftPost` üzerinde tanımlı bir `content` metodu olmadığına dikkat edin! Böylece program artık tüm gönderilerin taslak gönderi olarak başlamasını sağlar ve taslak gönderilerin içerikleri görüntülenebilir durumda değildir. Bu kısıtlamaları aşmaya yönelik her girişim bir derleyici hatasıyla sonuçlanacaktır.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="implementing-transitions-as-transformations-into-different-types"></a>
 
-So, how do we get a published post? We want to enforce the rule that a draft
-post has to be reviewed and approved before it can be published. A post in the
-pending review state should still not display any content. Let’s implement
-these constraints by adding another struct, `PendingReviewPost`, defining the
-`request_review` method on `DraftPost` to return a `PendingReviewPost` and
-defining an `approve` method on `PendingReviewPost` to return a `Post`, as
-shown in Listing 18-20.
+Peki yayımlanmış bir gönderiyi nasıl elde edeceğiz? Bir taslak gönderinin yayımlanabilmesi için önce incelenmesi ve onaylanması gerektiği kuralını uygulamak istiyoruz. İnceleme bekleyen durumdaki bir gönderi de hâlâ hiçbir içerik görüntülememelidir. Bu kısıtlamaları, `PendingReviewPost` adlı başka bir struct ekleyerek, `DraftPost` üzerinde bir `PendingReviewPost` döndüren `request_review` metodunu tanımlayarak ve `PendingReviewPost` üzerinde bir `Post` döndüren bir `approve` metodunu tanımlayarak uygulayalım; Listing 18-20’de gösterildiği gibi.
 
-<Listing number="18-20" file-name="src/lib.rs" caption="A `PendingReviewPost` that gets created by calling `request_review` on `DraftPost` and an `approve` method that turns a `PendingReviewPost` into a published `Post`">
+<Listing number="18-20" file-name="src/lib.rs" caption="`DraftPost` üzerinde `request_review` çağrılarak oluşturulan bir `PendingReviewPost` ve bir `PendingReviewPost`’u yayımlanmış bir `Post`’a dönüştüren bir `approve` metodu">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch18-oop/listing-18-20/src/lib.rs:here}}
@@ -476,27 +273,11 @@ shown in Listing 18-20.
 
 </Listing>
 
-The `request_review` and `approve` methods take ownership of `self`, thus
-consuming the `DraftPost` and `PendingReviewPost` instances and transforming
-them into a `PendingReviewPost` and a published `Post`, respectively. This way,
-we won’t have any lingering `DraftPost` instances after we’ve called
-`request_review` on them, and so forth. The `PendingReviewPost` struct doesn’t
-have a `content` method defined on it, so attempting to read its content
-results in a compiler error, as with `DraftPost`. Because the only way to get a
-published `Post` instance that does have a `content` method defined is to call
-the `approve` method on a `PendingReviewPost`, and the only way to get a
-`PendingReviewPost` is to call the `request_review` method on a `DraftPost`,
-we’ve now encoded the blog post workflow into the type system.
+`request_review` ve `approve` metotları `self` üzerinde sahiplik alır; böylece `DraftPost` ve `PendingReviewPost` örneklerini tüketir ve bunları sırasıyla bir `PendingReviewPost` ve yayımlanmış bir `Post`’a dönüştürür. Bu sayede, üzerlerinde `request_review` çağırdıktan sonra elimizde kalan `DraftPost` örnekleri olmaz ve bu böyle devam eder. `PendingReviewPost` struct’ında tanımlı bir `content` metodu yoktur, dolayısıyla `DraftPost`’ta olduğu gibi içeriğini okumaya çalışmak bir derleyici hatasıyla sonuçlanır. Tanımlı bir `content` metoduna sahip yayımlanmış bir `Post` örneği elde etmenin tek yolu bir `PendingReviewPost` üzerinde `approve` metodunu çağırmak ve bir `PendingReviewPost` elde etmenin tek yolu da bir `DraftPost` üzerinde `request_review` metodunu çağırmak olduğundan, blog gönderisi iş akışını artık tür sistemine kodlamış olduk.
 
-But we also have to make some small changes to `main`. The `request_review` and
-`approve` methods return new instances rather than modifying the struct they’re
-called on, so we need to add more `let post =` shadowing assignments to save
-the returned instances. We also can’t have the assertions about the draft and
-pending review posts’ contents be empty strings, nor do we need them: We can’t
-compile code that tries to use the content of posts in those states any longer.
-The updated code in `main` is shown in Listing 18-21.
+Ancak `main` üzerinde de bazı küçük değişiklikler yapmamız gerekiyor. `request_review` ve `approve` metotları, çağrıldıkları struct’ı değiştirmek yerine yeni örnekler döndürür; bu nedenle döndürülen örnekleri saklamak için daha fazla `let post =` gölgeleme ataması eklememiz gerekir. Ayrıca taslak ve inceleme bekleyen gönderilerin içeriklerine ilişkin doğrulamaların boş string’ler olmasını sağlayamayız; buna ihtiyacımız da yoktur: Artık bu durumlardaki gönderilerin içeriğini kullanmaya çalışan kodu derleyemeyiz. `main` içindeki güncellenmiş kod Listing 18-21’de gösterilmiştir.
 
-<Listing number="18-21" file-name="src/main.rs" caption="Modifications to `main` to use the new implementation of the blog post workflow">
+<Listing number="18-21" file-name="src/main.rs" caption="Blog gönderisi iş akışının yeni uygulamasını kullanmak için `main` üzerinde yapılan değişiklikler">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch18-oop/listing-18-21/src/main.rs}}
@@ -504,43 +285,17 @@ The updated code in `main` is shown in Listing 18-21.
 
 </Listing>
 
-The changes we needed to make to `main` to reassign `post` mean that this
-implementation doesn’t quite follow the object-oriented state pattern anymore:
-The transformations between the states are no longer encapsulated entirely
-within the `Post` implementation. However, our gain is that invalid states are
-now impossible because of the type system and the type checking that happens at
-compile time! This ensures that certain bugs, such as display of the content of
-an unpublished post, will be discovered before they make it to production.
+`post` değişkenini yeniden atamak için `main` üzerinde yapmamız gereken değişiklikler, bu uygulamanın artık nesne yönelimli durum desenini tam olarak izlemediği anlamına gelir: Durumlar arasındaki dönüşümler artık tamamen `Post` uygulamasının içinde kapsüllenmez. Ancak kazancımız, tür sistemi ve derleme zamanında gerçekleşen tür denetimi sayesinde geçersiz durumların artık imkânsız olmasıdır! Bu, yayımlanmamış bir gönderinin içeriğinin görüntülenmesi gibi belirli hataların üretime ulaşmadan önce keşfedilmesini sağlar.
 
-Try the tasks suggested at the start of this section on the `blog` crate as it
-is after Listing 18-21 to see what you think about the design of this version
-of the code. Note that some of the tasks might be completed already in this
-design.
+Listing 18-21’den sonraki haliyle `blog` crate’i üzerinde bu bölümün başında önerilen görevleri deneyerek kodun bu sürümünün tasarımı hakkında ne düşündüğünüzü görün. Bazı görevlerin bu tasarımda zaten tamamlanmış olabileceğini unutmayın.
 
-We’ve seen that even though Rust is capable of implementing object-oriented
-design patterns, other patterns, such as encoding state into the type system,
-are also available in Rust. These patterns have different trade-offs. Although
-you might be very familiar with object-oriented patterns, rethinking the
-problem to take advantage of Rust’s features can provide benefits, such as
-preventing some bugs at compile time. Object-oriented patterns won’t always be
-the best solution in Rust due to certain features, like ownership, that
-object-oriented languages don’t have.
+Rust nesne yönelimli tasarım desenlerini uygulayabilse de, durumu tür sistemine kodlamak gibi başka desenlerin de Rust’ta mevcut olduğunu gördük. Bu desenlerin farklı ödünleşimleri vardır. Nesne yönelimli desenlere çok aşina olsanız bile, sorunu Rust’ın özelliklerinden yararlanacak şekilde yeniden düşünmek, bazı hataları derleme zamanında önlemek gibi faydalar sağlayabilir. Nesne yönelimli dillerde bulunmayan sahiplik gibi belirli özellikler nedeniyle nesne yönelimli desenler Rust’ta her zaman en iyi çözüm olmayacaktır.
 
-## Summary
+## Özet {#summary}
 
-Regardless of whether you think Rust is an object-oriented language after
-reading this chapter, you now know that you can use trait objects to get some
-object-oriented features in Rust. Dynamic dispatch can give your code some
-flexibility in exchange for a bit of runtime performance. You can use this
-flexibility to implement object-oriented patterns that can help your code’s
-maintainability. Rust also has other features, like ownership, that
-object-oriented languages don’t have. An object-oriented pattern won’t always
-be the best way to take advantage of Rust’s strengths, but it is an available
-option.
+Bu bölümü okuduktan sonra Rust'ın nesne yönelimli bir dil olup olmadığını düşünseniz de artık trait nesnelerini kullanarak Rust'ta bazı nesne yönelimli özellikleri elde edebileceğinizi biliyorsunuz. Dinamik dispatch, biraz çalışma zamanı performansı karşılığında kodunuza bir miktar esneklik kazandırabilir. Bu esnekliği, kodunuzun bakımını kolaylaştırabilecek nesne yönelimli pattern'leri uygulamak için kullanabilirsiniz. Rust ayrıca sahiplik gibi nesne yönelimli dillerde bulunmayan başka özelliklere de sahiptir. Bir nesne yönelimli pattern, Rust'ın güçlü yanlarından yararlanmanın her zaman en iyi yolu olmayabilir, ancak kullanılabilir bir seçenektir.
 
-Next, we’ll look at patterns, which are another of Rust’s features that enable
-lots of flexibility. We’ve looked at them briefly throughout the book but
-haven’t seen their full capability yet. Let’s go!
+Sırada, Rust'ın çok fazla esneklik sağlayan bir diğer özelliği olan pattern'lere bakacağız. Kitap boyunca bunlara kısaca değindik ancak henüz tam kapasitelerini görmedik. Hadi başlayalım!
 
 [more-info-than-rustc]: ch09-03-to-panic-or-not-to-panic.html#cases-in-which-you-have-more-information-than-the-compiler
 [macros]: ch20-05-macros.html#macros

@@ -1,183 +1,89 @@
-## Appendix C: Derivable Traits
+## Ek C: Türetilebilen Trait'ler {#appendix-c-derivable-traits}
 
-In various places in the book, we’ve discussed the `derive` attribute, which
-you can apply to a struct or enum definition. The `derive` attribute generates
-code that will implement a trait with its own default implementation on the
-type you’ve annotated with the `derive` syntax.
+Kitabın çeşitli yerlerinde, bir struct veya enum tanımına uygulayabileceğiniz `derive` attribute'undan söz ettik. `derive` attribute'u, `derive` sözdizimiyle işaretlediğiniz tür üzerinde, kendi varsayılan implementasyonuna sahip bir trait'i implement edecek kod üretir.
 
-In this appendix, we provide a reference of all the traits in the standard
-library that you can use with `derive`. Each section covers:
+Bu ekte, standart kütüphanede `derive` ile kullanabileceğiniz tüm trait'lerin bir başvuru listesini sunuyoruz. Her bölüm şunları ele alır:
 
-- What operators and methods deriving this trait will enable
-- What the implementation of the trait provided by `derive` does
-- What implementing the trait signifies about the type
-- The conditions in which you’re allowed or not allowed to implement the trait
-- Examples of operations that require the trait
+- Bu trait'i derive etmenin hangi operatörlere ve metotlara olanak sağlayacağı
+- `derive` tarafından sağlanan trait implementasyonunun ne yaptığı
+- Trait'i implement etmenin tür hakkında ne anlama geldiği
+- Trait'i implement etmeye izin verilen veya verilmeyen koşullar
+- Trait'i gerektiren işlem örnekleri
 
-If you want different behavior from that provided by the `derive` attribute,
-consult the [standard library documentation](../std/index.html)<!-- ignore -->
-for each trait for details on how to manually implement them.
+`derive` attribute'unun sunduğundan farklı bir davranış istiyorsanız, bunları elle nasıl implement edeceğinize dair ayrıntılar için her trait'in [standart kütüphane dokümantasyonuna](../std/index.html)<!-- ignore --> başvurun.
 
-The traits listed here are the only ones defined by the standard library that
-can be implemented on your types using `derive`. Other traits defined in the
-standard library don’t have sensible default behavior, so it’s up to you to
-implement them in the way that makes sense for what you’re trying to accomplish.
+Burada listelenen trait'ler, standart kütüphanede tanımlanmış olup türlerinizde `derive` kullanılarak implement edilebilen tek trait'lerdir. Standart kütüphanede tanımlanan diğer trait'lerin makul bir varsayılan davranışı yoktur; bu nedenle bunları, başarmaya çalıştığınız şeye uygun düşen biçimde implement etmek size kalır.
 
-An example of a trait that can’t be derived is `Display`, which handles
-formatting for end users. You should always consider the appropriate way to
-display a type to an end user. What parts of the type should an end user be
-allowed to see? What parts would they find relevant? What format of the data
-would be most relevant to them? The Rust compiler doesn’t have this insight, so
-it can’t provide appropriate default behavior for you.
+Derive edilemeyen bir trait örneği, son kullanıcılar için biçimlendirmeyi yöneten `Display`'tir. Bir türü son kullanıcıya göstermenin uygun yolunu her zaman düşünmelisiniz. Son kullanıcının türün hangi bölümlerini görmesine izin verilmelidir? Hangi bölümleri onlar için anlamlı olur? Verinin hangi biçimi onlar için en anlamlı olur? Rust derleyicisi bu anlayışa sahip değildir; bu yüzden sizin için uygun bir varsayılan davranış sağlayamaz.
 
-The list of derivable traits provided in this appendix is not comprehensive:
-Libraries can implement `derive` for their own traits, making the list of
-traits you can use `derive` with truly open ended. Implementing `derive`
-involves using a procedural macro, which is covered in the [“Custom `derive`
-Macros”][custom-derive-macros]<!-- ignore --> section in Chapter 20.
+Bu ekte sunulan türetilebilir trait'ler listesi kapsamlı değildir: Kütüphaneler kendi trait'leri için `derive` implement edebilir; bu da `derive` ile kullanabileceğiniz trait'ler listesini gerçekten ucu açık hale getirir. `derive` implement etmek, 20. Bölüm'deki [“Özel `derive` Macro'ları”][custom-derive-macros]<!-- ignore --> bölümünde ele alınan prosedürel macro kullanmayı içerir.
 
-### `Debug` for Programmer Output
+### Programcı Çıktısı için `Debug` {#debug-for-programmer-output}
 
-The `Debug` trait enables debug formatting in format strings, which you
-indicate by adding `:?` within `{}` placeholders.
+`Debug` trait'i, format string'lerde debug biçimlendirmesini etkinleştirir; bunu `{}` yer tutucularının içine `:?` ekleyerek belirtirsiniz.
 
-The `Debug` trait allows you to print instances of a type for debugging
-purposes, so you and other programmers using your type can inspect an instance
-at a particular point in a program’s execution.
+`Debug` trait'i, hata ayıklama amacıyla bir türün örneklerini yazdırmanıza olanak tanır; böylece siz ve türünüzü kullanan diğer programcılar, programın yürütülmesi sırasında belirli bir noktada bir örneği inceleyebilirsiniz.
 
-The `Debug` trait is required, for example, in the use of the `assert_eq!`
-macro. This macro prints the values of instances given as arguments if the
-equality assertion fails so that programmers can see why the two instances
-weren’t equal.
+`Debug` trait'i, örneğin `assert_eq!` macro'sunun kullanımında gereklidir. Bu macro, eşitlik doğrulaması başarısız olursa argüman olarak verilen örneklerin değerlerini yazdırır; böylece programcılar iki örneğin neden eşit olmadığını görebilir.
 
-### `PartialEq` and `Eq` for Equality Comparisons
+### Eşitlik Karşılaştırmaları için `PartialEq` ve `Eq` {#partialeq-and-eq-for-equality-comparisons}
 
-The `PartialEq` trait allows you to compare instances of a type to check for
-equality and enables use of the `==` and `!=` operators.
+`PartialEq` trait'i, bir türün örneklerini eşitlik açısından karşılaştırmanıza olanak tanır ve `==` ile `!=` operatörlerinin kullanılmasını sağlar.
 
-Deriving `PartialEq` implements the `eq` method. When `PartialEq` is derived on
-structs, two instances are equal only if _all_ fields are equal, and the
-instances are not equal if _any_ fields are not equal. When derived on enums,
-each variant is equal to itself and not equal to the other variants.
+`PartialEq` türetmek `eq` metodunu uygular. `PartialEq` struct'lar üzerinde türetildiğinde, iki örnek yalnızca _tüm_ alanları eşitse eşittir; _herhangi_ bir alanı eşit değilse örnekler eşit değildir. enum'lar üzerinde türetildiğinde ise her varyant kendisine eşittir ve diğer varyantlara eşit değildir.
 
-The `PartialEq` trait is required, for example, with the use of the
-`assert_eq!` macro, which needs to be able to compare two instances of a type
-for equality.
+`PartialEq` trait'i, örneğin bir türün iki örneğini eşitlik açısından karşılaştırabilmesi gereken `assert_eq!` macro'sunun kullanımında gereklidir.
 
-The `Eq` trait has no methods. Its purpose is to signal that for every value of
-the annotated type, the value is equal to itself. The `Eq` trait can only be
-applied to types that also implement `PartialEq`, although not all types that
-implement `PartialEq` can implement `Eq`. One example of this is floating-point
-number types: The implementation of floating-point numbers states that two
-instances of the not-a-number (`NaN`) value are not equal to each other.
+`Eq` trait'inin hiç metodu yoktur. Amacı, işaretlenen türün her değeri için bu değerin kendisine eşit olduğunu belirtmektir. `Eq` trait'i yalnızca `PartialEq`'ı da uygulayan türlere uygulanabilir; ancak `PartialEq`'ı uygulayan tüm türler `Eq`'ı uygulayamaz. Bunun bir örneği kayan noktalı sayı türleridir: Kayan noktalı sayıların uygulaması, sayı olmayan (`NaN`) değerinin iki örneğinin birbirine eşit olmadığını belirtir.
 
-An example of when `Eq` is required is for keys in a `HashMap<K, V>` so that
-the `HashMap<K, V>` can tell whether two keys are the same.
+`Eq` trait'inin gerekli olduğu bir örnek, `HashMap<K, V>` içindeki anahtarlardır; çünkü bu sayede `HashMap<K, V>` iki anahtarın aynı olup olmadığını anlayabilir.
 
-### `PartialOrd` and `Ord` for Ordering Comparisons
+### Sıralama Karşılaştırmaları için `PartialOrd` ve `Ord` {#partialord-and-ord-for-ordering-comparisons}
 
-The `PartialOrd` trait allows you to compare instances of a type for sorting
-purposes. A type that implements `PartialOrd` can be used with the `<`, `>`,
-`<=`, and `>=` operators. You can only apply the `PartialOrd` trait to types
-that also implement `PartialEq`.
+`PartialOrd` trait'i, bir türün örneklerini sıralama amacıyla karşılaştırmanıza olanak tanır. `PartialOrd`'u implement eden bir tür, `<`, `>`, `<=` ve `>=` operatörleriyle kullanılabilir. `PartialOrd` trait'ini yalnızca `PartialEq`'yi de implement eden türlere uygulayabilirsiniz.
 
-Deriving `PartialOrd` implements the `partial_cmp` method, which returns an
-`Option<Ordering>` that will be `None` when the values given don’t produce an
-ordering. An example of a value that doesn’t produce an ordering, even though
-most values of that type can be compared, is the `NaN` floating point value.
-Calling `partial_cmp` with any floating-point number and the `NaN`
-floating-point value will return `None`.
+`PartialOrd` türetmek `partial_cmp` metodunu implement eder; bu metod, verilen değerler bir sıralama oluşturmadığında `None` olacak bir `Option<Ordering>` döndürür. O türün değerlerinin çoğu karşılaştırılabilse bile sıralama oluşturmayan bir değer örneği, `NaN` kayan noktalı değeridir. `partial_cmp`'i herhangi bir kayan noktalı sayı ve `NaN` kayan noktalı değeriyle çağırmak `None` döndürür.
 
-When derived on structs, `PartialOrd` compares two instances by comparing the
-value in each field in the order in which the fields appear in the struct
-definition. When derived on enums, variants of the enum declared earlier in the
-enum definition are considered less than the variants listed later.
+struct'larda türetildiğinde, `PartialOrd` iki örneği, her alandaki değeri alanların struct tanımında göründüğü sırayla karşılaştırarak karşılaştırır. enum'larda türetildiğinde ise enum tanımında daha önce bildirilen varyantlar, daha sonra listelenen varyantlardan daha küçük kabul edilir.
 
-The `PartialOrd` trait is required, for example, for the `gen_range` method
-from the `rand` crate that generates a random value in the range specified by a
-range expression.
+`PartialOrd` trait'i, örneğin bir aralık ifadesiyle belirtilen aralıkta rastgele bir değer üreten `rand` crate'indeki `gen_range` metodu için gereklidir.
 
-The `Ord` trait allows you to know that for any two values of the annotated
-type, a valid ordering will exist. The `Ord` trait implements the `cmp` method,
-which returns an `Ordering` rather than an `Option<Ordering>` because a valid
-ordering will always be possible. You can only apply the `Ord` trait to types
-that also implement `PartialOrd` and `Eq` (and `Eq` requires `PartialEq`). When
-derived on structs and enums, `cmp` behaves the same way as the derived
-implementation for `partial_cmp` does with `PartialOrd`.
+`Ord` trait'i, ek açıklama yapılan türün herhangi iki değeri için geçerli bir sıralamanın var olacağını bilmenizi sağlar. `Ord` trait'i, geçerli bir sıralama her zaman mümkün olacağından `Option<Ordering>` yerine `Ordering` döndüren `cmp` metodunu implement eder. `Ord` trait'ini yalnızca `PartialOrd` ve `Eq`'yi de implement eden türlere uygulayabilirsiniz (`Eq` ise `PartialEq` gerektirir). struct'larda ve enum'larda türetildiğinde, `cmp` `PartialOrd` ile türetilmiş `partial_cmp` implementasyonuyla aynı şekilde davranır.
 
-An example of when `Ord` is required is when storing values in a `BTreeSet<T>`,
-a data structure that stores data based on the sort order of the values.
+`Ord`'un gerektiği bir örnek, verileri değerlerin sıralama düzenine göre depolayan bir veri yapısı olan `BTreeSet<T>` içinde değerlerin saklanmasıdır.
 
-### `Clone` and `Copy` for Duplicating Values
+### Değerleri Çoğaltmak için `Clone` ve `Copy` {#clone-and-copy-for-duplicating-values}
 
-The `Clone` trait allows you to explicitly create a deep copy of a value, and
-the duplication process might involve running arbitrary code and copying heap
-data. See the [“Variables and Data Interacting with
-Clone”][variables-and-data-interacting-with-clone]<!-- ignore --> section in
-Chapter 4 for more information on `Clone`.
+`Clone` trait'i, bir değerin açıkça derin bir kopyasını oluşturmanıza olanak tanır ve çoğaltma süreci rastgele kod çalıştırmayı ve heap verilerini kopyalamayı içerebilir. `Clone` hakkında daha fazla bilgi için 4. Bölüm'deki [“Değişkenler ve Clone ile Etkileşen Veriler”][variables-and-data-interacting-with-clone]<!-- ignore --> bölümüne bakın.
 
-Deriving `Clone` implements the `clone` method, which when implemented for the
-whole type, calls `clone` on each of the parts of the type. This means all the
-fields or values in the type must also implement `Clone` to derive `Clone`.
+`Clone` türetmek `clone` metodunu uygular; bu metot tüm tür için uygulandığında türün her bir parçasında `clone` çağırır. Bu, `Clone` türetebilmek için türdeki tüm alanların veya değerlerin de `Clone` uygulaması gerektiği anlamına gelir.
 
-An example of when `Clone` is required is when calling the `to_vec` method on a
-slice. The slice doesn’t own the type instances it contains, but the vector
-returned from `to_vec` will need to own its instances, so `to_vec` calls
-`clone` on each item. Thus, the type stored in the slice must implement `Clone`.
+`Clone`'a ihtiyaç duyulan bir örnek, bir slice üzerinde `to_vec` metodunu çağırmaktır. Slice, içerdiği tür örneklerine sahip değildir, ancak `to_vec`'ten döndürülen vektörün kendi örneklerine sahip olması gerekir; bu nedenle `to_vec` her bir öğede `clone` çağırır. Dolayısıyla slice'ta saklanan tür `Clone` uygulamalıdır.
 
-The `Copy` trait allows you to duplicate a value by only copying bits stored on
-the stack; no arbitrary code is necessary. See the [“Stack-Only Data:
-Copy”][stack-only-data-copy]<!-- ignore --> section in Chapter 4 for more
-information on `Copy`.
+`Copy` trait'i, bir değeri yalnızca stack'te saklanan bitleri kopyalayarak çoğaltmanıza olanak tanır; rastgele kod gerekmez. `Copy` hakkında daha fazla bilgi için 4. Bölüm'deki [“Yalnızca Stack'te Bulunan Veriler: Copy”][stack-only-data-copy]<!-- ignore --> bölümüne bakın.
 
-The `Copy` trait doesn’t define any methods to prevent programmers from
-overloading those methods and violating the assumption that no arbitrary code
-is being run. That way, all programmers can assume that copying a value will be
-very fast.
+`Copy` trait'i, programcıların bu metotları aşırı yüklemesini ve rastgele kod çalıştırılmadığı varsayımını ihlal etmesini önlemek için hiçbir metot tanımlamaz. Böylece tüm programcılar bir değerin kopyalanmasının çok hızlı olacağını varsayabilir.
 
-You can derive `Copy` on any type whose parts all implement `Copy`. A type that
-implements `Copy` must also implement `Clone` because a type that implements
-`Copy` has a trivial implementation of `Clone` that performs the same task as
-`Copy`.
+Parçalarının tümü `Copy` uygulayan herhangi bir türde `Copy` türetebilirsiniz. `Copy` uygulayan bir tür aynı zamanda `Clone` da uygulamalıdır, çünkü `Copy` uygulayan bir türün `Copy` ile aynı görevi yapan önemsiz bir `Clone` uygulaması vardır.
 
-The `Copy` trait is rarely required; types that implement `Copy` have
-optimizations available, meaning you don’t have to call `clone`, which makes
-the code more concise.
+`Copy` trait'i nadiren gerekir; `Copy` uygulayan türler için optimizasyonlar mevcuttur, yani `clone` çağırmanız gerekmez, bu da kodu daha öz hale getirir.
 
-Everything possible with `Copy` you can also accomplish with `Clone`, but the
-code might be slower or have to use `clone` in places.
+`Copy` ile mümkün olan her şeyi `Clone` ile de başarabilirsiniz, ancak kod daha yavaş olabilir veya bazı yerlerde `clone` kullanmanız gerekebilir.
 
-### `Hash` for Mapping a Value to a Value of Fixed Size
+### Değeri Sabit Boyutlu Bir Değere Eşlemek için `Hash` {#hash-for-mapping-a-value-to-a-value-of-fixed-size}
 
-The `Hash` trait allows you to take an instance of a type of arbitrary size and
-map that instance to a value of fixed size using a hash function. Deriving
-`Hash` implements the `hash` method. The derived implementation of the `hash`
-method combines the result of calling `hash` on each of the parts of the type,
-meaning all fields or values must also implement `Hash` to derive `Hash`.
+`Hash` trait'i, keyfi boyuttaki bir türün örneğini alıp bir hash fonksiyonu kullanarak bu örneği sabit boyutlu bir değere eşlemenize olanak tanır. `Hash` türetmek `hash` metodunu uygular. `hash` metodunun türetilmiş uygulaması, türün her bir parçası üzerinde `hash` çağırmanın sonucunu birleştirir; bu da `Hash` türetmek için tüm alanların veya değerlerin de `Hash` uygulaması gerektiği anlamına gelir.
 
-An example of when `Hash` is required is in storing keys in a `HashMap<K, V>`
-to store data efficiently.
+`Hash`'in gerekli olduğu bir örnek, verileri verimli şekilde depolamak için anahtarları bir `HashMap<K, V>` içinde saklamaktır.
 
-### `Default` for Default Values
+### Varsayılan Değerler için `Default` {#default-for-default-values}
 
-The `Default` trait allows you to create a default value for a type. Deriving
-`Default` implements the `default` function. The derived implementation of the
-`default` function calls the `default` function on each part of the type,
-meaning all fields or values in the type must also implement `Default` to
-derive `Default`.
+`Default` trait'i, bir tür için varsayılan değer oluşturmanıza olanak tanır. `Default` türetmek `default` fonksiyonunu uygular. `default` fonksiyonunun türetilmiş uygulaması, türün her bir parçası üzerinde `default` fonksiyonunu çağırır; bu da `Default` türetmek için türdeki tüm alanların veya değerlerin de `Default` uygulaması gerektiği anlamına gelir.
 
-The `Default::default` function is commonly used in combination with the struct
-update syntax discussed in the [“Creating Instances from Other Instances with
-Struct Update
-Syntax”][creating-instances-from-other-instances-with-struct-update-syntax]<!--
-ignore --> section in Chapter 5. You can customize a few fields of a struct and
-then set and use a default value for the rest of the fields by using
-`..Default::default()`.
+`Default::default` fonksiyonu, Bölüm 5'teki [“Diğer Örneklerden Struct Update Sözdizimiyle Örnek Oluşturma”][creating-instances-from-other-instances-with-struct-update-syntax]<!--
+ignore --> bölümünde ele alınan struct update sözdizimi ile birlikte yaygın olarak kullanılır. Bir struct'ın birkaç alanını özelleştirebilir, ardından `..Default::default()` kullanarak kalan alanlar için varsayılan bir değer ayarlayıp kullanabilirsiniz.
 
-The `Default` trait is required when you use the method `unwrap_or_default` on
-`Option<T>` instances, for example. If the `Option<T>` is `None`, the method
-`unwrap_or_default` will return the result of `Default::default` for the type
-`T` stored in the `Option<T>`.
+Örneğin `Option<T>` örneklerinde `unwrap_or_default` metodunu kullandığınızda `Default` trait'i gereklidir. `Option<T>` `None` ise `unwrap_or_default` metodu, `Option<T>` içinde saklanan `T` türü için `Default::default` sonucunu döndürür.
 
 [creating-instances-from-other-instances-with-struct-update-syntax]: ch05-01-defining-structs.html#creating-instances-from-other-instances-with-struct-update-syntax
 [stack-only-data-copy]: ch04-01-what-is-ownership.html#stack-only-data-copy

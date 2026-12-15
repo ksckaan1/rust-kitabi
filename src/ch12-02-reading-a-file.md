@@ -1,13 +1,8 @@
-## Reading a File
+## Bir Dosyayı Okuma {#reading-a-file}
 
-Now we’ll add functionality to read the file specified in the `file_path`
-argument. First, we need a sample file to test it with: We’ll use a file with a
-small amount of text over multiple lines with some repeated words. Listing 12-3
-has an Emily Dickinson poem that will work well! Create a file called
-_poem.txt_ at the root level of your project, and enter the poem “I’m Nobody!
-Who are you?”
+Şimdi `file_path` argümanında belirtilen dosyayı okuma işlevselliğini ekleyeceğiz. Önce test etmek için örnek bir dosyaya ihtiyacımız var: Birden fazla satıra yayılmış az miktarda metin içeren ve bazı sözcüklerin tekrarlandığı bir dosya kullanacağız. Listing 12-3'te iyi iş görecek bir Emily Dickinson şiiri var! Projenizin kök düzeyinde _poem.txt_ adlı bir dosya oluşturun ve "I'm Nobody! Who are you?" şiirini içine yazın.
 
-<Listing number="12-3" file-name="poem.txt" caption="A poem by Emily Dickinson makes a good test case.">
+<Listing number="12-3" file-name="poem.txt" caption="Emily Dickinson'ın bir şiiri iyi bir test durumu oluşturur.">
 
 ```text
 {{#include ../listings/ch12-an-io-project/listing-12-03/poem.txt}}
@@ -15,10 +10,9 @@ Who are you?”
 
 </Listing>
 
-With the text in place, edit _src/main.rs_ and add code to read the file, as
-shown in Listing 12-4.
+Metin yerindeyken _src/main.rs_ dosyasını düzenleyin ve Listing 12-4'te gösterildiği gibi dosyayı okuyacak kodu ekleyin.
 
-<Listing number="12-4" file-name="src/main.rs" caption="Reading the contents of the file specified by the second argument">
+<Listing number="12-4" file-name="src/main.rs" caption="İkinci argümanla belirtilen dosyanın içeriğini okuma">
 
 ```rust,should_panic,noplayground
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-04/src/main.rs:here}}
@@ -26,31 +20,16 @@ shown in Listing 12-4.
 
 </Listing>
 
-First, we bring in a relevant part of the standard library with a `use`
-statement: We need `std::fs` to handle files.
+İlk olarak, bir `use` ifadesiyle standart kütüphanenin ilgili bir bölümünü içeri alıyoruz: Dosyaları işlemek için `std::fs`'ye ihtiyacımız var.
 
-In `main`, the new statement `fs::read_to_string` takes the `file_path`, opens
-that file, and returns a value of type `std::io::Result<String>` that contains
-the file’s contents.
+`main` içinde yeni `fs::read_to_string` ifadesi `file_path` değerini alır, o dosyayı açar ve dosyanın içeriğini barındıran `std::io::Result<String>` türünde bir değer döndürür.
 
-After that, we again add a temporary `println!` statement that prints the value
-of `contents` after the file is read so that we can check that the program is
-working so far.
+Bunun ardından, programın buraya kadar çalıştığını doğrulayabilmek için dosya okunduktan sonra `contents` değerini yazdıran geçici bir `println!` ifadesini yine ekliyoruz.
 
-Let’s run this code with any string as the first command line argument (because
-we haven’t implemented the searching part yet) and the _poem.txt_ file as the
-second argument:
+Bu kodu, ilk komut satırı argümanı olarak herhangi bir string ile (çünkü arama kısmını henüz uygulamadık) ve ikinci argüman olarak _poem.txt_ dosyasıyla çalıştıralım:
 
 ```console
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-04/output.txt}}
 ```
 
-Great! The code read and then printed the contents of the file. But the code
-has a few flaws. At the moment, the `main` function has multiple
-responsibilities: Generally, functions are clearer and easier to maintain if
-each function is responsible for only one idea. The other problem is that we’re
-not handling errors as well as we could. The program is still small, so these
-flaws aren’t a big problem, but as the program grows, it will be harder to fix
-them cleanly. It’s a good practice to begin refactoring early on when
-developing a program because it’s much easier to refactor smaller amounts of
-code. We’ll do that next.
+Harika! Kod dosyanın içeriğini okuyup yazdırdı. Ancak kodun birkaç kusuru var. Şu anda `main` işlevinin birden fazla sorumluluğu var: Genel olarak, her işlev yalnızca tek bir fikirden sorumlu olduğunda işlevler daha nettir ve bakımı daha kolaydır. Diğer sorun ise hataları olabildiğince iyi işlemiyor olmamız. Program hâlâ küçük, dolayısıyla bu kusurlar büyük bir sorun değil, ama program büyüdükçe bunları temiz bir şekilde düzeltmek zorlaşacak. Bir program geliştirirken erken aşamada refactoring'e başlamak iyi bir pratiktir, çünkü daha az miktarda kodu refactor etmek çok daha kolaydır. Bunu birazdan yapacağız.

@@ -1,16 +1,8 @@
-## References and Borrowing
+## Reference'lar ve Ödünç Alma {#references-and-borrowing}
 
-The issue with the tuple code in Listing 4-5 is that we have to return the
-`String` to the calling function so that we can still use the `String` after
-the call to `calculate_length`, because the `String` was moved into
-`calculate_length`. Instead, we can provide a reference to the `String` value.
-A reference is like a pointer in that it’s an address we can follow to access
-the data stored at that address; that data is owned by some other variable.
-Unlike a pointer, a reference is guaranteed to point to a valid value of a
-particular type for the life of that reference.
+Listing 4-5'teki tuple kodundaki sorun, `calculate_length` çağrısından sonra `String`'i hâlâ kullanabilmemiz için `String`'i çağıran fonksiyona geri döndürmemiz gerektiğidir; çünkü `String`, `calculate_length` içine taşınmıştı. Bunun yerine `String` değerine bir reference sağlayabiliriz. Bir reference, takip ederek o adreste saklanan veriye erişebildiğimiz bir adres olması bakımından pointer'a benzer; bu verinin sahibi başka bir değişkendir. Bir pointer'dan farklı olarak, bir reference'ın o reference'ın yaşam süresi boyunca belirli bir türdeki geçerli bir değeri işaret etmesi garanti edilir.
 
-Here is how you would define and use a `calculate_length` function that has a
-reference to an object as a parameter instead of taking ownership of the value:
+Bir nesneye reference alan bir `calculate_length` fonksiyonunu, değerin sahipliğini almak yerine parametre olarak nasıl tanımlayıp kullanacağınız aşağıda gösterilmiştir:
 
 <Listing file-name="src/main.rs">
 
@@ -20,56 +12,35 @@ reference to an object as a parameter instead of taking ownership of the value:
 
 </Listing>
 
-First, notice that all the tuple code in the variable declaration and the
-function return value is gone. Second, note that we pass `&s1` into
-`calculate_length` and, in its definition, we take `&String` rather than
-`String`. These ampersands represent references, and they allow you to refer to
-some value without taking ownership of it. Figure 4-6 depicts this concept.
+İlk olarak, değişken bildirimindeki ve fonksiyon dönüş değerindeki tuple kodunun tamamının artık olmadığına dikkat edin. İkinci olarak, `calculate_length` fonksiyonuna `&s1` aktardığımızı ve tanımında `String` yerine `&String` aldığımızı unutmayın. Bu ampersand işaretleri reference'ları temsil eder ve bir değerin sahipliğini almadan ona reference vermenize olanak tanır. Şekil 4-6 bu kavramı gösterir.
 
-<img alt="Three tables: the table for s contains only a pointer to the table
-for s1. The table for s1 contains the stack data for s1 and points to the
-string data on the heap." src="img/trpl04-06.svg" class="center" />
+<img alt="Üç tablo: s için olan tablo, s1 için olan tabloya yalnızca bir pointer içerir. s1 için olan tablo, s1'in stack verisini içerir ve heap'teki string verisine işaret eder." src="img/trpl04-06.svg" class="center" />
 
-<span class="caption">Figure 4-6: A diagram of `&String` `s` pointing at
-`String` `s1`</span>
+<span class="caption">Şekil 4-6: `String` `s1`'e işaret eden `&String` `s` diyagramı</span>
 
-> Note: The opposite of referencing by using `&` is _dereferencing_, which is
-> accomplished with the dereference operator, `*`. We’ll see some uses of the
-> dereference operator in Chapter 8 and discuss details of dereferencing in
-> Chapter 15.
+> Not: `&` kullanarak reference almanın tersi, dereference operatörü olan `*` ile gerçekleştirilen _dereferencing_'tir. Bölüm 8'de dereference operatörünün bazı kullanımlarını görecek, Bölüm 15'te ise dereferencing'in ayrıntılarını tartışacağız.
 
-Let’s take a closer look at the function call here:
+Buradaki fonksiyon çağrısına daha yakından bakalım:
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-07-reference/src/main.rs:here}}
 ```
 
-The `&s1` syntax lets us create a reference that _refers_ to the value of `s1`
-but does not own it. Because the reference does not own it, the value it points
-to will not be dropped when the reference stops being used.
+`&s1` sözdizimi, `s1`'in değerine _işaret eden_ ancak ona sahip olmayan bir reference oluşturmamızı sağlar. Reference bu değere sahip olmadığından, reference kullanılmayı bıraktığında işaret ettiği değer drop edilmez.
 
-Likewise, the signature of the function uses `&` to indicate that the type of
-the parameter `s` is a reference. Let’s add some explanatory annotations:
+Benzer şekilde, fonksiyonun imzası, `s` parametresinin türünün bir reference olduğunu belirtmek için `&` kullanır. Biraz açıklayıcı not ekleyelim:
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-08-reference-with-annotations/src/main.rs:here}}
 ```
 
-The scope in which the variable `s` is valid is the same as any function
-parameter’s scope, but the value pointed to by the reference is not dropped
-when `s` stops being used, because `s` doesn’t have ownership. When functions
-have references as parameters instead of the actual values, we won’t need to
-return the values in order to give back ownership, because we never had
-ownership.
+`s` değişkeninin geçerli olduğu kapsam, herhangi bir fonksiyon parametresinin kapsamıyla aynıdır; ancak `s`'in kullanımı sona erdiğinde reference'ın işaret ettiği değer drop edilmez, çünkü `s`'in sahipliği yoktur. Fonksiyonlar gerçek değerler yerine parametre olarak reference'lar aldığında, sahipliği geri vermek için değerleri döndürmemiz gerekmez; çünkü hiçbir zaman sahibi olmadık.
 
-We call the action of creating a reference _borrowing_. As in real life, if a
-person owns something, you can borrow it from them. When you’re done, you have
-to give it back. You don’t own it.
+Bir reference oluşturma eylemine _ödünç alma_ deriz. Gerçek hayatta olduğu gibi, bir kişi bir şeye sahipse ondan ödünç alabilirsiniz. İşiniz bittiğinde onu geri vermeniz gerekir. Ona sahip değilsinizdir.
 
-So, what happens if we try to modify something we’re borrowing? Try the code in
-Listing 4-6. Spoiler alert: It doesn’t work!
+Peki, ödünç aldığımız bir şeyi değiştirmeye çalışırsak ne olur? Listing 4-6'daki kodu deneyin. Spoiler uyarısı: Çalışmaz!
 
-<Listing number="4-6" file-name="src/main.rs" caption="Attempting to modify a borrowed value">
+<Listing number="4-6" file-name="src/main.rs" caption="Ödünç alınan bir değeri değiştirmeye çalışmak">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-06/src/main.rs}}
@@ -77,19 +48,17 @@ Listing 4-6. Spoiler alert: It doesn’t work!
 
 </Listing>
 
-Here’s the error:
+İşte hata:
 
 ```console
 {{#include ../listings/ch04-understanding-ownership/listing-04-06/output.txt}}
 ```
 
-Just as variables are immutable by default, so are references. We’re not
-allowed to modify something we have a reference to.
+Değişkenler varsayılan olarak immutable olduğu gibi, reference'lar da öyledir. Reference'ımız olan bir şeyi değiştirmemize izin verilmez.
 
-### Mutable References
+### Değiştirilebilir Referanslar {#mutable-references}
 
-We can fix the code from Listing 4-6 to allow us to modify a borrowed value
-with just a few small tweaks that use, instead, a _mutable reference_:
+4-6 numaralı Listing'deki kodu, ödünç alınan bir değeri değiştirmemize izin verecek şekilde, bunun yerine bir _değiştirilebilir referans_ kullanan birkaç küçük değişiklikle düzeltebiliriz:
 
 <Listing file-name="src/main.rs">
 
@@ -99,14 +68,9 @@ with just a few small tweaks that use, instead, a _mutable reference_:
 
 </Listing>
 
-First, we change `s` to be `mut`. Then, we create a mutable reference with
-`&mut s` where we call the `change` function and update the function signature
-to accept a mutable reference with `some_string: &mut String`. This makes it
-very clear that the `change` function will mutate the value it borrows.
+İlk olarak, `s`'i `mut` yapıyoruz. Ardından, `change` fonksiyonunu çağırdığımız yerde `&mut s` ile bir değiştirilebilir referans oluşturuyor ve fonksiyon imzasını `some_string: &mut String` ile bir değiştirilebilir referans kabul edecek şekilde güncelliyoruz. Bu, `change` fonksiyonunun ödünç aldığı değeri değiştireceğini çok açık hale getirir.
 
-Mutable references have one big restriction: If you have a mutable reference to
-a value, you can have no other references to that value. This code that
-attempts to create two mutable references to `s` will fail:
+Değiştirilebilir referansların büyük bir kısıtlaması vardır: Bir değere değiştirilebilir bir referansınız varsa, o değere başka hiçbir referansınız olamaz. `s`'e iki değiştirilebilir referans oluşturmaya çalışan aşağıdaki kod başarısız olacaktır:
 
 <Listing file-name="src/main.rs">
 
@@ -116,93 +80,59 @@ attempts to create two mutable references to `s` will fail:
 
 </Listing>
 
-Here’s the error:
+İşte hata:
 
 ```console
 {{#include ../listings/ch04-understanding-ownership/no-listing-10-multiple-mut-not-allowed/output.txt}}
 ```
 
-This error says that this code is invalid because we cannot borrow `s` as
-mutable more than once at a time. The first mutable borrow is in `r1` and must
-last until it’s used in the `println!`, but between the creation of that
-mutable reference and its usage, we tried to create another mutable reference
-in `r2` that borrows the same data as `r1`.
+Bu hata, kodu geçersiz kıldığını söyler çünkü `s`'i aynı anda birden fazla kez değiştirilebilir olarak ödünç alamayız. İlk değiştirilebilir ödünç alma `r1` içindedir ve `println!` içinde kullanılana kadar sürmelidir; ancak bu değiştirilebilir referansın oluşturulması ile kullanımı arasında, `r1` ile aynı veriyi ödünç alan `r2` içinde başka bir değiştirilebilir referans oluşturmaya çalıştık.
 
-The restriction preventing multiple mutable references to the same data at the
-same time allows for mutation but in a very controlled fashion. It’s something
-that new Rustaceans struggle with because most languages let you mutate
-whenever you’d like. The benefit of having this restriction is that Rust can
-prevent data races at compile time. A _data race_ is similar to a race
-condition and happens when these three behaviors occur:
+Aynı veriye aynı anda birden fazla değiştirilebilir referansı engelleyen bu kısıtlama, değişikliğe izin verir ama oldukça kontrollü bir biçimde. Bu, yeni Rustacean'ların zorlandığı bir şeydir çünkü çoğu dil istediğiniz zaman değiştirmenize izin verir. Bu kısıtlamaya sahip olmanın faydası, Rust'ın derleme zamanında veri yarışlarını (data races) önleyebilmesidir. Bir _veri yarışı_ bir yarış durumuna benzer ve şu üç davranış gerçekleştiğinde ortaya çıkar:
 
-- Two or more pointers access the same data at the same time.
-- At least one of the pointers is being used to write to the data.
-- There’s no mechanism being used to synchronize access to the data.
+- İki veya daha fazla pointer aynı anda aynı veriye erişir.
+- Pointer'lardan en az biri veriye yazmak için kullanılmaktadır.
+- Veriye erişimi senkronize etmek için kullanılan bir mekanizma yoktur.
 
-Data races cause undefined behavior and can be difficult to diagnose and fix
-when you’re trying to track them down at runtime; Rust prevents this problem by
-refusing to compile code with data races!
+Veri yarışları tanımsız davranışa (undefined behavior) neden olur ve çalışma zamanında izlerini sürerken teşhis edilmesi ve düzeltilmesi zor olabilir; Rust, veri yarışı içeren kodu derlemeyi reddederek bu sorunu önler!
 
-As always, we can use curly brackets to create a new scope, allowing for
-multiple mutable references, just not _simultaneous_ ones:
+Her zaman olduğu gibi, yeni bir kapsam oluşturmak için süslü parantezleri kullanabiliriz; bu, _eşzamanlı_ olmamak kaydıyla birden fazla değiştirilebilir referansa izin verir:
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-11-muts-in-separate-scopes/src/main.rs:here}}
 ```
 
-Rust enforces a similar rule for combining mutable and immutable references.
-This code results in an error:
+Rust, değiştirilebilir ve değiştirilemez referansları birleştirmek için de benzer bir kural uygular. Aşağıdaki kod bir hatayla sonuçlanır:
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-12-immutable-and-mutable-not-allowed/src/main.rs:here}}
 ```
 
-Here’s the error:
+İşte hata:
 
 ```console
 {{#include ../listings/ch04-understanding-ownership/no-listing-12-immutable-and-mutable-not-allowed/output.txt}}
 ```
 
-Whew! We _also_ cannot have a mutable reference while we have an immutable one
-to the same value.
+Vay canına! Aynı değere bir değiştirilemez referansımız varken _aynı zamanda_ bir değiştirilebilir referansımız da olamaz.
 
-Users of an immutable reference don’t expect the value to suddenly change out
-from under them! However, multiple immutable references are allowed because no
-one who is just reading the data has the ability to affect anyone else’s
-reading of the data.
+Değiştirilemez bir referansın kullanıcıları, değerin ayaklarının altından ansızın değişmesini beklemezler! Ancak birden fazla değiştirilemez referansa izin verilir çünkü yalnızca veriyi okuyan birinin başka birinin veri okumasını etkileme yeteneği yoktur.
 
-Note that a reference’s scope starts from where it is introduced and continues
-through the last time that reference is used. For instance, this code will
-compile because the last usage of the immutable references is in the `println!`,
-before the mutable reference is introduced:
+Bir referansın kapsamının, tanıtıldığı yerden başladığını ve o referansın en son kullanıldığı yere kadar sürdüğünü unutmayın. Örneğin, aşağıdaki kod derlenecektir çünkü değiştirilemez referansların son kullanımı, değiştirilebilir referans tanıtılmadan önce `println!` içindedir:
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-13-reference-scope-ends/src/main.rs:here}}
 ```
 
-The scopes of the immutable references `r1` and `r2` end after the `println!`
-where they are last used, which is before the mutable reference `r3` is
-created. These scopes don’t overlap, so this code is allowed: The compiler can
-tell that the reference is no longer being used at a point before the end of
-the scope.
+Değiştirilemez `r1` ve `r2` referanslarının kapsamları, en son kullanıldıkları `println!`'den sonra sona erer; bu da değiştirilebilir `r3` referansı oluşturulmadan öncedir. Bu kapsamlar çakışmaz, dolayısıyla bu koda izin verilir: Derleyici, referansın kapsamın sonundan önceki bir noktada artık kullanılmadığını söyleyebilir.
 
-Even though borrowing errors may be frustrating at times, remember that it’s
-the Rust compiler pointing out a potential bug early (at compile time rather
-than at runtime) and showing you exactly where the problem is. Then, you don’t
-have to track down why your data isn’t what you thought it was.
+Ödünç alma hataları zaman zaman sinir bozucu olsa da, Rust derleyicisinin potansiyel bir hatayı erken (çalışma zamanında değil, derleme zamanında) işaret ettiğini ve sorunun tam olarak nerede olduğunu gösterdiğini unutmayın. Böylece verinizin neden düşündüğünüz gibi olmadığını izlemek zorunda kalmazsınız.
 
-### Dangling References
+### Sarkan Referanslar {#dangling-references}
 
-In languages with pointers, it’s easy to erroneously create a _dangling
-pointer_—a pointer that references a location in memory that may have been
-given to someone else—by freeing some memory while preserving a pointer to that
-memory. In Rust, by contrast, the compiler guarantees that references will
-never be dangling references: If you have a reference to some data, the
-compiler will ensure that the data will not go out of scope before the
-reference to the data does.
+Pointer barındıran dillerde, bir miktar belleği serbest bırakırken o belleğe işaret eden bir pointer'ı korumak suretiyle yanlışlıkla bir _sarkan pointer_ oluşturmak kolaydır; bu pointer, bellekteki bir konuma işaret eder ve o konum başka birine verilmiş olabilir. Rust'ta ise bunun aksine, derleyici referansların asla sarkan referans olmayacağını garanti eder: Bir veriye referansınız varsa, derleyici o verinin, kendisine olan referanstan önce kapsam dışına çıkmamasını sağlar.
 
-Let’s try to create a dangling reference to see how Rust prevents them with a
-compile-time error:
+Rust'ın sarkan referansları derleme zamanı hatasıyla nasıl önlediğini görmek için bir sarkan referans oluşturmayı deneyelim:
 
 <Listing file-name="src/main.rs">
 
@@ -212,23 +142,20 @@ compile-time error:
 
 </Listing>
 
-Here’s the error:
+İşte hata:
 
 ```console
 {{#include ../listings/ch04-understanding-ownership/no-listing-14-dangling-reference/output.txt}}
 ```
 
-This error message refers to a feature we haven’t covered yet: lifetimes. We’ll
-discuss lifetimes in detail in Chapter 10. But, if you disregard the parts
-about lifetimes, the message does contain the key to why this code is a problem:
+Bu hata mesajı, henüz ele almadığımız bir özelliğe değiniyor: lifetime'lar. Lifetime'ları 10. Bölüm'de ayrıntılı olarak ele alacağız. Ancak lifetime'larla ilgili kısımları göz ardı ederseniz, mesaj bu kodun neden sorunlu olduğunun anahtarını içerir:
 
 ```text
 this function's return type contains a borrowed value, but there is no value
 for it to be borrowed from
 ```
 
-Let’s take a closer look at exactly what’s happening at each stage of our
-`dangle` code:
+`dangle` kodumuzun her aşamasında tam olarak neler olup bittiğine daha yakından bakalım:
 
 <Listing file-name="src/main.rs">
 
@@ -238,26 +165,22 @@ Let’s take a closer look at exactly what’s happening at each stage of our
 
 </Listing>
 
-Because `s` is created inside `dangle`, when the code of `dangle` is finished,
-`s` will be deallocated. But we tried to return a reference to it. That means
-this reference would be pointing to an invalid `String`. That’s no good! Rust
-won’t let us do this.
+`s`, `dangle` içinde oluşturulduğu için, `dangle` kodu sona erdiğinde `s` bellekten serbest bırakılacaktır. Ancak biz ona bir referans döndürmeye çalıştık. Bu, söz konusu referansın geçersiz bir `String`'e işaret ediyor olacağı anlamına gelir. Bu hiç iyi değil! Rust bunu yapmamıza izin vermez.
 
-The solution here is to return the `String` directly:
+Buradaki çözüm, `String`'i doğrudan döndürmektir:
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-16-no-dangle/src/main.rs:here}}
 ```
 
-This works without any problems. Ownership is moved out, and nothing is
-deallocated.
+Bu, herhangi bir sorun olmadan çalışır. Sahiplik dışarı taşınır ve hiçbir şey bellekten serbest bırakılmaz.
 
-### The Rules of References
+### Reference Kuralları {#the-rules-of-references}
 
-Let’s recap what we’ve discussed about references:
+Reference'lar hakkında konuştuklarımızı özetleyelim:
 
-- At any given time, you can have _either_ one mutable reference _or_ any
-  number of immutable references.
-- References must always be valid.
+- Herhangi bir anda, _ya_ bir mutable reference _ya da_ herhangi bir
+  sayıda immutable reference'a sahip olabilirsiniz.
+- Reference'lar her zaman geçerli olmalıdır.
 
-Next, we’ll look at a different kind of reference: slices.
+Şimdi farklı bir reference türüne bakacağız: slice'lar.

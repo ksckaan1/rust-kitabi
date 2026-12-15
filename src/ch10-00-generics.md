@@ -1,48 +1,22 @@
-# Generic Types, Traits, and Lifetimes
+# Generic Türler, Trait'ler ve Lifetime'lar {#generic-types-traits-and-lifetimes}
 
-Every programming language has tools for effectively handling the duplication
-of concepts. In Rust, one such tool is _generics_: abstract stand-ins for
-concrete types or other properties. We can express the behavior of generics or
-how they relate to other generics without knowing what will be in their place
-when compiling and running the code.
+Her programlama dilinde, kavramların yinelenmesini etkili biçimde ele almak için araçlar vardır. Rust'ta böyle bir araç _generics_'tir: somut türler veya diğer özellikler için soyut temsilciler. Generic'lerin davranışını ya da diğer generic'lerle nasıl ilişki kurduklarını, kodu derlerken ve çalıştırırken yerlerine ne geleceğini bilmeden ifade edebiliriz.
 
-Functions can take parameters of some generic type, instead of a concrete type
-like `i32` or `String`, in the same way they take parameters with unknown
-values to run the same code on multiple concrete values. In fact, we already
-used generics in Chapter 6 with `Option<T>`, in Chapter 8 with `Vec<T>` and
-`HashMap<K, V>`, and in Chapter 9 with `Result<T, E>`. In this chapter, you’ll
-explore how to define your own types, functions, and methods with generics!
+Fonksiyonlar, `i32` veya `String` gibi somut bir tür yerine, bir generic türün parametrelerini alabilir; tıpkı aynı kodu birden fazla somut değer üzerinde çalıştırmak için değerleri bilinmeyen parametreler almaları gibi. Aslında generic'leri 6. Bölüm'de `Option<T>` ile, 8. Bölüm'de `Vec<T>` ve `HashMap<K, V>` ile ve 9. Bölüm'de `Result<T, E>` ile zaten kullandık. Bu bölümde, generic'lerle kendi türlerinizi, fonksiyonlarınızı ve metotlarınızı nasıl tanımlayacağınızı keşfedeceksiniz!
 
-First, we’ll review how to extract a function to reduce code duplication. We’ll
-then use the same technique to make a generic function from two functions that
-differ only in the types of their parameters. We’ll also explain how to use
-generic types in struct and enum definitions.
+Önce, kod yinelenmesini azaltmak için bir fonksiyonu nasıl ayıracağımızı gözden geçireceğiz. Ardından, yalnızca parametrelerinin türlerinde farklılık gösteren iki fonksiyondan generic bir fonksiyon oluşturmak için aynı tekniği kullanacağız. Ayrıca struct ve enum tanımlarında generic türlerin nasıl kullanılacağını açıklayacağız.
 
-Then, you’ll learn how to use traits to define behavior in a generic way. You
-can combine traits with generic types to constrain a generic type to accept
-only those types that have a particular behavior, as opposed to just any type.
+Ardından, davranışları generic bir biçimde tanımlamak için trait'leri nasıl kullanacağınızı öğreneceksiniz. Bir generic türü, herhangi bir tür yerine yalnızca belirli bir davranışa sahip türleri kabul etmeye kısıtlamak için trait'leri generic türlerle birleştirebilirsiniz.
 
-Finally, we’ll discuss _lifetimes_: a variety of generics that give the
-compiler information about how references relate to each other. Lifetimes allow
-us to give the compiler enough information about borrowed values so that it can
-ensure that references will be valid in more situations than it could without
-our help.
+Son olarak, _lifetime_'ları ele alacağız: derleyiciye reference'ların birbiriyle nasıl ilişki kurduğuna dair bilgi veren bir generic çeşidi. Lifetime'lar, ödünç alınmış değerler hakkında derleyiciye yeterli bilgi vermemizi sağlar; böylece derleyici, bizim yardımımız olmadan yapabileceğinden daha fazla durumda reference'ların geçerli olacağını güvence altına alabilir.
 
-## Removing Duplication by Extracting a Function
+## Bir Fonksiyon Çıkararak Tekrarı Ortadan Kaldırma {#removing-duplication-by-extracting-a-function}
 
-Generics allow us to replace specific types with a placeholder that represents
-multiple types to remove code duplication. Before diving into generics syntax,
-let’s first look at how to remove duplication in a way that doesn’t involve
-generic types by extracting a function that replaces specific values with a
-placeholder that represents multiple values. Then, we’ll apply the same
-technique to extract a generic function! By looking at how to recognize
-duplicated code you can extract into a function, you’ll start to recognize
-duplicated code that can use generics.
+Generic'ler, kod tekrarını ortadan kaldırmak için belirli türleri birden çok türü temsil eden bir yer tutucuyla değiştirmemize olanak tanır. Generic sözdizimine dalmadan önce, önce generic türler içermeyen bir yolla tekrarı nasıl ortadan kaldıracağımıza bakalım: belirli değerleri birden çok değeri temsil eden bir yer tutucuyla değiştiren bir fonksiyon çıkararak. Ardından aynı tekniği bir generic fonksiyon çıkarmak için uygulayacağız! Bir fonksiyona çıkarabileceğiniz tekrarlanmış kodu nasıl tanıyacağınızı gördüğünüzde, generic'leri kullanabilecek tekrarlanmış kodu da tanımaya başlayacaksınız.
 
-We’ll begin with the short program in Listing 10-1 that finds the largest
-number in a list.
+Bir sayı listesindeki en büyük sayıyı bulan Listing 10-1'deki kısa programla başlayacağız.
 
-<Listing number="10-1" file-name="src/main.rs" caption="Finding the largest number in a list of numbers">
+<Listing number="10-1" file-name="src/main.rs" caption="Bir sayı listesindeki en büyük sayıyı bulma">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-01/src/main.rs:here}}
@@ -50,20 +24,11 @@ number in a list.
 
 </Listing>
 
-We store a list of integers in the variable `number_list` and place a reference
-to the first number in the list in a variable named `largest`. We then iterate
-through all the numbers in the list, and if the current number is greater than
-the number stored in `largest`, we replace the reference in that variable.
-However, if the current number is less than or equal to the largest number seen
-so far, the variable doesn’t change, and the code moves on to the next number
-in the list. After considering all the numbers in the list, `largest` should
-refer to the largest number, which in this case is 100.
+Bir tamsayı listesini `number_list` değişkeninde saklıyoruz ve listedeki ilk sayıya bir reference'ı `largest` adlı değişkene yerleştiriyoruz. Ardından listedeki tüm sayılar üzerinde iterate ediyoruz ve o anki sayı `largest` içinde saklanan sayıdan büyükse o değişkendeki reference'ı değiştiriyoruz. Ancak o anki sayı şimdiye kadar görülen en büyük sayıya eşit veya ondan küçükse değişken değişmez ve kod listedeki bir sonraki sayıya geçer. Listedeki tüm sayılar dikkate alındıktan sonra `largest` en büyük sayıya işaret ediyor olmalıdır; bu durumda bu sayı 100'dür.
 
-We’ve now been tasked with finding the largest number in two different lists of
-numbers. To do so, we can choose to duplicate the code in Listing 10-1 and use
-the same logic at two different places in the program, as shown in Listing 10-2.
+Şimdi bize iki farklı sayı listesindeki en büyük sayıyı bulma görevi verildi. Bunu yapmak için Listing 10-1'deki kodu çoğaltmayı ve aynı mantığı programın iki farklı yerinde kullanmayı seçebiliriz; Listing 10-2'de gösterildiği gibi.
 
-<Listing number="10-2" file-name="src/main.rs" caption="Code to find the largest number in *two* lists of numbers">
+<Listing number="10-2" file-name="src/main.rs" caption="*İki* sayı listesindeki en büyük sayıyı bulma kodu">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-02/src/main.rs}}
@@ -71,21 +36,13 @@ the same logic at two different places in the program, as shown in Listing 10-2.
 
 </Listing>
 
-Although this code works, duplicating code is tedious and error-prone. We also
-have to remember to update the code in multiple places when we want to change
-it.
+Bu kod çalışsa da kodu çoğaltmak sıkıcı ve hataya açıktır. Ayrıca değiştirmek istediğimizde kodu birden çok yerde güncellemeyi hatırlamamız gerekir.
 
-To eliminate this duplication, we’ll create an abstraction by defining a
-function that operates on any list of integers passed in as a parameter. This
-solution makes our code clearer and lets us express the concept of finding the
-largest number in a list abstractly.
+Bu tekrarı ortadan kaldırmak için parametre olarak geçirilen herhangi bir tamsayı listesi üzerinde çalışan bir fonksiyon tanımlayarak bir soyutlama oluşturacağız. Bu çözüm kodumuzu daha anlaşılır hale getirir ve bir listedeki en büyük sayıyı bulma kavramını soyut biçimde ifade etmemizi sağlar.
 
-In Listing 10-3, we extract the code that finds the largest number into a
-function named `largest`. Then, we call the function to find the largest number
-in the two lists from Listing 10-2. We could also use the function on any other
-list of `i32` values we might have in the future.
+Listing 10-3'te en büyük sayıyı bulan kodu `largest` adlı bir fonksiyona çıkarıyoruz. Ardından Listing 10-2'deki iki listede en büyük sayıyı bulmak için fonksiyonu çağırıyoruz. Gelecekte sahip olabileceğimiz herhangi başka bir `i32` değer listesinde de fonksiyonu kullanabiliriz.
 
-<Listing number="10-3" file-name="src/main.rs" caption="Abstracted code to find the largest number in two lists">
+<Listing number="10-3" file-name="src/main.rs" caption="İki listedeki en büyük sayıyı bulmak için soyutlanmış kod">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-03/src/main.rs:here}}
@@ -93,23 +50,14 @@ list of `i32` values we might have in the future.
 
 </Listing>
 
-The `largest` function has a parameter called `list`, which represents any
-concrete slice of `i32` values we might pass into the function. As a result,
-when we call the function, the code runs on the specific values that we pass
-in.
+`largest` fonksiyonunun, fonksiyona geçirebileceğimiz herhangi bir somut `i32` değer slice'ını temsil eden `list` adlı bir parametresi vardır. Sonuç olarak, fonksiyonu çağırdığımızda kod geçirdiğimiz belirli değerler üzerinde çalışır.
 
-In summary, here are the steps we took to change the code from Listing 10-2 to
-Listing 10-3:
+Özetle, Listing 10-2'deki kodu Listing 10-3'e dönüştürmek için attığımız adımlar şunlardır:
 
-1. Identify duplicate code.
-1. Extract the duplicate code into the body of the function, and specify the
-   inputs and return values of that code in the function signature.
-1. Update the two instances of duplicated code to call the function instead.
+1. Tekrarlanan kodu belirleyin.
+1. Tekrarlanan kodu fonksiyonun gövdesine çıkarın ve bu kodun girdilerini ve dönüş değerlerini fonksiyon imzasında belirtin.
+1. Tekrarlanan kodun iki örneğini, bunun yerine fonksiyonu çağıracak şekilde güncelleyin.
 
-Next, we’ll use these same steps with generics to reduce code duplication. In
-the same way that the function body can operate on an abstract `list` instead
-of specific values, generics allow code to operate on abstract types.
+Sırada, kod tekrarını azaltmak için bu aynı adımları generic'lerle kullanacağız. Fonksiyon gövdesinin belirli değerler yerine soyut bir `list` üzerinde çalışabilmesi gibi, generic'ler de kodun soyut türler üzerinde çalışmasına olanak tanır.
 
-For example, say we had two functions: one that finds the largest item in a
-slice of `i32` values and one that finds the largest item in a slice of `char`
-values. How would we eliminate that duplication? Let’s find out!
+Örneğin, iki fonksiyonumuz olduğunu varsayalım: biri bir `i32` değer slice'ındaki en büyük öğeyi, diğeri bir `char` değer slice'ındaki en büyük öğeyi bulsun. Bu tekrarı nasıl ortadan kaldırırdık? Hadi öğrenelim!

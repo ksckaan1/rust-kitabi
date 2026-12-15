@@ -1,124 +1,79 @@
-## Functions
+## Fonksiyonlar {#functions}
 
-Functions are prevalent in Rust code. You’ve already seen one of the most
-important functions in the language: the `main` function, which is the entry
-point of many programs. You’ve also seen the `fn` keyword, which allows you to
-declare new functions.
+Fonksiyonlar Rust kodunda yaygındır. Dildeki en önemli fonksiyonlardan birini zaten gördünüz: birçok programın giriş noktası olan `main` fonksiyonu. Ayrıca yeni fonksiyonlar tanımlamanıza olanak tanıyan `fn` anahtar kelimesini de gördünüz.
 
-Rust code uses _snake case_ as the conventional style for function and variable
-names, in which all letters are lowercase and underscores separate words.
-Here’s a program that contains an example function definition:
+Rust kodu, fonksiyon ve değişken adları için geleneksel stil olarak _snake case_ kullanır; bu stilde tüm harfler küçüktür ve sözcükler alt çizgiyle ayrılır. İşte örnek bir fonksiyon tanımı içeren bir program:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-16-functions/src/main.rs}}
 ```
 
-We define a function in Rust by entering `fn` followed by a function name and a
-set of parentheses. The curly brackets tell the compiler where the function
-body begins and ends.
+Rust'ta bir fonksiyonu, `fn` yazıp ardından bir fonksiyon adı ve bir çift parantez girerek tanımlarız. Süslü parantezler, derleyiciye fonksiyon gövdesinin nerede başlayıp nerede bittiğini söyler.
 
-We can call any function we’ve defined by entering its name followed by a set
-of parentheses. Because `another_function` is defined in the program, it can be
-called from inside the `main` function. Note that we defined `another_function`
-_after_ the `main` function in the source code; we could have defined it before
-as well. Rust doesn’t care where you define your functions, only that they’re
-defined somewhere in a scope that can be seen by the caller.
+Tanımladığımız herhangi bir fonksiyonu, adını ve ardından bir çift parantez yazarak çağırabiliriz. `another_function` program içinde tanımlandığı için `main` fonksiyonunun içinden çağrılabilir. Kaynak kodda `another_function` fonksiyonunu `main` fonksiyonundan _sonra_ tanımladığımıza dikkat edin; onu öncesinde de tanımlayabilirdik. Rust, fonksiyonlarınızı nerede tanımladığınızla ilgilenmez; yalnızca çağıran tarafından görülebilen bir kapsamda bir yerde tanımlanmış olmaları yeterlidir.
 
-Let’s start a new binary project named _functions_ to explore functions
-further. Place the `another_function` example in _src/main.rs_ and run it. You
-should see the following output:
+Fonksiyonları daha ayrıntılı incelemek için _functions_ adlı yeni bir binary proje başlatalım. `another_function` örneğini _src/main.rs_ dosyasına yerleştirin ve çalıştırın. Aşağıdaki çıktıyı görmelisiniz:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-16-functions/output.txt}}
 ```
 
-The lines execute in the order in which they appear in the `main` function.
-First the “Hello, world!” message prints, and then `another_function` is called
-and its message is printed.
+Satırlar, `main` fonksiyonunda göründükleri sırayla yürütülür. Önce “Hello, world!” mesajı yazdırılır, ardından `another_function` çağrılır ve onun mesajı yazdırılır.
 
-### Parameters
+### Parametreler {#parameters}
 
-We can define functions to have _parameters_, which are special variables that
-are part of a function’s signature. When a function has parameters, you can
-provide it with concrete values for those parameters. Technically, the concrete
-values are called _arguments_, but in casual conversation, people tend to use
-the words _parameter_ and _argument_ interchangeably for either the variables
-in a function’s definition or the concrete values passed in when you call a
-function.
+Fonksiyonları, fonksiyon imzasının bir parçası olan özel değişkenler olan _parametrelere_ sahip olacak şekilde tanımlayabiliriz. Bir fonksiyon parametrelere sahip olduğunda, ona bu parametreler için somut değerler sağlayabilirsiniz. Teknik olarak somut değerlere _argüman_ denir, ancak günlük konuşmada insanlar _parametre_ ve _argüman_ sözcüklerini, fonksiyonun tanımındaki değişkenler ya da fonksiyonu çağırdığınızda iletilen somut değerler için birbirinin yerine kullanma eğilimindedir.
 
-In this version of `another_function` we add a parameter:
+`another_function`'ın bu sürümünde bir parametre ekliyoruz:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-17-functions-with-parameters/src/main.rs}}
 ```
 
-Try running this program; you should get the following output:
+Bu programı çalıştırmayı deneyin; aşağıdaki çıktıyı almalısınız:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-17-functions-with-parameters/output.txt}}
 ```
 
-The declaration of `another_function` has one parameter named `x`. The type of
-`x` is specified as `i32`. When we pass `5` in to `another_function`, the
-`println!` macro puts `5` where the pair of curly brackets containing `x` was
-in the format string.
+`another_function` bildiriminin `x` adında bir parametresi vardır. `x`'in türü `i32` olarak belirtilmiştir. `another_function`'a `5` ilettiğimizde, `println!` makrosu `5`'i format string'inde `x` içeren küme parantezlerinin olduğu yere yerleştirir.
 
-In function signatures, you _must_ declare the type of each parameter. This is
-a deliberate decision in Rust’s design: Requiring type annotations in function
-definitions means the compiler almost never needs you to use them elsewhere in
-the code to figure out what type you mean. The compiler is also able to give
-more-helpful error messages if it knows what types the function expects.
+Fonksiyon imzalarında her parametrenin türünü _belirtmelisiniz_. Bu, Rust'ın tasarımındaki bilinçli bir karardır: Fonksiyon tanımlarında tür açıklamaları gerektirmek, derleyicinin kastettiğiniz türü anlamak için kodun başka yerlerinde neredeyse hiçbir zaman bunları kullanmanıza ihtiyaç duymaması anlamına gelir. Derleyici ayrıca fonksiyonun hangi türleri beklediğini biliyorsa daha yararlı hata mesajları verebilir.
 
-When defining multiple parameters, separate the parameter declarations with
-commas, like this:
+Birden fazla parametre tanımlarken, parametre bildirimlerini aşağıdaki gibi virgüllerle ayırın:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-18-functions-with-multiple-parameters/src/main.rs}}
 ```
 
-This example creates a function named `print_labeled_measurement` with two
-parameters. The first parameter is named `value` and is an `i32`. The second is
-named `unit_label` and is type `char`. The function then prints text containing
-both the `value` and the `unit_label`.
+Bu örnek, `print_labeled_measurement` adında iki parametreli bir fonksiyon oluşturur. İlk parametrenin adı `value`'dur ve bir `i32`'dir. İkincisinin adı `unit_label`'dır ve türü `char`'dır. Fonksiyon daha sonra hem `value` hem de `unit_label` içeren bir metin yazdırır.
 
-Let’s try running this code. Replace the program currently in your _functions_
-project’s _src/main.rs_ file with the preceding example and run it using `cargo
-run`:
+Bu kodu çalıştırmayı deneyelim. Şu anda _functions_ projenizin _src/main.rs_ dosyasında bulunan programı önceki örnekle değiştirin ve `cargo run` komutunu kullanarak çalıştırın:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-18-functions-with-multiple-parameters/output.txt}}
 ```
 
-Because we called the function with `5` as the value for `value` and `'h'` as
-the value for `unit_label`, the program output contains those values.
+Fonksiyonu `value` için değer olarak `5` ve `unit_label` için değer olarak `'h'` ile çağırdığımız için program çıktısı bu değerleri içerir.
 
-### Statements and Expressions
+### Deyimler ve İfadeler {#statements-and-expressions}
 
-Function bodies are made up of a series of statements optionally ending in an
-expression. So far, the functions we’ve covered haven’t included an ending
-expression, but you have seen an expression as part of a statement. Because
-Rust is an expression-based language, this is an important distinction to
-understand. Other languages don’t have the same distinctions, so let’s look at
-what statements and expressions are and how their differences affect the bodies
-of functions.
+Fonksiyon gövdeleri, isteğe bağlı olarak bir ifadeyle sonlanan bir dizi deyimden oluşur. Şimdiye kadar ele aldığımız fonksiyonlar sonlandırıcı bir ifade içermiyordu, ancak bir ifadeyi bir deyimin parçası olarak görmüştünüz. Rust ifade tabanlı bir dil olduğu için bu ayrımı anlamak önemlidir. Diğer dillerde aynı ayrımlar yoktur; bu nedenle deyimlerin ve ifadelerin ne olduğuna ve aralarındaki farkların fonksiyon gövdelerini nasıl etkilediğine bakalım.
 
-- _Statements_ are instructions that perform some action and do not return
-  a value.
-- _Expressions_ evaluate to a resultant value.
+- _Deyimler_, bir eylem gerçekleştiren ve bir değer döndürmeyen talimatlardır.
+- _İfadeler_, sonuç olarak bir değere indirgenir.
 
-Let’s look at some examples.
+Bazı örneklere bakalım.
 
-We’ve actually already used statements and expressions. Creating a variable and
-assigning a value to it with the `let` keyword is a statement. In Listing 3-1,
-`let y = 6;` is a statement.
+Aslında deyimleri ve ifadeleri zaten kullanmıştık. Bir değişken oluşturmak ve `let` anahtar sözcüğüyle ona bir değer atamak bir deyimdir. Listing 3-1'de `let y = 6;` bir deyimdir.
 
-<Listing number="3-1" file-name="src/main.rs" caption="A `main` function declaration containing one statement">
+<Listing number="3-1" file-name="src/main.rs" caption="Tek bir deyim içeren bir `main` fonksiyonu bildirimi">
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/listing-03-01/src/main.rs}}
@@ -126,46 +81,33 @@ assigning a value to it with the `let` keyword is a statement. In Listing 3-1,
 
 </Listing>
 
-Function definitions are also statements; the entire preceding example is a
-statement in itself. (As we’ll see shortly, calling a function is not a
-statement, though.)
+Fonksiyon tanımları da deyimlerdir; önceki örneğin tamamı başlı başına bir deyimdir. (Birazdan göreceğimiz gibi, bir fonksiyonu çağırmak yine de bir deyim değildir.)
 
-Statements do not return values. Therefore, you can’t assign a `let` statement
-to another variable, as the following code tries to do; you’ll get an error:
+Deyimler değer döndürmez. Bu nedenle, aşağıdaki kodun yapmaya çalıştığı gibi bir `let` deyimini başka bir değişkene atayamazsınız; bir hata alırsınız:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-19-statements-vs-expressions/src/main.rs}}
 ```
 
-When you run this program, the error you’ll get looks like this:
+Bu programı çalıştırdığınızda alacağınız hata şöyle görünür:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-19-statements-vs-expressions/output.txt}}
 ```
 
-The `let y = 6` statement does not return a value, so there isn’t anything for
-`x` to bind to. This is different from what happens in other languages, such as
-C and Ruby, where the assignment returns the value of the assignment. In those
-languages, you can write `x = y = 6` and have both `x` and `y` have the value
-`6`; that is not the case in Rust.
+`let y = 6` deyimi bir değer döndürmediği için `x`in bağlanabileceği bir şey yoktur. Bu, C ve Ruby gibi atamanın atamanın değerini döndürdüğü diğer dillerde olanlardan farklıdır. Bu dillerde `x = y = 6` yazabilir ve hem `x` hem de `y`nin `6` değerine sahip olmasını sağlayabilirsiniz; Rust'ta durum böyle değildir.
 
-Expressions evaluate to a value and make up most of the rest of the code that
-you’ll write in Rust. Consider a math operation, such as `5 + 6`, which is an
-expression that evaluates to the value `11`. Expressions can be part of
-statements: In Listing 3-1, the `6` in the statement `let y = 6;` is an
-expression that evaluates to the value `6`. Calling a function is an
-expression. Calling a macro is an expression. A new scope block created with
-curly brackets is an expression, for example:
+İfadeler bir değere indirgenir ve Rust'ta yazacağınız kodun geri kalanının çoğunu oluşturur. `11` değerine indirgenen bir ifade olan `5 + 6` gibi bir matematik işlemini düşünün. İfadeler deyimlerin parçası olabilir: Listing 3-1'de `let y = 6;` deyimindeki `6`, `6` değerine indirgenen bir ifadedir. Bir fonksiyonu çağırmak bir ifadedir. Bir macro'yu çağırmak bir ifadedir. Süslü parantezlerle oluşturulan yeni bir kapsam bloğu bir ifadedir, örneğin:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-20-blocks-are-expressions/src/main.rs}}
 ```
 
-This expression:
+Bu ifade:
 
 ```rust,ignore
 {
@@ -174,80 +116,52 @@ This expression:
 }
 ```
 
-is a block that, in this case, evaluates to `4`. That value gets bound to `y`
-as part of the `let` statement. Note the `x + 1` line without a semicolon at
-the end, which is unlike most of the lines you’ve seen so far. Expressions do
-not include ending semicolons. If you add a semicolon to the end of an
-expression, you turn it into a statement, and it will then not return a value.
-Keep this in mind as you explore function return values and expressions next.
+bu durumda `4` değerine indirgenen bir bloktur. Bu değer, `let` deyiminin bir parçası olarak `y`ye bağlanır. Sonunda noktalı virgül bulunmayan `x + 1` satırına dikkat edin; bu, şimdiye kadar gördüğünüz satırların çoğundan farklıdır. İfadeler sonlandırıcı noktalı virgül içermez. Bir ifadenin sonuna noktalı virgül eklerseniz onu bir deyime dönüştürürsünüz ve artık bir değer döndürmez. Fonksiyon dönüş değerlerini ve ifadeleri incelerken bunu aklınızda tutun.
 
-### Functions with Return Values
+### Dönüş Değeri Olan Fonksiyonlar {#functions-with-return-values}
 
-Functions can return values to the code that calls them. We don’t name return
-values, but we must declare their type after an arrow (`->`). In Rust, the
-return value of the function is synonymous with the value of the final
-expression in the block of the body of a function. You can return early from a
-function by using the `return` keyword and specifying a value, but most
-functions return the last expression implicitly. Here’s an example of a
-function that returns a value:
+Fonksiyonlar, kendilerini çağıran koda değer döndürebilir. Dönüş değerlerini adlandırmayız, ancak türlerini bir okun (`->`) ardından bildirmemiz gerekir. Rust'ta bir fonksiyonun dönüş değeri, fonksiyonun gövdesindeki bloğun son expression'ının değeriyle eş anlamlıdır. `return` anahtar kelimesini kullanarak ve bir değer belirterek fonksiyondan erken dönebilirsiniz, ancak çoğu fonksiyon son expression'ı örtük olarak döndürür. İşte bir değer döndüren bir fonksiyon örneği:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-21-function-return-values/src/main.rs}}
 ```
 
-There are no function calls, macros, or even `let` statements in the `five`
-function—just the number `5` by itself. That’s a perfectly valid function in
-Rust. Note that the function’s return type is specified too, as `-> i32`. Try
-running this code; the output should look like this:
+`five` fonksiyonunda hiç fonksiyon çağrısı, macro ya da `let` statement'ı yoktur—yalnızca tek başına `5` sayısı vardır. Bu, Rust'ta tamamen geçerli bir fonksiyondur. Fonksiyonun dönüş türünün de `-> i32` olarak belirtildiğine dikkat edin. Bu kodu çalıştırmayı deneyin; çıktı şöyle görünmelidir:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-21-function-return-values/output.txt}}
 ```
 
-The `5` in `five` is the function’s return value, which is why the return type
-is `i32`. Let’s examine this in more detail. There are two important bits:
-First, the line `let x = five();` shows that we’re using the return value of a
-function to initialize a variable. Because the function `five` returns a `5`,
-that line is the same as the following:
+`five` içindeki `5`, fonksiyonun dönüş değeridir; dönüş türünün `i32` olmasının nedeni budur. Buna daha ayrıntılı bakalım. İki önemli nokta vardır: Birincisi, `let x = five();` satırı, bir değişkeni başlatmak için bir fonksiyonun dönüş değerini kullandığımızı gösterir. `five` fonksiyonu bir `5` döndürdüğünden, bu satır aşağıdakiyle aynıdır:
 
 ```rust
 let x = 5;
 ```
 
-Second, the `five` function has no parameters and defines the type of the
-return value, but the body of the function is a lonely `5` with no semicolon
-because it’s an expression whose value we want to return.
+İkincisi, `five` fonksiyonunun parametresi yoktur ve dönüş değerinin türünü tanımlar, ancak fonksiyonun gövdesi noktalı virgülsüz, tek başına bir `5`tir; çünkü bu, değerini döndürmek istediğimiz bir expression'dır.
 
-Let’s look at another example:
+Başka bir örneğe bakalım:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-22-function-parameter-and-return/src/main.rs}}
 ```
 
-Running this code will print `The value of x is: 6`. But what happens if we
-place a semicolon at the end of the line containing `x + 1`, changing it from
-an expression to a statement?
+Bu kodu çalıştırmak `The value of x is: 6` yazdıracaktır. Ancak `x + 1` içeren satırın sonuna bir noktalı virgül koyup onu expression'dan statement'a dönüştürürsek ne olur?
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-23-statements-dont-return-values/src/main.rs}}
 ```
 
-Compiling this code will produce an error, as follows:
+Bu kodu derlemek aşağıdaki gibi bir hataya yol açacaktır:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-23-statements-dont-return-values/output.txt}}
 ```
 
-The main error message, `mismatched types`, reveals the core issue with this
-code. The definition of the function `plus_one` says that it will return an
-`i32`, but statements don’t evaluate to a value, which is expressed by `()`,
-the unit type. Therefore, nothing is returned, which contradicts the function
-definition and results in an error. In this output, Rust provides a message to
-possibly help rectify this issue: It suggests removing the semicolon, which
-would fix the error.
+Ana hata mesajı olan `mismatched types`, bu koddaki temel sorunu ortaya koyar. `plus_one` fonksiyonunun tanımı bir `i32` döndüreceğini söyler, ancak statement'lar bir değere değerlendirilmez; bu da `()`, yani unit türüyle ifade edilir. Dolayısıyla hiçbir şey döndürülmez; bu da fonksiyon tanımıyla çelişir ve bir hatayla sonuçlanır. Bu çıktıda Rust, sorunu düzeltmeye yardımcı olabilecek bir mesaj sunar: noktalı virgülün kaldırılmasını önerir; bu da hatayı düzeltecektir.

@@ -1,0 +1,600 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Result ile Kurtarılabilir Hatalar - The Rust Programming Language</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-b73713ca.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-4daf6f15.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">The Rust Programming Language</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/rust-lang/book" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="recoverable-errors-with-result"><a class="header" href="#recoverable-errors-with-result"><code>Result</code> ile Kurtarılabilir Hatalar</a></h2>
+<p>Çoğu hata, programın tamamen durmasını gerektirecek kadar ciddi değildir.
+Bazen bir fonksiyon başarısız olduğunda, bu durum kolayca yorumlayıp yanıt
+verebileceğiniz bir nedenden kaynaklanır. Örneğin, bir dosyayı açmaya çalışırsanız
+ve dosya mevcut olmadığı için bu işlem başarısız olursa, süreci sonlandırmak
+yerine dosyayı oluşturmak isteyebilirsiniz.</p>
+<p>Bölüm 2’deki <a href="ch02-00-guessing-game-tutorial.html#handling-potential-failure-with-result">“<code>Result</code> ile Olası Başarısızlığı Ele Alma”</a><!--
+ignore --> bölümünden hatırlayacağınız gibi, <code>Result</code> enum’u aşağıdaki gibi
+<code>Ok</code> ve <code>Err</code> olmak üzere iki varyantla tanımlanmıştır:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>enum Result&lt;T, E&gt; {
+    Ok(T),
+    Err(E),
+}
+<span class="boring">}</span></code></pre>
+<p><code>T</code> ve <code>E</code> generic tür parametreleridir: Generic’leri Bölüm 10’da daha
+ayrıntılı ele alacağız. Şu an bilmeniz gereken, <code>T</code>’nin <code>Ok</code> varyantı içinde
+başarı durumunda döndürülecek değerin türünü, <code>E</code>’nin ise <code>Err</code> varyantı içinde
+başarısızlık durumunda döndürülecek hatanın türünü temsil ettiğidir. <code>Result</code> bu
+generic tür parametrelerine sahip olduğundan, döndürmek istediğimiz başarı
+değeri ve hata değeri farklı olabilecek birçok farklı durumda <code>Result</code> türünü ve
+üzerinde tanımlı fonksiyonları kullanabiliriz.</p>
+<p>Başarısız olabileceği için <code>Result</code> değeri döndüren bir fonksiyonu çağıralım.
+Listing 9-3’te bir dosyayı açmaya çalışıyoruz.</p>
+<figure class="listing" id="listing-9-3">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">use std::fs::File;
+
+fn main() {
+    let greeting_file_result = File::open("hello.txt");
+}</code></pre>
+<figcaption><a href="#listing-9-3">Listing 9-3</a>: Bir dosyayı açma</figcaption>
+</figure>
+<p><code>File::open</code> fonksiyonunun dönüş türü bir <code>Result&lt;T, E&gt;</code>’dir. Generic parametre
+<code>T</code>, <code>File::open</code> uygulaması tarafından başarı değerinin türü olan
+<code>std::fs::File</code> ile doldurulmuştur; bu bir dosya tanıtıcısıdır. Hata değerinde
+kullanılan <code>E</code> türü <code>std::io::Error</code>’dur. Bu dönüş türü, <code>File::open</code> çağrısının
+başarılı olabileceğini ve okuyabileceğimiz veya yazabileceğimiz bir dosya
+tanıtıcısı döndürebileceğini gösterir. Fonksiyon çağrısı aynı zamanda başarısız
+da olabilir: Örneğin dosya mevcut olmayabilir veya dosyaya erişim iznimiz
+olmayabilir. <code>File::open</code> fonksiyonunun bize başarılı mı yoksa başarısız mı
+olduğunu söylemesi ve aynı zamanda bize ya dosya tanıtıcısını ya da hata
+bilgisini vermesi gerekir. Bu bilgi tam olarak <code>Result</code> enum’unun ilettiği
+şeydir.</p>
+<p><code>File::open</code> başarılı olduğunda <code>greeting_file_result</code> değişkenindeki değer, bir
+dosya tanıtıcısı içeren bir <code>Ok</code> örneği olacaktır. Başarısız olduğunda ise
+<code>greeting_file_result</code> değişkenindeki değer, oluşan hatanın türü hakkında daha
+fazla bilgi içeren bir <code>Err</code> örneği olacaktır.</p>
+<p><code>File::open</code> tarafından döndürülen değere bağlı olarak farklı eylemlerde
+bulunmak için Listing 9-3’teki koda ekleme yapmamız gerekir. Listing 9-4,
+Bölüm 6’da ele aldığımız temel bir araç olan <code>match</code> ifadesini kullanarak
+<code>Result</code>’u ele almanın bir yolunu gösterir.</p>
+<figure class="listing" id="listing-9-4">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust should_panic edition2024">use std::fs::File;
+
+fn main() {
+    let greeting_file_result = File::open("hello.txt");
+
+    let greeting_file = match greeting_file_result {
+        Ok(file) =&gt; file,
+        Err(error) =&gt; panic!("Problem opening the file: {error:?}"),
+    };
+}</code></pre>
+<figcaption><a href="#listing-9-4">Listing 9-4</a>: Döndürülebilecek <code>Result</code> varyantlarını ele almak için bir <code>match</code> ifadesi kullanma</figcaption>
+</figure>
+<p><code>Option</code> enum’u gibi <code>Result</code> enum’unun ve varyantlarının da prelude tarafından
+kapsama getirildiğini unutmayın; bu nedenle <code>match</code> kollarında <code>Ok</code> ve <code>Err</code>
+varyantlarından önce <code>Result::</code> belirtmemize gerek yoktur.</p>
+<p>Sonuç <code>Ok</code> olduğunda bu kod, <code>Ok</code> varyantının içindeki <code>file</code> değerini
+döndürecek ve ardından bu dosya tanıtıcısı değerini <code>greeting_file</code>
+değişkenine atayacağız. <code>match</code> sonrasında dosya tanıtıcısını okuma veya yazma
+için kullanabiliriz.</p>
+<p><code>match</code>’in diğer kolu, <code>File::open</code>’dan bir <code>Err</code> değeri aldığımız durumu ele
+alır. Bu örnekte <code>panic!</code> macro’sunu çağırmayı seçtik. Geçerli dizinimizde
+<em>hello.txt</em> adlı bir dosya yoksa ve bu kodu çalıştırırsak, <code>panic!</code>
+macro’sundan aşağıdaki çıktıyı görürüz:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling error-handling v0.1.0 (file:///projects/error-handling)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.73s
+     Running `target/debug/error-handling`
+
+thread 'main' (6018048) panicked at src/main.rs:8:23:
+Problem opening the file: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</code></pre>
+<p>Her zamanki gibi bu çıktı, tam olarak neyin yanlış gittiğini bize söyler.</p>
+<h3 id="matching-on-different-errors"><a class="header" href="#matching-on-different-errors">Farklı Hatalarla Eşleştirme</a></h3>
+<p>Listing 9-4’teki kod, <code>File::open</code> neden başarısız olursa olsun <code>panic!</code> yapacaktır. Ancak farklı başarısızlık nedenleri için farklı eylemler gerçekleştirmek istiyoruz. <code>File::open</code> dosya mevcut olmadığı için başarısız olduysa dosyayı oluşturmak ve yeni dosyanın handle’ını döndürmek istiyoruz. <code>File::open</code> başka herhangi bir nedenle başarısız olduysa—örneğin, dosyayı açma iznimiz yoksa—kodun yine de Listing 9-4’te olduğu gibi <code>panic!</code> yapmasını istiyoruz. Bunun için Listing 9-5’te gösterilen bir iç <code>match</code> ifadesi ekliyoruz.</p>
+<figure class="listing" id="listing-9-5">
+<span class="file-name">Filename: src/main.rs</span>
+<!-- ignore this test because otherwise it creates hello.txt which causes other
+tests to fail lol -->
+<pre><code class="language-rust ignore">use std::fs::File;
+use std::io::ErrorKind;
+
+fn main() {
+    let greeting_file_result = File::open("hello.txt");
+
+    let greeting_file = match greeting_file_result {
+        Ok(file) =&gt; file,
+        Err(error) =&gt; match error.kind() {
+            ErrorKind::NotFound =&gt; match File::create("hello.txt") {
+                Ok(fc) =&gt; fc,
+                Err(e) =&gt; panic!("Problem creating the file: {e:?}"),
+            },
+            _ =&gt; {
+                panic!("Problem opening the file: {error:?}");
+            }
+        },
+    };
+}</code></pre>
+<figcaption><a href="#listing-9-5">Listing 9-5</a>: Farklı hata türlerini farklı şekillerde ele alma</figcaption>
+</figure>
+<p><code>File::open</code> fonksiyonunun <code>Err</code> variant’ı içinde döndürdüğü değerin türü, standart kütüphane tarafından sağlanan bir struct olan <code>io::Error</code>’dur. Bu struct’ın, bir <code>io::ErrorKind</code> değeri almak için çağırabileceğimiz <code>kind</code> adlı bir metodu vardır. <code>io::ErrorKind</code> enum’u standart kütüphane tarafından sağlanır ve bir <code>io</code> işleminden kaynaklanabilecek farklı hata türlerini temsil eden variant’lara sahiptir. Kullanmak istediğimiz variant, açmaya çalıştığımız dosyanın henüz mevcut olmadığını belirten <code>ErrorKind::NotFound</code>’tur. Dolayısıyla <code>greeting_file_result</code> üzerinde eşleştirme yaparız, ancak aynı zamanda <code>error.kind()</code> üzerinde bir iç match’imiz de vardır.</p>
+<p>İç match’te kontrol etmek istediğimiz koşul, <code>error.kind()</code> tarafından döndürülen değerin <code>ErrorKind</code> enum’unun <code>NotFound</code> variant’ı olup olmadığıdır. Eğer öyleyse, dosyayı <code>File::create</code> ile oluşturmayı deneriz. Ancak <code>File::create</code> de başarısız olabileceğinden, iç <code>match</code> ifadesinde ikinci bir kola ihtiyacımız vardır. Dosya oluşturulamadığında farklı bir hata mesajı yazdırılır. Dış <code>match</code>’in ikinci kolu aynı kalır; böylece program, eksik dosya hatası dışındaki her hatada panic yapar.</p>
+<section class="note" aria-role="note">
+<h4 id="alternatives-to-using-match-with-resultt-e"><a class="header" href="#alternatives-to-using-match-with-resultt-e"><code>Result&lt;T, E&gt;</code> ile <code>match</code> Kullanmaya Alternatifler</a></h4>
+<p>Bu çok fazla <code>match</code>! <code>match</code> ifadesi çok kullanışlıdır ancak aynı zamanda oldukça temel bir yapıdır. 13. Bölüm’de, <code>Result&lt;T, E&gt;</code> üzerinde tanımlı birçok metotla birlikte kullanılan closure’ları öğreneceksiniz. Bu metotlar, kodunuzdaki <code>Result&lt;T, E&gt;</code> değerlerini ele alırken <code>match</code> kullanmaktan daha öz olabilir.</p>
+<p>Örneğin, Listing 9-5’te gösterilen aynı mantığı yazmanın başka bir yolu da bu sefer closure’ları ve <code>unwrap_or_else</code> metodunu kullanmaktır:</p>
+<!-- CAN'T EXTRACT SEE https://github.com/rust-lang/mdBook/issues/1127 -->
+<pre><code class="language-rust ignore">use std::fs::File;
+use std::io::ErrorKind;
+
+fn main() {
+    let greeting_file = File::open("hello.txt").unwrap_or_else(|error| {
+        if error.kind() == ErrorKind::NotFound {
+            File::create("hello.txt").unwrap_or_else(|error| {
+                panic!("Problem creating the file: {error:?}");
+            })
+        } else {
+            panic!("Problem opening the file: {error:?}");
+        }
+    });
+}</code></pre>
+<p>Bu kod, Listing 9-5 ile aynı davranışa sahip olsa da herhangi bir <code>match</code> ifadesi içermez ve okunması daha temizdir. 13. Bölüm’ü okuduktan sonra bu örneğe geri dönün ve standart kütüphane belgelerinde <code>unwrap_or_else</code> metoduna bakın. Hatalarla uğraşırken bu metotlardan çok daha fazlası, devasa, iç içe geçmiş <code>match</code> ifadelerini sadeleştirebilir.</p>
+</section>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="shortcuts-for-panic-on-error-unwrap-and-expect"></a></p>
+<h4 id="shortcuts-for-panic-on-error"><a class="header" href="#shortcuts-for-panic-on-error">Hata Durumunda Panik için Kısayollar</a></h4>
+<p><code>match</code> kullanmak yeterince iyi çalışır, ancak biraz ayrıntılı olabilir ve her zaman amacı iyi bir şekilde ifade etmez. <code>Result&lt;T, E&gt;</code> türü, çeşitli ve daha özel görevleri yerine getirmek için üzerinde tanımlanmış birçok yardımcı metoda sahiptir. <code>unwrap</code> metodu, Listing 9-4’te yazdığımız <code>match</code> ifadesi gibi uygulanmış bir kısayol metodudur. <code>Result</code> değeri <code>Ok</code> varyantıysa <code>unwrap</code>, <code>Ok</code> içindeki değeri döndürür. <code>Result</code> değeri <code>Err</code> varyantıysa <code>unwrap</code>, bizim için <code>panic!</code> macro’sunu çağırır. İşte <code>unwrap</code> metodunun iş başında olduğu bir örnek:</p>
+<figure class="listing">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust should_panic edition2024">use std::fs::File;
+
+fn main() {
+    let greeting_file = File::open("hello.txt").unwrap();
+}</code></pre>
+</figure>
+<p>Bu kodu bir <em>hello.txt</em> dosyası olmadan çalıştırırsak, <code>unwrap</code> metodunun yaptığı <code>panic!</code> çağrısından gelen bir hata mesajı görürüz:</p>
+<!-- manual-regeneration
+cd listings/ch09-error-handling/no-listing-04-unwrap
+cargo run
+copy and paste relevant text
+-->
+<pre><code class="language-text">thread 'main' panicked at src/main.rs:4:49:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+</code></pre>
+<p>Benzer şekilde, <code>expect</code> metodu da <code>panic!</code> hata mesajını seçmemize izin verir. <code>unwrap</code> yerine <code>expect</code> kullanmak ve iyi hata mesajları sağlamak, amacınızı iletmenize ve bir panic’in kaynağını izlemenizi kolaylaştırmaya yardımcı olabilir. <code>expect</code> metodunun sözdizimi şöyle görünür:</p>
+<figure class="listing">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust should_panic edition2024">use std::fs::File;
+
+fn main() {
+    let greeting_file = File::open("hello.txt")
+        .expect("hello.txt should be included in this project");
+}</code></pre>
+</figure>
+<p><code>expect</code> metodunu <code>unwrap</code> ile aynı şekilde kullanırız: dosya handle’ını döndürmek ya da <code>panic!</code> macro’sunu çağırmak için. <code>expect</code> metodunun <code>panic!</code> çağrısında kullandığı hata mesajı, <code>unwrap</code> metodunun kullandığı varsayılan <code>panic!</code> mesajı yerine, <code>expect</code> metoduna ilettiğimiz parametre olur. Şöyle görünür:</p>
+<!-- manual-regeneration
+cd listings/ch09-error-handling/no-listing-05-expect
+cargo run
+copy and paste relevant text
+-->
+<pre><code class="language-text">thread 'main' panicked at src/main.rs:5:10:
+hello.txt should be included in this project: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+</code></pre>
+<p>Üretim kalitesindeki kodda, çoğu Rust geliştiricisi <code>unwrap</code> yerine <code>expect</code> metodunu seçer ve işlemin neden her zaman başarılı olması beklendiğine dair daha fazla bağlam verir. Bu şekilde, varsayımlarınızın bir gün yanlış olduğu kanıtlanırsa, hata ayıklamada kullanabileceğiniz daha fazla bilgiye sahip olursunuz.</p>
+<h3 id="propagating-errors"><a class="header" href="#propagating-errors">Hataları Yayma</a></h3>
+<p>Bir fonksiyonun uygulaması başarısız olabilecek bir şey çağırdığında, hatayı fonksiyonun kendi içinde ele almak yerine, ne yapacağına karar verebilmesi için hatayı çağıran koda döndürebilirsiniz. Buna hatayı <em>yayma</em> denir ve bu, hatanın nasıl ele alınması gerektiğini belirleyen daha fazla bilgiye veya mantığa sahip olabilecek çağıran koda daha fazla kontrol verir; zira çağıran kodun bağlamında sizin elinizde olanlardan daha fazlası mevcut olabilir.</p>
+<p>Örneğin, Listing 9-6 bir dosyadan kullanıcı adı okuyan bir fonksiyonu gösterir. Dosya yoksa veya okunamıyorsa bu fonksiyon söz konusu hataları, kendisini çağıran koda döndürecektir.</p>
+<figure class="listing" id="listing-9-6">
+<span class="file-name">Filename: src/main.rs</span>
+<!-- Deliberately not using rustdoc_include here; the `main` function in the
+file panics. We do want to include it for reader experimentation purposes, but
+don't want to include it for rustdoc testing purposes. -->
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use std::fs::File;
+use std::io::{self, Read};
+
+fn read_username_from_file() -&gt; Result&lt;String, io::Error&gt; {
+    let username_file_result = File::open("hello.txt");
+
+    let mut username_file = match username_file_result {
+        Ok(file) =&gt; file,
+        Err(e) =&gt; return Err(e),
+    };
+
+    let mut username = String::new();
+
+    match username_file.read_to_string(&amp;mut username) {
+        Ok(_) =&gt; Ok(username),
+        Err(e) =&gt; Err(e),
+    }
+}
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-9-6">Listing 9-6</a>: <code>match</code> kullanarak hataları çağıran koda döndüren bir fonksiyon</figcaption>
+</figure>
+<p>Bu fonksiyon çok daha kısa bir şekilde yazılabilir, ancak hata yönetimini keşfetmek için işin çoğunu elle yaparak başlayacağız; sonunda daha kısa yolu göstereceğiz. Önce fonksiyonun dönüş türüne bakalım: <code>Result&lt;String, io::Error&gt;</code>. Bu, fonksiyonun <code>Result&lt;T, E&gt;</code> türünde bir değer döndürdüğü anlamına gelir; burada generic parametre <code>T</code>, somut <code>String</code> türüyle, generic tür <code>E</code> ise somut <code>io::Error</code> türüyle doldurulmuştur.</p>
+<p>Bu fonksiyon herhangi bir sorun olmadan başarılı olursa, bu fonksiyonu çağıran kod bir <code>String</code> tutan bir <code>Ok</code> değeri alacaktır—yani bu fonksiyonun dosyadan okuduğu <code>username</code>. Bu fonksiyon herhangi bir sorunla karşılaşırsa, çağıran kod sorunların ne olduğuna dair daha fazla bilgi içeren bir <code>io::Error</code> örneği tutan bir <code>Err</code> değeri alacaktır. Bu fonksiyonun dönüş türü olarak <code>io::Error</code> seçtik, çünkü bu fonksiyonun gövdesinde çağırdığımız ve başarısız olabilecek iki işlemden—<code>File::open</code> fonksiyonu ve <code>read_to_string</code> metodu—dönen hata değerinin türü tam olarak budur.</p>
+<p>Fonksiyonun gövdesi <code>File::open</code> fonksiyonunu çağırarak başlar. Ardından, Listing 9-4’teki <code>match</code>’e benzer bir <code>match</code> ile <code>Result</code> değerini ele alırız. <code>File::open</code> başarılı olursa, <code>file</code> desen değişkenindeki dosya tutamacı, mutable <code>username_file</code> değişkenindeki değer olur ve fonksiyon devam eder. <code>Err</code> durumunda ise <code>panic!</code> çağırmak yerine, fonksiyondan tamamen erken çıkmak ve <code>File::open</code>’dan gelen, artık <code>e</code> desen değişkeninde bulunan hata değerini bu fonksiyonun hata değeri olarak çağıran koda geri iletmek için <code>return</code> anahtar kelimesini kullanırız.</p>
+<p>Dolayısıyla, <code>username_file</code> içinde bir dosya tutamacımız varsa, fonksiyon ardından <code>username</code> değişkeninde yeni bir <code>String</code> oluşturur ve dosyanın içeriğini <code>username</code> içine okumak için <code>username_file</code> içindeki dosya tutamacı üzerinde <code>read_to_string</code> metodunu çağırır. <code>File::open</code> başarılı olsa bile <code>read_to_string</code> metodu da başarısız olabileceği için bir <code>Result</code> döndürür. Bu nedenle, bu <code>Result</code>’ı ele almak için başka bir <code>match</code>’e ihtiyacımız vardır: <code>read_to_string</code> başarılı olursa fonksiyonumuz başarılı olmuş olur ve artık <code>username</code> içinde bulunan dosyadaki kullanıcı adını bir <code>Ok</code> içine sararak döndürürüz. <code>read_to_string</code> başarısız olursa, <code>File::open</code>’ın dönüş değerini ele alan <code>match</code>’te hata değerini döndürdüğümüz şekilde hata değerini döndürürüz. Ancak bu, fonksiyondaki son ifade olduğu için açıkça <code>return</code> yazmamıza gerek yoktur.</p>
+<p>Bu kodu çağıran kod da ardından ya bir kullanıcı adı içeren bir <code>Ok</code> değeri ya da bir <code>io::Error</code> içeren bir <code>Err</code> değeri alarak bunları ele alacaktır. Bu değerlerle ne yapılacağına karar vermek çağıran koda kalmıştır. Çağıran kod bir <code>Err</code> değeri alırsa, örneğin <code>panic!</code> çağırıp programı çökertebilir, varsayılan bir kullanıcı adı kullanabilir ya da kullanıcı adını bir dosya dışında başka bir yerden arayabilir. Çağıran kodun gerçekte ne yapmaya çalıştığına dair yeterli bilgimiz yok, bu yüzden tüm başarı veya hata bilgisini uygun şekilde ele alması için yukarıya doğru yayarız.</p>
+<p>Hataları yayma kalıbı Rust’ta o kadar yaygındır ki Rust, bunu kolaylaştırmak için soru işareti operatörü <code>?</code> sunar.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="a-shortcut-for-propagating-errors-the--operator"></a></p>
+<h4 id="the--operator-shortcut"><a class="header" href="#the--operator-shortcut"><code>?</code> Operatörü Kısayolu</a></h4>
+<p>Listing 9-7, Listing 9-6’dakiyle aynı işlevselliğe sahip bir <code>read_username_from_file</code> uygulamasını gösterir, ancak bu uygulama <code>?</code> operatörünü kullanır.</p>
+<figure class="listing" id="listing-9-7">
+<span class="file-name">Filename: src/main.rs</span>
+<!-- Deliberately not using rustdoc_include here; the `main` function in the
+file panics. We do want to include it for reader experimentation purposes, but
+don't want to include it for rustdoc testing purposes. -->
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use std::fs::File;
+use std::io::{self, Read};
+
+fn read_username_from_file() -&gt; Result&lt;String, io::Error&gt; {
+    let mut username_file = File::open("hello.txt")?;
+    let mut username = String::new();
+    username_file.read_to_string(&amp;mut username)?;
+    Ok(username)
+}
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-9-7">Listing 9-7</a>: <code>?</code> operatörünü kullanarak çağıran koda hata döndüren bir fonksiyon</figcaption>
+</figure>
+<p>Bir <code>Result</code> değerinden sonra yerleştirilen <code>?</code>, Listing 9-6’da <code>Result</code> değerlerini işlemek için tanımladığımız <code>match</code> ifadeleriyle neredeyse aynı şekilde çalışacak biçimde tanımlanmıştır. <code>Result</code> değeri bir <code>Ok</code> ise, <code>Ok</code> içindeki değer bu ifadeden döndürülür ve program devam eder. Değer bir <code>Err</code> ise, <code>Err</code> sanki <code>return</code> anahtar kelimesini kullanmışız gibi tüm fonksiyondan döndürülür; böylece hata değeri çağıran koda yayılır.</p>
+<p>Listing 9-6’daki <code>match</code> ifadesinin yaptığı şey ile <code>?</code> operatörünün yaptığı şey arasında bir fark vardır: Üzerinde <code>?</code> operatörü çağrılan hata değerleri, standart kütüphanedeki <code>From</code> trait’inde tanımlanan ve bir türdeki değerleri diğerine dönüştürmek için kullanılan <code>from</code> fonksiyonundan geçer. <code>?</code> operatörü <code>from</code> fonksiyonunu çağırdığında, alınan hata türü geçerli fonksiyonun dönüş türünde tanımlanan hata türüne dönüştürülür. Bu, bir fonksiyonun başarısız olabileceği tüm durumları temsil etmek üzere tek bir hata türü döndürdüğünde kullanışlıdır; parçalar birçok farklı nedenden dolayı başarısız olsa bile.</p>
+<p>Örneğin, Listing 9-7’deki <code>read_username_from_file</code> fonksiyonunu, tanımladığımız <code>OurError</code> adlı özel bir hata türü döndürecek şekilde değiştirebiliriz. Bir <code>io::Error</code>’dan <code>OurError</code> örneği oluşturmak için <code>impl From&lt;io::Error&gt; for OurError</code> da tanımlarsak, <code>read_username_from_file</code> gövdesindeki <code>?</code> operatörü çağrıları <code>from</code>’u çağırır ve fonksiyona daha fazla kod eklemeye gerek kalmadan hata türlerini dönüştürür.</p>
+<p>Listing 9-7 bağlamında, <code>File::open</code> çağrısının sonundaki <code>?</code>, bir <code>Ok</code> içindeki değeri <code>username_file</code> değişkenine döndürür. Bir hata oluşursa, <code>?</code> operatörü tüm fonksiyondan erken döner ve herhangi bir <code>Err</code> değerini çağıran koda verir. Aynı şey <code>read_to_string</code> çağrısının sonundaki <code>?</code> için de geçerlidir.</p>
+<p><code>?</code> operatörü çok fazla boilerplate’i ortadan kaldırır ve bu fonksiyonun uygulamasını basitleştirir. Bu kodu, Listing 9-8’de gösterildiği gibi <code>?</code>’den hemen sonra metot çağrılarını zincirleyerek daha da kısaltabiliriz.</p>
+<figure class="listing" id="listing-9-8">
+<span class="file-name">Filename: src/main.rs</span>
+<!-- Deliberately not using rustdoc_include here; the `main` function in the
+file panics. We do want to include it for reader experimentation purposes, but
+don't want to include it for rustdoc testing purposes. -->
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use std::fs::File;
+use std::io::{self, Read};
+
+fn read_username_from_file() -&gt; Result&lt;String, io::Error&gt; {
+    let mut username = String::new();
+
+    File::open("hello.txt")?.read_to_string(&amp;mut username)?;
+
+    Ok(username)
+}
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-9-8">Listing 9-8</a>: <code>?</code> operatöründen sonra metot çağrılarını zincirleme</figcaption>
+</figure>
+<p><code>username</code> içindeki yeni <code>String</code> oluşturmayı fonksiyonun başına taşıdık; o kısım değişmedi. <code>username_file</code> değişkeni oluşturmak yerine, <code>read_to_string</code> çağrısını doğrudan <code>File::open("hello.txt")?</code> sonucuna zincirledik. <code>read_to_string</code> çağrısının sonunda hâlâ bir <code>?</code> var ve hem <code>File::open</code> hem de <code>read_to_string</code> başarılı olduğunda hata döndürmek yerine <code>username</code> içeren bir <code>Ok</code> değeri döndürüyoruz. İşlevsellik yine Listing 9-6 ve Listing 9-7’dekiyle aynıdır; bu yalnızca onu yazmanın farklı ve daha ergonomik bir yoludur.</p>
+<p>Listing 9-9, <code>fs::read_to_string</code> kullanarak bunu daha da kısaltmanın bir yolunu gösterir.</p>
+<figure class="listing" id="listing-9-9">
+<span class="file-name">Filename: src/main.rs</span>
+<!-- Deliberately not using rustdoc_include here; the `main` function in the
+file panics. We do want to include it for reader experimentation purposes, but
+don't want to include it for rustdoc testing purposes. -->
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use std::fs;
+use std::io;
+
+fn read_username_from_file() -&gt; Result&lt;String, io::Error&gt; {
+    fs::read_to_string("hello.txt")
+}
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-9-9">Listing 9-9</a>: Dosyayı açıp sonra okumak yerine <code>fs::read_to_string</code> kullanma</figcaption>
+</figure>
+<p>Bir dosyayı string’e okumak oldukça yaygın bir işlemdir, bu nedenle standart kütüphane dosyayı açan, yeni bir <code>String</code> oluşturan, dosyanın içeriğini okuyan, içeriği o <code>String</code>’e koyan ve onu döndüren kullanışlı <code>fs::read_to_string</code> fonksiyonunu sağlar. Elbette, <code>fs::read_to_string</code> kullanmak tüm hata yönetimini açıklama fırsatı vermiyor, bu yüzden ilk önce uzun yoldan yaptık.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="where-the--operator-can-be-used"></a></p>
+<h4 id="where-to-use-the--operator"><a class="header" href="#where-to-use-the--operator"><code>?</code> Operatörünü Nerede Kullanmalısınız</a></h4>
+<p><code>?</code> operatörü yalnızca dönüş türü, <code>?</code> ile kullanıldığı değerle uyumlu olan fonksiyonlarda kullanılabilir. Bunun nedeni, <code>?</code> operatörünün, Listing 9-6’da tanımladığımız <code>match</code> ifadesiyle aynı şekilde, bir değeri fonksiyondan erken döndürme işlemini gerçekleştirecek şekilde tanımlanmış olmasıdır. Listing 9-6’da <code>match</code>, bir <code>Result</code> değeri kullanıyordu ve erken dönüş kolu bir <code>Err(e)</code> değeri döndürüyordu. Bu <code>return</code> ile uyumlu olabilmesi için fonksiyonun dönüş türünün bir <code>Result</code> olması gerekir.</p>
+<p>Listing 9-10’da, <code>?</code> operatörünü, dönüş türü <code>?</code> ile kullandığımız değerin türüyle uyumsuz olan bir <code>main</code> fonksiyonunda kullandığımızda alacağımız hataya bakalım.</p>
+<figure class="listing" id="listing-9-10">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile">use std::fs::File;
+
+fn main() {
+    let greeting_file = File::open("hello.txt")?;
+}</code></pre>
+<figcaption><a href="#listing-9-10">Listing 9-10</a>: <code>()</code> döndüren <code>main</code> fonksiyonunda <code>?</code> kullanmaya çalışmak derlenmeyecektir.</figcaption>
+</figure>
+<p>Bu kod, başarısız olabilecek bir dosya açar. <code>?</code> operatörü, <code>File::open</code> tarafından döndürülen <code>Result</code> değerini takip eder, ancak bu <code>main</code> fonksiyonunun dönüş türü <code>Result</code> değil <code>()</code>’dur. Bu kodu derlediğimizde aşağıdaki hata mesajını alırız:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling error-handling v0.1.0 (file:///projects/error-handling)
+error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)
+ --&gt; src/main.rs:4:48
+  |
+3 | fn main() {
+  | --------- this function should return `Result` or `Option` to accept `?`
+4 |     let greeting_file = File::open("hello.txt")?;
+  |                                                ^ cannot use the `?` operator in a function that returns `()`
+  |
+help: consider adding return type
+  |
+3 ~ fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
+4 |     let greeting_file = File::open("hello.txt")?;
+5 +     Ok(())
+  |
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `error-handling` (bin "error-handling") due to 1 previous error
+</code></pre>
+<p>Bu hata, <code>?</code> operatörünü yalnızca <code>Result</code>, <code>Option</code> veya <code>FromResidual</code> uygulayan başka bir tür döndüren bir fonksiyonda kullanmamıza izin verildiğini gösterir.</p>
+<p>Hatayı düzeltmek için iki seçeneğiniz vardır. Bir seçenek, bunu engelleyen bir kısıtlamanız yoksa, fonksiyonunuzun dönüş türünü <code>?</code> operatörünü kullandığınız değerle uyumlu olacak şekilde değiştirmektir. Diğer seçenek ise <code>Result&lt;T, E&gt;</code> değerini uygun gördüğünüz şekilde işlemek için bir <code>match</code> veya <code>Result&lt;T, E&gt;</code> yöntemlerinden birini kullanmaktır.</p>
+<p>Hata mesajı ayrıca <code>?</code> operatörünün <code>Option&lt;T&gt;</code> değerleriyle de kullanılabileceğinden bahsediyordu. <code>Result</code> üzerinde <code>?</code> kullanmada olduğu gibi, <code>Option</code> üzerinde de <code>?</code> operatörünü yalnızca bir <code>Option</code> döndüren fonksiyonda kullanabilirsiniz. <code>?</code> operatörünün bir <code>Option&lt;T&gt;</code> üzerinde çağrıldığındaki davranışı, bir <code>Result&lt;T, E&gt;</code> üzerinde çağrıldığındaki davranışına benzer: Değer <code>None</code> ise, <code>None</code> o noktada fonksiyondan erken döndürülür. Değer <code>Some</code> ise, <code>Some</code> içindeki değer ifadenin sonuç değeri olur ve fonksiyon devam eder. Listing 9-11, verilen metindeki ilk satırın son karakterini bulan bir fonksiyon örneği içerir.</p>
+<figure class="listing" id="listing-9-11">
+<pre class="playground"><code class="language-rust edition2024">fn last_char_of_first_line(text: &amp;str) -&gt; Option&lt;char&gt; {
+    text.lines().next()?.chars().last()
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    assert_eq!(
+</span><span class="boring">        last_char_of_first_line("Hello, world\nHow are you today?"),
+</span><span class="boring">        Some('d')
+</span><span class="boring">    );
+</span><span class="boring">
+</span><span class="boring">    assert_eq!(last_char_of_first_line(""), None);
+</span><span class="boring">    assert_eq!(last_char_of_first_line("\nhi"), None);
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-9-11">Listing 9-11</a>: <code>Option&lt;T&gt;</code> değeri üzerinde <code>?</code> operatörünü kullanma</figcaption>
+</figure>
+<p>Bu fonksiyon <code>Option&lt;char&gt;</code> döndürür, çünkü orada bir karakter olabilir ama olmaması da mümkündür. Bu kod, <code>text</code> string slice argümanını alır ve üzerinde, string’deki satırlar üzerinde bir iterator döndüren <code>lines</code> yöntemini çağırır. Bu fonksiyon ilk satırı incelemek istediğinden, iterator’den ilk değeri almak için iterator üzerinde <code>next</code> çağırır. <code>text</code> boş string ise, <code>next</code> çağrısı <code>None</code> döndürür; bu durumda <code>?</code> kullanarak dururuz ve <code>last_char_of_first_line</code> fonksiyonundan <code>None</code> döneriz. <code>text</code> boş string değilse, <code>next</code>, <code>text</code> içindeki ilk satırın bir string slice’ını içeren bir <code>Some</code> değeri döndürür.</p>
+<p><code>?</code>, string slice’ını çıkarır ve karakterlerinin bir iterator’ünü almak için bu string slice üzerinde <code>chars</code> çağırabiliriz. Bu ilk satırdaki son karakterle ilgilendiğimizden, iterator’deki son öğeyi döndürmek için <code>last</code> çağırırız. Bu bir <code>Option</code>’dır, çünkü ilk satırın boş string olması mümkündür; örneğin <code>text</code> boş bir satırla başlayıp diğer satırlarda karakterler içeriyorsa, <code>"\nhi"</code> örneğindeki gibi. Ancak ilk satırda bir son karakter varsa, bu <code>Some</code> varyantında döndürülür. Ortadaki <code>?</code> operatörü, bu mantığı ifade etmemiz için özlü bir yol sunar ve fonksiyonu tek satırda uygulamamıza izin verir. <code>Option</code> üzerinde <code>?</code> operatörünü kullanamazsak, bu mantığı daha fazla yöntem çağrısı veya bir <code>match</code> ifadesi kullanarak uygulamak zorunda kalırdık.</p>
+<p>Bir <code>Result</code> döndüren fonksiyonda <code>Result</code> üzerinde <code>?</code> operatörünü kullanabileceğinizi ve bir <code>Option</code> döndüren fonksiyonda <code>Option</code> üzerinde <code>?</code> operatörünü kullanabileceğinizi, ancak bunları karıştıramayacağınızı unutmayın. <code>?</code> operatörü bir <code>Result</code>’ı otomatik olarak bir <code>Option</code>’a dönüştürmez veya tersini yapmaz; bu durumlarda dönüşümü açıkça yapmak için <code>Result</code> üzerindeki <code>ok</code> yöntemi veya <code>Option</code> üzerindeki <code>ok_or</code> yöntemi gibi yöntemleri kullanabilirsiniz.</p>
+<p>Şimdiye kadar kullandığımız tüm <code>main</code> fonksiyonları <code>()</code> döndürür. <code>main</code> fonksiyonu özeldir, çünkü çalıştırılabilir bir programın giriş ve çıkış noktasıdır ve programın beklendiği gibi davranması için dönüş türünün ne olabileceğine dair kısıtlamalar vardır.</p>
+<p>Neyse ki <code>main</code> aynı zamanda bir <code>Result&lt;(), E&gt;</code> döndürebilir. Listing 9-12, Listing 9-10’daki kodu içerir, ancak <code>main</code>’in dönüş türünü <code>Result&lt;(), Box&lt;dyn Error&gt;&gt;</code> olarak değiştirdik ve sona bir <code>Ok(())</code> dönüş değeri ekledik. Bu kod artık derlenecektir.</p>
+<figure class="listing" id="listing-9-12">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore">use std::error::Error;
+use std::fs::File;
+
+fn main() -&gt; Result&lt;(), Box&lt;dyn Error&gt;&gt; {
+    let greeting_file = File::open("hello.txt")?;
+
+    Ok(())
+}</code></pre>
+<figcaption><a href="#listing-9-12">Listing 9-12</a>: <code>main</code>’i <code>Result&lt;(), E&gt;</code> döndürecek şekilde değiştirmek, <code>Result</code> değerleri üzerinde <code>?</code> operatörünün kullanılmasına izin verir.</figcaption>
+</figure>
+<p><code>Box&lt;dyn Error&gt;</code> türü bir trait object’tir; bundan 18. Bölüm’de <a href="ch18-02-trait-objects.html#using-trait-objects-to-abstract-over-shared-behavior">“Paylaşılan Davranış Üzerinde Soyutlama İçin Trait Object’leri Kullanma”</a><!-- ignore --> başlığında bahsedeceğiz. Şimdilik <code>Box&lt;dyn Error&gt;</code> ifadesini “her türlü hata” olarak okuyabilirsiniz. Hata türü <code>Box&lt;dyn Error&gt;</code> olan bir <code>main</code> fonksiyonunda bir <code>Result</code> değeri üzerinde <code>?</code> kullanılmasına izin verilir, çünkü bu herhangi bir <code>Err</code> değerinin erken döndürülmesine izin verir. Bu <code>main</code> fonksiyonunun gövdesi yalnızca <code>std::io::Error</code> türünde hatalar döndürse bile, <code>Box&lt;dyn Error&gt;</code> belirtilerek bu imza, <code>main</code>’in gövdesine başka hatalar döndüren daha fazla kod eklense bile doğru olmaya devam edecektir.</p>
+<p>Bir <code>main</code> fonksiyonu <code>Result&lt;(), E&gt;</code> döndürdüğünde, <code>main</code> <code>Ok(())</code> döndürürse çalıştırılabilir program <code>0</code> değeriyle çıkar ve <code>main</code> bir <code>Err</code> değeri döndürürse sıfır olmayan bir değerle çıkar. C ile yazılmış çalıştırılabilir programlar çıkarken tamsayı döndürür: Başarıyla çıkan programlar <code>0</code> tamsayısını döndürür ve hata veren programlar <code>0</code> dışında bir tamsayı döndürür. Rust da bu geleneğe uyumlu olmak için çalıştırılabilir programlardan tamsayı döndürür.</p>
+<p><code>main</code> fonksiyonu, bir <code>ExitCode</code> döndüren <code>report</code> fonksiyonunu içeren <a href="../std/process/trait.Termination.html"><code>std::process::Termination</code> trait’ini</a><!-- ignore --> uygulayan herhangi bir tür döndürebilir. Kendi türleriniz için <code>Termination</code> trait’ini uygulama hakkında daha fazla bilgi için standart kütüphane belgelerine başvurun.</p>
+<p>Şimdi <code>panic!</code> çağırma veya <code>Result</code> döndürme ayrıntılarını tartıştığımıza göre, hangi durumda hangisinin kullanılmasının uygun olduğuna nasıl karar verileceği konusuna dönelim.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch09-01-unrecoverable-errors-with-panic.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch09-03-to-panic-or-not-to-panic.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch09-01-unrecoverable-errors-with-panic.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch09-03-to-panic-or-not-to-panic.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

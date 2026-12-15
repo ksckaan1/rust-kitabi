@@ -1,70 +1,59 @@
-## Appendix A: Keywords
+## Ek A: Anahtar Kelimeler {#appendix-a-keywords}
 
-The following lists contain keywords that are reserved for current or future
-use by the Rust language. As such, they cannot be used as identifiers (except
-as raw identifiers, as we discuss in the [“Raw
-Identifiers”][raw-identifiers]<!-- ignore --> section). _Identifiers_ are names
-of functions, variables, parameters, struct fields, modules, crates, constants,
-macros, static values, attributes, types, traits, or lifetimes.
+Aşağıdaki listeler, Rust dili tarafından şu anda veya gelecekte kullanılmak üzere ayrılmış anahtar kelimeleri içerir. Bu nedenle, [“Ham Tanımlayıcılar”][raw-identifiers]<!-- ignore --> bölümünde ele aldığımız gibi raw identifier olarak kullanılmadıkça tanımlayıcı olarak kullanılamazlar. _Tanımlayıcılar_, fonksiyonların, değişkenlerin, parametrelerin, struct alanlarının, modüllerin, crate'lerin, sabitlerin, macro'ların, static değerlerin, attribute'ların, türlerin, trait'lerin veya lifetime'ların adlarıdır.
 
 [raw-identifiers]: #raw-identifiers
 
-### Keywords Currently in Use
+### Şu Anda Kullanılan Anahtar Kelimeler {#keywords-currently-in-use}
 
-The following is a list of keywords currently in use, with their functionality
-described.
+Aşağıda, işlevleriyle birlikte şu anda kullanımda olan anahtar kelimelerin listesi yer alır.
 
-- **`as`**: Perform primitive casting, disambiguate the specific trait
-  containing an item, or rename items in `use` statements.
-- **`async`**: Return a `Future` instead of blocking the current thread.
-- **`await`**: Suspend execution until the result of a `Future` is ready.
-- **`break`**: Exit a loop immediately.
-- **`const`**: Define constant items or constant raw pointers.
-- **`continue`**: Continue to the next loop iteration.
-- **`crate`**: In a module path, refers to the crate root.
-- **`dyn`**: Dynamic dispatch to a trait object.
-- **`else`**: Fallback for `if` and `if let` control flow constructs.
-- **`enum`**: Define an enumeration.
-- **`extern`**: Link an external function or variable.
-- **`false`**: Boolean false literal.
-- **`fn`**: Define a function or the function pointer type.
-- **`for`**: Loop over items from an iterator, implement a trait, or specify a
-  higher ranked lifetime.
-- **`if`**: Branch based on the result of a conditional expression.
-- **`impl`**: Implement inherent or trait functionality.
-- **`in`**: Part of `for` loop syntax.
-- **`let`**: Bind a variable.
-- **`loop`**: Loop unconditionally.
-- **`match`**: Match a value to patterns.
-- **`mod`**: Define a module.
-- **`move`**: Make a closure take ownership of all its captures.
-- **`mut`**: Denote mutability in references, raw pointers, or pattern bindings.
-- **`pub`**: Denote public visibility in struct fields, `impl` blocks, or
-  modules.
-- **`ref`**: Bind by reference.
-- **`return`**: Return from function.
-- **`Self`**: A type alias for the type we are defining or implementing.
-- **`self`**: Method subject or current module.
-- **`static`**: Global variable or lifetime lasting the entire program
-  execution.
-- **`struct`**: Define a structure.
-- **`super`**: Parent module of the current module.
-- **`trait`**: Define a trait.
-- **`true`**: Boolean true literal.
-- **`type`**: Define a type alias or associated type.
-- **`union`**: Define a [union][union]<!-- ignore -->; is a keyword only when
-  used in a union declaration.
-- **`unsafe`**: Denote unsafe code, functions, traits, or implementations.
-- **`use`**: Bring symbols into scope.
-- **`where`**: Denote clauses that constrain a type.
-- **`while`**: Loop conditionally based on the result of an expression.
+- **`as`**: İlkel tür dönüşümü (primitive casting) yapar, bir öğeyi içeren belirli trait'i ayırt eder veya `use` ifadelerindeki öğeleri yeniden adlandırır.
+- **`async`**: Geçerli thread'i bloklamak yerine bir `Future` döndürür.
+- **`await`**: Bir `Future`'ın sonucu hazır olana kadar yürütmeyi askıya alır.
+- **`break`**: Bir döngüden hemen çıkar.
+- **`const`**: Sabit öğeler veya sabit raw pointer'lar tanımlar.
+- **`continue`**: Döngünün bir sonraki yinelemesine geçer.
+- **`crate`**: Bir modül yolunda crate köküne başvurur.
+- **`dyn`**: Bir trait nesnesine dinamik dispatch yapar.
+- **`else`**: `if` ve `if let` kontrol akışı yapıları için yedek daldır.
+- **`enum`**: Bir numaralandırma (enumeration) tanımlar.
+- **`extern`**: Harici bir fonksiyonu veya değişkeni bağlar.
+- **`false`**: Boolean false değişmez değeri.
+- **`fn`**: Bir fonksiyon veya fonksiyon pointer türü tanımlar.
+- **`for`**: Bir iterator'den öğeler üzerinde döngü kurar, bir trait uygular veya higher-ranked lifetime belirtir.
+- **`if`**: Koşullu bir ifadenin sonucuna göre dallanır.
+- **`impl`**: Inherent veya trait işlevselliğini uygular.
+- **`in`**: `for` döngü sözdiziminin bir parçasıdır.
+- **`let`**: Bir değişkeni bağlar.
+- **`loop`**: Koşulsuz döngü kurar.
+- **`match`**: Bir değeri pattern'lerle eşleştirir.
+- **`mod`**: Bir modül tanımlar.
+- **`move`**: Bir closure'ın tüm yakaladıklarının sahipliğini almasını sağlar.
+- **`mut`**: Reference'larda, raw pointer'larda veya pattern bağlamalarında değiştirilebilirliği belirtir.
+- **`pub`**: Struct alanlarında, `impl` bloklarında veya modüllerde genel görünürlüğü belirtir.
+- **`ref`**: Reference ile bağlar.
+- **`return`**: Fonksiyondan döner.
+- **`Self`**: Tanımladığımız veya uyguladığımız tür için bir tür diğer adıdır.
+- **`self`**: Metot öznesi veya geçerli modül.
+- **`static`**: Global değişken veya tüm program yürütmesi boyunca süren lifetime.
+- **`struct`**: Bir yapı tanımlar.
+- **`super`**: Geçerli modülün üst modülü.
+- **`trait`**: Bir trait tanımlar.
+- **`true`**: Boolean true değişmez değeri.
+- **`type`**: Bir tür diğer adı veya ilişkili tür tanımlar.
+- **`union`**: Bir [union][union]<!-- ignore --> tanımlar; yalnızca bir union bildiriminde kullanıldığında anahtar kelimedir.
+- **`unsafe`**: Unsafe kod, fonksiyonlar, trait'ler veya implementasyonları belirtir.
+- **`use`**: Sembolleri kapsama getirir.
+- **`where`**: Bir türü kısıtlayan yan tümceleri belirtir.
+- **`while`**: Bir ifadenin sonucuna bağlı olarak koşullu döngü kurar.
 
 [union]: ../reference/items/unions.html
 
-### Keywords Reserved for Future Use
+### Gelecekte Kullanılmak Üzere Ayrılmış Anahtar Kelimeler {#keywords-reserved-for-future-use}
 
-The following keywords do not yet have any functionality but are reserved by
-Rust for potential future use:
+Aşağıdaki anahtar kelimelerin henüz hiçbir işlevi yoktur, ancak Rust tarafından
+gelecekte kullanılma olasılığına karşı ayrılmıştır:
 
 - `abstract`
 - `become`
@@ -81,15 +70,16 @@ Rust for potential future use:
 - `virtual`
 - `yield`
 
-### Raw Identifiers
+### Raw Tanımlayıcılar {#raw-identifiers}
 
-_Raw identifiers_ are the syntax that lets you use keywords where they wouldn’t
-normally be allowed. You use a raw identifier by prefixing a keyword with `r#`.
+_Raw tanımlayıcılar_, normalde izin verilmeyecek yerlerde anahtar kelimeleri
+kullanmanıza olanak tanıyan söz dizimidir. Bir raw tanımlayıcıyı, anahtar
+kelimenin önüne `r#` ekleyerek kullanırsınız.
 
-For example, `match` is a keyword. If you try to compile the following function
-that uses `match` as its name:
+Örneğin, `match` bir anahtar kelimedir. `match` sözcüğünü adı olarak kullanan
+aşağıdaki fonksiyonu derlemeye çalışırsanız:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust,ignore,does_not_compile
 fn match(needle: &str, haystack: &str) -> bool {
@@ -97,7 +87,7 @@ fn match(needle: &str, haystack: &str) -> bool {
 }
 ```
 
-you’ll get this error:
+şu hatayı alırsınız:
 
 ```text
 error: expected identifier, found keyword `match`
@@ -107,11 +97,11 @@ error: expected identifier, found keyword `match`
   |    ^^^^^ expected identifier, found keyword
 ```
 
-The error shows that you can’t use the keyword `match` as the function
-identifier. To use `match` as a function name, you need to use the raw
-identifier syntax, like this:
+Hata, `match` anahtar kelimesini fonksiyon tanımlayıcısı olarak
+kullanamayacağınızı gösterir. `match` sözcüğünü fonksiyon adı olarak kullanmak
+için raw tanımlayıcı söz dizimini kullanmanız gerekir, örneğin şöyle:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Dosya adı: src/main.rs</span>
 
 ```rust
 fn r#match(needle: &str, haystack: &str) -> bool {
@@ -123,18 +113,20 @@ fn main() {
 }
 ```
 
-This code will compile without any errors. Note the `r#` prefix on the function
-name in its definition as well as where the function is called in `main`.
+Bu kod herhangi bir hata olmadan derlenecektir. Fonksiyon adının hem tanımında
+hem de `main` içinde çağrıldığı yerde `r#` önekine dikkat edin.
 
-Raw identifiers allow you to use any word you choose as an identifier, even if
-that word happens to be a reserved keyword. This gives us more freedom to choose
-identifier names, as well as lets us integrate with programs written in a
-language where these words aren’t keywords. In addition, raw identifiers allow
-you to use libraries written in a different Rust edition than your crate uses.
-For example, `try` isn’t a keyword in the 2015 edition but is in the 2018, 2021,
-and 2024 editions. If you depend on a library that is written using the 2015
-edition and has a `try` function, you’ll need to use the raw identifier syntax,
-`r#try` in this case, to call that function from your code on later editions.
-See [Appendix E][appendix-e]<!-- ignore --> for more information on editions.
+Raw tanımlayıcılar, ayrılmış bir anahtar kelime olsa bile seçtiğiniz herhangi
+bir sözcüğü tanımlayıcı olarak kullanmanıza olanak tanır. Bu bize tanımlayıcı
+adlarını seçmede daha fazla özgürlük verirken, bu sözcüklerin anahtar kelime
+olmadığı bir dille yazılmış programlarla da bütünleşmemizi sağlar. Ayrıca raw
+tanımlayıcılar, crate'inizin kullandığından farklı bir Rust edition ile yazılmış
+kütüphaneleri kullanmanıza da olanak tanır. Örneğin, `try` 2015 edition'da bir
+anahtar kelime değildir, ancak 2018, 2021 ve 2024 edition'larda anahtar
+kelimedir. 2015 edition kullanılarak yazılmış ve `try` adında bir fonksiyonu olan
+bir kütüphaneye bağımlıysanız, söz konusu fonksiyonu sonraki edition'larda
+kodunuzdan çağırmak için raw tanımlayıcı söz dizimini, bu durumda `r#try`
+kullanmanız gerekir. Edition'lar hakkında daha fazla bilgi için
+[Ek E][appendix-e]<!-- ignore --> bölümüne bakın.
 
 [appendix-e]: appendix-05-editions.html

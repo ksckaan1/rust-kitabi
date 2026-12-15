@@ -2,28 +2,13 @@
 
 <a id="installing-binaries-from-cratesio-with-cargo-install"></a>
 
-## Installing Binaries with `cargo install`
+## `cargo install` ile Binary'leri Yükleme {#installing-binaries-with-cargo-install}
 
-The `cargo install` command allows you to install and use binary crates
-locally. This isn’t intended to replace system packages; it’s meant to be a
-convenient way for Rust developers to install tools that others have shared on
-[crates.io](https://crates.io/)<!-- ignore -->. Note that you can only install
-packages that have binary targets. A _binary target_ is the runnable program
-that is created if the crate has a _src/main.rs_ file or another file specified
-as a binary, as opposed to a library target that isn’t runnable on its own but
-is suitable for including within other programs. Usually, crates have
-information in the README file about whether a crate is a library, has a
-binary target, or both.
+`cargo install` komutu, binary crate'leri yerel olarak yüklemenize ve kullanmanıza olanak tanır. Bu, sistem paketlerinin yerini almak için tasarlanmamıştır; Rust geliştiricilerinin başkalarının [crates.io](https://crates.io/)<!-- ignore --> üzerinde paylaştığı araçları yüklemesi için pratik bir yol olması amaçlanmıştır. Yalnızca binary target'ı olan paketleri yükleyebileceğinizi unutmayın. Bir _binary target_, crate'in bir _src/main.rs_ dosyası veya binary olarak belirtilen başka bir dosyası varsa oluşturulan çalıştırılabilir programdır; kendi başına çalıştırılamayan ancak başka programların içine dahil edilmeye uygun olan library target'ının aksine. Genellikle crate'ler, bir crate'in library olup olmadığı, binary target'a sahip olup olmadığı veya her ikisine de sahip olup olmadığı hakkında README dosyasında bilgi içerir.
 
-All binaries installed with `cargo install` are stored in the installation
-root’s _bin_ folder. If you installed Rust using _rustup.rs_ and don’t have any
-custom configurations, this directory will be *$HOME/.cargo/bin*. Ensure that
-this directory is in your `$PATH` to be able to run programs you’ve installed
-with `cargo install`.
+`cargo install` ile yüklenen tüm binary'ler, kurulum kökünün _bin_ klasöründe saklanır. Rust'u _rustup.rs_ ile yüklediyseniz ve özel bir yapılandırmanız yoksa, bu dizin *$HOME/.cargo/bin* olacaktır. `cargo install` ile yüklediğiniz programları çalıştırabilmek için bu dizinin `$PATH`'inizde olduğundan emin olun.
 
-For example, in Chapter 12 we mentioned that there’s a Rust implementation of
-the `grep` tool called `ripgrep` for searching files. To install `ripgrep`, we
-can run the following:
+Örneğin, 12. Bölüm'de dosya aramak için `grep` aracının `ripgrep` adlı bir Rust implementasyonu olduğundan bahsetmiştik. `ripgrep`'i yüklemek için aşağıdakini çalıştırabiliriz:
 
 <!-- manual-regeneration
 cargo install something you don't have, copy relevant output below
@@ -42,7 +27,4 @@ $ cargo install ripgrep
    Installed package `ripgrep v14.1.1` (executable `rg`)
 ```
 
-The second-to-last line of the output shows the location and the name of the
-installed binary, which in the case of `ripgrep` is `rg`. As long as the
-installation directory is in your `$PATH`, as mentioned previously, you can
-then run `rg --help` and start using a faster, Rustier tool for searching files!
+Çıktının sondan ikinci satırı, yüklenen binary'nin konumunu ve adını gösterir; `ripgrep` söz konusu olduğunda bu `rg`'dir. Daha önce belirtildiği gibi, kurulum dizini `$PATH`'inizde olduğu sürece `rg --help` komutunu çalıştırabilir ve dosya aramak için daha hızlı, daha Rust'vari bir araç kullanmaya başlayabilirsiniz!

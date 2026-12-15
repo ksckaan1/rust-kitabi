@@ -1,41 +1,26 @@
 <!-- Old headings. Do not remove or links may break. -->
 <a id="developing-the-librarys-functionality-with-test-driven-development"></a>
 
-## Adding Functionality with Test-Driven Development
+## Test-Driven Development ile İşlevsellik Ekleme {#adding-functionality-with-test-driven-development}
 
-Now that we have the search logic in _src/lib.rs_ separate from the `main`
-function, it’s much easier to write tests for the core functionality of our
-code. We can call functions directly with various arguments and check return
-values without having to call our binary from the command line.
+Artık arama mantığını `main` fonksiyonundan ayrı olarak _src/lib.rs_ içinde tuttuğumuza göre, kodumuzun temel işlevselliği için test yazmak çok daha kolay. Binary’mizi komut satırından çağırmak zorunda kalmadan çeşitli argümanlarla doğrudan fonksiyonları çağırıp dönüş değerlerini kontrol edebiliriz.
 
-In this section, we’ll add the searching logic to the `minigrep` program using
-the test-driven development (TDD) process with the following steps:
+Bu bölümde, `minigrep` programına arama mantığını test-driven development (TDD) sürecini kullanarak şu adımlarla ekleyeceğiz:
 
-1. Write a test that fails and run it to make sure it fails for the reason you
-   expect.
-2. Write or modify just enough code to make the new test pass.
-3. Refactor the code you just added or changed and make sure the tests continue
-   to pass.
-4. Repeat from step 1!
+1. Başarısız olan bir test yazın ve beklediğiniz nedenle başarısız olduğundan emin olmak için çalıştırın.
+2. Yeni testin geçmesini sağlayacak kadar kod yazın veya değiştirin.
+3. Yeni eklediğiniz veya değiştirdiğiniz kodu refactor edin ve testlerin geçmeye devam ettiğinden emin olun.
+4. 1. adımdan itibaren tekrarlayın!
 
-Though it’s just one of many ways to write software, TDD can help drive code
-design. Writing the test before you write the code that makes the test pass
-helps maintain high test coverage throughout the process.
+Yazılım yazmanın birçok yolundan yalnızca biri olsa da TDD, kod tasarımına yön vermeye yardımcı olabilir. Testi geçirecek kodu yazmadan önce testi yazmak, süreç boyunca yüksek test coverage düzeyini korumaya yardımcı olur.
 
-We’ll test-drive the implementation of the functionality that will actually do
-the searching for the query string in the file contents and produce a list of
-lines that match the query. We’ll add this functionality in a function called
-`search`.
+Dosya içeriğinde query string’i arayacak ve query ile eşleşen satırların bir listesini üretecek işlevselliğin uygulamasını test-driven olarak geliştireceğiz. Bu işlevselliği `search` adlı bir fonksiyona ekleyeceğiz.
 
-### Writing a Failing Test
+### Başarısız Bir Test Yazmak {#writing-a-failing-test}
 
-In _src/lib.rs_, we’ll add a `tests` module with a test function, as we did in
-[Chapter 11][ch11-anatomy]<!-- ignore -->. The test function specifies the
-behavior we want the `search` function to have: It will take a query and the
-text to search, and it will return only the lines from the text that contain
-the query. Listing 12-15 shows this test.
+_src/lib.rs_ içinde, [11. Bölüm][ch11-anatomy]<!-- ignore -->'de yaptığımız gibi bir test fonksiyonu içeren bir `tests` modülü ekleyeceğiz. Test fonksiyonu, `search` fonksiyonunun sahip olmasını istediğimiz davranışı belirtir: Bir sorgu ve aranacak metni alacak ve metinden yalnızca sorguyu içeren satırları döndürecektir. Listing 12-15 bu testi gösterir.
 
-<Listing number="12-15" file-name="src/lib.rs" caption="Creating a failing test for the `search` function for the functionality we wish we had">
+<Listing number="12-15" file-name="src/lib.rs" caption="Sahip olmak istediğimiz işlevsellik için `search` fonksiyonuna yönelik başarısız bir test oluşturma">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-15/src/lib.rs:here}}
@@ -43,21 +28,11 @@ the query. Listing 12-15 shows this test.
 
 </Listing>
 
-This test searches for the string `"duct"`. The text we’re searching is three
-lines, only one of which contains `"duct"` (note that the backslash after the
-opening double quote tells Rust not to put a newline character at the beginning
-of the contents of this string literal). We assert that the value returned from
-the `search` function contains only the line we expect.
+Bu test `"duct"` string'ini arar. Aradığımız metin üç satırdır ve bunlardan yalnızca biri `"duct"` içerir (açılı çift tırnaktan sonraki ters eğik çizginin Rust'a, bu string literal'in içeriğinin başında yeni satır karakteri koymamasını söylediğine dikkat edin). `search` fonksiyonundan dönen değerin yalnızca beklediğimiz satırı içerdiğini doğrularız.
 
-If we run this test, it will currently fail because the `unimplemented!` macro
-panics with the message “not implemented”. In accordance with TDD principles,
-we’ll take a small step of adding just enough code to get the test to not panic
-when calling the function by defining the `search` function to always return an
-empty vector, as shown in Listing 12-16. Then, the test should compile and fail
-because an empty vector doesn’t match a vector containing the line `"safe,
-fast, productive."`.
+Bu testi çalıştırırsak şu anda başarısız olacaktır çünkü `unimplemented!` macro'su “not implemented” mesajıyla panic yapar. TDD ilkelerine uygun olarak, Listing 12-16'da gösterildiği gibi `search` fonksiyonunu her zaman boş bir vector döndürecek şekilde tanımlayarak, fonksiyonu çağırırken testin panic yapmaması için yalnızca yeterli kodu ekleme yönünde küçük bir adım atacağız. Ardından test derlenmeli ve başarısız olmalıdır çünkü boş bir vector, `"safe, fast, productive."` satırını içeren bir vector ile eşleşmez.
 
-<Listing number="12-16" file-name="src/lib.rs" caption="Defining just enough of the `search` function so that calling it won’t panic">
+<Listing number="12-16" file-name="src/lib.rs" caption="Çağrıldığında panic yapmaması için `search` fonksiyonunun yalnızca yeterli kısmını tanımlama">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-16/src/lib.rs:here}}
@@ -65,62 +40,37 @@ fast, productive."`.
 
 </Listing>
 
-Now let’s discuss why we need to define an explicit lifetime `'a` in the
-signature of `search` and use that lifetime with the `contents` argument and
-the return value. Recall in [Chapter 10][ch10-lifetimes]<!-- ignore --> that
-the lifetime parameters specify which argument lifetime is connected to the
-lifetime of the return value. In this case, we indicate that the returned
-vector should contain string slices that reference slices of the argument
-`contents` (rather than the argument `query`).
+Şimdi `search` imzasında neden açık bir `'a` lifetime'ı tanımlamamız ve bu lifetime'ı `contents` argümanı ve dönüş değeriyle kullanmamız gerektiğini tartışalım. [10. Bölüm][ch10-lifetimes]<!-- ignore -->'de hatırlayın ki lifetime parametreleri, hangi argümanın lifetime'ının dönüş değerinin lifetime'ına bağlı olduğunu belirtir. Bu durumda, döndürülen vector'ın, `query` argümanının değil, `contents` argümanının slice'larına referans veren string slice'ları içermesi gerektiğini belirtiyoruz.
 
-In other words, we tell Rust that the data returned by the `search` function
-will live as long as the data passed into the `search` function in the
-`contents` argument. This is important! The data referenced _by_ a slice needs
-to be valid for the reference to be valid; if the compiler assumes we’re making
-string slices of `query` rather than `contents`, it will do its safety checking
-incorrectly.
+Başka bir deyişle, Rust'a `search` fonksiyonundan dönen verinin, `search` fonksiyonuna `contents` argümanıyla aktarılan veri kadar uzun yaşayacağını söylüyoruz. Bu önemlidir! Bir slice'ın referans verdiği verinin, referansın geçerli olması için geçerli olması gerekir; derleyici `contents` yerine `query`'nin string slice'larını yaptığımızı varsayarsa güvenlik denetimini yanlış yapar.
 
-If we forget the lifetime annotations and try to compile this function, we’ll
-get this error:
+Lifetime ek açıklamalarını unutur ve bu fonksiyonu derlemeye çalışırsak şu hatayı alırız:
 
 ```console
 {{#include ../listings/ch12-an-io-project/output-only-02-missing-lifetimes/output.txt}}
 ```
 
-Rust can’t know which of the two parameters we need for the output, so we need
-to tell it explicitly. Note that the help text suggests specifying the same
-lifetime parameter for all the parameters and the output type, which is
-incorrect! Because `contents` is the parameter that contains all of our text
-and we want to return the parts of that text that match, we know `contents` is
-the only parameter that should be connected to the return value using the
-lifetime syntax.
+Rust, çıktı için iki parametreden hangisine ihtiyacımız olduğunu bilemez, bu yüzden bunu ona açıkça söylememiz gerekir. Yardım metninin tüm parametreler ve çıktı türü için aynı lifetime parametresini belirtmeyi önerdiğine dikkat edin, ki bu yanlıştır! `contents`, tüm metnimizi içeren parametre olduğundan ve bu metnin eşleşen kısımlarını döndürmek istediğimizden, `contents`'in lifetime sözdizimi kullanılarak dönüş değerine bağlanması gereken tek parametre olduğunu biliyoruz.
 
-Other programming languages don’t require you to connect arguments to return
-values in the signature, but this practice will get easier over time. You might
-want to compare this example with the examples in the [“Validating References
-with Lifetimes”][validating-references-with-lifetimes]<!-- ignore --> section
-in Chapter 10.
+Diğer programlama dilleri imzada argümanları dönüş değerlerine bağlamanızı gerektirmez, ancak bu uygulama zamanla kolaylaşacaktır. Bu örneği 10. Bölüm'deki [“Lifetime'larla Referansları Doğrulamak”][validating-references-with-lifetimes]<!-- ignore --> bölümündeki örneklerle karşılaştırmak isteyebilirsiniz.
 
-### Writing Code to Pass the Test
+### Testi Geçecek Kodu Yazmak {#writing-code-to-pass-the-test}
 
-Currently, our test is failing because we always return an empty vector. To fix
-that and implement `search`, our program needs to follow these steps:
+Şu anda testimiz başarısız oluyor çünkü her zaman boş bir vector döndürüyoruz. Bunu düzeltmek ve `search` işlevini uygulamak için programımızın şu adımları izlemesi gerekir:
 
-1. Iterate through each line of the contents.
-2. Check whether the line contains our query string.
-3. If it does, add it to the list of values we’re returning.
-4. If it doesn’t, do nothing.
-5. Return the list of results that match.
+1. İçeriğin her satırı üzerinde iterasyon yapın.
+2. Satırın sorgu string'imizi içerip içermediğini kontrol edin.
+3. İçeriyorsa, döndürdüğümüz değerler listesine ekleyin.
+4. İçermiyorsa hiçbir şey yapmayın.
+5. Eşleşen sonuçların listesini döndürün.
 
-Let’s work through each step, starting with iterating through lines.
+Satırlar üzerinde iterasyon yapmakla başlayarak her adımı ele alalım.
 
-#### Iterating Through Lines with the `lines` Method
+#### `lines` Metoduyla Satırlarda İterasyon Yapma {#iterating-through-lines-with-the-lines-method}
 
-Rust has a helpful method to handle line-by-line iteration of strings,
-conveniently named `lines`, that works as shown in Listing 12-17. Note that
-this won’t compile yet.
+Rust, string'lerin satır satır iterasyonunu ele almak için kullanışlı bir metoda sahiptir; buna uygun olarak `lines` adı verilmiştir ve Listing 12-17'de gösterildiği gibi çalışır. Bunun henüz derlenmeyeceğini unutmayın.
 
-<Listing number="12-17" file-name="src/lib.rs" caption="Iterating through each line in `contents`">
+<Listing number="12-17" file-name="src/lib.rs" caption="`contents` içindeki her satırda iterasyon yapma">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-17/src/lib.rs:here}}
@@ -128,19 +78,14 @@ this won’t compile yet.
 
 </Listing>
 
-The `lines` method returns an iterator. We’ll talk about iterators in depth in
-[Chapter 13][ch13-iterators]<!-- ignore -->. But recall that you saw this way
-of using an iterator in [Listing 3-5][ch3-iter]<!-- ignore -->, where we used a
-`for` loop with an iterator to run some code on each item in a collection.
+`lines` metodu bir iterator döndürür. Iterator'ları [13. Bölüm][ch13-iterators]<!-- ignore -->'de ayrıntılı olarak ele alacağız. Ancak bir koleksiyondaki her öğe üzerinde bir miktar kod çalıştırmak için bir iterator ile `for` döngüsü kullandığımız [Listing 3-5][ch3-iter]<!-- ignore -->'te bir iterator'ı bu şekilde kullandığınızı hatırlayın.
 
-#### Searching Each Line for the Query
+#### Her Satırda Sorguyu Arama {#searching-each-line-for-the-query}
 
-Next, we’ll check whether the current line contains our query string.
-Fortunately, strings have a helpful method named `contains` that does this for
-us! Add a call to the `contains` method in the `search` function, as shown in
-Listing 12-18. Note that this still won’t compile yet.
+Sırada, geçerli satırın sorgu string'imizi içerip içermediğini kontrol edeceğiz.
+Neyse ki string'lerin bunu bizim için yapan `contains` adlı kullanışlı bir metodu var! Listing 12-18'de gösterildiği gibi `search` fonksiyonunda `contains` metoduna bir çağrı ekleyin. Bunun henüz derlenmeyeceğini unutmayın.
 
-<Listing number="12-18" file-name="src/lib.rs" caption="Adding functionality to see whether the line contains the string in `query`">
+<Listing number="12-18" file-name="src/lib.rs" caption="Satırın `query` içindeki string'i içerip içermediğini görmek için işlevsellik ekleme">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-18/src/lib.rs:here}}
@@ -148,18 +93,13 @@ Listing 12-18. Note that this still won’t compile yet.
 
 </Listing>
 
-At the moment, we’re building up functionality. To get the code to compile, we
-need to return a value from the body as we indicated we would in the function
-signature.
+Şu anda işlevselliği adım adım oluşturuyoruz. Kodun derlenmesi için, fonksiyon imzasında belirttiğimiz gibi gövdeden bir değer döndürmemiz gerekiyor.
 
-#### Storing Matching Lines
+#### Eşleşen Satırları Saklama {#storing-matching-lines}
 
-To finish this function, we need a way to store the matching lines that we want
-to return. For that, we can make a mutable vector before the `for` loop and
-call the `push` method to store a `line` in the vector. After the `for` loop,
-we return the vector, as shown in Listing 12-19.
+Bu fonksiyonu tamamlamak için döndürmek istediğimiz eşleşen satırları saklamanın bir yoluna ihtiyacımız var. Bunun için `for` döngüsünden önce mutable bir vector oluşturup `push` metodunu çağırarak vector'e bir `line` kaydedebiliriz. `for` döngüsünden sonra, Listing 12-19'da gösterildiği gibi vector'ü döndürürüz.
 
-<Listing number="12-19" file-name="src/lib.rs" caption="Storing the lines that match so that we can return them">
+<Listing number="12-19" file-name="src/lib.rs" caption="Eşleşen satırları, döndürebilmek üzere saklama">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-19/src/lib.rs:here}}
@@ -167,49 +107,37 @@ we return the vector, as shown in Listing 12-19.
 
 </Listing>
 
-Now the `search` function should return only the lines that contain `query`,
-and our test should pass. Let’s run the test:
+Artık `search` fonksiyonu yalnızca `query` içeren satırları döndürmeli ve testimiz geçmeli. Testi çalıştıralım:
 
 ```console
 {{#include ../listings/ch12-an-io-project/listing-12-19/output.txt}}
 ```
 
-Our test passed, so we know it works!
+Testimiz geçti, yani çalıştığını biliyoruz!
 
-At this point, we could consider opportunities for refactoring the
-implementation of the search function while keeping the tests passing to
-maintain the same functionality. The code in the search function isn’t too bad,
-but it doesn’t take advantage of some useful features of iterators. We’ll
-return to this example in [Chapter 13][ch13-iterators]<!-- ignore -->, where
-we’ll explore iterators in detail, and look at how to improve it.
+Bu noktada, aynı işlevselliği korumak için testler geçmeye devam ederken search fonksiyonunun uygulamasını refactor etme fırsatlarını değerlendirebiliriz. search fonksiyonundaki kod o kadar da kötü değil, ancak iterator'ların bazı kullanışlı özelliklerinden yararlanmıyor. Bu örneğe [Bölüm 13][ch13-iterators]<!-- ignore -->'te geri döneceğiz; orada iterator'ları ayrıntılı olarak inceleyip nasıl iyileştirebileceğimize bakacağız.
 
-Now the entire program should work! Let’s try it out, first with a word that
-should return exactly one line from the Emily Dickinson poem: _frog_.
+Artık programın tamamı çalışmalı! Hadi deneyelim; önce Emily Dickinson şiirinden tam olarak bir satır döndürmesi gereken bir kelimeyle: _frog_.
 
 ```console
 {{#include ../listings/ch12-an-io-project/no-listing-02-using-search-in-run/output.txt}}
 ```
 
-Cool! Now let’s try a word that will match multiple lines, like _body_:
+Harika! Şimdi birden çok satırla eşleşecek bir kelime deneyelim, mesela _body_:
 
 ```console
 {{#include ../listings/ch12-an-io-project/output-only-03-multiple-matches/output.txt}}
 ```
 
-And finally, let’s make sure that we don’t get any lines when we search for a
-word that isn’t anywhere in the poem, such as _monomorphization_:
+Ve son olarak, şiirin hiçbir yerinde bulunmayan bir kelime aradığımızda hiç satır almamayı sağlayalım, örneğin _monomorphization_:
 
 ```console
 {{#include ../listings/ch12-an-io-project/output-only-04-no-matches/output.txt}}
 ```
 
-Excellent! We’ve built our own mini version of a classic tool and learned a lot
-about how to structure applications. We’ve also learned a bit about file input
-and output, lifetimes, testing, and command line parsing.
+Mükemmel! Klasik bir aracın kendi mini sürümümüzü yaptık ve uygulamaların nasıl yapılandırılacağı hakkında çok şey öğrendik. Ayrıca dosya girişi ve çıkışı, lifetime'lar, test etme ve komut satırı ayrıştırma hakkında biraz bilgi edindik.
 
-To round out this project, we’ll briefly demonstrate how to work with
-environment variables and how to print to standard error, both of which are
-useful when you’re writing command line programs.
+Bu projeyi tamamlamak için, komut satırı programları yazarken ikisi de faydalı olan ortam değişkenleriyle çalışmayı ve standart hataya yazdırmayı kısaca göstereceğiz.
 
 [validating-references-with-lifetimes]: ch10-03-lifetime-syntax.html#validating-references-with-lifetimes
 [ch11-anatomy]: ch11-01-writing-tests.html#the-anatomy-of-a-test-function

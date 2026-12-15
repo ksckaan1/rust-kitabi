@@ -1,28 +1,14 @@
-## Building a Single-Threaded Web Server
+## Tek İş Parçacıklı Bir Web Sunucusu Oluşturma {#building-a-single-threaded-web-server}
 
-We’ll start by getting a single-threaded web server working. Before we begin,
-let’s look at a quick overview of the protocols involved in building web
-servers. The details of these protocols are beyond the scope of this book, but
-a brief overview will give you the information you need.
+Tek iş parçacıklı bir web sunucusunu çalışır hale getirerek başlayacağız. Başlamadan önce, web sunucuları oluşturmada kullanılan protokollere kısa bir genel bakış atalım. Bu protokollerin ayrıntıları bu kitabın kapsamı dışındadır, ancak kısa bir genel bakış ihtiyacınız olan bilgiyi size verecektir.
 
-The two main protocols involved in web servers are _Hypertext Transfer
-Protocol_ _(HTTP)_ and _Transmission Control Protocol_ _(TCP)_. Both protocols
-are _request-response_ protocols, meaning a _client_ initiates requests and a
-_server_ listens to the requests and provides a response to the client. The
-contents of those requests and responses are defined by the protocols.
+Web sunucularında kullanılan iki ana protokol _Hypertext Transfer Protocol_ _(HTTP)_ ve _Transmission Control Protocol_ _(TCP)_'dir. Her iki protokol de _istek-yanıt_ protokolleridir; yani bir _istemci_ istekleri başlatır ve bir _sunucu_ istekleri dinleyip istemciye bir yanıt sağlar. Bu isteklerin ve yanıtların içeriği protokoller tarafından tanımlanır.
 
-TCP is the lower-level protocol that describes the details of how information
-gets from one server to another but doesn’t specify what that information is.
-HTTP builds on top of TCP by defining the contents of the requests and
-responses. It’s technically possible to use HTTP with other protocols, but in
-the vast majority of cases, HTTP sends its data over TCP. We’ll work with the
-raw bytes of TCP and HTTP requests and responses.
+TCP, bilginin bir sunucudan diğerine nasıl gittiğinin ayrıntılarını tanımlayan ancak bu bilginin ne olduğunu belirtmeyen daha düşük seviyeli bir protokoldür. HTTP, isteklerin ve yanıtların içeriğini tanımlayarak TCP'nin üzerine inşa edilir. Teknik olarak HTTP'yi diğer protokollerle kullanmak mümkündür, ancak vakaların büyük çoğunluğunda HTTP verilerini TCP üzerinden gönderir. TCP ve HTTP isteklerinin ve yanıtlarının ham byte'ları ile çalışacağız.
 
-### Listening to the TCP Connection
+### TCP Bağlantısını Dinleme {#listening-to-the-tcp-connection}
 
-Our web server needs to listen to a TCP connection, so that’s the first part
-we’ll work on. The standard library offers a `std::net` module that lets us do
-this. Let’s make a new project in the usual fashion:
+Web sunucumuzun bir TCP bağlantısını dinlemesi gerekiyor, bu yüzden üzerinde çalışacağımız ilk kısım bu olacak. Standart kütüphane bunu yapmamızı sağlayan bir `std::net` modülü sunar. Hadi her zamanki şekilde yeni bir proje oluşturalım:
 
 ```console
 $ cargo new hello
@@ -30,11 +16,9 @@ $ cargo new hello
 $ cd hello
 ```
 
-Now enter the code in Listing 21-1 in _src/main.rs_ to start. This code will
-listen at the local address `127.0.0.1:7878` for incoming TCP streams. When it
-gets an incoming stream, it will print `Connection established!`.
+Şimdi başlamak için Listing 21-1'deki kodu _src/main.rs_ dosyasına girin. Bu kod, gelen TCP stream'lerini yerel `127.0.0.1:7878` adresinde dinleyecektir. Gelen bir stream aldığında `Connection established!` yazdıracaktır.
 
-<Listing number="21-1" file-name="src/main.rs" caption="Listening for incoming streams and printing a message when we receive a stream">
+<Listing number="21-1" file-name="src/main.rs" caption="Gelen stream'leri dinleme ve bir stream aldığımızda bir mesaj yazdırma">
 
 ```rust,no_run
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-01/src/main.rs}}
@@ -42,53 +26,17 @@ gets an incoming stream, it will print `Connection established!`.
 
 </Listing>
 
-Using `TcpListener`, we can listen for TCP connections at the address
-`127.0.0.1:7878`. In the address, the section before the colon is an IP address
-representing your computer (this is the same on every computer and doesn’t
-represent the authors’ computer specifically), and `7878` is the port. We’ve
-chosen this port for two reasons: HTTP isn’t normally accepted on this port, so
-our server is unlikely to conflict with any other web server you might have
-running on your machine, and 7878 is _rust_ typed on a telephone.
+`TcpListener` kullanarak `127.0.0.1:7878` adresinde TCP bağlantılarını dinleyebiliriz. Adreste, iki nokta üst üste öncesindeki kısım bilgisayarınızı temsil eden bir IP adresidir (bu her bilgisayarda aynıdır ve özellikle yazarların bilgisayarını temsil etmez) ve `7878` de porttur. Bu portu iki nedenden dolayı seçtik: HTTP normalde bu portta kabul edilmez, dolayısıyla sunucumuz makinenizde çalışıyor olabilecek herhangi bir web sunucusuyla çakışma olasılığı düşüktür ve 7878, telefon tuş takımında _rust_ yazılışıdır.
 
-The `bind` function in this scenario works like the `new` function in that it
-will return a new `TcpListener` instance. The function is called `bind`
-because, in networking, connecting to a port to listen to is known as “binding
-to a port.”
+Bu senaryodaki `bind` fonksiyonu, yeni bir `TcpListener` örneği döndürmesi bakımından `new` fonksiyonu gibi çalışır. Fonksiyona `bind` adı verilmesinin nedeni, ağ oluşturmada dinlenecek bir porta bağlanmanın “bir porta bind etme” olarak bilinmesidir.
 
-The `bind` function returns a `Result<T, E>`, which indicates that it’s
-possible for binding to fail, for example, if we ran two instances of our
-program and so had two programs listening to the same port. Because we’re
-writing a basic server just for learning purposes, we won’t worry about
-handling these kinds of errors; instead, we use `unwrap` to stop the program if
-errors happen.
+`bind` fonksiyonu bir `Result<T, E>` döndürür; bu, bind işleminin başarısız olabileceğini gösterir; örneğin, programımızın iki örneğini çalıştırırsak ve dolayısıyla aynı portu dinleyen iki programımız olursa. Yalnızca öğrenme amacıyla basit bir sunucu yazdığımız için bu tür hataları ele almakla ilgilenmeyeceğiz; bunun yerine hatalar olursa programı durdurmak için `unwrap` kullanacağız.
 
-The `incoming` method on `TcpListener` returns an iterator that gives us a
-sequence of streams (more specifically, streams of type `TcpStream`). A single
-_stream_ represents an open connection between the client and the server.
-_Connection_ is the name for the full request and response process in which a
-client connects to the server, the server generates a response, and the server
-closes the connection. As such, we will read from the `TcpStream` to see what
-the client sent and then write our response to the stream to send data back to
-the client. Overall, this `for` loop will process each connection in turn and
-produce a series of streams for us to handle.
+`TcpListener` üzerindeki `incoming` metodu bize bir stream dizisi (daha spesifik olarak `TcpStream` türünden stream'ler) veren bir iterator döndürür. Tek bir _stream_, istemci ile sunucu arasındaki açık bir bağlantıyı temsil eder. _Connection_, istemcinin sunucuya bağlandığı, sunucunun bir yanıt oluşturduğu ve sunucunun bağlantıyı kapattığı tam istek ve yanıt sürecinin adıdır. Bu nedenle, istemcinin ne gönderdiğini görmek için `TcpStream`'den okuyacak ve ardından verileri istemciye geri göndermek için yanıtımızı stream'e yazacağız. Genel olarak, bu `for` döngüsü her bağlantıyı sırayla işleyecek ve işlememiz için bize bir dizi stream üretecektir.
 
-For now, our handling of the stream consists of calling `unwrap` to terminate
-our program if the stream has any errors; if there aren’t any errors, the
-program prints a message. We’ll add more functionality for the success case in
-the next listing. The reason we might receive errors from the `incoming` method
-when a client connects to the server is that we’re not actually iterating over
-connections. Instead, we’re iterating over _connection attempts_. The
-connection might not be successful for a number of reasons, many of them
-operating system specific. For example, many operating systems have a limit to
-the number of simultaneous open connections they can support; new connection
-attempts beyond that number will produce an error until some of the open
-connections are closed.
+Şimdilik stream'i ele almamız, stream'de herhangi bir hata varsa programımızı sonlandırmak için `unwrap` çağırmaktan ibarettir; hata yoksa program bir mesaj yazdırır. Bir sonraki kod listesinde başarı durumu için daha fazla işlevsellik ekleyeceğiz. Bir istemci sunucuya bağlandığında `incoming` metodundan hata almamızın nedeni, aslında bağlantılar üzerinde yineleme yapmıyor olmamızdır. Bunun yerine _bağlantı denemeleri_ üzerinde yineleme yapıyoruz. Bağlantı birçok nedenden dolayı başarısız olabilir; bunların çoğu işletim sistemine özgüdür. Örneğin, birçok işletim sisteminin destekleyebileceği eşzamanlı açık bağlantı sayısına bir sınırı vardır; bu sayının ötesindeki yeni bağlantı denemeleri, açık bağlantılardan bazıları kapatılana kadar bir hata üretecektir.
 
-Let’s try running this code! Invoke `cargo run` in the terminal and then load
-_127.0.0.1:7878_ in a web browser. The browser should show an error message
-like “Connection reset” because the server isn’t currently sending back any
-data. But when you look at your terminal, you should see several messages that
-were printed when the browser connected to the server!
+Bu kodu çalıştırmayı deneyelim! Terminalde `cargo run` komutunu çalıştırın ve ardından bir web tarayıcısında _127.0.0.1:7878_ adresini yükleyin. Tarayıcı “Connection reset” gibi bir hata mesajı göstermelidir çünkü sunucu şu anda herhangi bir veri geri göndermiyordur. Ancak terminalinize baktığınızda, tarayıcı sunucuya bağlandığında yazdırılan birkaç mesaj görmelisiniz!
 
 ```text
      Running `target/debug/hello`
@@ -97,42 +45,21 @@ Connection established!
 Connection established!
 ```
 
-Sometimes you’ll see multiple messages printed for one browser request; the
-reason might be that the browser is making a request for the page as well as a
-request for other resources, like the _favicon.ico_ icon that appears in the
-browser tab.
+Bazen tek bir tarayıcı isteği için birden fazla mesaj yazdırıldığını görürsünüz; bunun nedeni, tarayıcının sayfa için bir istek yapmasının yanı sıra tarayıcı sekmesinde görünen _favicon.ico_ simgesi gibi diğer kaynaklar için de istek yapması olabilir.
 
-It could also be that the browser is trying to connect to the server multiple
-times because the server isn’t responding with any data. When `stream` goes out
-of scope and is dropped at the end of the loop, the connection is closed as
-part of the `drop` implementation. Browsers sometimes deal with closed
-connections by retrying, because the problem might be temporary.
+Ayrıca tarayıcı, sunucu herhangi bir veriyle yanıt vermediği için sunucuya birden fazla kez bağlanmaya çalışıyor olabilir. `stream` kapsam dışına çıkıp döngünün sonunda drop edildiğinde, bağlantı `drop` implementasyonunun bir parçası olarak kapatılır. Tarayıcılar bazen kapalı bağlantılarla yeniden deneme yaparak başa çıkar, çünkü sorun geçici olabilir.
 
-Browsers also sometimes open multiple connections to the server without sending
-any requests so that if they *do* later send requests, those requests can
-happen more quickly. When this occurs, our server will see each connection,
-regardless of whether there are any requests over that connection. Many
-versions of Chrome-based browsers do this, for example; you can disable that
-optimization by using private browsing mode or using a different browser.
+Tarayıcılar ayrıca bazen herhangi bir istek göndermeden sunucuya birden fazla bağlantı açar; böylece daha sonra istek *gerçekten* gönderirlerse bu istekler daha hızlı gerçekleşebilir. Bu olduğunda, sunucumuz o bağlantı üzerinden herhangi bir istek olup olmadığına bakmaksızın her bağlantıyı görür. Örneğin, Chrome tabanlı tarayıcıların birçok sürümü bunu yapar; gizli tarama modunu kullanarak veya farklı bir tarayıcı kullanarak bu optimizasyonu devre dışı bırakabilirsiniz.
 
-The important factor is that we’ve successfully gotten a handle to a TCP
-connection!
+Önemli olan nokta, bir TCP bağlantısına yönelik bir handle elde etmeyi başarmış olmamızdır!
 
-Remember to stop the program by pressing <kbd>ctrl</kbd>-<kbd>C</kbd> when
-you’re done running a particular version of the code. Then, restart the program
-by invoking the `cargo run` command after you’ve made each set of code changes
-to make sure you’re running the newest code.
+Kodun belirli bir sürümünü çalıştırmayı bitirdiğinizde programı <kbd>ctrl</kbd>-<kbd>C</kbd> tuşlarına basarak durdurmayı unutmayın. Ardından, en yeni kodu çalıştırdığınızdan emin olmak için her kod değişikliği setinden sonra `cargo run` komutunu çalıştırarak programı yeniden başlatın.
 
-### Reading the Request
+### İsteği Okuma {#reading-the-request}
 
-Let’s implement the functionality to read the request from the browser! To
-separate the concerns of first getting a connection and then taking some action
-with the connection, we’ll start a new function for processing connections. In
-this new `handle_connection` function, we’ll read data from the TCP stream and
-print it so that we can see the data being sent from the browser. Change the
-code to look like Listing 21-2.
+Tarayıcıdan gelen isteği okuma işlevselliğini uygulayalım! Önce bir bağlantı alma ve ardından bağlantıyla ilgili bir işlem yapma sorumluluklarını birbirinden ayırmak için bağlantıları işleyen yeni bir fonksiyon başlatacağız. Bu yeni `handle_connection` fonksiyonunda TCP stream'inden veri okuyup yazdıracağız; böylece tarayıcıdan gönderilen verileri görebileceğiz. Kodu Listing 21-2'deki gibi olacak şekilde değiştirin.
 
-<Listing number="21-2" file-name="src/main.rs" caption="Reading from the `TcpStream` and printing the data">
+<Listing number="21-2" file-name="src/main.rs" caption="`TcpStream`'den okuma ve verileri yazdırma">
 
 ```rust,no_run
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-02/src/main.rs}}
@@ -140,38 +67,17 @@ code to look like Listing 21-2.
 
 </Listing>
 
-We bring `std::io::BufReader` and `std::io::prelude` into scope to get access
-to traits and types that let us read from and write to the stream. In the `for`
-loop in the `main` function, instead of printing a message that says we made a
-connection, we now call the new `handle_connection` function and pass the
-`stream` to it.
+Stream'den okuma ve stream'e yazma yapmamıza olanak tanıyan trait'lere ve türlere erişebilmek için `std::io::BufReader` ve `std::io::prelude`'u kapsama getiriyoruz. `main` fonksiyonundaki `for` döngüsünde artık bir bağlantı kurduğumuzu belirten bir mesaj yazdırmak yerine yeni `handle_connection` fonksiyonunu çağırıp `stream`'i ona aktarıyoruz.
 
-In the `handle_connection` function, we create a new `BufReader` instance that
-wraps a reference to the `stream`. The `BufReader` adds buffering by managing
-calls to the `std::io::Read` trait methods for us.
+`handle_connection` fonksiyonunda, `stream`'e bir reference'ı saran yeni bir `BufReader` örneği oluşturuyoruz. `BufReader`, `std::io::Read` trait metodlarına yapılan çağrıları bizim adımıza yöneterek buffering ekler.
 
-We create a variable named `http_request` to collect the lines of the request
-the browser sends to our server. We indicate that we want to collect these
-lines in a vector by adding the `Vec<_>` type annotation.
+Tarayıcının sunucumuza gönderdiği isteğin satırlarını toplamak için `http_request` adlı bir değişken oluşturuyoruz. Bu satırları bir vector içinde toplamak istediğimizi `Vec<_>` tür ek açıklamasını ekleyerek belirtiyoruz.
 
-`BufReader` implements the `std::io::BufRead` trait, which provides the `lines`
-method. The `lines` method returns an iterator of `Result<String,
-std::io::Error>` by splitting the stream of data whenever it sees a newline
-byte. To get each `String`, we `map` and `unwrap` each `Result`. The `Result`
-might be an error if the data isn’t valid UTF-8 or if there was a problem
-reading from the stream. Again, a production program should handle these errors
-more gracefully, but we’re choosing to stop the program in the error case for
-simplicity.
+`BufReader`, `lines` metodunu sağlayan `std::io::BufRead` trait'ini implement eder. `lines` metodu, veri akışını her yeni satır baytı gördüğünde bölerek bir `Result<String, std::io::Error>` iterator'ı döndürür. Her bir `String`'i elde etmek için her `Result` üzerinde `map` ve `unwrap` kullanıyoruz. Veri geçerli UTF-8 değilse ya da stream'den okumada bir sorun olduysa `Result` bir hata olabilir. Yine de bir üretim programı bu hataları daha zarif bir şekilde ele almalıdır; ancak biz basitlik adına hata durumunda programı durdurmayı tercih ediyoruz.
 
-The browser signals the end of an HTTP request by sending two newline
-characters in a row, so to get one request from the stream, we take lines until
-we get a line that is the empty string. Once we’ve collected the lines into the
-vector, we’re printing them out using pretty debug formatting so that we can
-take a look at the instructions the web browser is sending to our server.
+Tarayıcı, HTTP isteğinin sonunu art arda iki yeni satır karakteri göndererek bildirir; dolayısıyla stream'den bir istek almak için boş string olan bir satıra ulaşana dek satırları alıyoruz. Satırları vector içinde topladıktan sonra, web tarayıcısının sunucumuza gönderdiği talimatlara bir göz atabilmek için onları güzel debug biçimlendirmesi kullanarak yazdırıyoruz.
 
-Let’s try this code! Start the program and make a request in a web browser
-again. Note that we’ll still get an error page in the browser, but our
-program’s output in the terminal will now look similar to this:
+Bu kodu deneyelim! Programı başlatın ve bir web tarayıcısında yeniden bir istek yapın. Tarayıcıda hâlâ bir hata sayfası alacağımızı, ancak programımızın terminaldeki çıktısının artık aşağıdakine benzer görüneceğini unutmayın:
 
 <!-- manual-regeneration
 cd listings/ch21-web-server/listing-21-02
@@ -203,24 +109,18 @@ Request: [
 ]
 ```
 
-Depending on your browser, you might get slightly different output. Now that
-we’re printing the request data, we can see why we get multiple connections
-from one browser request by looking at the path after `GET` in the first line
-of the request. If the repeated connections are all requesting _/_, we know the
-browser is trying to fetch _/_ repeatedly because it’s not getting a response
-from our program.
+Tarayıcınıza bağlı olarak biraz farklı bir çıktı alabilirsiniz. Artık istek verilerini yazdırdığımıza göre, isteğin ilk satırında `GET` sonrasındaki yola bakarak tek bir tarayıcı isteğinden neden birden çok bağlantı aldığımızı görebiliriz. Tekrarlanan bağlantıların hepsi _/_ yolunu istiyorsa, tarayıcının programımızdan bir yanıt alamadığı için _/_ yolunu tekrar tekrar getirmeye çalıştığını biliyoruz.
 
-Let’s break down this request data to understand what the browser is asking of
-our program.
+Tarayıcının programımızdan ne istediğini anlamak için bu istek verilerini parçalarına ayıralım.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="a-closer-look-at-an-http-request"></a>
 <a id="looking-closer-at-an-http-request"></a>
 
-### Looking More Closely at an HTTP Request
+### Bir HTTP Request'e Daha Yakından Bakmak {#looking-more-closely-at-an-http-request}
 
-HTTP is a text-based protocol, and a request takes this format:
+HTTP metin tabanlı bir protokoldür ve bir request şu biçimi alır:
 
 ```text
 Method Request-URI HTTP-Version CRLF
@@ -228,41 +128,24 @@ headers CRLF
 message-body
 ```
 
-The first line is the _request line_ that holds information about what the
-client is requesting. The first part of the request line indicates the method
-being used, such as `GET` or `POST`, which describes how the client is making
-this request. Our client used a `GET` request, which means it is asking for
-information.
+İlk satır, istemcinin ne talep ettiğine dair bilgi taşıyan _request line_'dır. Request line'ın ilk kısmı, kullanılan metodu belirtir; `GET` veya `POST` gibi. Bu, istemcinin bu request'i nasıl yaptığını açıklar. Bizim istemcimiz bir `GET` request'i kullandı; bu, bilgi istediği anlamına gelir.
 
-The next part of the request line is _/_, which indicates the _uniform resource
-identifier_ _(URI)_ the client is requesting: A URI is almost, but not quite,
-the same as a _uniform resource locator_ _(URL)_. The difference between URIs
-and URLs isn’t important for our purposes in this chapter, but the HTTP spec
-uses the term _URI_, so we can just mentally substitute _URL_ for _URI_ here.
+Request line'ın sonraki kısmı _/_; istemcinin talep ettiği _uniform resource identifier_ _(URI)_'yi belirtir. Bir URI, bir _uniform resource locator_ _(URL)_ ile neredeyse aynıdır ama tam olarak değil. Bu bölümdeki amaçlarımız açısından URI'ler ile URL'ler arasındaki fark önemli değildir; ancak HTTP spec'i _URI_ terimini kullanır, dolayısıyla burada _URI_ yerine zihnimizde _URL_ koyabiliriz.
 
-The last part is the HTTP version the client uses, and then the request line
-ends in a CRLF sequence. (_CRLF_ stands for _carriage return_ and _line feed_,
-which are terms from the typewriter days!) The CRLF sequence can also be
-written as `\r\n`, where `\r` is a carriage return and `\n` is a line feed. The
-_CRLF sequence_ separates the request line from the rest of the request data.
-Note that when the CRLF is printed, we see a new line start rather than `\r\n`.
+Son kısım, istemcinin kullandığı HTTP sürümüdür ve ardından request line bir CRLF dizisiyle sona erer. (_CRLF_, _carriage return_ ve _line feed_ anlamına gelir; bunlar daktilo günlerinden kalma terimlerdir!) CRLF dizisi `\r\n` olarak da yazılabilir; burada `\r` carriage return, `\n` ise line feed'dir. _CRLF sequence_, request line'ı request verisinin geri kalanından ayırır. CRLF yazdırıldığında `\r\n` yerine yeni bir satırın başladığını gördüğümüzü unutmayın.
 
-Looking at the request line data we received from running our program so far,
-we see that `GET` is the method, _/_ is the request URI, and `HTTP/1.1` is the
-version.
+Programımızı şimdiye kadar çalıştırarak aldığımız request line verisine baktığımızda, metodun `GET`, request URI'nin _/_ ve sürümün `HTTP/1.1` olduğunu görüyoruz.
 
-After the request line, the remaining lines starting from `Host:` onward are
-headers. `GET` requests have no body.
+Request line'dan sonra `Host:`'tan itibaren kalan satırlar header'lardır. `GET` request'lerinin body'si yoktur.
 
-Try making a request from a different browser or asking for a different
-address, such as _127.0.0.1:7878/test_, to see how the request data changes.
+Request verisinin nasıl değiştiğini görmek için farklı bir tarayıcıdan request yapmayı veya _127.0.0.1:7878/test_ gibi farklı bir adres istemeyi deneyin.
 
-Now that we know what the browser is asking for, let’s send back some data!
+Artık tarayıcının ne istediğini bildiğimize göre, biraz veri geri gönderelim!
 
-### Writing a Response
+### Bir Yanıt Yazmak {#writing-a-response}
 
-We’re going to implement sending data in response to a client request.
-Responses have the following format:
+Bir istemci isteğine yanıt olarak veri göndermeyi uygulayacağız.
+Yanıtlar aşağıdaki biçime sahiptir:
 
 ```text
 HTTP-Version Status-Code Reason-Phrase CRLF
@@ -270,26 +153,24 @@ headers CRLF
 message-body
 ```
 
-The first line is a _status line_ that contains the HTTP version used in the
-response, a numeric status code that summarizes the result of the request, and
-a reason phrase that provides a text description of the status code. After the
-CRLF sequence are any headers, another CRLF sequence, and the body of the
-response.
+İlk satır, yanıtta kullanılan HTTP sürümünü, isteğin sonucunu özetleyen sayısal
+bir durum kodunu ve durum kodunun metinsel açıklamasını sağlayan bir neden
+ifadesini içeren bir _durum satırıdır_ (status line). CRLF dizisinden sonra
+başlıklar, bir CRLF dizisi daha ve yanıtın gövdesi gelir.
 
-Here is an example response that uses HTTP version 1.1 and has a status code of
-200, an OK reason phrase, no headers, and no body:
+İşte HTTP sürümü 1.1'i kullanan, 200 durum kodu ve OK neden ifadesi olan, başlığı
+ve gövdesi bulunmayan örnek bir yanıt:
 
 ```text
 HTTP/1.1 200 OK\r\n\r\n
 ```
 
-The status code 200 is the standard success response. The text is a tiny
-successful HTTP response. Let’s write this to the stream as our response to a
-successful request! From the `handle_connection` function, remove the
-`println!` that was printing the request data and replace it with the code in
-Listing 21-3.
+200 durum kodu standart başarı yanıtıdır. Bu metin, küçük bir başarılı HTTP
+yanıtıdır. Bunu, başarılı bir isteğe yanıtımız olarak stream'e yazalım!
+`handle_connection` fonksiyonundan istek verilerini yazdıran `println!`'i kaldırın
+ve Listing 21-3'teki kodla değiştirin.
 
-<Listing number="21-3" file-name="src/main.rs" caption="Writing a tiny successful HTTP response to the stream">
+<Listing number="21-3" file-name="src/main.rs" caption="stream'e küçük, başarılı bir HTTP yanıtı yazmak">
 
 ```rust,no_run
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-03/src/main.rs:here}}
@@ -297,27 +178,24 @@ Listing 21-3.
 
 </Listing>
 
-The first new line defines the `response` variable that holds the success
-message’s data. Then, we call `as_bytes` on our `response` to convert the
-string data to bytes. The `write_all` method on `stream` takes a `&[u8]` and
-sends those bytes directly down the connection. Because the `write_all`
-operation could fail, we use `unwrap` on any error result as before. Again, in
-a real application, you would add error handling here.
+İlk yeni satır, başarı mesajının verilerini tutan `response` değişkenini tanımlar.
+Ardından, string verilerini baytlara dönüştürmek için `response` üzerinde
+`as_bytes` çağırırız. `stream` üzerindeki `write_all` metodu bir `&[u8]` alır ve bu
+baytları doğrudan bağlantı üzerinden gönderir. `write_all` işlemi başarısız
+olabileceğinden, daha önce olduğu gibi herhangi bir hata sonucunda `unwrap`
+kullanırız. Yine, gerçek bir uygulamada burada hata işleme eklerdiniz.
 
-With these changes, let’s run our code and make a request. We’re no longer
-printing any data to the terminal, so we won’t see any output other than the
-output from Cargo. When you load _127.0.0.1:7878_ in a web browser, you should
-get a blank page instead of an error. You’ve just handcoded receiving an HTTP
-request and sending a response!
+Bu değişikliklerle kodumuzu çalıştırıp bir istek yapalım. Artık terminale herhangi
+bir veri yazdırmıyoruz, dolayısıyla Cargo'nun çıktısı dışında bir çıktı
+görmeyeceğiz. Web tarayıcınızda _127.0.0.1:7878_ adresini açtığınızda, hata
+yerine boş bir sayfa almalısınız. Bir HTTP isteğini alma ve bir yanıt göndermeyi
+elle kodladınız!
 
-### Returning Real HTML
+### Gerçek HTML Döndürme {#returning-real-html}
 
-Let’s implement the functionality for returning more than a blank page. Create
-the new file _hello.html_ in the root of your project directory, not in the
-_src_ directory. You can input any HTML you want; Listing 21-4 shows one
-possibility.
+Şimdi boş bir sayfadan daha fazlasını döndürme işlevini hayata geçirelim. Proje dizininizin kökünde, _src_ dizininde değil, _hello.html_ adında yeni bir dosya oluşturun. İstediğiniz herhangi bir HTML'i girebilirsiniz; Listing 21-4 bir olasılığı gösteriyor.
 
-<Listing number="21-4" file-name="hello.html" caption="A sample HTML file to return in a response">
+<Listing number="21-4" file-name="hello.html" caption="Bir yanıtta döndürülecek örnek HTML dosyası">
 
 ```html
 {{#include ../listings/ch21-web-server/listing-21-05/hello.html}}
@@ -325,12 +203,9 @@ possibility.
 
 </Listing>
 
-This is a minimal HTML5 document with a heading and some text. To return this
-from the server when a request is received, we’ll modify `handle_connection` as
-shown in Listing 21-5 to read the HTML file, add it to the response as a body,
-and send it.
+Bu, bir başlık ve biraz metin içeren minimal bir HTML5 belgesidir. Bir istek alındığında bunu sunucudan döndürmek için `handle_connection` fonksiyonunu Listing 21-5'te gösterildiği gibi değiştirerek HTML dosyasını okuyacak, yanıta gövde olarak ekleyecek ve göndereceğiz.
 
-<Listing number="21-5" file-name="src/main.rs" caption="Sending the contents of *hello.html* as the body of the response">
+<Listing number="21-5" file-name="src/main.rs" caption="*hello.html* dosyasının içeriğini yanıtın gövdesi olarak gönderme">
 
 ```rust,no_run
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-05/src/main.rs:here}}
@@ -338,38 +213,19 @@ and send it.
 
 </Listing>
 
-We’ve added `fs` to the `use` statement to bring the standard library’s
-filesystem module into scope. The code for reading the contents of a file to a
-string should look familiar; we used it when we read the contents of a file for
-our I/O project in Listing 12-4.
+Standart kütüphanenin dosya sistemi modülünü kapsama almak için `use` ifadesine `fs` ekledik. Bir dosyanın içeriğini bir string'e okumaya yönelik kod size tanıdık gelecektir; bunu Listing 12-4'te I/O projemiz için bir dosyanın içeriğini okurken kullanmıştık.
 
-Next, we use `format!` to add the file’s contents as the body of the success
-response. To ensure a valid HTTP response, we add the `Content-Length` header,
-which is set to the size of our response body—in this case, the size of
-`hello.html`.
+Ardından, dosyanın içeriğini başarılı yanıtın gövdesi olarak eklemek için `format!` kullanıyoruz. Geçerli bir HTTP yanıtı sağlamak amacıyla, yanıt gövdemizin boyutuna—bu durumda `hello.html` dosyasının boyutuna—ayarlanan `Content-Length` başlığını ekliyoruz.
 
-Run this code with `cargo run` and load _127.0.0.1:7878_ in your browser; you
-should see your HTML rendered!
+Bu kodu `cargo run` ile çalıştırın ve tarayıcınızda _127.0.0.1:7878_ adresini yükleyin; HTML'inizin işlendiğini görmelisiniz!
 
-Currently, we’re ignoring the request data in `http_request` and just sending
-back the contents of the HTML file unconditionally. That means if you try
-requesting _127.0.0.1:7878/something-else_ in your browser, you’ll still get
-back this same HTML response. At the moment, our server is very limited and
-does not do what most web servers do. We want to customize our responses
-depending on the request and only send back the HTML file for a well-formed
-request to _/_.
+Şu anda `http_request` içindeki istek verilerini yok sayıyor ve koşulsuz olarak HTML dosyasının içeriğini geri gönderiyoruz. Bu da tarayıcınızda _127.0.0.1:7878/something-else_ adresini istemeyi denerseniz yine aynı HTML yanıtını alacağınız anlamına gelir. Şu an sunucumuz oldukça sınırlı ve çoğu web sunucusunun yaptığını yapmıyor. Yanıtlarımızı isteğe bağlı olarak özelleştirmek ve yalnızca _/_ adresine yapılan düzgün biçimli bir istek için HTML dosyasını geri göndermek istiyoruz.
 
-### Validating the Request and Selectively Responding
+### İsteği Doğrulama ve Seçici Yanıt Verme {#validating-the-request-and-selectively-responding}
 
-Right now, our web server will return the HTML in the file no matter what the
-client requested. Let’s add functionality to check that the browser is
-requesting _/_ before returning the HTML file and to return an error if the
-browser requests anything else. For this we need to modify `handle_connection`,
-as shown in Listing 21-6. This new code checks the content of the request
-received against what we know a request for _/_ looks like and adds `if` and
-`else` blocks to treat requests differently.
+Şu anda web sunucumuz, istemcinin ne talep ettiğinden bağımsız olarak dosyadaki HTML'i döndürür. HTML dosyasını döndürmeden önce tarayıcının _/_ talep ettiğini doğrulayan ve tarayıcı bunun dışında bir şey talep ederse bir hata döndüren bir işlevsellik ekleyelim. Bunun için Listing 21-6'da gösterildiği gibi `handle_connection` fonksiyonunu değiştirmemiz gerekiyor. Bu yeni kod, alınan isteğin içeriğini _/_ isteğinin nasıl göründüğüne dair bildiklerimizle karşılaştırır ve istekleri farklı şekilde ele almak için `if` ve `else` blokları ekler.
 
-<Listing number="21-6" file-name="src/main.rs" caption="Handling requests to */* differently from other requests">
+<Listing number="21-6" file-name="src/main.rs" caption="*/* isteklerini diğer isteklerden farklı şekilde ele alma">
 
 ```rust,no_run
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-06/src/main.rs:here}}
@@ -377,32 +233,17 @@ received against what we know a request for _/_ looks like and adds `if` and
 
 </Listing>
 
-We’re only going to be looking at the first line of the HTTP request, so rather
-than reading the entire request into a vector, we’re calling `next` to get the
-first item from the iterator. The first `unwrap` takes care of the `Option` and
-stops the program if the iterator has no items. The second `unwrap` handles the
-`Result` and has the same effect as the `unwrap` that was in the `map` added in
-Listing 21-2.
+HTTP isteğinin yalnızca ilk satırına bakacağız; bu yüzden isteğin tamamını bir vector'e okumak yerine iterator'den ilk öğeyi almak için `next` çağırıyoruz. İlk `unwrap`, `Option` ile ilgilenir ve iterator hiç öğe içermiyorsa programı durdurur. İkinci `unwrap` ise `Result` ile ilgilenir ve Listing 21-2'de eklenen `map` içindeki `unwrap` ile aynı etkiye sahiptir.
 
-Next, we check the `request_line` to see if it equals the request line of a GET
-request to the _/_ path. If it does, the `if` block returns the contents of our
-HTML file.
+Ardından, `request_line` değerinin _/_ yoluna yapılan bir GET isteğinin istek satırına eşit olup olmadığını kontrol ederiz. Eşitse, `if` bloğu HTML dosyamızın içeriğini döndürür.
 
-If the `request_line` does _not_ equal the GET request to the _/_ path, it
-means we’ve received some other request. We’ll add code to the `else` block in
-a moment to respond to all other requests.
+`request_line`, _/_ yoluna yapılan GET isteğine eşit _değilse_, başka bir istek aldığımız anlamına gelir. Diğer tüm isteklere yanıt vermek için birazdan `else` bloğuna kod ekleyeceğiz.
 
-Run this code now and request _127.0.0.1:7878_; you should get the HTML in
-_hello.html_. If you make any other request, such as
-_127.0.0.1:7878/something-else_, you’ll get a connection error like those you
-saw when running the code in Listing 21-1 and Listing 21-2.
+Bu kodu şimdi çalıştırın ve _127.0.0.1:7878_ adresini talep edin; _hello.html_ dosyasındaki HTML'i almalısınız. Başka bir istekte bulunursanız, örneğin _127.0.0.1:7878/something-else_, Listing 21-1 ve Listing 21-2'deki kodu çalıştırdığınızda gördükleriniz gibi bir bağlantı hatası alırsınız.
 
-Now let’s add the code in Listing 21-7 to the `else` block to return a response
-with the status code 404, which signals that the content for the request was
-not found. We’ll also return some HTML for a page to render in the browser
-indicating the response to the end user.
+Şimdi, istenen içeriğin bulunamadığını bildiren 404 durum kodlu bir yanıt döndürmek için Listing 21-7'deki kodu `else` bloğuna ekleyelim. Ayrıca son kullanıcıya yanıtı belirten, tarayıcıda işlenecek bir sayfa için de bir miktar HTML döndüreceğiz.
 
-<Listing number="21-7" file-name="src/main.rs" caption="Responding with status code 404 and an error page if anything other than */* was requested">
+<Listing number="21-7" file-name="src/main.rs" caption="*/* dışında bir şey talep edildiğinde 404 durum kodu ve bir hata sayfasıyla yanıt verme">
 
 ```rust,no_run
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-07/src/main.rs:here}}
@@ -410,13 +251,9 @@ indicating the response to the end user.
 
 </Listing>
 
-Here, our response has a status line with status code 404 and the reason phrase
-`NOT FOUND`. The body of the response will be the HTML in the file _404.html_.
-You’ll need to create a _404.html_ file next to _hello.html_ for the error
-page; again, feel free to use any HTML you want, or use the example HTML in
-Listing 21-8.
+Burada yanıtımız, 404 durum kodu ve `NOT FOUND` sebep ifadesini içeren bir durum satırına sahiptir. Yanıtın gövdesi, _404.html_ dosyasındaki HTML olacaktır. Hata sayfası için _hello.html_ dosyasının yanına bir _404.html_ dosyası oluşturmanız gerekecek; yine istediğiniz HTML'i kullanmakta özgürsünüz ya da Listing 21-8'deki örnek HTML'i kullanabilirsiniz.
 
-<Listing number="21-8" file-name="404.html" caption="Sample content for the page to send back with any 404 response">
+<Listing number="21-8" file-name="404.html" caption="Herhangi bir 404 yanıtıyla birlikte geri gönderilecek sayfa için örnek içerik">
 
 ```html
 {{#include ../listings/ch21-web-server/listing-21-07/404.html}}
@@ -424,26 +261,17 @@ Listing 21-8.
 
 </Listing>
 
-With these changes, run your server again. Requesting _127.0.0.1:7878_ should
-return the contents of _hello.html_, and any other request, like
-_127.0.0.1:7878/foo_, should return the error HTML from _404.html_.
+Bu değişikliklerle sunucunuzu tekrar çalıştırın. _127.0.0.1:7878_ adresini talep etmek _hello.html_ içeriğini döndürmeli, diğer herhangi bir istek, örneğin _127.0.0.1:7878/foo_, ise _404.html_ dosyasındaki hata HTML'ini döndürmelidir.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="a-touch-of-refactoring"></a>
 
-### Refactoring
+### Yeniden Düzenleme {#refactoring}
 
-At the moment, the `if` and `else` blocks have a lot of repetition: They’re
-both reading files and writing the contents of the files to the stream. The
-only differences are the status line and the filename. Let’s make the code more
-concise by pulling out those differences into separate `if` and `else` lines
-that will assign the values of the status line and the filename to variables;
-we can then use those variables unconditionally in the code to read the file
-and write the response. Listing 21-9 shows the resultant code after replacing
-the large `if` and `else` blocks.
+Şu anda `if` ve `else` bloklarında çok fazla tekrar var: Her ikisi de dosyaları okuyor ve dosyaların içeriğini stream'e yazıyor. Tek fark durum satırı ve dosya adı. Bu farkları, durum satırının ve dosya adının değerlerini değişkenlere atayacak ayrı `if` ve `else` satırlarına çıkararak kodu daha kısa hale getirelim; ardından bu değişkenleri dosyayı okumak ve yanıtı yazmak için kodda koşulsuz olarak kullanabiliriz. Listing 21-9, büyük `if` ve `else` blokları değiştirildikten sonra ortaya çıkan kodu gösteriyor.
 
-<Listing number="21-9" file-name="src/main.rs" caption="Refactoring the `if` and `else` blocks to contain only the code that differs between the two cases">
+<Listing number="21-9" file-name="src/main.rs" caption="`if` ve `else` bloklarını yalnızca iki durum arasında farklılık gösteren kodu içerecek şekilde yeniden düzenleme">
 
 ```rust,no_run
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-09/src/main.rs:here}}
@@ -451,23 +279,10 @@ the large `if` and `else` blocks.
 
 </Listing>
 
-Now the `if` and `else` blocks only return the appropriate values for the
-status line and filename in a tuple; we then use destructuring to assign these
-two values to `status_line` and `filename` using a pattern in the `let`
-statement, as discussed in Chapter 19.
+Artık `if` ve `else` blokları yalnızca durum satırı ve dosya adı için uygun değerleri bir tuple içinde döndürüyor; ardından Bölüm 19'da anlatıldığı gibi, `let` statement'ındaki bir pattern kullanarak destructuring ile bu iki değeri `status_line` ve `filename` değişkenlerine atıyoruz.
 
-The previously duplicated code is now outside the `if` and `else` blocks and
-uses the `status_line` and `filename` variables. This makes it easier to see
-the difference between the two cases, and it means we have only one place to
-update the code if we want to change how the file reading and response writing
-work. The behavior of the code in Listing 21-9 will be the same as that in
-Listing 21-7.
+Önceden tekrarlanan kod artık `if` ve `else` bloklarının dışında ve `status_line` ile `filename` değişkenlerini kullanıyor. Bu, iki durum arasındaki farkı görmeyi kolaylaştırıyor ve dosya okuma ile yanıt yazmanın nasıl çalıştığını değiştirmek istediğimizde kodu güncellememiz gereken yalnızca tek bir yer olduğu anlamına geliyor. Listing 21-9'daki kodun davranışı, Listing 21-7'dekiyle aynı olacak.
 
-Awesome! We now have a simple web server in approximately 40 lines of Rust code
-that responds to one request with a page of content and responds to all other
-requests with a 404 response.
+Harika! Artık yaklaşık 40 satır Rust kodunda, bir isteğe bir sayfa içerikle yanıt veren ve diğer tüm isteklere 404 yanıtı veren basit bir web sunucumuz var.
 
-Currently, our server runs in a single thread, meaning it can only serve one
-request at a time. Let’s examine how that can be a problem by simulating some
-slow requests. Then, we’ll fix it so that our server can handle multiple
-requests at once.
+Şu anda sunucumuz tek bir thread'de çalışıyor, yani aynı anda yalnızca bir isteğe hizmet verebiliyor. Bazı yavaş istekleri simüle ederek bunun nasıl bir sorun olabileceğini inceleyelim. Ardından, sunucumuzun aynı anda birden fazla isteği işleyebilmesi için bunu düzelteceğiz.

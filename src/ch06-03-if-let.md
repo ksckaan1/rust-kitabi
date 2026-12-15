@@ -1,12 +1,8 @@
-## Concise Control Flow with `if let` and `let...else`
+## `if let` ve `let...else` ile Kısa Kontrol Akışı {#concise-control-flow-with-if-let-and-letelse}
 
-The `if let` syntax lets you combine `if` and `let` into a less verbose way to
-handle values that match one pattern while ignoring the rest. Consider the
-program in Listing 6-6 that matches on an `Option<u8>` value in the
-`config_max` variable but only wants to execute code if the value is the `Some`
-variant.
+`if let` sözdizimi, bir desene uyan değerleri ele alırken geri kalanını yok saymanız için `if` ile `let`'i daha az ayrıntılı bir şekilde birleştirmenize olanak tanır. `config_max` değişkenindeki bir `Option<u8>` değeri üzerinden eşleştirme yapan ancak yalnızca değer `Some` varyantıysa kod çalıştırmak isteyen Listing 6-6'daki programı ele alın.
 
-<Listing number="6-6" caption="A `match` that only cares about executing code when the value is `Some`">
+<Listing number="6-6" caption="Yalnızca değer `Some` olduğunda kod çalıştırmayı önemseyen bir `match`">
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/listing-06-06/src/main.rs:here}}
@@ -14,70 +10,43 @@ variant.
 
 </Listing>
 
-If the value is `Some`, we print out the value in the `Some` variant by binding
-the value to the variable `max` in the pattern. We don’t want to do anything
-with the `None` value. To satisfy the `match` expression, we have to add `_ =>
-()` after processing just one variant, which is annoying boilerplate code to
-add.
+Değer `Some` ise, desendeki değeri `max` değişkenine bağlayarak `Some` varyantındaki değeri yazdırırız. `None` değeriyle hiçbir şey yapmak istemeyiz. `match` ifadesini doyurmak için, tek bir varyantı işledikten sonra `_ => ()` eklememiz gerekir; bu da eklenmesi can sıkıcı bir kalıp koddur.
 
-Instead, we could write this in a shorter way using `if let`. The following
-code behaves the same as the `match` in Listing 6-6:
+Bunun yerine, bunu `if let` kullanarak daha kısa bir şekilde yazabiliriz. Aşağıdaki kod, Listing 6-6'daki `match` ile aynı şekilde davranır:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-12-if-let/src/main.rs:here}}
 ```
 
-The syntax `if let` takes a pattern and an expression separated by an equal
-sign. It works the same way as a `match`, where the expression is given to the
-`match` and the pattern is its first arm. In this case, the pattern is
-`Some(max)`, and the `max` binds to the value inside the `Some`. We can then
-use `max` in the body of the `if let` block in the same way we used `max` in
-the corresponding `match` arm. The code in the `if let` block only runs if the
-value matches the pattern.
+`if let` sözdizimi, bir desen ve eşittir işaretiyle ayrılmış bir ifade alır. `match` ile aynı şekilde çalışır; burada ifade `match`'e verilir ve desen onun ilk kolu olur. Bu durumda desen `Some(max)`'tır ve `max`, `Some` içindeki değere bağlanır. Ardından `max`'ı `if let` bloğunun gövdesinde, karşılık gelen `match` kolunda `max`'ı kullandığımız şekilde kullanabiliriz. `if let` bloğundaki kod yalnızca değer desenle eşleşirse çalışır.
 
-Using `if let` means less typing, less indentation, and less boilerplate code.
-However, you lose the exhaustive checking `match` enforces that ensures that
-you aren’t forgetting to handle any cases. Choosing between `match` and `if
-let` depends on what you’re doing in your particular situation and whether
-gaining conciseness is an appropriate trade-off for losing exhaustive checking.
+`if let` kullanmak daha az yazma, daha az girinti ve daha az kalıp kod anlamına gelir. Ancak, `match`'in uyguladığı ve herhangi bir durumu ele almayı unutmadığınızdan emin olan kapsamlı denetimi kaybedersiniz. `match` ile `if let` arasında seçim yapmak, özel durumunuzda ne yaptığınıza ve kısalık kazanmanın kapsamlı denetimi kaybetmeye değer bir ödünleşim olup olmadığına bağlıdır.
 
-In other words, you can think of `if let` as syntax sugar for a `match` that
-runs code when the value matches one pattern and then ignores all other values.
+Diğer bir deyişle, `if let`'i, değer bir desenle eşleştiğinde kod çalıştıran ve ardından diğer tüm değerleri yok sayan bir `match` için sözdizimsel şeker olarak düşünebilirsiniz.
 
-We can include an `else` with an `if let`. The block of code that goes with the
-`else` is the same as the block of code that would go with the `_` case in the
-`match` expression that is equivalent to the `if let` and `else`. Recall the
-`Coin` enum definition in Listing 6-4, where the `Quarter` variant also held a
-`UsState` value. If we wanted to count all non-quarter coins we see while also
-announcing the state of the quarters, we could do that with a `match`
-expression, like this:
+`if let` ile bir `else` ekleyebiliriz. `else` ile birlikte giden kod bloğu, `if let` ve `else`'e eşdeğer olan `match` ifadesindeki `_` durumuyla birlikte gidecek kod bloğuyla aynıdır. Listing 6-4'teki `Coin` enum tanımını hatırlayın; burada `Quarter` varyantı da bir `UsState` değeri tutuyordu. Gördüğümüz quarter olmayan tüm madeni paraları sayarken aynı zamanda quarter'ların durumunu da duyurmak isteseydik, bunu aşağıdaki gibi bir `match` ifadesiyle yapabilirdik:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-13-count-and-announce-match/src/main.rs:here}}
 ```
 
-Or we could use an `if let` and `else` expression, like this:
+Ya da aşağıdaki gibi bir `if let` ve `else` ifadesi kullanabilirdik:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-14-count-and-announce-if-let-else/src/main.rs:here}}
 ```
 
-## Staying on the “Happy Path” with `let...else`
+## `let...else` ile “Happy Path”te Kalmak {#staying-on-the-happy-path-with-letelse}
 
-The common pattern is to perform some computation when a value is present and
-return a default value otherwise. Continuing with our example of coins with a
-`UsState` value, if we wanted to say something funny depending on how old the
-state on the quarter was, we might introduce a method on `UsState` to check the
-age of a state, like so:
+Yaygın kalıp, bir değer mevcut olduğunda bir miktar hesaplama yapmak, aksi takdirde varsayılan bir değer döndürmektir. `UsState` değerine sahip bozuk paralar örneğimizle devam edersek, çeyrekteki eyaletin ne kadar eski olduğuna bağlı olarak komik bir şey söylemek isteseydik, aşağıdaki gibi bir eyaletin yaşını kontrol etmek için `UsState` üzerine bir metot ekleyebilirdik:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/listing-06-07/src/main.rs:state}}
 ```
 
-Then, we might use `if let` to match on the type of coin, introducing a `state`
-variable within the body of the condition, as in Listing 6-7.
+Ardından, Listing 6-7'de olduğu gibi, bozuk para türü üzerinde eşleşme yapmak için `if let` kullanabilir ve koşulun gövdesi içinde bir `state` değişkeni tanıtabilirdik.
 
-<Listing number="6-7" caption="Checking whether a state existed in 1900 by using conditionals nested inside an `if let`">
+<Listing number="6-7" caption="Bir `if let` içine iç içe yerleştirilmiş koşullu ifadeler kullanarak bir eyaletin 1900'de var olup olmadığını kontrol etme">
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/listing-06-07/src/main.rs:describe}}
@@ -85,14 +54,9 @@ variable within the body of the condition, as in Listing 6-7.
 
 </Listing>
 
-That gets the job done, but it has pushed the work into the body of the `if
-let` statement, and if the work to be done is more complicated, it might be
-hard to follow exactly how the top-level branches relate. We could also take
-advantage of the fact that expressions produce a value either to produce the
-`state` from the `if let` or to return early, as in Listing 6-8. (You could do
-something similar with a `match`, too.)
+Bu işi görür, ancak işi `if let` ifadesinin gövdesine itmiş olur ve yapılacak iş daha karmaşıksa, üst düzey dalların tam olarak nasıl ilişkili olduğunu takip etmek zor olabilir. Ayrıca, ifadelerin bir değer ürettiği gerçeğinden yararlanarak, Listing 6-8'de olduğu gibi ya `if let`'ten `state` üretebilir ya da erken dönebiliriz. (Benzer bir şeyi bir `match` ile de yapabilirsiniz.)
 
-<Listing number="6-8" caption="Using `if let` to produce a value or return early">
+<Listing number="6-8" caption="Bir değer üretmek veya erken dönmek için `if let` kullanma">
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/listing-06-08/src/main.rs:describe}}
@@ -100,20 +64,13 @@ something similar with a `match`, too.)
 
 </Listing>
 
-This is a bit annoying to follow in its own way, though! One branch of the `if
-let` produces a value, and the other one returns from the function entirely.
+Ancak bu da kendi içinde takip etmesi biraz can sıkıcıdır! `if let`'in bir dalı bir değer üretir, diğeri ise fonksiyondan tamamen döner.
 
-To make this common pattern nicer to express, Rust has `let...else`. The
-`let...else` syntax takes a pattern on the left side and an expression on the
-right, very similar to `if let`, but it does not have an `if` branch, only an
-`else` branch. If the pattern matches, it will bind the value from the pattern
-in the outer scope. If the pattern does _not_ match, the program will flow into
-the `else` arm, which must return from the function.
+Bu yaygın kalıbı ifade etmeyi daha güzel hale getirmek için Rust'ta `let...else` vardır. `let...else` sözdizimi sol tarafta bir pattern, sağ tarafta bir ifade alır; `if let`'e çok benzer, ancak bir `if` dalı yoktur, yalnızca bir `else` dalı vardır. Pattern eşleşirse, pattern'den gelen değeri dış kapsamda bağlar. Pattern eşleşmezse, program, fonksiyondan dönmesi gereken `else` koluna akar.
 
-In Listing 6-9, you can see how Listing 6-8 looks when using `let...else` in
-place of `if let`.
+Listing 6-9'da, `if let` yerine `let...else` kullanıldığında Listing 6-8'in nasıl göründüğünü görebilirsiniz.
 
-<Listing number="6-9" caption="Using `let...else` to clarify the flow through the function">
+<Listing number="6-9" caption="Fonksiyon boyunca akışı netleştirmek için `let...else` kullanma">
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/listing-06-09/src/main.rs:describe}}
@@ -121,27 +78,14 @@ place of `if let`.
 
 </Listing>
 
-Notice that it stays on the “happy path” in the main body of the function this
-way, without having significantly different control flow for two branches the
-way the `if let` did.
+Bu şekilde, `if let`'in yaptığı gibi iki dal için önemli ölçüde farklı kontrol akışına sahip olmadan, fonksiyonun ana gövdesinde “happy path”te kaldığına dikkat edin.
 
-If you have a situation in which your program has logic that is too verbose to
-express using a `match`, remember that `if let` and `let...else` are in your
-Rust toolbox as well.
+Programınızda bir `match` kullanarak ifade etmek için fazla ayrıntılı olan bir mantığınız varsa, `if let` ve `let...else`'in de Rust araç kutunuzda olduğunu unutmayın.
 
-## Summary
+## Özet {#summary}
 
-We’ve now covered how to use enums to create custom types that can be one of a
-set of enumerated values. We’ve shown how the standard library’s `Option<T>`
-type helps you use the type system to prevent errors. When enum values have
-data inside them, you can use `match` or `if let` to extract and use those
-values, depending on how many cases you need to handle.
+Şimdi, enum'ları kullanarak bir dizi numaralandırılmış değerden biri olabilen özel türler oluşturmayı ele aldık. Standart kütüphanenin `Option<T>` türünün, tür sistemini hataları önlemek için nasıl kullanmanıza yardımcı olduğunu gösterdik. Enum değerleri içlerinde veri taşıdığında, ele almanız gereken durum sayısına bağlı olarak bu değerleri çıkarmak ve kullanmak için `match` ya da `if let` kullanabilirsiniz.
 
-Your Rust programs can now express concepts in your domain using structs and
-enums. Creating custom types to use in your API ensures type safety: The
-compiler will make certain your functions only get values of the type each
-function expects.
+Rust programlarınız artık alanınızdaki kavramları struct ve enum kullanarak ifade edebilir. API'nizde kullanmak üzere özel türler oluşturmak tür güvenliğini sağlar: derleyici, fonksiyonlarınızın yalnızca her fonksiyonun beklediği türden değerler almasını güvence altına alır.
 
-In order to provide a well-organized API to your users that is straightforward
-to use and only exposes exactly what your users will need, let’s now turn to
-Rust’s modules.
+Kullanıcılarınıza kullanımı kolay, iyi düzenlenmiş ve yalnızca kullanıcılarınızın ihtiyaç duyacağı şeyleri açığa çıkaran bir API sunmak için şimdi Rust'ın modüllerine dönelim.

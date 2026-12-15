@@ -1,17 +1,8 @@
-## Extending Cargo with Custom Commands
+## Cargo'yu Özel Komutlarla Genişletme {#extending-cargo-with-custom-commands}
 
-Cargo is designed so that you can extend it with new subcommands without having
-to modify it. If a binary in your `$PATH` is named `cargo-something`, you can
-run it as if it were a Cargo subcommand by running `cargo something`. Custom
-commands like this are also listed when you run `cargo --list`. Being able to
-use `cargo install` to install extensions and then run them just like the
-built-in Cargo tools is a super-convenient benefit of Cargo’s design!
+Cargo, onu değiştirmek zorunda kalmadan yeni alt komutlarla genişletebileceğiniz şekilde tasarlanmıştır. `$PATH` dizininizde `cargo-something` adlı bir binary varsa, `cargo something` komutunu çalıştırarak onu sanki bir Cargo alt komutuymuş gibi çalıştırabilirsiniz. Bu tür özel komutlar `cargo --list` komutunu çalıştırdığınızda da listelenir. Uzantıları kurmak için `cargo install` komutunu kullanıp ardından bunları yerleşik Cargo araçları gibi çalıştırabilmek, Cargo tasarımının son derece kullanışlı bir faydasıdır!
 
-## Summary
+## Özet {#summary}
 
-Sharing code with Cargo and [crates.io](https://crates.io/)<!-- ignore --> is
-part of what makes the Rust ecosystem useful for many different tasks. Rust’s
-standard library is small and stable, but crates are easy to share, use, and
-improve on a timeline different from that of the language. Don’t be shy about
-sharing code that’s useful to you on [crates.io](https://crates.io/)<!-- ignore
--->; it’s likely that it will be useful to someone else as well!
+Kodu Cargo ve [crates.io](https://crates.io/)<!-- ignore --> ile paylaşmak, Rust ekosistemini pek çok farklı görev için faydalı kılan şeylerin bir parçasıdır. Rust'ın standart kütüphanesi küçük ve kararlıdır; ancak crate'leri paylaşmak, kullanmak ve dilin zaman çizelgesinden farklı bir zaman çizelgesinde geliştirmek kolaydır. Sizin için faydalı olan kodu [crates.io](https://crates.io/)<!-- ignore
+--> üzerinde paylaşmaktan çekinmeyin; büyük ihtimalle bir başkası için de faydalı olacaktır!

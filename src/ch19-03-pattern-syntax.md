@@ -1,35 +1,22 @@
-## Pattern Syntax
+## Pattern Sözdizimi {#pattern-syntax}
 
-In this section, we gather all the syntax that is valid in patterns and discuss
-why and when you might want to use each one.
+Bu bölümde, pattern'lerde geçerli olan tüm sözdizimini bir araya getiriyor ve her birini neden ve ne zaman kullanmak isteyebileceğinizi ele alıyoruz.
 
-### Matching Literals
+### Sabit Değerlerle Eşleştirme {#matching-literals}
 
-As you saw in Chapter 6, you can match patterns against literals directly. The
-following code gives some examples:
+Bölüm 6'da gördüğünüz gibi, pattern'leri doğrudan sabit değerlerle eşleştirebilirsiniz. Aşağıdaki kod bazı örnekler verir:
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/no-listing-01-literals/src/main.rs:here}}
 ```
 
-This code prints `one` because the value in `x` is `1`. This syntax is useful
-when you want your code to take an action if it gets a particular concrete
-value.
+Bu kod `one` yazdırır çünkü `x` içindeki değer `1`'dir. Bu sözdizimi, kodunuzun belirli bir somut değer aldığında bir eylem gerçekleştirmesini istediğinizde kullanışlıdır.
 
-### Matching Named Variables
+### Adlandırılmış Değişkenlerle Eşleştirme {#matching-named-variables}
 
-Named variables are irrefutable patterns that match any value, and we’ve used
-them many times in this book. However, there is a complication when you use
-named variables in `match`, `if let`, or `while let` expressions. Because each
-of these kinds of expressions starts a new scope, variables declared as part of
-a pattern inside these expressions will shadow those with the same name outside
-the constructs, as is the case with all variables. In Listing 19-11, we declare
-a variable named `x` with the value `Some(5)` and a variable `y` with the value
-`10`. We then create a `match` expression on the value `x`. Look at the
-patterns in the match arms and `println!` at the end, and try to figure out
-what the code will print before running this code or reading further.
+Adlandırılmış değişkenler, herhangi bir değerle eşleşen irrefutable pattern'lerdir ve bunları bu kitapta birçok kez kullandık. Ancak, adlandırılmış değişkenleri `match`, `if let` veya `while let` ifadelerinde kullandığınızda bir karmaşıklık ortaya çıkar. Bu tür ifadelerin her biri yeni bir kapsam başlattığı için, bu ifadelerin içindeki bir pattern'ün parçası olarak tanımlanan değişkenler, tüm değişkenlerde olduğu gibi, yapıların dışındaki aynı ada sahip değişkenleri gölgeler. Listing 19-11'de, değeri `Some(5)` olan `x` adlı bir değişken ve değeri `10` olan `y` adlı bir değişken tanımlıyoruz. Ardından `x` değeri üzerinde bir `match` ifadesi oluşturuyoruz. Match arm'larındaki pattern'lere ve sondaki `println!` ifadesine bakın; kodu çalıştırmadan veya daha ilerisini okumadan önce kodun ne yazdıracağını anlamaya çalışın.
 
-<Listing number="19-11" file-name="src/main.rs" caption="A `match` expression with an arm that introduces a new variable which shadows an existing variable `y`">
+<Listing number="19-11" file-name="src/main.rs" caption="Var olan bir `y` değişkenini gölgeleyen yeni bir değişken sunan bir arm'a sahip `match` ifadesi">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-11/src/main.rs:here}}
@@ -37,96 +24,62 @@ what the code will print before running this code or reading further.
 
 </Listing>
 
-Let’s walk through what happens when the `match` expression runs. The pattern
-in the first match arm doesn’t match the defined value of `x`, so the code
-continues.
+`match` ifadesi çalıştığında neler olduğunu adım adım inceleyelim. İlk match arm'ındaki pattern, `x`'in tanımlı değeriyle eşleşmez, bu nedenle kod devam eder.
 
-The pattern in the second match arm introduces a new variable named `y` that
-will match any value inside a `Some` value. Because we’re in a new scope inside
-the `match` expression, this is a new `y` variable, not the `y` we declared at
-the beginning with the value `10`. This new `y` binding will match any value
-inside a `Some`, which is what we have in `x`. Therefore, this new `y` binds to
-the inner value of the `Some` in `x`. That value is `5`, so the expression for
-that arm executes and prints `Matched, y = 5`.
+İkinci match arm'ındaki pattern, bir `Some` değerinin içindeki herhangi bir değerle eşleşecek `y` adlı yeni bir değişken sunar. `match` ifadesinin içinde yeni bir kapsamda olduğumuz için bu, başlangıçta değeri `10` olarak tanımladığımız `y` değil, yeni bir `y` değişkenidir. Bu yeni `y` bağlaması bir `Some` içindeki herhangi bir değerle eşleşir ki `x` içinde de böyle bir değer vardır. Dolayısıyla bu yeni `y`, `x` içindeki `Some`'un iç değerine bağlanır. Bu değer `5`'tir, bu nedenle o arm'ın ifadesi çalışır ve `Matched, y = 5` yazdırır.
 
-If `x` had been a `None` value instead of `Some(5)`, the patterns in the first
-two arms wouldn’t have matched, so the value would have matched to the
-underscore. We didn’t introduce the `x` variable in the pattern of the
-underscore arm, so the `x` in the expression is still the outer `x` that hasn’t
-been shadowed. In this hypothetical case, the `match` would print `Default case,
-x = None`.
+Eğer `x`, `Some(5)` yerine bir `None` değeri olsaydı, ilk iki arm'daki pattern'ler eşleşmeyecekti, bu yüzden değer alt çizgiyle eşleşecekti. Alt çizgi arm'ının pattern'ünde `x` değişkenini sunmadığımız için ifadedeki `x` hâlâ gölgelenmemiş olan dıştaki `x`'tir. Bu varsayımsal durumda `match`, `Default case, x = None` yazdırırdı.
 
-When the `match` expression is done, its scope ends, and so does the scope of
-the inner `y`. The last `println!` produces `at the end: x = Some(5), y = 10`.
+`match` ifadesi tamamlandığında kapsamı sona erer ve içteki `y`'nin kapsamı da sona erer. Son `println!`, `at the end: x = Some(5), y = 10` üretir.
 
-To create a `match` expression that compares the values of the outer `x` and
-`y`, rather than introducing a new variable that shadows the existing `y`
-variable, we would need to use a match guard conditional instead. We’ll talk
-about match guards later in the [“Adding Conditionals with Match
-Guards”](#adding-conditionals-with-match-guards)<!-- ignore --> section.
+Dıştaki `x` ve `y` değerlerini karşılaştıran, yani var olan `y` değişkenini gölgeleyen yeni bir değişken sunmayan bir `match` ifadesi oluşturmak için bunun yerine bir match guard koşulu kullanmamız gerekirdi. Match guard'larını ileride [“Match Guard'larla Koşullar Ekleme”](#adding-conditionals-with-match-guards)<!-- ignore --> bölümünde ele alacağız.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="multiple-patterns"></a>
 
-### Matching Multiple Patterns
+### Birden Fazla Pattern'i Eşleştirme {#matching-multiple-patterns}
 
-In `match` expressions, you can match multiple patterns using the `|` syntax,
-which is the pattern _or_ operator. For example, in the following code, we match
-the value of `x` against the match arms, the first of which has an _or_ option,
-meaning if the value of `x` matches either of the values in that arm, that
-arm’s code will run:
-
+`match` ifadelerinde, pattern _veya_ operatörü olan `|` sözdizimini kullanarak birden fazla pattern'i eşleştirebilirsiniz. Örneğin aşağıdaki kodda `x`'in değerini match arm'larına karşı eşleştiriyoruz; bunlardan ilki bir _veya_ seçeneğine sahiptir, yani `x`'in değeri o arm'daki değerlerden herhangi biriyle eşleşirse o arm'ın kodu çalışacaktır:
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/no-listing-02-multiple-patterns/src/main.rs:here}}
 ```
 
-This code prints `one or two`.
+Bu kod `one or two` yazdırır.
 
-### Matching Ranges of Values with `..=`
+### `..=` ile Değer Aralıklarını Eşleştirme {#matching-ranges-of-values-with-}
 
-The `..=` syntax allows us to match to an inclusive range of values. In the
-following code, when a pattern matches any of the values within the given
-range, that arm will execute:
+`..=` sözdizimi, kapsayıcı bir değer aralığıyla eşleştirme yapmamıza olanak tanır. Aşağıdaki kodda, bir pattern verilen aralıktaki değerlerden herhangi biriyle eşleştiğinde o arm çalışacaktır:
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/no-listing-03-ranges/src/main.rs:here}}
 ```
 
-If `x` is `1`, `2`, `3`, `4`, or `5`, the first arm will match. This syntax is
-more convenient for multiple match values than using the `|` operator to
-express the same idea; if we were to use `|`, we would have to specify `1 | 2 |
-3 | 4 | 5`. Specifying a range is much shorter, especially if we want to match,
-say, any number between 1 and 1,000!
+`x` `1`, `2`, `3`, `4` veya `5` ise ilk arm eşleşecektir. Bu sözdizimi, birden fazla match değeri için aynı fikri ifade etmek üzere `|` operatörünü kullanmaktan çok daha kullanışlıdır; `|` kullansaydık `1 | 2 | 3 | 4 | 5` şeklinde belirtmemiz gerekirdi. Bir aralık belirtmek çok daha kısadır; özellikle diyelim ki 1 ile 1.000 arasındaki herhangi bir sayıyı eşleştirmek istediğimizi düşünün!
 
-The compiler checks that the range isn’t empty at compile time, and because the
-only types for which Rust can tell if a range is empty or not are `char` and
-numeric values, ranges are only allowed with numeric or `char` values.
+Derleyici, aralığın boş olmadığını derleme zamanında kontrol eder ve Rust'ın bir aralığın boş olup olmadığını anlayabildiği tek türler `char` ve sayısal değerler olduğundan, aralıklara yalnızca sayısal veya `char` değerlerle izin verilir.
 
-Here is an example using ranges of `char` values:
+İşte `char` değer aralıklarını kullanan bir örnek:
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/no-listing-04-ranges-of-char/src/main.rs:here}}
 ```
 
-Rust can tell that `'c'` is within the first pattern’s range and prints `early
-ASCII letter`.
+Rust, `'c'`'nin ilk pattern'in aralığında olduğunu anlayabilir ve `early ASCII letter` yazdırır.
 
-### Destructuring to Break Apart Values
+### Değerleri Parçalamak için Destructuring {#destructuring-to-break-apart-values}
 
-We can also use patterns to destructure structs, enums, and tuples to use
-different parts of these values. Let’s walk through each value.
+Bu değerlerin farklı parçalarını kullanmak üzere struct'ları, enum'ları ve tuple'ları destructuring yapmak için pattern'leri de kullanabiliriz. Şimdi her bir değeri tek tek ele alalım.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="destructuring-structs"></a>
 
-#### Structs
+#### Struct'lar {#structs}
 
-Listing 19-12 shows a `Point` struct with two fields, `x` and `y`, that we can
-break apart using a pattern with a `let` statement.
+Listing 19-12, bir `let` ifadesiyle birlikte kullanılan bir pattern aracılığıyla parçalayabileceğimiz, `x` ve `y` olmak üzere iki alana sahip bir `Point` struct'ını gösteriyor.
 
-<Listing number="19-12" file-name="src/main.rs" caption="Destructuring a struct’s fields into separate variables">
+<Listing number="19-12" file-name="src/main.rs" caption="Bir struct'ın alanlarını ayrı değişkenlere destructuring ile parçalama">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-12/src/main.rs}}
@@ -134,19 +87,9 @@ break apart using a pattern with a `let` statement.
 
 </Listing>
 
-This code creates the variables `a` and `b` that match the values of the `x`
-and `y` fields of the `p` struct. This example shows that the names of the
-variables in the pattern don’t have to match the field names of the struct.
-However, it’s common to match the variable names to the field names to make it
-easier to remember which variables came from which fields. Because of this
-common usage, and because writing `let Point { x: x, y: y } = p;` contains a
-lot of duplication, Rust has a shorthand for patterns that match struct fields:
-You only need to list the name of the struct field, and the variables created
-from the pattern will have the same names. Listing 19-13 behaves in the same
-way as the code in Listing 19-12, but the variables created in the `let`
-pattern are `x` and `y` instead of `a` and `b`.
+Bu kod, `p` struct'ının `x` ve `y` alanlarının değerlerine karşılık gelen `a` ve `b` değişkenlerini oluşturur. Bu örnek, pattern'deki değişken adlarının struct'ın alan adlarıyla aynı olmak zorunda olmadığını gösterir. Ancak, hangi değişkenin hangi alandan geldiğini hatırlamayı kolaylaştırmak için değişken adlarını alan adlarıyla eşleştirmek yaygındır. Bu yaygın kullanım nedeniyle ve `let Point { x: x, y: y } = p;` yazmanın çok fazla tekrar içermesi nedeniyle Rust, struct alanlarıyla eşleşen pattern'ler için bir kısayol sunar: yalnızca struct alanının adını listelemeniz yeterlidir; pattern'den oluşturulan değişkenler de aynı adlara sahip olur. Listing 19-13, Listing 19-12'deki kodla aynı şekilde davranır, ancak `let` pattern'inde oluşturulan değişkenler `a` ve `b` yerine `x` ve `y`'dir.
 
-<Listing number="19-13" file-name="src/main.rs" caption="Destructuring struct fields using struct field shorthand">
+<Listing number="19-13" file-name="src/main.rs" caption="Struct alan kısayolunu kullanarak struct alanlarını destructuring ile parçalama">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-13/src/main.rs}}
@@ -154,20 +97,13 @@ pattern are `x` and `y` instead of `a` and `b`.
 
 </Listing>
 
-This code creates the variables `x` and `y` that match the `x` and `y` fields
-of the `p` variable. The outcome is that the variables `x` and `y` contain the
-values from the `p` struct.
+Bu kod, `p` değişkeninin `x` ve `y` alanlarına karşılık gelen `x` ve `y` değişkenlerini oluşturur. Sonuç olarak, `x` ve `y` değişkenleri `p` struct'ındaki değerleri içerir.
 
-We can also destructure with literal values as part of the struct pattern
-rather than creating variables for all the fields. Doing so allows us to test
-some of the fields for particular values while creating variables to
-destructure the other fields.
+Tüm alanlar için değişken oluşturmanın yerine, struct pattern'inin bir parçası olarak literal değerlerle de destructuring yapabiliriz. Böylece, diğer alanları parçalamak için değişkenler oluştururken bazı alanların belirli değerlere sahip olup olmadığını test edebiliriz.
 
-In Listing 19-14, we have a `match` expression that separates `Point` values
-into three cases: points that lie directly on the `x` axis (which is true when
-`y = 0`), on the `y` axis (`x = 0`), or on neither axis.
+Listing 19-14'te, `Point` değerlerini üç duruma ayıran bir `match` ifadesine sahibiz: doğrudan `x` ekseni üzerinde bulunan noktalar (`y = 0` olduğunda bu doğrudur), `y` ekseni üzerinde bulunan noktalar (`x = 0`) veya herhangi bir eksende bulunmayan noktalar.
 
-<Listing number="19-14" file-name="src/main.rs" caption="Destructuring and matching literal values in one pattern">
+<Listing number="19-14" file-name="src/main.rs" caption="Tek bir pattern'de literal değerleri destructuring ile parçalama ve eşleştirme">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-14/src/main.rs:here}}
@@ -175,35 +111,23 @@ into three cases: points that lie directly on the `x` axis (which is true when
 
 </Listing>
 
-The first arm will match any point that lies on the `x` axis by specifying that
-the `y` field matches if its value matches the literal `0`. The pattern still
-creates an `x` variable that we can use in the code for this arm.
+İlk arm, `y` alanının değeri `0` literal değeriyle eşleşiyorsa alanın eşleşeceğini belirterek `x` ekseni üzerinde bulunan herhangi bir noktayla eşleşir. Pattern yine de bu arm'ın kodunda kullanabileceğimiz bir `x` değişkeni oluşturur.
 
-Similarly, the second arm matches any point on the `y` axis by specifying that
-the `x` field matches if its value is `0` and creates a variable `y` for the
-value of the `y` field. The third arm doesn’t specify any literals, so it
-matches any other `Point` and creates variables for both the `x` and `y` fields.
+Benzer şekilde, ikinci arm, değeri `0` olan `x` alanıyla eşleşeceğini belirterek `y` ekseni üzerindeki herhangi bir noktayla eşleşir ve `y` alanının değeri için bir `y` değişkeni oluşturur. Üçüncü arm hiçbir literal belirtmez; dolayısıyla diğer tüm `Point` değerleriyle eşleşir ve hem `x` hem de `y` alanları için değişkenler oluşturur.
 
-In this example, the value `p` matches the second arm by virtue of `x`
-containing a `0`, so this code will print `On the y axis at 7`.
+Bu örnekte, `p` değeri `x`'in `0` içermesi nedeniyle ikinci arm ile eşleşir, dolayısıyla bu kod `On the y axis at 7` yazdırır.
 
-Remember that a `match` expression stops checking arms once it has found the
-first matching pattern, so even though `Point { x: 0, y: 0 }` is on the `x` axis
-and the `y` axis, this code would only print `On the x axis at 0`.
+Bir `match` ifadesinin ilk eşleşen pattern'i bulduğu anda arm'ları kontrol etmeyi durdurduğunu unutmayın; bu nedenle `Point { x: 0, y: 0 }` hem `x` ekseni hem de `y` ekseni üzerinde olmasına rağmen bu kod yalnızca `On the x axis at 0` yazdırır.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="destructuring-enums"></a>
 
-#### Enums
+#### Enum'lar {#enums}
 
-We’ve destructured enums in this book (for example, Listing 6-5 in Chapter 6),
-but we haven’t yet explicitly discussed that the pattern to destructure an enum
-corresponds to the way the data stored within the enum is defined. As an
-example, in Listing 19-15, we use the `Message` enum from Listing 6-2 and write
-a `match` with patterns that will destructure each inner value.
+Bu kitapta enum'ların yapısını bozduk (örneğin, Bölüm 6'daki Listing 6-5), ancak bir enum'un yapısını bozmaya yönelik desenin, enum içinde saklanan verinin tanımlanma biçimine karşılık geldiğini henüz açıkça tartışmadık. Örnek olarak, Listing 19-15'te Listing 6-2'deki `Message` enum'unu kullanıyor ve her bir iç değerin yapısını bozacak desenlerle bir `match` yazıyoruz.
 
-<Listing number="19-15" file-name="src/main.rs" caption="Destructuring enum variants that hold different kinds of values">
+<Listing number="19-15" file-name="src/main.rs" caption="Farklı türde değerler tutan enum varyantlarının yapısını bozma">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-15/src/main.rs}}
@@ -211,37 +135,23 @@ a `match` with patterns that will destructure each inner value.
 
 </Listing>
 
-This code will print `Change color to red 0, green 160, and blue 255`. Try
-changing the value of `msg` to see the code from the other arms run.
+Bu kod `Change color to red 0, green 160, and blue 255` yazdıracak. `msg` değerini değiştirmeyi deneyerek diğer kollardaki kodun çalışmasını görebilirsiniz.
 
-For enum variants without any data, like `Message::Quit`, we can’t destructure
-the value any further. We can only match on the literal `Message::Quit` value,
-and no variables are in that pattern.
+`Message::Quit` gibi herhangi bir verisi olmayan enum varyantları için değerin yapısını daha fazla bozamayız. Yalnızca birebir `Message::Quit` değeriyle eşleştirme yapabiliriz ve bu desende hiçbir değişken yoktur.
 
-For struct-like enum variants, such as `Message::Move`, we can use a pattern
-similar to the pattern we specify to match structs. After the variant name, we
-place curly brackets and then list the fields with variables so that we break
-apart the pieces to use in the code for this arm. Here we use the shorthand
-form as we did in Listing 19-13.
+`Message::Move` gibi struct benzeri enum varyantları için struct'larla eşleştirme yapmak üzere belirttiğimiz desene benzer bir desen kullanabiliriz. Varyant adından sonra süslü parantezler koyar ve ardından alanları değişkenlerle listeleriz; böylece parçaları ayırıp bu koldaki kodda kullanırız. Burada Listing 19-13'te yaptığımız gibi kısa biçimi kullanıyoruz.
 
-For tuple-like enum variants, like `Message::Write` that holds a tuple with one
-element and `Message::ChangeColor` that holds a tuple with three elements, the
-pattern is similar to the pattern we specify to match tuples. The number of
-variables in the pattern must match the number of elements in the variant we’re
-matching.
+Bir öğe içeren tuple tutan `Message::Write` ve üç öğe içeren tuple tutan `Message::ChangeColor` gibi tuple benzeri enum varyantları için desen, tuple'larla eşleştirme yapmak üzere belirttiğimiz desene benzer. Desendeki değişkenlerin sayısı, eşleştirdiğimiz varyanttaki öğelerin sayısıyla aynı olmalıdır.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="destructuring-nested-structs-and-enums"></a>
 
-#### Nested Structs and Enums
+#### İç İçe Struct'lar ve Enum'lar {#nested-structs-and-enums}
 
-So far, our examples have all been matching structs or enums one level deep,
-but matching can work on nested items too! For example, we can refactor the
-code in Listing 19-15 to support RGB and HSV colors in the `ChangeColor`
-message, as shown in Listing 19-16.
+Şimdiye kadar örneklerimizde struct'ları veya enum'ları yalnızca tek seviye derinlikte eşleştirdik, ancak eşleştirme iç içe öğeler üzerinde de çalışabilir! Örneğin, Listing 19-15'teki kodu, Listing 19-16'da gösterildiği gibi `ChangeColor` mesajında RGB ve HSV renklerini destekleyecek şekilde yeniden düzenleyebiliriz.
 
-<Listing number="19-16" caption="Matching on nested enums">
+<Listing number="19-16" caption="İç içe enum'lar üzerinde eşleştirme">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-16/src/main.rs}}
@@ -249,55 +159,37 @@ message, as shown in Listing 19-16.
 
 </Listing>
 
-The pattern of the first arm in the `match` expression matches a
-`Message::ChangeColor` enum variant that contains a `Color::Rgb` variant; then,
-the pattern binds to the three inner `i32` values. The pattern of the second
-arm also matches a `Message::ChangeColor` enum variant, but the inner enum
-matches `Color::Hsv` instead. We can specify these complex conditions in one
-`match` expression, even though two enums are involved.
+`match` ifadesindeki ilk arm'ın pattern'i, `Color::Rgb` variant'ını içeren bir `Message::ChangeColor` enum variant'ıyla eşleşir; ardından pattern, içteki üç `i32` değerine bağlanır. İkinci arm'ın pattern'i de bir `Message::ChangeColor` enum variant'ıyla eşleşir, ancak iç enum bu kez `Color::Hsv` ile eşleşir. İki enum söz konusu olsa bile bu karmaşık koşulları tek bir `match` ifadesinde belirtebiliriz.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="destructuring-structs-and-tuples"></a>
 
-#### Structs and Tuples
+#### Struct'lar ve Tuple'lar {#structs-and-tuples}
 
-We can mix, match, and nest destructuring patterns in even more complex ways.
-The following example shows a complicated destructure where we nest structs and
-tuples inside a tuple and destructure all the primitive values out:
+Destructuring pattern'lerini daha da karmaşık yollarla karıştırabilir, eşleştirebilir ve iç içe yerleştirebiliriz. Aşağıdaki örnek, bir tuple içine struct'ları ve tuple'ları yerleştirdiğimiz ve tüm ilkel değerleri dışarıya destructure ettiğimiz karmaşık bir destructure'ı gösterir:
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/no-listing-05-destructuring-structs-and-tuples/src/main.rs:here}}
 ```
 
-This code lets us break complex types into their component parts so that we can
-use the values we’re interested in separately.
+Bu kod, karmaşık türleri bileşen parçalarına ayırmamıza olanak tanır; böylece ilgilendiğimiz değerleri ayrı ayrı kullanabiliriz.
 
-Destructuring with patterns is a convenient way to use pieces of values, such
-as the value from each field in a struct, separately from each other.
+Pattern'lerle destructuring, bir struct'taki her alanın değeri gibi değer parçalarını birbirinden ayrı olarak kullanmanın kullanışlı bir yoludur.
 
-### Ignoring Values in a Pattern
+### Bir Pattern'de Değerleri Yoksayma {#ignoring-values-in-a-pattern}
 
-You’ve seen that it’s sometimes useful to ignore values in a pattern, such as
-in the last arm of a `match`, to get a catch-all that doesn’t actually do
-anything but does account for all remaining possible values. There are a few
-ways to ignore entire values or parts of values in a pattern: using the `_`
-pattern (which you’ve seen), using the `_` pattern within another pattern,
-using a name that starts with an underscore, or using `..` to ignore remaining
-parts of a value. Let’s explore how and why to use each of these patterns.
+Bir pattern'deki değerleri yoksaymanın bazen yararlı olduğunu gördünüz; örneğin, bir `match`in son kolunda, gerçekte hiçbir şey yapmayan ancak kalan tüm olası değerleri hesaba katan bir catch-all elde etmek için. Bir pattern'de tüm değerleri veya değerlerin parçalarını yoksaymanın birkaç yolu vardır: `_` pattern'ini kullanmak (gördüğünüz gibi), başka bir pattern içinde `_` pattern'ini kullanmak, alt çizgiyle başlayan bir ad kullanmak veya bir değerin kalan parçalarını yoksaymak için `..` kullanmak. Gelin bu pattern'lerin her birini nasıl ve neden kullanacağımızı inceleyelim.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="ignoring-an-entire-value-with-_"></a>
 
-#### An Entire Value with `_`
+#### `_` ile Bir Değerin Tamamı {#an-entire-value-with-_}
 
-We’ve used the underscore as a wildcard pattern that will match any value but
-not bind to the value. This is especially useful as the last arm in a `match`
-expression, but we can also use it in any pattern, including function
-parameters, as shown in Listing 19-17.
+Alt çizgiyi, herhangi bir değerle eşleşen ancak değere bağlanmayan bir wildcard pattern olarak kullandık. Bu, özellikle bir `match` ifadesindeki son arm olarak kullanışlıdır; ancak Listing 19-17'de gösterildiği gibi, fonksiyon parametreleri de dahil olmak üzere herhangi bir pattern içinde de kullanabiliriz.
 
-<Listing number="19-17" file-name="src/main.rs" caption="Using `_` in a function signature">
+<Listing number="19-17" file-name="src/main.rs" caption="Bir fonksiyon imzasında `_` kullanmak">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-17/src/main.rs}}
@@ -305,31 +197,19 @@ parameters, as shown in Listing 19-17.
 
 </Listing>
 
-This code will completely ignore the value `3` passed as the first argument,
-and will print `This code only uses the y parameter: 4`.
+Bu kod, ilk argüman olarak geçirilen `3` değerini tamamen yok sayacak ve `This code only uses the y parameter: 4` yazdıracaktır.
 
-In most cases when you no longer need a particular function parameter, you
-would change the signature so that it doesn’t include the unused parameter.
-Ignoring a function parameter can be especially useful in cases when, for
-example, you’re implementing a trait when you need a certain type signature but
-the function body in your implementation doesn’t need one of the parameters.
-You then avoid getting a compiler warning about unused function parameters, as
-you would if you used a name instead.
+Çoğu durumda belirli bir fonksiyon parametresine artık ihtiyaç duymadığınızda, imzayı kullanılmayan parametreyi içermeyecek şekilde değiştirirsiniz. Bir fonksiyon parametresini yok saymak, örneğin belirli bir tür imzasına ihtiyaç duyduğunuz ancak implementation içindeki fonksiyon gövdesinin parametrelerden birine ihtiyaç duymadığı bir trait impl sırasında özellikle kullanışlı olabilir. Böylece, bunun yerine bir isim kullanmanız durumunda alacağınız kullanılmayan fonksiyon parametreleriyle ilgili derleyici uyarısından kaçınmış olursunuz.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="ignoring-parts-of-a-value-with-a-nested-_"></a>
 
-#### Parts of a Value with a Nested `_`
+#### İç İçe `_` Kullanılan Bir Değerin Parçaları {#parts-of-a-value-with-a-nested-_}
 
-We can also use `_` inside another pattern to ignore just part of a value, for
-example, when we want to test for only part of a value but have no use for the
-other parts in the corresponding code we want to run. Listing 19-18 shows code
-responsible for managing a setting’s value. The business requirements are that
-the user should not be allowed to overwrite an existing customization of a
-setting but can unset the setting and give it a value if it is currently unset.
+Bir değerin yalnızca bir kısmını yok saymak için başka bir pattern içinde de `_` kullanabiliriz; örneğin, bir değerin yalnızca bir kısmını test etmek isteyip çalıştırmak istediğimiz ilgili kodda diğer kısımlarına ihtiyacımız olmadığında. Listing 19-18, bir ayarın değerini yönetmekten sorumlu kodu gösterir. İş gereksinimleri, kullanıcının bir ayarın mevcut özelleştirmesinin üzerine yazmasına izin verilmemesi, ancak ayarı sıfırlayabilmesi ve şu anda sıfırlanmışsa ona bir değer verebilmesidir.
 
-<Listing number="19-18" caption="Using an underscore within patterns that match `Some` variants when we don’t need to use the value inside the `Some`">
+<Listing number="19-18" caption="`Some` içindeki değere ihtiyacımız olmadığında `Some` varyantlarıyla eşleşen pattern'ler içinde alt çizgi kullanma">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-18/src/main.rs:here}}
@@ -337,22 +217,13 @@ setting but can unset the setting and give it a value if it is currently unset.
 
 </Listing>
 
-This code will print `Can't overwrite an existing customized value` and then
-`setting is Some(5)`. In the first match arm, we don’t need to match on or use
-the values inside either `Some` variant, but we do need to test for the case
-when `setting_value` and `new_setting_value` are the `Some` variant. In that
-case, we print the reason for not changing `setting_value`, and it doesn’t get
-changed.
+Bu kod `Can't overwrite an existing customized value` ve ardından `setting is Some(5)` yazdıracaktır. İlk match arm'ında, `Some` varyantlarının herhangi birinin içindeki değerlerle eşleşmemize ya da bu değerleri kullanmamıza gerek yoktur; ancak `setting_value` ve `new_setting_value`'nun `Some` varyantı olduğu durumu test etmemiz gerekir. Bu durumda, `setting_value`'nun neden değiştirilmediğini yazdırırız ve değer değişmez.
 
-In all other cases (if either `setting_value` or `new_setting_value` is `None`)
-expressed by the `_` pattern in the second arm, we want to allow
-`new_setting_value` to become `setting_value`.
+İkinci arm'da `_` pattern'iyle ifade edilen diğer tüm durumlarda (yani `setting_value` veya `new_setting_value`'ndan biri `None` ise), `new_setting_value`'nun `setting_value` olmasına izin vermek isteriz.
 
-We can also use underscores in multiple places within one pattern to ignore
-particular values. Listing 19-19 shows an example of ignoring the second and
-fourth values in a tuple of five items.
+Belirli değerleri yok saymak için tek bir pattern içinde birden fazla yerde de alt çizgi kullanabiliriz. Listing 19-19, beş öğeli bir tuple'daki ikinci ve dördüncü değerleri yok sayma örneğini gösterir.
 
-<Listing number="19-19" caption="Ignoring multiple parts of a tuple">
+<Listing number="19-19" caption="Bir tuple'ın birden fazla kısmını yok sayma">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-19/src/main.rs:here}}
@@ -360,24 +231,17 @@ fourth values in a tuple of five items.
 
 </Listing>
 
-This code will print `Some numbers: 2, 8, 32`, and the values `4` and `16` will
-be ignored.
+Bu kod `Some numbers: 2, 8, 32` yazdıracak ve `4` ile `16` değerleri yok sayılacaktır.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="ignoring-an-unused-variable-by-starting-its-name-with-_"></a>
 
-#### An Unused Variable by Starting Its Name with `_`
+#### Adını `_` ile Başlatarak Kullanılmayan Bir Değişken Oluşturmak {#an-unused-variable-by-starting-its-name-with-_}
 
-If you create a variable but don’t use it anywhere, Rust will usually issue a
-warning because an unused variable could be a bug. However, sometimes it’s
-useful to be able to create a variable you won’t use yet, such as when you’re
-prototyping or just starting a project. In this situation, you can tell Rust
-not to warn you about the unused variable by starting the name of the variable
-with an underscore. In Listing 19-20, we create two unused variables, but when
-we compile this code, we should only get a warning about one of them.
+Bir değişken oluşturup onu hiçbir yerde kullanmazsanız, Rust genellikle kullanılmayan bir değişken bir hata olabileceği için bir uyarı verir. Ancak bazen, henüz kullanmayacağınız bir değişken oluşturabilmek yararlı olur; örneğin prototip hazırlarken ya da yeni bir projeye başlarken. Bu durumda, değişkenin adını bir alt çizgiyle başlatarak Rust'a kullanılmayan değişken hakkında sizi uyarmamasını söyleyebilirsiniz. Listing 19-20'de kullanılmayan iki değişken oluşturuyoruz, ancak bu kodu derlediğimizde yalnızca biri hakkında uyarı almalıyız.
 
-<Listing number="19-20" file-name="src/main.rs" caption="Starting a variable name with an underscore to avoid getting unused variable warnings">
+<Listing number="19-20" file-name="src/main.rs" caption="Kullanılmayan değişken uyarıları almamak için bir değişken adını alt çizgiyle başlatmak">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-20/src/main.rs}}
@@ -385,15 +249,11 @@ we compile this code, we should only get a warning about one of them.
 
 </Listing>
 
-Here, we get a warning about not using the variable `y`, but we don’t get a
-warning about not using `_x`.
+Burada `y` değişkenini kullanmadığımız için bir uyarı alırız, ancak `_x` değişkenini kullanmadığımız için bir uyarı almıyoruz.
 
-Note that there is a subtle difference between using only `_` and using a name
-that starts with an underscore. The syntax `_x` still binds the value to the
-variable, whereas `_` doesn’t bind at all. To show a case where this
-distinction matters, Listing 19-21 will provide us with an error.
+Yalnızca `_` kullanmak ile bir alt çizgiyle başlayan bir ad kullanmak arasında ince bir fark olduğunu unutmayın. `_x` sözdizimi değeri hâlâ değişkene bağlar, oysa `_` hiç bağlamaz. Bu ayrımın önemli olduğu bir durumu göstermek için Listing 19-21 bize bir hata verecektir.
 
-<Listing number="19-21" caption="An unused variable starting with an underscore still binds the value, which might take ownership of the value.">
+<Listing number="19-21" caption="Alt çizgiyle başlayan kullanılmayan bir değişken değeri hâlâ bağlar; bu da değerin sahipliğini alabilir.">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-21/src/main.rs:here}}
@@ -401,12 +261,9 @@ distinction matters, Listing 19-21 will provide us with an error.
 
 </Listing>
 
-We’ll receive an error because the `s` value will still be moved into `_s`,
-which prevents us from using `s` again. However, using the underscore by itself
-doesn’t ever bind to the value. Listing 19-22 will compile without any errors
-because `s` doesn’t get moved into `_`.
+Bir hata alacağız çünkü `s` değeri hâlâ `_s` içine taşınacak ve bu da `s` değerini yeniden kullanmamızı engelleyecek. Ancak alt çizginin kendisini kullanmak değere hiçbir zaman bağlanmaz. Listing 19-22 herhangi bir hata olmadan derlenecektir çünkü `s`, `_` içine taşınmaz.
 
-<Listing number="19-22" caption="Using an underscore does not bind the value.">
+<Listing number="19-22" caption="Alt çizgi kullanmak değeri bağlamaz.">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-22/src/main.rs:here}}
@@ -414,21 +271,15 @@ because `s` doesn’t get moved into `_`.
 
 </Listing>
 
-This code works just fine because we never bind `s` to anything; it isn’t moved.
+Bu kod sorunsuz çalışır çünkü `s` değerini hiçbir şeye bağlamıyoruz; değer taşınmıyor.
 
 <a id="ignoring-remaining-parts-of-a-value-with-"></a>
 
-#### Remaining Parts of a Value with `..`
+#### `..` ile Bir Değerin Kalan Kısımları {#remaining-parts-of-a-value-with-}
 
-With values that have many parts, we can use the `..` syntax to use specific
-parts and ignore the rest, avoiding the need to list underscores for each
-ignored value. The `..` pattern ignores any parts of a value that we haven’t
-explicitly matched in the rest of the pattern. In Listing 19-23, we have a
-`Point` struct that holds a coordinate in three-dimensional space. In the
-`match` expression, we want to operate only on the `x` coordinate and ignore
-the values in the `y` and `z` fields.
+Pek çok parçadan oluşan değerlerde, belirli parçaları kullanıp geri kalanını yok saymak için `..` sözdizimini kullanabiliriz; böylece yok sayılan her değer için alt çizgi listelemek zorunda kalmayız. `..` pattern'i, bir değerin pattern'in geri kalanında açıkça eşleştirmediğimiz tüm parçalarını yok sayar. Listeleme 19-23'te üç boyutlu uzayda bir koordinat tutan bir `Point` struct'ımız var. `match` ifadesinde yalnızca `x` koordinatı üzerinde işlem yapmak, `y` ve `z` alanlarındaki değerleri ise yok saymak istiyoruz.
 
-<Listing number="19-23" caption="Ignoring all fields of a `Point` except for `x` by using `..`">
+<Listing number="19-23" caption="`..` kullanarak bir `Point`'in `x` dışındaki tüm alanlarını yok sayma">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-23/src/main.rs:here}}
@@ -436,15 +287,11 @@ the values in the `y` and `z` fields.
 
 </Listing>
 
-We list the `x` value and then just include the `..` pattern. This is quicker
-than having to list `y: _` and `z: _`, particularly when we’re working with
-structs that have lots of fields in situations where only one or two fields are
-relevant.
+`x` değerini listeleriz ve ardından yalnızca `..` pattern'ini dahil ederiz. Bu, `y: _` ve `z: _` yazmak zorunda kalmaktan daha hızlıdır; özellikle de yalnızca bir veya iki alanın ilgili olduğu durumlarda pek çok alana sahip struct'larla çalışırken.
 
-The syntax `..` will expand to as many values as it needs to be. Listing 19-24
-shows how to use `..` with a tuple.
+`..` sözdizimi, ihtiyaç duyduğu kadar çok değere genişler. Listeleme 19-24, bir tuple ile `..`'in nasıl kullanılacağını gösterir.
 
-<Listing number="19-24" file-name="src/main.rs" caption="Matching only the first and last values in a tuple and ignoring all other values">
+<Listing number="19-24" file-name="src/main.rs" caption="Bir tuple'daki yalnızca ilk ve son değerleri eşleştirip diğer tüm değerleri yok sayma">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-24/src/main.rs}}
@@ -452,15 +299,11 @@ shows how to use `..` with a tuple.
 
 </Listing>
 
-In this code, the first and last values are matched with `first` and `last`.
-The `..` will match and ignore everything in the middle.
+Bu kodda ilk ve son değerler `first` ve `last` ile eşleştirilir. `..` ortadaki her şeyi eşleştirip yok sayar.
 
-However, using `..` must be unambiguous. If it is unclear which values are
-intended for matching and which should be ignored, Rust will give us an error.
-Listing 19-25 shows an example of using `..` ambiguously, so it will not
-compile.
+Ancak `..` kullanımı belirsizlik içermemelidir. Hangi değerlerin eşleştirme için amaçlandığı ve hangilerinin yok sayılması gerektiği belirsizse Rust bize bir hata verir. Listeleme 19-25, `..`'in belirsiz biçimde kullanıldığı bir örnek gösterir, bu yüzden derlenmeyecektir.
 
-<Listing number="19-25" file-name="src/main.rs" caption="An attempt to use `..` in an ambiguous way">
+<Listing number="19-25" file-name="src/main.rs" caption="`..`'i belirsiz bir biçimde kullanma girişimi">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-25/src/main.rs}}
@@ -468,37 +311,25 @@ compile.
 
 </Listing>
 
-When we compile this example, we get this error:
+Bu örneği derlediğimizde şu hatayı alırız:
 
 ```console
 {{#include ../listings/ch19-patterns-and-matching/listing-19-25/output.txt}}
 ```
 
-It’s impossible for Rust to determine how many values in the tuple to ignore
-before matching a value with `second` and then how many further values to
-ignore thereafter. This code could mean that we want to ignore `2`, bind
-`second` to `4`, and then ignore `8`, `16`, and `32`; or that we want to ignore
-`2` and `4`, bind `second` to `8`, and then ignore `16` and `32`; and so forth.
-The variable name `second` doesn’t mean anything special to Rust, so we get a
-compiler error because using `..` in two places like this is ambiguous.
+Rust'ın, `second` ile bir değeri eşleştirmeden önce tuple'daki kaç değeri yok sayacağını ve ardından sonrasında kaç değeri daha yok sayacağını belirlemesi imkânsızdır. Bu kod, `2`'yi yok sayıp `second`'ü `4`'e bağlamak ve ardından `8`, `16` ve `32`'yi yok saymak istediğimiz anlamına gelebilir; ya da `2` ve `4`'ü yok sayıp `second`'ü `8`'e bağlamak ve ardından `16` ile `32`'yi yok saymak istediğimiz anlamına gelebilir; ve böyle devam eder. `second` değişken adı Rust için özel bir anlam taşımaz; bu yüzden `..`'i bu şekilde iki yerde kullanmak belirsiz olduğundan bir derleyici hatası alırız.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="extra-conditionals-with-match-guards"></a>
 
-### Adding Conditionals with Match Guards
+### Match Guard'larıyla Koşullar Ekleme {#adding-conditionals-with-match-guards}
 
-A _match guard_ is an additional `if` condition, specified after the pattern in
-a `match` arm, that must also match for that arm to be chosen. Match guards are
-useful for expressing more complex ideas than a pattern alone allows. Note,
-however, that they are only available in `match` expressions, not `if let` or
-`while let` expressions.
+Bir _match guard_, bir `match` arm'ında pattern'den sonra belirtilen ve o arm'ın seçilebilmesi için ayrıca eşleşmesi gereken ek bir `if` koşuludur. Match guard'lar, tek başına bir pattern'ın izin verdiğinden daha karmaşık fikirleri ifade etmek için kullanışlıdır. Ancak unutmayın ki bunlar yalnızca `match` ifadelerinde mevcuttur; `if let` veya `while let` ifadelerinde değil.
 
-The condition can use variables created in the pattern. Listing 19-26 shows a
-`match` where the first arm has the pattern `Some(x)` and also has a match
-guard of `if x % 2 == 0` (which will be `true` if the number is even).
+Koşul, pattern içinde oluşturulan değişkenleri kullanabilir. Listing 19-26, ilk arm'ının pattern'ı `Some(x)` olan ve ayrıca `if x % 2 == 0` match guard'ına sahip bir `match` gösterir (sayı çiftse bu `true` olur).
 
-<Listing number="19-26" caption="Adding a match guard to a pattern">
+<Listing number="19-26" caption="Bir pattern'a match guard ekleme">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-26/src/main.rs:here}}
@@ -506,29 +337,15 @@ guard of `if x % 2 == 0` (which will be `true` if the number is even).
 
 </Listing>
 
-This example will print `The number 4 is even`. When `num` is compared to the
-pattern in the first arm, it matches because `Some(4)` matches `Some(x)`. Then,
-the match guard checks whether the remainder of dividing `x` by 2 is equal to
-0, and because it is, the first arm is selected.
+Bu örnek `The number 4 is even` yazdıracaktır. `num`, ilk arm'daki pattern ile karşılaştırıldığında eşleşir çünkü `Some(4)`, `Some(x)` ile eşleşir. Ardından match guard, `x`'in 2'ye bölümünden kalanın 0'a eşit olup olmadığını kontrol eder ve eşit olduğu için ilk arm seçilir.
 
-If `num` had been `Some(5)` instead, the match guard in the first arm would
-have been `false` because the remainder of 5 divided by 2 is 1, which is not
-equal to 0. Rust would then go to the second arm, which would match because the
-second arm doesn’t have a match guard and therefore matches any `Some` variant.
+Eğer `num` bunun yerine `Some(5)` olsaydı, ilk arm'daki match guard `false` olurdu çünkü 5'in 2'ye bölümünden kalan 1'dir ve bu 0'a eşit değildir. Rust bu durumda ikinci arm'a geçerdi; ikinci arm'da match guard olmadığından ve dolayısıyla herhangi bir `Some` varyantıyla eşleştiğinden bu arm eşleşirdi.
 
-There is no way to express the `if x % 2 == 0` condition within a pattern, so
-the match guard gives us the ability to express this logic. The downside of
-this additional expressiveness is that the compiler doesn’t try to check for
-exhaustiveness when match guard expressions are involved.
+`if x % 2 == 0` koşulunu bir pattern içinde ifade etmenin bir yolu yoktur; bu nedenle match guard bize bu mantığı ifade etme imkânı verir. Bu ek ifade gücünün dezavantajı, match guard ifadeleri işin içine girdiğinde derleyicinin exhaustiveness kontrolü yapmaya çalışmamasıdır.
 
-When discussing Listing 19-11, we mentioned that we could use match guards to
-solve our pattern-shadowing problem. Recall that we created a new variable
-inside the pattern in the `match` expression instead of using the variable
-outside the `match`. That new variable meant we couldn’t test against the value
-of the outer variable. Listing 19-27 shows how we can use a match guard to fix
-this problem.
+Listing 19-11'i tartışırken, pattern gölgeleme sorunumuzu çözmek için match guard'ları kullanabileceğimizden bahsetmiştik. Hatırlayın ki `match` ifadesindeki pattern içinde, `match` dışındaki değişkeni kullanmak yerine yeni bir değişken oluşturmuştuk. Bu yeni değişken, dıştaki değişkenin değerine karşı test yapamayacağımız anlamına geliyordu. Listing 19-27, bu sorunu düzeltmek için bir match guard'ı nasıl kullanabileceğimizi gösterir.
 
-<Listing number="19-27" file-name="src/main.rs" caption="Using a match guard to test for equality with an outer variable">
+<Listing number="19-27" file-name="src/main.rs" caption="Dış bir değişkenle eşitliği test etmek için match guard kullanma">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-27/src/main.rs}}
@@ -536,26 +353,13 @@ this problem.
 
 </Listing>
 
-This code will now print `Default case, x = Some(5)`. The pattern in the second
-match arm doesn’t introduce a new variable `y` that would shadow the outer `y`,
-meaning we can use the outer `y` in the match guard. Instead of specifying the
-pattern as `Some(y)`, which would have shadowed the outer `y`, we specify
-`Some(n)`. This creates a new variable `n` that doesn’t shadow anything because
-there is no `n` variable outside the `match`.
+Bu kod artık `Default case, x = Some(5)` yazdıracaktır. İkinci match arm'ındaki pattern, dıştaki `y`'yi gölgeleyecek yeni bir `y` değişkeni oluşturmaz; bu da match guard içinde dıştaki `y`'yi kullanabileceğimiz anlamına gelir. Dıştaki `y`'yi gölgeleyecek olan `Some(y)` şeklinde bir pattern belirtmek yerine `Some(n)` belirtiriz. Bu, `match` dışında `n` değişkeni olmadığı için hiçbir şeyi gölgelemeyen yeni bir `n` değişkeni oluşturur.
 
-The match guard `if n == y` is not a pattern and therefore doesn’t introduce new
-variables. This `y` _is_ the outer `y` rather than a new `y` shadowing it, and
-we can look for a value that has the same value as the outer `y` by comparing
-`n` to `y`.
+`if n == y` match guard'ı bir pattern değildir ve bu nedenle yeni değişkenler oluşturmaz. Buradaki `y` _gerçekten de_ dıştaki `y`'dir; onu gölgeleyen yeni bir `y` değildir ve `n`'i `y` ile karşılaştırarak dıştaki `y` ile aynı değere sahip bir değer arayabiliriz.
 
-You can also use the _or_ operator `|` in a match guard to specify multiple
-patterns; the match guard condition will apply to all the patterns. Listing
-19-28 shows the precedence when combining a pattern that uses `|` with a match
-guard. The important part of this example is that the `if y` match guard
-applies to `4`, `5`, _and_ `6`, even though it might look like `if y` only
-applies to `6`.
+Birden fazla pattern belirtmek için match guard içinde _or_ operatörü `|` operatörünü de kullanabilirsiniz; match guard koşulu tüm pattern'lara uygulanacaktır. Listing 19-28, `|` kullanan bir pattern'ı bir match guard ile birleştirirken öncelik sırasının nasıl işlediğini gösterir. Bu örnekte önemli olan nokta, `if y` match guard'ının `4`, `5`, _ve_ `6` değerlerine uygulanmasıdır; oysa `if y` yalnızca `6`'ya uygulanıyormuş gibi görünebilir.
 
-<Listing number="19-28" caption="Combining multiple patterns with a match guard">
+<Listing number="19-28" caption="Birden fazla pattern'ı bir match guard ile birleştirme">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-28/src/main.rs:here}}
@@ -563,43 +367,29 @@ applies to `6`.
 
 </Listing>
 
-The match condition states that the arm only matches if the value of `x` is
-equal to `4`, `5`, or `6` _and_ if `y` is `true`. When this code runs, the
-pattern of the first arm matches because `x` is `4`, but the match guard `if y`
-is `false`, so the first arm is not chosen. The code moves on to the second
-arm, which does match, and this program prints `no`. The reason is that the
-`if` condition applies to the whole pattern `4 | 5 | 6`, not just to the last
-value `6`. In other words, the precedence of a match guard in relation to a
-pattern behaves like this:
+Match koşulu, arm'ın yalnızca `x`'in değeri `4`, `5` veya `6`'ya eşitse _ve_ `y` `true` ise eşleştiğini belirtir. Bu kod çalıştığında ilk arm'ın pattern'ı eşleşir çünkü `x` `4`'tür, ancak `if y` match guard'ı `false` olduğundan ilk arm seçilmez. Kod ikinci arm'a geçer; bu arm eşleşir ve program `no` yazdırır. Bunun nedeni, `if` koşulunun yalnızca son değer `6`'ya değil, `4 | 5 | 6` pattern'ının tamamına uygulanmasıdır. Başka bir deyişle, bir match guard'ın bir pattern'a göre önceliği şöyle davranır:
 
 ```text
 (4 | 5 | 6) if y => ...
 ```
 
-rather than this:
+şöyle değil:
 
 ```text
 4 | 5 | (6 if y) => ...
 ```
 
-After running the code, the precedence behavior is evident: If the match guard
-were applied only to the final value in the list of values specified using the
-`|` operator, the arm would have matched, and the program would have printed
-`yes`.
+Kodu çalıştırdıktan sonra öncelik davranışı açıkça görülür: Eğer match guard yalnızca `|` operatörüyle belirtilen değerler listesindeki son değere uygulanmış olsaydı, arm eşleşir ve program `yes` yazdırırdı.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="-bindings"></a>
 
-### Using `@` Bindings
+### `@` Bağlamalarını Kullanmak {#using--bindings}
 
-The _at_ operator `@` lets us create a variable that holds a value at the same
-time we’re testing that value for a pattern match. In Listing 19-29, we want to
-test that a `Message::Hello` `id` field is within the range `3..=7`. We also
-want to bind the value to the variable `id` so that we can use it in the code
-associated with the arm.
+_At_ operatörü `@`, bir değeri bir desen eşleşmesi için test ederken aynı zamanda o değeri tutan bir değişken oluşturmamızı sağlar. Listing 19-29'da bir `Message::Hello` `id` alanının `3..=7` aralığında olduğunu test etmek istiyoruz. Ayrıca değeri `id` değişkenine bağlamak istiyoruz; böylece bu değeri arm ile ilişkili kodda kullanabiliriz.
 
-<Listing number="19-29" caption="Using `@` to bind to a value in a pattern while also testing it">
+<Listing number="19-29" caption="Bir desendeki değere bağlanmak ve aynı zamanda onu test etmek için `@` kullanmak">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-29/src/main.rs:here}}
@@ -607,33 +397,16 @@ associated with the arm.
 
 </Listing>
 
-This example will print `Found an id in range: 5`. By specifying `id @` before
-the range `3..=7`, we’re capturing whatever value matched the range in a
-variable named `id` while also testing that the value matched the range pattern.
+Bu örnek `Found an id in range: 5` yazdıracaktır. `3..=7` aralığından önce `id @` belirterek, aralıkla eşleşen değeri `id` adlı bir değişkende yakalıyor ve aynı zamanda o değerin aralık deseniyle eşleştiğini test ediyoruz.
 
-In the second arm, where we only have a range specified in the pattern, the code
-associated with the arm doesn’t have a variable that contains the actual value
-of the `id` field. The `id` field’s value could have been 10, 11, or 12, but
-the code that goes with that pattern doesn’t know which it is. The pattern code
-isn’t able to use the value from the `id` field because we haven’t saved the
-`id` value in a variable.
+Desende yalnızca bir aralığın belirtildiği ikinci arm'da, arm ile ilişkili kodda `id` alanının gerçek değerini içeren bir değişken yoktur. `id` alanının değeri 10, 11 ya da 12 olabilirdi, ancak bu desene karşılık gelen kod hangisi olduğunu bilemez. Desen kodu, `id` değerini bir değişkende saklamadığımız için `id` alanındaki değeri kullanamaz.
 
-In the last arm, where we’ve specified a variable without a range, we do have
-the value available to use in the arm’s code in a variable named `id`. The
-reason is that we’ve used the struct field shorthand syntax. But we haven’t
-applied any test to the value in the `id` field in this arm, as we did with the
-first two arms: Any value would match this pattern.
+Bir aralık olmadan bir değişken belirttiğimiz son arm'da ise, değeri arm'ın kodunda `id` adlı bir değişken olarak kullanıma hazır bir biçimde elde ederiz. Bunun nedeni, struct field kısayol sözdizimini kullanmış olmamızdır. Ancak ilk iki arm'da yaptığımız gibi bu arm'da da `id` alanındaki değere herhangi bir test uygulamadık: Bu desenle her değer eşleşir.
 
-Using `@` lets us test a value and save it in a variable within one pattern.
+`@` kullanmak, tek bir desen içinde bir değeri test etmemize ve onu bir değişkende saklamamıza olanak tanır.
 
-## Summary
+## Özet {#summary}
 
-Rust’s patterns are very useful in distinguishing between different kinds of
-data. When used in `match` expressions, Rust ensures that your patterns cover
-every possible value, or your program won’t compile. Patterns in `let`
-statements and function parameters make those constructs more useful, enabling
-the destructuring of values into smaller parts and assigning those parts to
-variables. We can create simple or complex patterns to suit our needs.
+Rust’ın pattern’ları, farklı veri türlerini ayırt etmede çok kullanışlıdır. `match` ifadelerinde kullanıldığında Rust, pattern’larınızın olası her değeri kapsamasını sağlar; aksi takdirde programınız derlenmez. `let` ifadelerindeki ve fonksiyon parametrelerindeki pattern’lar bu yapıları daha kullanışlı hale getirir; değerlerin destructuring ile daha küçük parçalara ayrılmasına ve bu parçaların değişkenlere atanmasına olanak tanır. İhtiyaçlarımıza uygun basit veya karmaşık pattern’lar oluşturabiliriz.
 
-Next, for the penultimate chapter of the book, we’ll look at some advanced
-aspects of a variety of Rust’s features.
+Sırada, kitabın sondan bir önceki bölümünde, Rust’ın çeşitli özelliklerinin bazı ileri düzey yönlerini ele alacağız.
