@@ -1,11 +1,11 @@
 // ANCHOR: here
-struct QuitMessage; // unit struct
+struct QuitMessage; // birim struct
 struct MoveMessage {
     x: i32,
     y: i32,
 }
-struct WriteMessage(String); // tuple struct
-struct ChangeColorMessage(i32, i32, i32); // tuple struct
+struct WriteMessage(String); // demet struct
+struct ChangeColorMessage(i32, i32, i32); // demet struct
 // ANCHOR_END: here
 
 fn main() {}
